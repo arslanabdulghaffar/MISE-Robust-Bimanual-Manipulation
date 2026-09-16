@@ -1,0 +1,71 @@
+{
+  "schema_version": "mise.intel-vla-openvino.v2",
+  "created_on": "ArslanAG",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "openvino_version": "2026.0.0-20965-c6d6a13a886-releases/2026/0",
+  "available_devices": [
+    "CPU",
+    "GPU",
+    "NPU"
+  ],
+  "model_xml_sha256": "55b43178fa262e15733c971456bae3d7a618fbd183bbbd7534e862783fd9eb9d",
+  "model_bin_sha256": "1d6604bf740cf72d88aa7598b1f1ebd578253ba9d8bbff35984d8c98d41618b2",
+  "test_records": 1665,
+  "results": [
+    {
+      "device_requested": "CPU",
+      "full_device_name": "Intel(R) Core(TM) Ultra 7 155H",
+      "compile_seconds": 0.2606923000421375,
+      "execution_devices": [
+        "CPU"
+      ],
+      "inference_precision_hint": "<Type: 'float32'>",
+      "performance_hint": "LATENCY",
+      "held_out_samples": 50,
+      "held_out_accuracy": 1.0,
+      "warmup_iterations": 30,
+      "benchmark_iterations": 300,
+      "latency_mean_ms": 8.037793004574874,
+      "latency_p50_ms": 7.354000001214445,
+      "latency_p95_ms": 11.468480119947344,
+      "latency_min_ms": 6.444399943575263,
+      "single_stream_fps": 124.38704655001284
+    },
+    {
+      "device_requested": "GPU",
+      "full_device_name": "Intel(R) Arc(TM) Graphics (iGPU)",
+      "compile_seconds": 8.45694709988311,
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "inference_precision_hint": "<Type: 'float16'>",
+      "performance_hint": "PerformanceMode.LATENCY",
+      "held_out_samples": 50,
+      "held_out_accuracy": 1.0,
+      "warmup_iterations": 30,
+      "benchmark_iterations": 300,
+      "latency_mean_ms": 1.006630330812186,
+      "latency_p50_ms": 0.9636500617489219,
+      "latency_p95_ms": 1.3142701005563142,
+      "latency_min_ms": 0.860600033774972,
+      "single_stream_fps": 992.6944304768068
+    },
+    {
+      "device_requested": "NPU",
+      "full_device_name": "Intel(R) AI Boost",
+      "compile_seconds": 1.1432798001915216,
+      "execution_devices": "NPU",
+      "inference_precision_hint": "<Type: 'float16'>",
+      "performance_hint": "PerformanceMode.LATENCY",
+      "held_out_samples": 50,
+      "held_out_accuracy": 1.0,
+      "warmup_iterations": 30,
+      "benchmark_iterations": 300,
+      "latency_mean_ms": 2.103379664476961,
+      "latency_p50_ms": 2.078499994240701,
+      "latency_p95_ms": 2.9005248332396154,
+      "latency_min_ms": 1.3774000108242035,
+      "single_stream_fps": 474.89777427838214
+    }
+  ]
+}
