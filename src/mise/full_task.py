@@ -183,13 +183,15 @@ class FullTaskController:
     def __init__(self, env: BimanualTableEnv, plan, *, recovery_mode: str = "adaptive",
                  recovery_memory: RecoveryMemory | None = None,
                  episode_id: str = "local-episode", memory_write: bool = True,
-                 recovery_candidates: tuple[RecoveryCandidate, ...] | None = None):
+                 recovery_candidates: tuple[RecoveryCandidate, ...] | None = None,
+                 step_authorizer=None):
         validate_full_plan(plan)
         if recovery_mode not in RECOVERY_MODES:
             raise ValueError(f"recovery_mode must be one of {RECOVERY_MODES}")
         if not isinstance(episode_id, str) or not episode_id.strip():
             raise ValueError("episode_id is required")
         self.env, self.plan = env, plan
+        self._step_authorizer = step_authorizer
         self.recovery_mode, self.recovery_memory = recovery_mode, recovery_memory
         self.episode_id, self.memory_write = episode_id, memory_write
         self.active_step = plan.steps[0]
@@ -648,6 +650,74 @@ class FullTaskController:
             return self._motion.action.copy()
         try:
             if not self._segments:
+                if self._step_authorizer is not None:
+                    decision = self._step_authorizer(self.active_step)
+
+                    if isinstance(decision, dict):
+                        predicted_phase = int(decision["phase"])
+                        confidence = float(decision.get("confidence", 0.0))
+                        latency_ms = float(decision.get("latency_ms", 0.0))
+                    else:
+                        predicted_phase = int(decision)
+                        confidence = 0.0
+                        latency_ms = 0.0
+
+                    record = {
+                        "expected_phase": int(self.active_step.id),
+                        "predicted_phase": predicted_phase,
+                        "confidence": confidence,
+                        "latency_ms": latency_ms,
+                    }
+
+                    self.evidence.setdefault(
+                        "vla_decisions",
+                        [],
+                    ).append(record)
+
+                    self.events.append({
+                        "type": "vla_skill_decision",
+                        **record,
+                    })
+
+                    expected_phase = int(self.active_step.id)
+
+                    completed_execution_phases = [
+                        phase
+                        for phase in self.completed_steps
+                        if 1 <= int(phase) <= 6
+                    ]
+
+                    latest_completed_phase = (
+                        max(completed_execution_phases)
+                        if completed_execution_phases
+                        else None
+                    )
+
+                    if predicted_phase == expected_phase:
+                        acceptance = "eligible_phase"
+
+                    elif (
+                        latest_completed_phase is not None
+                        and predicted_phase == latest_completed_phase
+                    ):
+                        # The learned model identifies the visually completed
+                        # phase. The validated dependency graph supplies the
+                        # next legal successor.
+                        acceptance = "completed_phase_progress"
+
+                    else:
+                        raise ValueError(
+                            f"VLA progress gate predicted phase "
+                            f"{predicted_phase}; eligible phase is "
+                            f"{expected_phase}, latest completed visual "
+                            f"phase is {latest_completed_phase}."
+                        )
+
+                    record["acceptance"] = acceptance
+                    record["latest_completed_phase"] = (
+                        latest_completed_phase
+                    )
+
                 self._prepare_step()
             if float(self.env.data.time) - self._step_started > self.active_step.timeout_s:
                 raise ValueError(f"Step {self.active_step.id} exceeded its instruction timeout.")
