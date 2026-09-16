@@ -259,9 +259,9 @@ class FullTaskController:
                     m.move("B", "lift_mug", [*xy, .94], grip=-.1, yaw=np.pi / 2),
                     m.move("B", "carry_mug_upper_right", [.25, .20, .94], grip=-.1, seconds=3, yaw=np.pi),
                     m.move("B", "lower_mug", [.25, .20, .83], grip=-.1, yaw=np.pi),
-                    m.move("B", "release_mug", grip=.25, seconds=1),
-                    m.move("B", "retract_from_mug", [.25, .20, .94], grip=.25, yaw=np.pi),
-                    m.move("B", "open_after_mug", grip=.8, seconds=1),
+                    m.move("B", "release_mug", grip=.8, seconds=1.2),
+                    m.move("B", "settle_mug", grip=.8, seconds=.5),
+                    m.move("B", "retract_from_mug", [.25, .20, .94], grip=.8, yaw=np.pi),
                     m.home("B", "park_after_mug"),
                     m.move("B", "settle_full_task", grip=.8, seconds=1.2)]
         m.use_tcp("B", narrow=True)
