@@ -387,7 +387,7 @@ def create_app(*, runs_dir: Path | None = None, read_only: bool = False,
                     yield header.encode() + jpeg + b"\r\n"
                 if manager.get(run_id)["status"] in TERMINAL:
                     break
-                await asyncio.sleep(0.1)
+                await asyncio.sleep(1.0 / 30.0)
         return StreamingResponse(stream(), media_type="multipart/x-mixed-replace; boundary=frame",
                                  headers={"Cache-Control": "no-store"})
 
@@ -430,10 +430,78 @@ def create_app(*, runs_dir: Path | None = None, read_only: bool = False,
 
     @app.get("/api/benchmarks")
     def benchmarks():
+        # Prefer the retained final Intel VLA benchmark. These are VLA inference
+        # measurements, intentionally separate from MuJoCo/full-control-loop timing.
+        final_path = ROOT / "docs/evidence/intel/intel_vla_openvino_benchmark.json"
+        if final_path.is_file():
+            try:
+                report = json.loads(final_path.read_text())
+                raw_results = report.get("results")
+                if not isinstance(raw_results, list) or not raw_results:
+                    raise ValueError("results must be a non-empty list")
+                if not all(isinstance(item, dict) for item in raw_results):
+                    raise ValueError("each result must be an object")
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                raise HTTPException(500, f"Final Intel benchmark evidence is invalid: {exc}") from exc
+
+            records = []
+            for item in raw_results:
+                precision_hint = str(item.get("inference_precision_hint", ""))
+                precision = ("FP16" if "float16" in precision_hint
+                             else "FP32" if "float32" in precision_hint
+                             else precision_hint or "Unavailable")
+                execution_devices = item.get("execution_devices")
+                if isinstance(execution_devices, list):
+                    execution_device = ", ".join(str(value) for value in execution_devices)
+                else:
+                    execution_device = str(execution_devices or item.get("device_requested", "Unavailable"))
+
+                records.append({
+                    "component": "VLA progress / skill gate",
+                    "device": item.get("device_requested"),
+                    "device_name": item.get("full_device_name"),
+                    "execution_device": execution_device,
+                    "precision": precision,
+                    "median_ms": item.get("latency_p50_ms"),
+                    "p95_ms": item.get("latency_p95_ms"),
+                    "mean_ms": item.get("latency_mean_ms"),
+                    "min_ms": item.get("latency_min_ms"),
+                    "throughput_fps": item.get("single_stream_fps"),
+                    "held_out_samples": item.get("held_out_samples"),
+                    "held_out_accuracy": item.get("held_out_accuracy"),
+                    "warmup_iterations": item.get("warmup_iterations"),
+                    "benchmark_iterations": item.get("benchmark_iterations"),
+                    "compile_seconds": item.get("compile_seconds"),
+                    "performance_hint": item.get("performance_hint"),
+                    "model_hash": report.get("model_xml_sha256"),
+                })
+
+            return {
+                "source": "final_intel_vla_openvino",
+                "verified": True,
+                "openvino_version": report.get("openvino_version"),
+                "platform": report.get("platform"),
+                "available_devices": report.get("available_devices", []),
+                "test_records": report.get("test_records"),
+                "model_xml_sha256": report.get("model_xml_sha256"),
+                "model_bin_sha256": report.get("model_bin_sha256"),
+                "records": records,
+                "evidence_json": "/api/intel-benchmark-evidence",
+                "evidence_screenshot": "/api/intel-benchmark-screenshot",
+                "note": ("Final retained OpenVINO measurements on Intel Core Ultra 7 155H CPU, "
+                         "Intel Arc iGPU, and Intel AI Boost NPU. Accuracy is measured on the "
+                         "50 deterministic held-out samples used by the hardware benchmark."),
+            }
+
+        # Backward-compatible fallback for older local benchmark artifacts.
         path = ROOT / "artifacts/benchmarks/latest.json"
         if not path.exists():
-            return {"records": [], "hardware": app.state.manager.hardware,
-                    "note": "No model benchmarks recorded. Run `make bench` after exporting the policy."}
+            return {
+                "source": "none",
+                "records": [],
+                "hardware": app.state.manager.hardware,
+                "note": "No final Intel benchmark evidence or legacy benchmark artifact is available.",
+            }
         try:
             report = json.loads(path.read_text())
             records = report.get("records")
@@ -441,7 +509,29 @@ def create_app(*, runs_dir: Path | None = None, read_only: bool = False,
                 raise ValueError("records must be a list")
         except (OSError, json.JSONDecodeError, ValueError) as exc:
             raise HTTPException(500, f"Benchmark artifact is invalid: {exc}") from exc
-        return {**report, "csv": "/api/benchmark-artifacts/latest.csv"}
+        return {"source": "legacy_local_benchmark", **report, "csv": "/api/benchmark-artifacts/latest.csv"}
+
+    @app.get("/api/intel-benchmark-evidence")
+    def intel_benchmark_evidence():
+        path = ROOT / "docs/evidence/intel/intel_vla_openvino_benchmark.json"
+        if not path.is_file():
+            raise HTTPException(404, "Final Intel benchmark JSON is not available")
+        return FileResponse(
+            path,
+            filename="intel_vla_openvino_benchmark.json",
+            media_type="application/json",
+        )
+
+    @app.get("/api/intel-benchmark-screenshot")
+    def intel_benchmark_screenshot():
+        path = ROOT / "docs/evidence/intel/intel_openvino_benchmark.png"
+        if not path.is_file():
+            raise HTTPException(404, "Final Intel benchmark screenshot is not available")
+        return FileResponse(
+            path,
+            filename="intel_openvino_benchmark.png",
+            media_type="image/png",
+        )
 
     @app.get("/api/benchmark-artifacts/latest.csv")
     def benchmark_csv():

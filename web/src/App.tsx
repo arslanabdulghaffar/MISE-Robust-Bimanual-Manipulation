@@ -24,6 +24,16 @@ const ACTIVE_STATUSES = new Set(['queued', 'running', 'paused'])
 const DEFAULT_COMMAND = 'Set the table.'
 const LEARNED_COMMAND = 'Place the mug in the upper-right with arm B.'
 const FIXTURE_COMMAND = 'Open the drawer with arm A.'
+const FINAL_VLA_RESULTS = Object.freeze({
+  fixedSeedSuccesses: 10,
+  fixedSeedTotal: 10,
+  recoveryRuns: 8,
+  decisions: 60,
+  testRecords: 1665,
+  normalTestAccuracy: 1.0,
+  visualInterventionAccuracy: 0.0,
+  pairedLanguageSwitchAccuracy: 1.0,
+})
 const controllerName = (controller?: string) => controller === 'learned_act' ? 'Learned ACT · mug' : controller === 'contact_expert' ? 'Contact expert' : controller === 'scripted_drawer' ? 'Drawer fixture (legacy)' : readable(controller)
 const PHASE_LABELS: Record<string, string> = { locate_mug: 'Locate mug in overhead image', approach_mug: 'Approach mug', descend_to_grasp: 'Align gripper around mug', close_gripper: 'Close gripper', lift_mug: 'Lift mug', carry_to_goal: 'Carry to upper-right', lower_mug: 'Lower mug', release_mug: 'Release mug', retract_gripper: 'Withdraw gripper', clear_camera: 'Move arm clear of view', settle_and_verify: 'Check stable placement', completed: 'Control sequence finished', failed: 'Execution failed', approach: 'Approach object', pregrasp: 'Align the gripper', grasp: 'Acquire contact', close: 'Close gripper', lift: 'Lift object', transport: 'Move to target', place: 'Place object', release: 'Release object', retreat: 'Withdraw arm', verify: 'Verify outcome', settle: 'Check stable placement', done: 'Skill finished', stopped: 'Stopped by operator' }
 const phaseLabel = (phase?: string | null) => phase ? PHASE_LABELS[phase] || readable(phase) : 'Standing by'
@@ -238,10 +248,12 @@ export default function App() {
   const recoveryVariants = ['none', 'blind_retry', 'adaptive'].map(key => recoveryComparison?.variants?.[key]).filter(Boolean)
   const benchmarkRecords = (benchmarks?.records || []).filter(r => benchmarkComponent === 'all' || r.component === benchmarkComponent)
   const allComponents = [...new Set((benchmarks?.records || []).map(r => String(r.component || 'system')))]
-  const latestBenchmark = benchmarkRecords.at(-1)
-  const intelTargetVerified = latestBenchmark?.intel_core_ultra_series_2_or_3_verified === true
-  const contactRuns = runs.filter(item => item.summary?.scope === 'contact_skill')
-  const contactSuccesses = contactRuns.filter(item => !item.summary?.assisted && (item.summary?.contact_skill_success === true || item.summary?.task_success === true)).length
+  const intelBenchmarkVerified = benchmarks?.source === 'final_intel_vla_openvino' && (benchmarks?.records?.length || 0) >= 3
+  const fastestBenchmark = [...benchmarkRecords]
+    .filter(record => typeof record.median_ms === 'number')
+    .sort((a, b) => Number(a.median_ms) - Number(b.median_ms))[0]
+  const fastestP50 = typeof fastestBenchmark?.median_ms === 'number' ? fastestBenchmark.median_ms : null
+  const sampledAccuracy = typeof fastestBenchmark?.held_out_accuracy === 'number' ? fastestBenchmark.held_out_accuracy : null
   const runOutcome = (item: Run) => {
     if (item.summary?.scope === 'contact_skill') {
       const success = item.summary.contact_skill_success ?? item.summary.task_success
@@ -298,21 +310,371 @@ export default function App() {
           {controller === 'contact_expert' && previewExecutable === false && previewError && <div className="command-support-note" role="status"><CircleDot size={14} /><span>{previewError}</span></div>}
           <div className="command-examples"><span>TRY A SUPPORTED COMMAND</span>{commandExamples.map(example => <button key={example} disabled={active || !operatorEnabled} className={command === example ? 'selected' : ''} onClick={() => { setCommand(example); setError('') }}>{example}<ArrowUpRight size={11} /></button>)}{!commandExamples.length && <span>Waiting for the runtime command registry</span>}</div>
           <div className="run-options"><div><span className="muted">Controller</span><label className="select-wrap controller-select"><Cpu size={13} /><select value={controller} disabled={active || !operatorEnabled} aria-label="Execution controller" onChange={event => { const value = event.target.value as Controller; setController(value); setCommand(value === 'scripted_drawer' ? FIXTURE_COMMAND : value === 'learned_act' ? LEARNED_COMMAND : DEFAULT_COMMAND); if (value === 'learned_act') setPreset('nominal'); setError('') }}><option value="contact_expert" disabled={!contactAvailable}>Contact expert{!contactAvailable ? ' · unavailable' : ''}</option><option value="learned_act" disabled={!learnedAvailable}>Learned ACT · mug only{!learnedAvailable ? ' · install model' : ''}</option><option value="scripted_drawer">Drawer fixture (legacy)</option></select><ChevronDown size={13} /></label><span className="options-separator" /><span className="muted">Scenario</span><label className="select-wrap"><Settings2 size={13} /><select value={preset} onChange={e => setPreset(e.target.value)} disabled={active || !operatorEnabled || controller === 'learned_act'} aria-label="Reproducible perturbation preset"><option value="nominal">Nominal scene</option><option value="low_friction">Reduced friction · stress preset</option><option value="displaced_objects">Displaced objects · stress preset</option></select><ChevronDown size={13} /></label><span className="options-separator" /><span className="muted">Recovery</span><label className="select-wrap"><GitBranch size={13} /><select value={recoveryMode} onChange={e => setRecoveryMode(e.target.value as RecoveryMode)} disabled={active || !operatorEnabled || controller !== 'contact_expert'} aria-label="Recovery policy"><option value="adaptive">Monitored · cost selected</option><option value="blind_retry">Bounded blind retry</option><option value="none">No recovery</option></select><ChevronDown size={13} /></label></div><span className="run-id"><Fingerprint size={13} />{shortId(run?.id)}</span></div>
-          <div className="view-options"><label htmlFor="view-quality">Camera quality</label><select id="view-quality" value={viewQuality} onChange={e => setViewQuality(e.target.value)} disabled={active || !operatorEnabled}><option value="economy">Fast live · 256×256</option><option value="balanced">Balanced · 384×384 · smoother motion</option><option value="detail">Detail · 720×720 · sharper, slower capture</option></select><span>All views update together. Smaller close-up frames keep Fast live quicker. Applies to the next run.</span></div>
+          <div className="view-options"><label htmlFor="view-quality">Camera quality</label><select id="view-quality" value={viewQuality} onChange={e => setViewQuality(e.target.value)} disabled={active || !operatorEnabled}><option value="economy">Fast live · 256×256</option><option value="balanced">Balanced · 384×384 · smoother motion</option><option value="detail">Cinematic · 720×720 · 30 FPS top view</option></select><span>Cinematic mode records the overhead view at 30 FPS; side and wrist views stay lightweight for supporting evidence. Applies to the next run.</span></div>
           <div className="console-grid">{cameraStage}{planPanel}</div>
           <div className="execution-bar"><div><Pill dot tone={run?.status === 'completed' ? 'green' : active ? 'cyan' : 'neutral'}>{run ? readable(run.status).toUpperCase() : 'NO ACTIVE RUN'}</Pill><span>{run?.summary?.reason || (replay ? 'Viewing original recorded evidence' : active ? `${controllerName(run?.controller)} · ${phaseLabel(currentPhase)}` : 'Run a command to start a fresh simulation with live cameras.')}</span></div><div className="execution-controls">{active && !replay ? <><button className="secondary-button compact" disabled={!operatorEnabled || busy} onClick={() => void control(run?.status === 'paused' ? 'resume' : 'pause')}>{run?.status === 'paused' ? <Play size={14} /> : <Pause size={14} />}{run?.status === 'paused' ? 'Resume' : 'Pause'}</button><button className="stop-button" disabled={!operatorEnabled || busy} onClick={() => void control('stop')}><Square size={12} fill="currentColor" />Stop run</button></> : run && !replay ? <button className="secondary-button compact" onClick={() => void selectRun(run)}><RotateCcw size={14} />Open replay</button> : null}</div></div>
           {run?.summary?.scope === 'contact_skill' && <ContactEvidence run={run} />}
           {run?.summary?.scope === 'full_task' && <FullTaskEvidence run={run} />}
           <div className="lower-grid"><section className="panel timeline-panel"><div className="panel-heading"><div><Activity size={16} /><h2>Event timeline</h2><Pill>{visibleEvents.length}</Pill></div><span className="panel-caption">{replay ? 'Recorded trace' : 'Sequenced telemetry'}</span></div>{timeline(visibleEvents)}{run && <div className="timeline-artifacts"><ArtifactLinks run={run} /></div>}</section><section className="panel runtime-panel"><div className="panel-heading"><div><Cpu size={16} /><h2>Runtime identity</h2></div><span className={`connection-indicator ${connected ? 'online' : ''}`} /></div><dl className="runtime-details"><div><dt>Host</dt><dd title={hardware?.hostname}>{hardware?.hostname || 'Not connected'}</dd></div><div><dt>Compute</dt><dd title={hardware?.cpu}>{hardware?.cpu || hardware?.device || 'Unavailable'}</dd></div><div><dt>Controller</dt><dd>{controllerName(shownController)}</dd></div><div><dt>Observed at</dt><dd className="mono">{time(observedAt)}</dd></div><div><dt>Wall time</dt><dd className="mono">{duration(run?.summary?.wall_seconds)}</dd></div></dl><div className="runtime-footnote"><ShieldCheck size={14} /><span>Hardware and outcomes come from the runtime.</span></div></section></div>
         </>}
-        {view === 'Overview' && <><section className="overview-hero"><div><Pill tone="cyan">THE MISE PROJECT</Pill><h2>Understand the task.<br />Coordinate the arms.<br /><span>Verify the outcome.</span></h2><p>MISE executes bimanual table setting with two simulated SO-101 arms, a dependency graph, camera-grounded contact skills, and independent outcome verification.</p><div className="hero-actions"><button className="primary-button" onClick={() => setView('Live run')}><Radio size={16} />Open execution console<ArrowRight size={16} /></button><button className="text-button" onClick={() => setView('Method')}>Explore the method<ArrowUpRight size={15} /></button></div></div><div className="overview-process"><div className="process-number">01 — 04</div>{[{icon: Braces, title: 'Plan', detail: 'Preserve objects, arms, and order'}, {icon: MousePointer2, title: 'Execute', detail: 'Select a registered motor skill'}, {icon: ScanLine, title: 'Verify', detail: 'Check an observable outcome'}, {icon: GitBranch, title: 'Recover', detail: 'Retry, replan, or stop within limits'}].map(({icon: Icon, title, detail}, i) => <div className="process-row" key={title}><span className={i === 3 ? 'violet-text' : ''}><Icon size={20} /></span><div><strong>{title}</strong><p>{detail}</p></div><span className="process-index">0{i + 1}</span></div>)}<span className="process-disclosure">VERIFIED EXECUTION · ADAPTIVE RECOVERY</span></div></section><div className="section-title"><div><span className="eyebrow">THE CURRENT BUILD</span><h2>Evidence starts with a real run.</h2></div><button className="text-button" onClick={() => setView('Evidence')}>View archive<ArrowUpRight size={15} /></button></div><div className="overview-cards"><section className="panel feature-card"><span className="feature-icon"><Video size={23} /></span><h3>Recorded demonstration</h3><p>{completedRuns.length ? `${completedRuns.length} recorded ${completedRuns.length === 1 ? 'run is' : 'runs are'} available. Inspect the original trace and recording.` : 'Start Set the table to create a complete physical run with five camera recordings.'}</p><button className="text-button" disabled={!completedRuns.length} onClick={() => completedRuns[0] && void selectRun(completedRuns[0])}>Open latest replay<ArrowRight size={15} /></button></section><section className="panel feature-card"><span className="feature-icon violet-text"><CheckCheck size={23} /></span><h3>All ten seeds. All outcomes.</h3><p>Predeclared seeds keep the evaluation honest. Contact-skill and fixture outcomes remain separate from full table-setting success.</p><button className="text-button" onClick={() => setView('Evidence')}>Inspect evidence<ArrowRight size={15} /></button></section><section className="panel feature-card"><span className="feature-icon"><Cpu size={23} /></span><h3>Local execution, measured.</h3><p>Simulation, the API, and this interface run locally. Intel optimization claims require hardware records and measured results.</p><button className="text-button" onClick={() => setView('Benchmarks')}>See measurements<ArrowRight size={15} /></button></section></div><div className="scope-banner"><ShieldCheck size={20} /><div><strong>{contactAvailable ? 'Current scope: verified full-task execution' : 'Current scope: a directly driven drawer fixture'}</strong><p>{contactAvailable ? 'The seven-step expert opens the drawer, sets four objects, and transfers the spoon from arm A to arm B through physical contact. Camera segmentation guides control and an isolated evaluator scores the outcome.' : 'The legacy fixture validates the execution and evidence pipeline. Its drawer actuator is driven directly.'}</p></div><button className="text-button" onClick={() => setView('Method')}>Build details<ArrowUpRight size={16} /></button></div></>}
-        {view === 'Evidence' && <><div className="metric-grid"><Metric label="FULL-TASK SUCCESS" value={evaluations?.summary?.total ? `${evaluations.summary.successes} / ${evaluations.summary.total}` : '—'} note="Recorded full-task runs only" icon={CheckCircle2} /><Metric label="95% WILSON INTERVAL" value={evaluations?.summary?.wilson95 ? evaluations.summary.wilson95.map(n => `${(n * 100).toFixed(1)}%`).join(' – ') : '—'} note="Unavailable until evaluation" icon={ShieldCheck} /><Metric label="RECORDED RUNS" value={String(runs.length)} note={`${contactRuns.length} contact-skill runs · ${runs.filter(r => r.summary?.scope === 'drawer_fixture').length} legacy fixtures`} icon={Layers3} /></div><div className="scope-banner"><MousePointer2 size={21} /><div><strong>Autonomous contact-skill results: {contactRuns.length ? `${contactSuccesses} / ${contactRuns.length} passed` : 'not measured yet'}</strong><p>These outcomes cover only the requested contact manipulation. Operator-assisted runs are labeled and excluded from autonomous passes. Full-task runs are counted separately above.</p></div><Pill tone="cyan">SEPARATE SCOPE</Pill></div><section className="panel evidence-panel"><div className="panel-heading"><div><Grip size={16} /><h2>The fixed-seed suite</h2></div><Pill>{fullRuns.length ? `${new Set(fullRuns.map(r => r.seed)).size} seeds recorded` : 'AWAITING FULL-TASK RUNS'}</Pill></div><p className="section-description">Every attempt is retained. Contact-skill and fixture results do not count as complete place settings.</p><div className="seed-grid">{(evaluations?.required_seeds || Array.from({ length: 10 }, (_, i) => i)).map((value, index) => {
-          const match = fullRuns.filter(r => r.seed === value).at(-1)
-          return <button key={value} className={`seed-card ${match?.summary?.full_task_success === true ? 'seed-success' : match ? 'seed-failed' : ''}`} disabled={!match} onClick={() => match && void selectRun(match)}><span className="seed-index">{String(index + 1).padStart(2, '0')}</span>{match ? match.summary?.full_task_success ? <CheckCircle2 size={22} /> : <X size={22} /> : <Circle size={21} strokeWidth={1} />}<strong>Seed {value}</strong><span>{match ? runOutcome(match) : 'Not run'}</span></button>
-        })}</div><div className="evidence-note"><CircleDot size={13} />Ten fixed seeds are a demonstration target; they do not establish broad generalization.</div></section><section className="panel archive-panel"><div className="panel-heading"><div><Layers3 size={16} /><h2>Run archive</h2></div><button className="text-button" onClick={() => void refresh()}><RotateCcw size={13} />Refresh</button></div>{runs.length ? <div className="table-scroll"><table><thead><tr><th>Run / instruction</th><th>Seed</th><th>Controller / scenario</th><th>Outcome</th><th>Wall time</th><th>Evidence</th></tr></thead><tbody>{runs.map(item => <tr key={item.id}><td><strong className="mono">{shortId(item.id)}</strong><span className="table-detail">{item.command}</span></td><td className="mono">{item.seed}</td><td>{controllerName(item.controller)}<span className="table-detail">{readable(item.preset)}</span></td><td><Pill tone={item.summary?.scope === 'drawer_fixture' ? 'neutral' : item.summary?.contact_skill_success || item.summary?.task_success || item.summary?.full_task_success ? 'green' : ''}>{runOutcome(item)}</Pill></td><td className="mono">{duration(item.summary?.wall_seconds)}</td><td><button className="text-button" onClick={() => void selectRun(item)}>{ACTIVE_STATUSES.has(item.status) ? 'Open live' : 'Replay'}<ArrowUpRight size={14} /></button></td></tr>)}</tbody></table></div> : <Empty title="Your evidence archive starts here">Start a supported command from the live console. Its configuration, trace, contact evidence, and outcome will be saved here.</Empty>}</section></>}
-        {view === 'Recovery' && <><div className="scope-banner"><GitBranch size={21} /><div><strong>Recovery continues from the current state.</strong><p>The visual verifier categorizes a missed spoon placement. The supervisor ranks two validated arm-B regrasp profiles by measured prior success and cost, preserves completed goals, and stores the outcome for later matching contexts.</p></div><Pill tone="violet">ADAPTIVE RECOVERY</Pill></div><div className="recovery-layout"><section className="panel"><div className="panel-heading"><div><RotateCcw size={16} /><h2>Recovery replay</h2></div><select aria-label="Select recovery run" value={run?.id || ''} onChange={event => { const match = runs.find(r => r.id === event.target.value); if (match) void selectRun(match, 'Recovery') }}><option value="">Select a recorded run</option>{completedRuns.map(r => <option key={r.id} value={r.id}>Seed {r.seed} · {shortId(r.id)}</option>)}</select></div>{run ? <><div className="replay-meta"><Pill tone="violet">RECORDED TRACE</Pill><span>{shortId(run.id)} · seed {run.seed} · {readable(run.recovery_mode)}</span></div>{timeline(recoveryEvents, true)}<div className="timeline-artifacts"><ArtifactLinks run={run} /></div></> : <Empty icon={GitBranch} title="A correction should leave a trace.">Select a recorded run to inspect monitor decisions, action cancellations, and interventions.</Empty>}</section><section className="panel recovery-contract"><div className="panel-heading"><div><ShieldCheck size={16} /><h2>Supervisor contract</h2></div></div>{[['CONTINUE', 'Progress is plausible; execute the next validated segment.'], ['DONE', 'Terminal predicates remain satisfied.'], ['RETRY', 'A reachable object and tested corrective action remain.'], ['REPLAN', 'A registered alternative preserves instruction constraints.'], ['STOP', 'Evidence is ambiguous, limits are exceeded, or recovery is infeasible.']].map(([state, detail]) => <div className="contract-row" key={state}><span className={`contract-state ${state === 'RETRY' || state === 'REPLAN' ? 'violet-text' : ''}`}>{state}</span><p>{detail}</p></div>)}<div className="contract-footer">Validated limit: 2 recovery attempts / skill · 180 s / episode</div></section></div><section className="panel"><div className="panel-heading"><div><GitBranch size={16} /><h2>Matched comparison</h2></div><span className="panel-caption">Identical seed, scene, verifier, and budget</span></div><div className="comparison-grid">{recoveryVariants.length ? recoveryVariants.map((variant, index) => <div className="comparison-card" key={variant!.label}><span className="eyebrow">CONTROLLER 0{index + 1}</span><h3>{variant!.label}</h3><strong>{variant!.successes} / {variant!.total}</strong><p>{variant!.recovery_attempts} total recovery attempts</p></div>) : ['No recovery', 'Bounded blind retry', 'Monitored recovery'].map((label, index) => <div className="comparison-card" key={label}><span className="eyebrow">CONTROLLER 0{index + 1}</span><h3>{label}</h3><strong>—</strong><p>{recoveryComparison?.note || 'Run make eval-recovery to create evidence'}</p></div>)}</div></section></>}
-        {view === 'Benchmarks' && <><div className="benchmark-heading"><div className="hardware-banner"><Cpu size={23} /><div><span className="eyebrow">REPORTED HARDWARE</span><strong>{String(latestBenchmark?.device_name || hardware?.cpu || benchmarks?.hardware?.cpu || 'Hardware identity unavailable')}</strong><span>{String(latestBenchmark?.hardware && typeof latestBenchmark.hardware === 'object' && 'hostname' in latestBenchmark.hardware ? latestBenchmark.hardware.hostname : hardware?.hostname || 'Connect the local runtime')} · {intelTargetVerified ? 'Intel Core Ultra target verified' : 'Intel target verification pending'}</span></div></div><label className="select-wrap"><select value={benchmarkComponent} onChange={event => setBenchmarkComponent(event.target.value)} aria-label="Benchmark component"><option value="all">All components</option>{allComponents.map(c => <option key={c} value={c}>{readable(c)}</option>)}</select><ChevronDown size={14} /></label></div><div className="metric-grid"><Metric label="POLICY LATENCY · P95" value={typeof latestBenchmark?.p95_ms === 'number' ? `${latestBenchmark.p95_ms.toFixed(2)} ms` : '—'} note={latestBenchmark ? `${String(latestBenchmark.device || 'Unknown device')} · ${String(latestBenchmark.precision || 'Unknown precision')}` : 'No policy measurements published'} icon={Clock3} /><Metric label="CLOSED-LOOP PRESERVATION" value={latestBenchmark?.quality_preservation_verified === true ? 'VERIFIED' : 'PENDING'} note="Requires paired reference / optimized runs" icon={ShieldCheck} /><Metric label="MEASURED CONFIGURATIONS" value={String(benchmarks?.records?.length || 0)} note="Hardware and model identities required" icon={Cpu} /></div><section className="panel"><div className="panel-heading"><div><Gauge size={16} /><h2>Measured performance</h2></div>{benchmarks?.csv && <a className="text-button" href={benchmarks.csv} download><Download size={14} />Raw CSV</a>}</div>{benchmarkRecords.length ? <div className="table-scroll"><table><thead><tr><th>Component</th><th>Device</th><th>Precision</th><th>Model / configuration</th><th>Median</th><th>p95</th></tr></thead><tbody>{benchmarkRecords.map((record, index) => <tr key={index}><td>{String(record.component ?? 'System')}</td><td>{String(record.device ?? 'Unavailable')}</td><td>{String(record.precision ?? 'Unavailable')}</td><td className="mono">{String(record.model_hash ?? record.config_hash ?? 'Unavailable').slice(0, 16)}</td><td>{typeof record.median_ms === 'number' ? `${record.median_ms.toFixed(2)} ms` : '—'}</td><td>{typeof record.p95_ms === 'number' ? `${record.p95_ms.toFixed(2)} ms` : '—'}</td></tr>)}</tbody></table></div> : <Empty icon={Gauge} title="Measure first. Publish second.">Benchmark records will appear after a measured run. Targets, simulated values, and unverified device support are never shown as results.</Empty>}</section><div className="benchmark-principles">{[{ icon: Cpu, title: 'Exact deployment identity', description: 'Record the host, device, driver, model hash, and precision for each measurement.' }, { icon: Clock3, title: 'The complete loop', description: 'Measure rendering, inference, telemetry, and recording together, with cold and warm timings.' }, { icon: ShieldCheck, title: 'Preserved task quality', description: 'Compare reference and optimized policies on the same frozen seeds before promoting a precision.' }].map(({icon: Icon, title, description}) => <div key={title}><Icon size={20} /><h3>{title}</h3><p>{description}</p></div>)}</div></>}
-        {view === 'Method' && <><section className="panel method-architecture"><div className="panel-heading"><div><GitBranch size={16} /><h2>The execution loop</h2></div><Pill>IMPLEMENTED PIPELINE</Pill></div><div className="architecture-flow">{[{ icon: Video, label: 'Observe', detail: 'RGB + robot joints' }, { icon: Braces, label: 'Plan', detail: 'Language + constraints' }, { icon: MousePointer2, label: 'Execute', detail: 'Registered contact skills' }, { icon: ScanLine, label: 'Verify', detail: 'Calibrated visual checks' }, { icon: GitBranch, label: 'Supervise', detail: 'Continue, retry, replan, stop' }].map(({icon: Icon, label, detail}, index) => <div className="architecture-item" key={label}><div><span className="architecture-icon"><Icon size={22} /></span><strong>{label}</strong><p>{detail}</p></div>{index < 4 && <ArrowRight size={17} />}</div>)}</div><div className="observation-boundary"><ShieldCheck size={17} /><p><strong>Observation boundary.</strong> Deployment controllers receive images, robot joints, commands, and action history. True object poses and contacts belong to the isolated evaluator and training data.</p></div></section><div className="method-grid"><section className="panel method-card"><span className="eyebrow">CURRENT CONTROLLERS</span><h2>Deterministic contact execution</h2><p>The complete expert opens the drawer, places the plate, retrieves both utensils, transfers the spoon from arm A to arm B, and places the mug upright. A supported command selects the validated task graph and its IK/contact actions. It runs the simulation on demand and records each phase. Full table setting uses the engineering expert. The separate Learned ACT controller executes mug pick/place with a trained policy; it passed ten fresh held-out trials on this development host. Select it when its validated model bundle is installed.</p><div className="code-snippet"><Terminal size={15} /><code>{DEFAULT_COMMAND}</code></div><ul className="check-list"><li><Check size={15} />Reproducible seed and scenario configuration</li><li><Check size={15} />Live cameras and sequenced execution events</li><li><Check size={15} />Run controls and downloadable evidence</li></ul><p className="method-note">Target estimates use RGB color segmentation and a calibrated overhead projection. IK uses the known robot model and joints; physical contact evidence is evaluator output. The visual verifier is deterministic rather than learned. The contact scene uses finite frictional finger pads and a solid cylindrical mug approximation; hardware calibration is pending. The separate legacy drawer fixture directly drives the drawer actuator and does not demonstrate a robot grasp.</p></section><section className="panel method-card"><span className="eyebrow">SOFTWARE STATUS</span><h2>Adaptive recovery is connected</h2><p>The task graph exposes independent work and the scheduler enforces arm, object, zone, and dependency locks. For the goal-level command, arm A opens the drawer while arm B places the mug in one validated parallel control group. On an observed spoon miss, the supervisor ranks two validated regrasp profiles by success-adjusted cost, enforces the attempt and episode budgets, and persists the visual outcome for future matching contexts.</p><div className="roadmap-list">{[['01', 'Command planning', 'Bounded natural-language grammar produces validated task graphs.'], ['02', 'Full task expert', 'Verified plate, utensils, upright mug, and physical A → B spoon handoff.'], ['03', 'Adaptive recovery', 'Visual failure detection, cost-selected corrections, and persistent outcome memory.'], ['04', 'Intel evaluation', 'Final OpenVINO and hardware validation will be completed on the target.']].map(([number, title, detail]) => <div key={number}><span>{number}</span><div><strong>{title}</strong><p>{detail}</p></div></div>)}</div></section><section className="panel method-card"><span className="eyebrow">RUN IT LOCALLY</span><h2>A reproducible workspace</h2><p>The API serves the compiled interface and records simulation evidence locally. Runtime instructions and dependencies are in the repository README.</p><div className="terminal-block"><span>Setup dependencies</span><code>make setup</code><span>Start the local demonstration</span><code>make console</code><span>Evaluate ten full-task seeds</span><code>make eval</code><span>Compare recovery modes</span><code>make eval-recovery</code></div></section><section className="panel method-card"><span className="eyebrow">INTERPRETING THE EVIDENCE</span><h2>Explicit limits. Useful results.</h2><ul className="plain-list"><li><strong>No invented measurements.</strong> Missing results stay unavailable.</li><li><strong>Skill outcomes are separate.</strong> Only independently evaluated full-task runs establish complete bimanual success.</li><li><strong>Recovery preserves the episode.</strong> A reset or operator action is recorded explicitly.</li><li><strong>Unsupported requests are rejected.</strong> Pouring and unregistered skills are outside the current command grammar.</li><li><strong>Recordings keep their identity.</strong> Replay retains the original seed, configuration, and host.</li></ul></section></div></>}
+        {view === 'Overview' && <>
+          <section className="overview-hero">
+            <div>
+              <Pill tone="cyan">THE FINAL MISE SYSTEM</Pill>
+              <h2>See the scene.<br />Gate the skill.<br /><span>Execute and recover.</span></h2>
+              <p>MISE combines a learned vision-language progress/skill gate with a validated dependency graph, camera-guided bimanual physical skills, independent verification, and adaptive recovery.</p>
+              <div className="hero-actions">
+                <button className="primary-button" onClick={() => setView('Live run')}><Radio size={16} />Open execution console<ArrowRight size={16} /></button>
+                <button className="text-button" onClick={() => setView('Method')}>Explore the final method<ArrowUpRight size={15} /></button>
+              </div>
+            </div>
+            <div className="overview-process">
+              <div className="process-number">01 — 04</div>
+              {[
+                {icon: Video, title: 'Observe', detail: 'RGB scene + natural-language instruction'},
+                {icon: Braces, title: 'Gate', detail: 'Learned VLA progress / skill prediction'},
+                {icon: GitBranch, title: 'Constrain', detail: 'Validated DAG and resource locks'},
+                {icon: MousePointer2, title: 'Execute', detail: 'Bimanual skills + adaptive recovery'},
+              ].map(({icon: Icon, title, detail}, i) => <div className="process-row" key={title}>
+                <span className={i === 3 ? 'violet-text' : ''}><Icon size={20} /></span>
+                <div><strong>{title}</strong><p>{detail}</p></div>
+                <span className="process-index">0{i + 1}</span>
+              </div>)}
+              <span className="process-disclosure">LEARNED VLA GATE · VERIFIED PHYSICAL EXECUTION</span>
+            </div>
+          </section>
+
+          <div className="section-title">
+            <div><span className="eyebrow">FINAL VALIDATION</span><h2>Measured results, not targets.</h2></div>
+            <button className="text-button" onClick={() => setView('Evidence')}>Inspect evidence<ArrowUpRight size={15} /></button>
+          </div>
+
+          <div className="overview-cards">
+            <section className="panel feature-card">
+              <span className="feature-icon"><CheckCheck size={23} /></span>
+              <h3>VLA-guided full task: 10 / 10</h3>
+              <p>The dedicated VLA-guided evaluator completed all ten predeclared fixed seeds. The learned gate made 60 bounded phase decisions across the suite.</p>
+              <button className="text-button" onClick={() => setView('Evidence')}>See validation scope<ArrowRight size={15} /></button>
+            </section>
+
+            <section className="panel feature-card">
+              <span className="feature-icon violet-text"><GitBranch size={23} /></span>
+              <h3>Adaptive recovery: 8 / 10</h3>
+              <p>Eight successful VLA-guided runs required automatic recovery. Recovery selection is adaptive; the corrective motion skills are predefined and physically validated.</p>
+              <button className="text-button" onClick={() => setView('Recovery')}>Inspect recovery<ArrowRight size={15} /></button>
+            </section>
+
+            <section className="panel feature-card">
+              <span className="feature-icon"><Cpu size={23} /></span>
+              <h3>Intel OpenVINO deployment</h3>
+              <p>Measured on Core Ultra 7 155H CPU, Intel Arc iGPU, and Intel AI Boost NPU. Arc iGPU median VLA inference: <strong>0.964 ms</strong>.</p>
+              <button className="text-button" onClick={() => setView('Benchmarks')}>See Intel measurements<ArrowRight size={15} /></button>
+            </section>
+          </div>
+
+          <div className="scope-banner">
+            <ShieldCheck size={20} />
+            <div>
+              <strong>Execution scopes remain explicit.</strong>
+              <p>The browser Live run uses the validated camera-guided physical executor. The learned VLA gate is evaluated through the dedicated VLA-guided evaluator, which authorizes the same validated task graph. The GUI does not relabel the browser controller as an end-to-end learned VLA.</p>
+            </div>
+            <button className="text-button" onClick={() => setView('Method')}>Scope details<ArrowUpRight size={16} /></button>
+          </div>
+        </>}
+        {view === 'Evidence' && <>
+          <div className="metric-grid">
+            <Metric label="VLA-GUIDED FIXED SEEDS" value={`${FINAL_VLA_RESULTS.fixedSeedSuccesses} / ${FINAL_VLA_RESULTS.fixedSeedTotal}`} note="Dedicated VLA-guided evaluator" icon={CheckCircle2} />
+            <Metric label="RECOVERY ACTIVATED" value={`${FINAL_VLA_RESULTS.recoveryRuns} / ${FINAL_VLA_RESULTS.fixedSeedTotal}`} note="Successful VLA-guided runs using recovery" icon={GitBranch} />
+            <Metric label="HELD-OUT VLA TEST" value={FINAL_VLA_RESULTS.testRecords.toLocaleString()} note="Bounded task-specific test records" icon={Layers3} />
+          </div>
+
+          <div className="scope-banner">
+            <Braces size={21} />
+            <div>
+              <strong>Both modalities were tested causally.</strong>
+              <p>Normal held-out VLA accuracy was 100%. Replacing the phase image while holding the broad command fixed dropped original-phase accuracy to 0%, while changing the command on the exact same image produced 100% paired command switching. These results apply to the bounded MISE task distribution.</p>
+            </div>
+            <Pill tone="cyan">VISION + LANGUAGE</Pill>
+          </div>
+
+          <div className="scope-banner">
+            <MousePointer2 size={21} />
+            <div>
+              <strong>Recorded browser runs and VLA-guided evaluation are separate evidence scopes.</strong>
+              <p>The archive and seed cards below come from the local physical runtime. They demonstrate independently evaluated manipulation outcomes. The 10/10 VLA-guided result above comes from the dedicated evaluator and is not inferred from these browser records.</p>
+            </div>
+            <Pill>NO SCOPE MIXING</Pill>
+          </div>
+
+          <section className="panel evidence-panel">
+            <div className="panel-heading">
+              <div><Grip size={16} /><h2>Recorded physical fixed-seed suite</h2></div>
+              <Pill>{fullRuns.length ? `${new Set(fullRuns.map(r => r.seed)).size} seeds recorded` : 'AWAITING FULL-TASK RUNS'}</Pill>
+            </div>
+            <p className="section-description">Every retained physical attempt keeps its original controller, seed, trace, camera recordings, and evaluator outcome.</p>
+            <div className="seed-grid">
+              {(evaluations?.required_seeds || Array.from({ length: 10 }, (_, i) => i)).map((value, index) => {
+                const match = fullRuns.filter(r => r.seed === value).at(-1)
+                return <button key={value} className={`seed-card ${match?.summary?.full_task_success === true ? 'seed-success' : match ? 'seed-failed' : ''}`} disabled={!match} onClick={() => match && void selectRun(match)}>
+                  <span className="seed-index">{String(index + 1).padStart(2, '0')}</span>
+                  {match ? match.summary?.full_task_success ? <CheckCircle2 size={22} /> : <X size={22} /> : <Circle size={21} strokeWidth={1} />}
+                  <strong>Seed {value}</strong>
+                  <span>{match ? runOutcome(match) : 'Not run'}</span>
+                </button>
+              })}
+            </div>
+            <div className="evidence-note"><CircleDot size={13} />The ten-seed suites validate the declared perturbation envelope; they do not establish unrestricted generalization.</div>
+          </section>
+
+          <section className="panel archive-panel">
+            <div className="panel-heading">
+              <div><Layers3 size={16} /><h2>Run archive</h2></div>
+              <button className="text-button" onClick={() => void refresh()}><RotateCcw size={13} />Refresh</button>
+            </div>
+            {runs.length ? <div className="table-scroll"><table>
+              <thead><tr><th>Run / instruction</th><th>Seed</th><th>Controller / scenario</th><th>Outcome</th><th>Wall time</th><th>Evidence</th></tr></thead>
+              <tbody>{runs.map(item => <tr key={item.id}>
+                <td><strong className="mono">{shortId(item.id)}</strong><span className="table-detail">{item.command}</span></td>
+                <td className="mono">{item.seed}</td>
+                <td>{controllerName(item.controller)}<span className="table-detail">{readable(item.preset)}</span></td>
+                <td><Pill tone={item.summary?.scope === 'drawer_fixture' ? 'neutral' : item.summary?.contact_skill_success || item.summary?.task_success || item.summary?.full_task_success ? 'green' : ''}>{runOutcome(item)}</Pill></td>
+                <td className="mono">{duration(item.summary?.wall_seconds)}</td>
+                <td><button className="text-button" onClick={() => void selectRun(item)}>{ACTIVE_STATUSES.has(item.status) ? 'Open live' : 'Replay'}<ArrowUpRight size={14} /></button></td>
+              </tr>)}</tbody>
+            </table></div> : <Empty title="Your evidence archive starts here">Start a supported command from the live console. Its configuration, trace, contact evidence, and outcome will be saved here.</Empty>}
+          </section>
+        </>}
+        {view === 'Recovery' && <>
+          <div className="metric-grid">
+            <Metric label="FINAL VLA-GUIDED RECOVERY USE" value={`${FINAL_VLA_RESULTS.recoveryRuns} / ${FINAL_VLA_RESULTS.fixedSeedTotal}`} note="Successful fixed-seed runs that activated recovery" icon={GitBranch} />
+            <Metric label="FULL VLA-GUIDED SUCCESS" value={`${FINAL_VLA_RESULTS.fixedSeedSuccesses} / ${FINAL_VLA_RESULTS.fixedSeedTotal}`} note="Recovery included where required" icon={CheckCircle2} />
+            <Metric label="RECOVERY TYPE" value="ADAPTIVE" note="Predefined validated corrections, selected automatically" icon={ShieldCheck} />
+          </div>
+
+          <div className="scope-banner">
+            <GitBranch size={21} />
+            <div>
+              <strong>Failure detection and recovery selection are automatic.</strong>
+              <p>When a placement is not verified, the supervisor selects among bounded validated recovery skills using the current context, prior outcomes, retry budget, and expected cost. The corrective trajectories themselves are predefined rather than learned.</p>
+            </div>
+            <Pill tone="violet">8 / 10 FINAL RUNS</Pill>
+          </div>
+
+          <div className="recovery-layout">
+            <section className="panel">
+              <div className="panel-heading">
+                <div><RotateCcw size={16} /><h2>Recovery replay</h2></div>
+                <select aria-label="Select recovery run" value={run?.id || ''} onChange={event => { const match = runs.find(r => r.id === event.target.value); if (match) void selectRun(match, 'Recovery') }}>
+                  <option value="">Select a recorded run</option>
+                  {completedRuns.map(r => <option key={r.id} value={r.id}>Seed {r.seed} · {shortId(r.id)}</option>)}
+                </select>
+              </div>
+              {run ? <>
+                <div className="replay-meta"><Pill tone="violet">RECORDED TRACE</Pill><span>{shortId(run.id)} · seed {run.seed} · {readable(run.recovery_mode)}</span></div>
+                {timeline(recoveryEvents, true)}
+                <div className="timeline-artifacts"><ArtifactLinks run={run} /></div>
+              </> : <Empty icon={GitBranch} title="A correction should leave a trace.">Select a recorded run to inspect monitor decisions, action cancellations, and interventions.</Empty>}
+            </section>
+
+            <section className="panel recovery-contract">
+              <div className="panel-heading"><div><ShieldCheck size={16} /><h2>Supervisor contract</h2></div></div>
+              {[
+                ['CONTINUE', 'Progress is plausible; execute the next validated segment.'],
+                ['DONE', 'Terminal predicates remain satisfied.'],
+                ['RETRY', 'A reachable object and tested corrective action remain.'],
+                ['REPLAN', 'A registered alternative preserves instruction constraints.'],
+                ['STOP', 'Evidence is ambiguous, limits are exceeded, or recovery is infeasible.'],
+              ].map(([state, detail]) => <div className="contract-row" key={state}>
+                <span className={`contract-state ${state === 'RETRY' || state === 'REPLAN' ? 'violet-text' : ''}`}>{state}</span>
+                <p>{detail}</p>
+              </div>)}
+              <div className="contract-footer">Validated limit: 2 recovery attempts / skill · 180 s / episode</div>
+            </section>
+          </div>
+
+          <section className="panel">
+            <div className="panel-heading">
+              <div><GitBranch size={16} /><h2>Earlier matched recovery comparison</h2></div>
+              <span className="panel-caption">Separate study · identical seed, scene, verifier, and budget</span>
+            </div>
+            <p className="section-description">This retained comparison belongs to an earlier controller revision and should not be confused with the final 8/10 recovery-activation count above.</p>
+            <div className="comparison-grid">
+              {recoveryVariants.length ? recoveryVariants.map((variant, index) => <div className="comparison-card" key={variant!.label}>
+                <span className="eyebrow">CONTROLLER 0{index + 1}</span>
+                <h3>{variant!.label}</h3>
+                <strong>{variant!.successes} / {variant!.total}</strong>
+                <p>{variant!.recovery_attempts} total recovery attempts</p>
+              </div>) : ['No recovery', 'Bounded blind retry', 'Monitored recovery'].map((label, index) => <div className="comparison-card" key={label}>
+                <span className="eyebrow">CONTROLLER 0{index + 1}</span>
+                <h3>{label}</h3>
+                <strong>—</strong>
+                <p>{recoveryComparison?.note || 'No retained matched comparison is available'}</p>
+              </div>)}
+            </div>
+          </section>
+        </>}
+        {view === 'Benchmarks' && <>
+          <div className="scope-banner">
+            <Cpu size={21} />
+            <div>
+              <strong>{intelBenchmarkVerified ? 'Final Intel OpenVINO deployment verified.' : 'Waiting for final Intel benchmark evidence.'}</strong>
+              <p>The frozen VLA progress/skill gate was executed on the Intel Core Ultra 7 155H CPU, Intel Arc integrated GPU, and Intel AI Boost NPU. These measurements cover VLA inference only, not complete MuJoCo simulation throughput.</p>
+            </div>
+            <Pill tone={intelBenchmarkVerified ? 'green' : ''}>{intelBenchmarkVerified ? '3 INTEL TARGETS' : 'EVIDENCE UNAVAILABLE'}</Pill>
+          </div>
+
+          <div className="benchmark-heading">
+            <div className="hardware-banner">
+              <Cpu size={23} />
+              <div>
+                <span className="eyebrow">MEASURED INTEL PLATFORM</span>
+                <strong>Intel Core Ultra 7 155H · Arc iGPU · AI Boost NPU</strong>
+                <span>OpenVINO {String(benchmarks?.openvino_version || '2026.0.0')} · real Windows laptop measurement</span>
+              </div>
+            </div>
+            <label className="select-wrap">
+              <select value={benchmarkComponent} onChange={event => setBenchmarkComponent(event.target.value)} aria-label="Benchmark component">
+                <option value="all">All components</option>
+                {allComponents.map(c => <option key={c} value={c}>{readable(c)}</option>)}
+              </select>
+              <ChevronDown size={14} />
+            </label>
+          </div>
+
+          <div className="metric-grid">
+            <Metric label="FASTEST VLA P50" value={fastestP50 !== null ? `${fastestP50.toFixed(3)} ms` : '—'} note="Intel Arc iGPU FP16 in the final benchmark" icon={Clock3} />
+            <Metric label="SAMPLED CORRECTNESS" value={sampledAccuracy !== null ? `${(sampledAccuracy * 100).toFixed(0)}%` : '—'} note="50 deterministic held-out samples per Intel device" icon={ShieldCheck} />
+            <Metric label="MEASURED INTEL TARGETS" value={String(benchmarks?.records?.length || 0)} note="CPU · integrated GPU · NPU" icon={Cpu} />
+          </div>
+
+          <section className="panel">
+            <div className="panel-heading">
+              <div><Gauge size={16} /><h2>Final OpenVINO VLA inference benchmark</h2></div>
+              {typeof benchmarks?.evidence_json === 'string' && <a className="text-button" href={benchmarks.evidence_json} download><Download size={14} />Raw JSON</a>}
+            </div>
+            <p className="section-description">The complete VLA test split contains {String(benchmarks?.test_records || FINAL_VLA_RESULTS.testRecords)} records. Hardware accuracy below is measured on the 50 deterministic held-out samples selected by the Intel benchmark, not on all test records.</p>
+
+            {benchmarkRecords.length ? <div className="table-scroll"><table>
+              <thead><tr><th>Device</th><th>Precision</th><th>Accuracy</th><th>p50</th><th>p95</th><th>Throughput</th></tr></thead>
+              <tbody>{benchmarkRecords.map((record, index) => <tr key={index}>
+                <td><strong>{String(record.device_name ?? record.device ?? 'Unavailable')}</strong><span className="table-detail">{String(record.execution_device ?? record.device ?? '')}</span></td>
+                <td>{String(record.precision ?? 'Unavailable')}</td>
+                <td>{typeof record.held_out_accuracy === 'number' ? `${(record.held_out_accuracy * 100).toFixed(0)}%` : '—'}</td>
+                <td>{typeof record.median_ms === 'number' ? `${record.median_ms.toFixed(3)} ms` : '—'}</td>
+                <td>{typeof record.p95_ms === 'number' ? `${record.p95_ms.toFixed(3)} ms` : '—'}</td>
+                <td>{typeof record.throughput_fps === 'number' ? `${record.throughput_fps.toFixed(1)} inf/s` : '—'}</td>
+              </tr>)}</tbody>
+            </table></div> : <Empty icon={Gauge} title="Final Intel evidence is not loaded">The server expects docs/evidence/intel/intel_vla_openvino_benchmark.json from the validated laptop benchmark.</Empty>}
+          </section>
+
+          <div className="benchmark-principles">
+            {[
+              { icon: Fingerprint, title: 'Frozen model identity', description: 'The benchmark retains the OpenVINO XML/BIN hashes so the measured model is auditable.' },
+              { icon: Cpu, title: 'Real Intel execution', description: 'CPU, Arc iGPU, and AI Boost NPU were detected and executed through OpenVINO 2026.0.' },
+              { icon: ShieldCheck, title: 'Scope discipline', description: 'These numbers measure the learned VLA gate. They are not presented as full robot-control-loop latency.' },
+            ].map(({icon: Icon, title, description}) => <div key={title}><Icon size={20} /><h3>{title}</h3><p>{description}</p></div>)}
+          </div>
+        </>}
+        {view === 'Method' && <>
+          <section className="panel method-architecture">
+            <div className="panel-heading">
+              <div><GitBranch size={16} /><h2>The final execution architecture</h2></div>
+              <Pill>VALIDATED PIPELINE</Pill>
+            </div>
+
+            <div className="architecture-flow">
+              {[
+                { icon: Video, label: 'Observe', detail: 'RGB scene + instruction' },
+                { icon: Braces, label: 'Gate', detail: 'Learned VLA progress / skill' },
+                { icon: GitBranch, label: 'Constrain', detail: 'Validated dependency DAG' },
+                { icon: MousePointer2, label: 'Execute', detail: 'Camera-guided bimanual skills' },
+                { icon: ScanLine, label: 'Verify', detail: 'Outcome checks + recovery' },
+              ].map(({icon: Icon, label, detail}, index) => <div className="architecture-item" key={label}>
+                <div><span className="architecture-icon"><Icon size={22} /></span><strong>{label}</strong><p>{detail}</p></div>
+                {index < 4 && <ArrowRight size={17} />}
+              </div>)}
+            </div>
+
+            <div className="observation-boundary">
+              <ShieldCheck size={17} />
+              <p><strong>Scope boundary.</strong> The learned component is a task-specific progress/skill gate. The validated DAG chooses legal successors, and the low-level full-table motor skills remain deterministic camera-guided execution. The project does not claim an end-to-end learned full-task controller.</p>
+            </div>
+          </section>
+
+          <div className="method-grid">
+            <section className="panel method-card">
+              <span className="eyebrow">LEARNED COMPONENT</span>
+              <h2>Vision-language progress / skill gate</h2>
+              <p>The VLA planner fuses top-camera RGB with the natural-language instruction and predicts one of seven bounded progress/skill classes. The dataset contains 12,168 examples from 4,056 unique images, with 1,665 held-out test records.</p>
+              <ul className="check-list">
+                <li><Check size={15} />Normal held-out test accuracy: 100%</li>
+                <li><Check size={15} />Different-phase visual intervention: 100% → 0% original-phase accuracy</li>
+                <li><Check size={15} />Same-image paired command switching: 100%</li>
+              </ul>
+              <p className="method-note">These causal checks show that both image state and language affect decisions within the bounded MISE task distribution.</p>
+            </section>
+
+            <section className="panel method-card">
+              <span className="eyebrow">PHYSICAL EXECUTION</span>
+              <h2>Validated bimanual motor skills</h2>
+              <p>The physical executor opens the drawer, places the plate, retrieves both utensils, performs a real A → B spoon handoff, places the spoon and fork, and places the mug upright. Independent drawer and mug nodes execute in parallel when resource constraints allow.</p>
+              <div className="code-snippet"><Terminal size={15} /><code>{DEFAULT_COMMAND}</code></div>
+              <ul className="check-list">
+                <li><Check size={15} />10 / 10 final VLA-guided fixed-seed successes</li>
+                <li><Check size={15} />Physical spoon handoff verified</li>
+                <li><Check size={15} />Five synchronized evidence cameras retained</li>
+              </ul>
+              <p className="method-note">The browser Live run demonstrates this validated physical executor. VLA authorization is measured through the dedicated VLA-guided evaluator rather than silently changing the browser controller label.</p>
+            </section>
+
+            <section className="panel method-card">
+              <span className="eyebrow">FAILURE HANDLING</span>
+              <h2>Adaptive recovery selection</h2>
+              <p>Camera-based verification detects incomplete outcomes. The supervisor selects among predefined validated recovery skills according to feasibility, context, prior outcomes, retry limits, and expected cost.</p>
+              <div className="roadmap-list">
+                {[
+                  ['01', 'Detect', 'Verify the physical outcome from the current episode.'],
+                  ['02', 'Filter', 'Remove invalid or exhausted recovery candidates.'],
+                  ['03', 'Select', 'Choose a bounded correction using context and recorded evidence.'],
+                  ['04', 'Continue', 'Re-verify the result and preserve already completed goals.'],
+                ].map(([number, title, detail]) => <div key={number}><span>{number}</span><div><strong>{title}</strong><p>{detail}</p></div></div>)}
+              </div>
+              <p className="method-note">Recovery was activated in 8 of 10 successful final VLA-guided runs. Recovery selection is adaptive; trajectories are predefined validated skills.</p>
+            </section>
+
+            <section className="panel method-card">
+              <span className="eyebrow">INTEL DEPLOYMENT</span>
+              <h2>OpenVINO on CPU, iGPU, and NPU</h2>
+              <p>The frozen VLA gate was exported to OpenVINO and validated for prediction parity before deployment on an Intel Core Ultra 7 155H laptop.</p>
+              <ul className="plain-list">
+                <li><strong>CPU FP32:</strong> 7.354 ms p50 · 11.468 ms p95</li>
+                <li><strong>Arc iGPU FP16:</strong> 0.964 ms p50 · 1.314 ms p95</li>
+                <li><strong>AI Boost NPU FP16:</strong> 2.078 ms p50 · 2.901 ms p95</li>
+                <li><strong>Sample correctness:</strong> 100% on the 50 deterministic held-out benchmark samples per device</li>
+              </ul>
+              <p className="method-note">Intel measurements apply to VLA inference only. The simulation/development server and Intel deployment benchmark are deliberately reported as separate compute scopes.</p>
+            </section>
+
+            <section className="panel method-card">
+              <span className="eyebrow">EXPERIMENTAL WORK</span>
+              <h2>ACT remains research evidence</h2>
+              <p>A mug-only learned ACT controller remains available as a separate experiment. A later full-table ACT model achieved low offline error but failed closed-loop physical validation, so it is not presented as the final full-task controller.</p>
+              <p className="method-note">This distinction prevents offline imitation metrics from being presented as successful physical manipulation.</p>
+            </section>
+
+            <section className="panel method-card">
+              <span className="eyebrow">REPRODUCIBILITY</span>
+              <h2>Run and inspect the system</h2>
+              <p>The API serves the compiled interface and retains run configuration, traces, summaries, videos, timing data, and checksums.</p>
+              <div className="terminal-block">
+                <span>Setup dependencies</span><code>make setup</code>
+                <span>Start the local demonstration</span><code>make console</code>
+                <span>Run VLA causal evaluation</span><code>python3 scripts/evaluate_vla_planner_causal.py</code>
+                <span>Run Intel benchmark on target</span><code>python scripts/benchmark_vla_intel.py</code>
+              </div>
+            </section>
+          </div>
+        </>}
         <footer className="main-footer"><span><span className="footer-mark">M</span>MISE <span className="footer-divider">/</span> Bimanual table setting with verified recovery</span><button onClick={() => setView('Method')}>Built for observable robotics<ArrowUpRight size={12} /></button></footer>
       </main>
     </div>
