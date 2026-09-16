@@ -1,264 +1,488 @@
-# MISE · Robotics Console
+# MISE — Multi-modal Instruction to Skill Execution
 
-Built by **SeoulStack**. The existing repository URL remains `mise-soul-stacks`.
+<p align="center">
+  <strong>Vision-language bimanual manipulation with learned progress gating, dependency-aware execution, adaptive recovery, and Intel OpenVINO deployment.</strong>
+</p>
 
-**Multi-modal Instruction to Skill Execution** — two simulated SO-101 arms,
-verified table-setting outcomes, bounded recovery, and inspectable run evidence.
-The updated requirements are in `MISE_project_description.docx`.
+MISE is a simulated bimanual manipulation system built around two SO-101 robot arms in MuJoCo. A natural-language instruction and RGB observation are processed by a task-specific learned vision-language model that estimates task progress and gates the next validated skill. A dependency graph then enforces legal execution order and resource constraints, while camera-guided physical skills perform the manipulation and a recovery supervisor handles detected failures.
 
-The current build runs the **complete camera-guided physical table-setting task**
-from the console. Enter `Set the table.` to execute seven graph steps: arm A opens
-the passive drawer and places the plate, retrieves the spoon, transfers it to arm B,
-then both arms finish the spoon, fork and mug placements. A separate evaluator checks
-contact provenance, the A-to-B handoff, stable released goals and collisions.
+The main demonstration executes:
 
-**Submission evidence:** [watch the 10-seed demonstration](docs/evidence/ten-seed-demo.mp4)
-or inspect the [per-seed results](docs/evidence/ten-seed-results.csv). The fixed,
-predeclared suite passed **10/10** with zero forbidden collisions and no assisted runs.
-The final recording and narration procedure is in [the demonstration guide](docs/demo-guide.md).
+> **“Set the table.”**
 
-With **Contact expert** selected, `Open the drawer with arm A.` runs a second
-physical skill. Arm A localizes the yellow knob from RGB, grasps it, pulls the
-passive drawer and releases it. The independent verifier requires contact during
-the pull and at least 80% travel held open after release. Use the nominal preset
-for this standalone skill. `Place the mug in the upper-right with arm B.` remains
-available as another focused physical check.
+The task includes parallel two-arm activity, drawer interaction, plate and utensil manipulation, a physical spoon handoff between arms, camera-based verification, and automatic adaptive recovery.
 
-The complete run is a deterministic camera-guided engineering expert with approximate
-finger pads and a solid 44 mm mug cylinder. A separately selectable **Learned ACT ·
-mug only** controller is available when its validated model bundle is installed: it
-uses three RGB cameras, robot joints, prior commanded actions, and elapsed skill time.
-Its frozen OpenVINO policy passed 10/10 fresh held-out mug trials and a recorded
-console run. It is deliberately scoped to the mug skill and is not a learned
-full-table policy. The legacy drawer actuator fixture remains separately selectable
-and labeled.
+---
 
-## Start the console
+## System Architecture
 
-Python 3.12, Node.js 22.12+ (24 used here), and the official robot submodule are
-required. On a headless Debian/Ubuntu machine install `libosmesa6` and `libgl1`.
+![MISE System Architecture](docs/images/mise_architecture.png)
+
+**Final execution stack**
+
+```text
+Language + RGB
+    ↓
+Learned VLA progress / skill gate
+    ↓
+Validated dependency graph
+    ↓
+Camera-guided bimanual physical skills
+    ↓
+Verification + adaptive recovery
+```
+
+The learned component is a **task-specific vision-language progress/skill gate**. The low-level full-task motor execution remains a validated camera-guided controller; MISE does **not** claim that the complete table-setting trajectory is generated end-to-end by a learned policy.
+
+---
+
+## Demo Evidence
+
+### Full multi-camera execution
+
+The same successful full-task run is retained from five synchronized camera views:
+
+| View | Video |
+|---|---|
+| Overhead | [top.mp4](docs/evidence/videos/top.mp4) |
+| Arm A side | [side_a.mp4](docs/evidence/videos/side_a.mp4) |
+| Arm B side | [side_b.mp4](docs/evidence/videos/side_b.mp4) |
+| Arm A wrist | [wrist_a.mp4](docs/evidence/videos/wrist_a.mp4) |
+| Arm B wrist | [wrist_b.mp4](docs/evidence/videos/wrist_b.mp4) |
+
+For a quick review, start with the **overhead view**. The side and wrist views provide additional evidence for contact, handoff, and object placement.
+
+---
+
+## What the Full Task Does
+
+The validated task graph contains seven symbolic task nodes:
+
+1. **Arm A opens the drawer**
+2. **Arm A places the plate**
+3. **Arm A retrieves the spoon**
+4. **Arm A physically hands the spoon to Arm B**
+5. **Arm B places the spoon on the right**
+6. **Arm A places the fork on the left**
+7. **Arm B places the mug in the upper-right**
+
+Nodes 1 and 7 execute in parallel because they use independent arm/object resources.
+
+A representative successful execution therefore completes in the order:
+
+```text
+[1, 7, 2, 3, 4, 5, 6]
+```
+
+---
+
+## Final Validation Snapshot
+
+### VLA-guided full-task evaluation
+
+The final VLA-guided system was evaluated on the predeclared fixed seeds `1001–1010`.
+
+| Metric | Result |
+|---|---:|
+| Full-task success | **10 / 10** |
+| Successful runs using adaptive recovery | **8 / 10** |
+| VLA decisions across the suite | **60** |
+| Physical spoon handoff | **Verified** |
+| Parallel drawer + mug execution | **Verified** |
+| Camera-based final verification | **Enabled** |
+
+The fixed-seed suite validates the declared task and randomization envelope; it is not presented as unrestricted real-world generalization.
+
+---
+
+## Learned Vision-Language Progress / Skill Gate
+
+The VLA planner uses:
+
+- RGB scene input
+- natural-language instruction
+- ResNet-18 visual encoder
+- learned text embeddings
+- multimodal feature fusion
+- seven output classes
+
+The seven classes correspond to:
+
+```text
+0  WAIT_OR_BLOCKED
+1  Drawer + Mug (parallel phase)
+2  Place Plate
+3  Retrieve Spoon
+4  Hand Off Spoon (A → B)
+5  Place Spoon (right)
+6  Place Fork (left)
+```
+
+### Dataset
+
+The bounded VLA dataset contains:
+
+| Split / statistic | Count |
+|---|---:|
+| Unique top-camera images | **4,056** |
+| Total image-text examples | **12,168** |
+| Train | **8,382** |
+| Validation | **2,121** |
+| Test | **1,665** |
+
+The dataset is designed so that both modalities matter:
+
+- the same broad command appears with different execution-phase images;
+- the same exact image can be paired with a compatible or incompatible command.
+
+### Causal multimodal evaluation
+
+A dedicated held-out evaluator tests whether model decisions actually depend on both vision and language.
+
+| Test | Result |
+|---|---:|
+| Normal held-out test accuracy | **100%** |
+| Same command + different phase image, scored against original phase | **0%** |
+| Matching-command accuracy | **100%** |
+| Blocked-command accuracy | **100%** |
+| Same-image paired command-switch accuracy | **100%** |
+
+Interpretation: within the bounded MISE task distribution, changing the execution-phase image changes the model decision, and changing the command while keeping the image fixed also changes the decision correctly.
+
+Run the causal evaluator with:
+
+```bash
+python3 scripts/evaluate_vla_planner_causal.py
+```
+
+---
+
+## Dependency-Aware Bimanual Execution
+
+The learned VLA output is not allowed to launch arbitrary skills.
+
+A validated dependency graph constrains which skill can legally execute next. The scheduler also enforces arm and object resource constraints, allowing safe parallelism only where explicitly supported.
+
+The full task therefore combines:
+
+```text
+learned task-progress estimation
+        +
+validated dependency constraints
+        +
+deterministic camera-guided manipulation
+```
+
+This keeps the learned component bounded while preserving physically validated execution.
+
+---
+
+## Adaptive Recovery
+
+MISE detects failed or incomplete physical outcomes and can select among predefined validated recovery skills.
+
+The recovery layer considers the current task context, candidate feasibility, prior recovery outcomes, retry budget, and estimated execution cost before selecting a correction.
+
+Typical recovery behavior is:
+
+```text
+failure detected
+      ↓
+filter valid recovery candidates
+      ↓
+select recovery strategy
+      ↓
+physical re-grasp / correction
+      ↓
+camera verification
+      ↓
+continue task
+```
+
+In the final fixed-seed VLA-guided evaluation, recovery was activated in **8 of the 10 successful runs**.
+
+The recovery **selection is adaptive**; the recovery motion primitives themselves are predefined and validated rather than learned trajectory generation.
+
+---
+
+## Physical Verification
+
+Full-task success is not based only on a controller declaring completion.
+
+The system checks physical outcomes including:
+
+- drawer opening
+- arm/object contact provenance
+- plate placement
+- spoon retrieval
+- physical A-to-B spoon handoff
+- spoon placement
+- fork retrieval and placement
+- upright mug placement
+- placement stability
+- forbidden-collision conditions
+
+The controller does not directly teleport free objects to goal poses.
+
+---
+
+## Intel OpenVINO Deployment
+
+The frozen VLA model was exported to OpenVINO and validated for numerical parity before hardware benchmarking.
+
+### OpenVINO parity
+
+| Metric | Result |
+|---|---:|
+| OpenVINO version | **2026.0.0** |
+| Parity samples | **30 held-out samples** |
+| PyTorch accuracy | **100%** |
+| OpenVINO accuracy | **100%** |
+| Prediction parity | **100%** |
+| Maximum absolute logit error | **2.86 × 10⁻⁶** |
+
+The model was then executed on a real Intel Core Ultra laptop with:
+
+```text
+CPU : Intel(R) Core(TM) Ultra 7 155H
+GPU : Intel(R) Arc(TM) Graphics (iGPU)
+NPU : Intel(R) AI Boost
+```
+
+### Measured Intel hardware results
+
+| Device | Precision | Sample accuracy* | p50 latency | p95 latency | Single-stream throughput |
+|---|---:|---:|---:|---:|---:|
+| Core Ultra 7 155H CPU | FP32 | **100%** | **7.354 ms** | **11.468 ms** | **124.4 inf/s** |
+| Intel Arc iGPU | FP16 | **100%** | **0.964 ms** | **1.314 ms** | **992.7 inf/s** |
+| Intel AI Boost NPU | FP16 | **100%** | **2.078 ms** | **2.901 ms** | **474.9 inf/s** |
+
+\*Accuracy in this hardware benchmark refers to the **50 deterministic held-out samples used by the benchmark**, not the complete 1,665-record test split.
+
+The Intel Arc iGPU achieved sub-millisecond median model inference while preserving all sampled predictions.
+
+### Intel evidence
+
+- [Benchmark screenshot](docs/evidence/intel/intel_openvino_benchmark.png)
+- [Machine-readable benchmark JSON](docs/evidence/intel/intel_vla_openvino_benchmark.json)
+- [`scripts/benchmark_vla_intel.py`](scripts/benchmark_vla_intel.py)
+- [`src/mise/learning/vla_openvino_runtime.py`](src/mise/learning/vla_openvino_runtime.py)
+
+---
+
+## Running the Project
+
+### Requirements
+
+Recommended environment:
+
+- Python 3.12
+- MuJoCo
+- NumPy
+- Node.js for the web console
+- OpenVINO for deployment experiments
+- OSMesa for headless Linux rendering
+
+Initialize the repository:
 
 ```bash
 git submodule update --init --recursive
 make setup
-make console
 ```
 
-For a remote IDE or container, start the API with
-`MUJOCO_GL=osmesa python3 -m mise.cli serve --host 0.0.0.0 --port 8000`,
-then forward port **8000** in the IDE’s **Ports** panel and open its forwarded URL.
-The workspace’s `127.0.0.1` address is local to that workspace, not your laptop.
-
-Open **http://127.0.0.1:8000**. Start `Set the table.` with a selected
-seed. Switch overhead, wrist, and arm-side cameras, pause/resume at simulation step boundaries,
-or stop the attempt. Completed and failed runs are retained under `artifacts/runs`.
-Pauses mark a run assisted. Operator actions appear in the trace. `constraints.txt`
-pins the tested Python environment; `web/package-lock.json` pins frontend dependencies.
-
-The console shows one large camera and four smaller views together. Click a small
-view to enlarge it; replay play/pause, seeking, and playback speed stay synchronized.
-The combined layout reuses the existing captured frames.
-
-Camera quality applies to the next run: **Fast live** (the browser default, API
-`economy`) captures a 256×256 overhead view and 160×160 close-ups at 2 FPS.
-**Balanced** captures 384×384 overhead and 256×256 close-ups at 3 FPS.
-**Detail** captures 720×720 overhead and 384×384 close-ups at 2 FPS.
-All five views capture the same simulation instant at the same rate. These are real
-frames per simulation second, not promised live wall-clock frame rates. Software
-rendering can take longer than the simulated episode. All five views are recorded
-and checksummed; switching replay cameras retains the playback position. Older
-recordings keep their original resolution and expose only their recorded views.
-Display rendering is separate from the unchanged 256×256 controller observations.
-Software rendering defaults to one Mesa thread to avoid oversubscribing cloud CPUs;
-set `LP_NUM_THREADS` explicitly to benchmark a different value.
-
-Read [the current audit](docs/final-audit.md) before describing the project as
-submission-ready: broader full-task robustness has measured gaps, and final Intel
-validation is pending.
-
-For frontend development, run `python3 -m mise.cli serve` and, in another terminal,
-`cd web && npm run dev`; Vite proxies the API and WebSocket to port 8000. Rebuild
-with `make web` after frontend changes when using the compiled console.
+Build the web console:
 
 ```bash
-make replay           # serve existing evidence with all operator commands disabled
-make demo             # record the legacy drawer fixture to MP4
-make contact          # one physical mug run; evidence in artifacts/contact_runs
-make full             # one complete seven-step run; evidence in artifacts/full_runs
-make eval             # ten retained full-task attempts from eval/seeds.yaml
-make eval-headless    # faster fixed-seed physics regression with JSON/CSV results
-make check-plan       # deterministic scheduling checks only
-make test             # planner, recovery, evaluator, API and simulation checks
-make bench            # measured OpenVINO latency/throughput and host identity
-make submission-video # concatenate ten verified full-task seed recordings
-make submission-check # tests, production UI build, and retained evidence validation
-make data EPISODES=20 # aligned drawer fixture data (not robot grasp demonstrations)
-make planner-data PLANNER_SAMPLES=100
-make labels LABEL_SAMPLES=12 # privileged fixture-label plumbing, not deployed recovery evidence
+cd web
+npm ci
+npm run build
+cd ..
 ```
 
-For a single recorded contact run without the browser:
+Start the server on a headless Linux host:
 
 ```bash
-MUJOCO_GL=osmesa python3 -m mise.cli contact --seed 1003 --preset displaced_objects
+MUJOCO_GL=osmesa python3 -m mise.cli serve \
+  --host 0.0.0.0 \
+  --port 8000
 ```
 
-The CLI exits unsuccessfully if placement is not physically verified. Its default
-archive is `artifacts/contact_runs`; the console uses `artifacts/runs`. A runtime
-holds an exclusive lock on its writable archive. Use `--output` to choose another
-archive, or stop its current runtime before reusing it. Legacy batch checks remain
-available with `python3 -m mise.cli eval --controller scripted_drawer`.
+Then open or forward port `8000`.
 
-For learning, install `requirements-learning.txt` in a separate environment and
-install this repository there. `scripts/collect_contact_data.py` records physical
-mug demonstrations with frozen scene/source provenance and predeclared splits.
-The current collection contains 30 training, 10 validation and 10 test expert
-episodes; all 50 expert attempts succeeded. These are **expert** results, not
-learned-policy or full-task success rates.
+---
+
+## Run the Complete Physical Task
+
+From the console, use:
+
+```text
+Set the table.
+```
+
+Or run the physical controller directly:
 
 ```bash
-python scripts/collect_contact_data.py --output data/contact --workers 3
-make train MODEL_DIR=artifacts/models/contact_act_local
-make export MODEL_DIR=artifacts/models/contact_act_local
-python scripts/evaluate_contact_policy.py --model artifacts/models/contact_act_local \
-  --backend openvino --output artifacts/learned_checks/local-test
+MUJOCO_GL=osmesa python3 -m mise.cli full \
+  --seed 1001 \
+  --recovery-mode adaptive
 ```
 
-Evaluation uses RGB/robot-joint completion and a separate physics scorer. Every
-attempt is retained. Successful export and small action error do not establish
-successful manipulation: the newer 30-episode checkpoint stalled before release
-on validation seed 30001, while the earlier pilot passed validation seed 30000.
-The console continues to default to the tested deterministic expert.
+The run writes its evidence into the configured run directory.
 
-Planner distillation, RL/MJX expansion and a second policy backend are deferred.
-On a validated graphics setup use `MISE_MUJOCO_GL=egl make console`.
+---
 
-## What is implemented
+## Run the VLA-Guided Evaluation
 
-- Camera-guided mug grasp, lift, transport and release through physical contacts;
-  seeded starting positions, a clearance waypoint, and independent outcome evidence.
-- Physical arm-A drawer opening, with recorded bilateral grasp and pull provenance.
-- Complete shared-scene execution for plate, spoon, fork and upright mug placement,
-  including a contact-verified spoon handoff from arm A to arm B.
-- Dependency-graph planning with a disclosed supported grammar, explicit arms,
-  timeouts, preconditions and rejection of unsupported pouring requests.
-- DAG scheduling with arm/object resource contracts. The goal-level task runs the
-  independent drawer and mug nodes concurrently; explicitly ordered commands remain
-  ordered. Recovery outcomes are bounded to done, continue, retry, replan or stop.
-- Persistent recovery-outcome memory that adapts estimates, retains unknown
-  outcomes without scoring them, and excludes repeated failed corrections in an
-  unchanged episode context. [Details and current limits](docs/adaptive-recovery.md).
-  The full task connects this memory to two validated arm-B regrasp profiles.
-- Three selectable recovery modes (`none`, `blind_retry`, and `adaptive`) and a
-  matched-seed evaluator. The console displays the retained comparison artifact.
-- A scene containing the drawer, plate, mug, spoon and fork; configurable goal and
-  stability predicates in an evaluator that is isolated from policy observations.
-- Live/replay/disconnected UI states, synchronized event identifiers, camera
-  switching, pause/stop at control boundaries, artifact downloads and seed accounting.
-- Real run identity, local host inventory, configuration/source hashes, JSONL
-  traces, summary JSON, per-camera MP4, timing CSV and a checksum manifest.
-
-Each worker writes complete evidence before browser delivery. A bounded display
-queue drops frames if necessary; slow browsers never own the control loop.
-Rendering and recording take worker time and are included in each run’s timing.
-Full-task success requires every independent physics predicate, both utensil
-retrievals, a verified handoff, stable placements and zero violations. The legacy
-fixture and standalone contact skills keep their separate outcomes.
-Standalone skills capture 3 FPS per simulated second. Full episodes capture the main
-overhead view at 2 FPS and both wrist evidence views at 0.25 FPS. The task keeps its
-180-second simulation-time limit; a separate 300-second wall guard allows software
-rendering below real time to finish recording.
-Control remains 30 Hz and physics 500 Hz; each timing CSV records the actual cadence,
-wall time and real-time factor.
-
-## API
-
-| Endpoint | Purpose |
-| --- | --- |
-| `GET /api/health` | Host, mode and actual capability flags |
-| `POST /api/plans` | Validate a supported command and preview its deterministic task graph |
-| `POST /api/runs` | Start the full task, a supported contact skill, or the legacy fixture |
-| `GET /api/runs`, `GET /api/runs/{id}` | Run archive and snapshot |
-| `WS /api/runs/{id}/events` | Sequenced events with a reconnection snapshot |
-| `GET /api/runs/{id}/camera/{name}` | MJPEG with capture timestamp headers |
-| `POST /api/runs/{id}/control` | Pause, resume or stop |
-| `GET /api/runs/{id}/trace` | Complete structured event trace |
-| `GET /api/runs/{id}/artifacts/{file}` | Download recordings and checksum-bound evidence |
-| `GET /api/evaluations`, `GET /api/benchmarks` | Recorded evidence; unmeasured outcomes stay empty |
-| `GET /api/recovery-comparison` | Retained matched-seed recovery results |
-
-The server defaults to loopback and one worker/operator. A public live-control
-relay is not implemented. Use `--read-only` for evidence serving.
-
-## Remaining deployment work
-
-The functional simulation submission is complete: command planning, full contact
-execution, camera verification, constrained recovery, persistent outcome learning,
-recording, replay, and matched evaluation are integrated. Actual Intel Series 2/3
-deployment and paired policy-quality measurements remain for the final hardware phase.
-The current ACT experiment is retained as research evidence but is not promoted to the
-full-task controller because it did not pass closed-loop validation.
-
-The team's recovery-cost, adaptive-memory and dependency-graph suggestions are
-integrated. Physical concurrency covers the validated drawer/mug pair and Arm B's
-post-verification parking during Arm A's fork step;
-other combinations remain resource-locked. See the
-[implementation status](docs/implementation-status.md).
-
-The required deliverables and final Intel commands are tracked in the
-[submission checklist](docs/submission-checklist.md). The OpenVINO benchmark writes
-machine-readable JSON and CSV under `artifacts/benchmarks`; the console reads those
-files on refresh. It only marks Intel Core Ultra verification when host identity and
-an explicit Series 2/3 declaration agree.
-The [Intel validation guide](docs/intel-validation.md) provides matching benchmark
-and closed-loop commands plus a checker for retained reference/candidate evidence.
-
-To continue from another Codex or ChatGPT account, start with the authoritative
-[project handoff](docs/HANDOFF.md); account-level chat history is not required.
-
-## Verified complete run
-
-The production worker integration run `d47ac0311efe` completed the full seven-step
-task for seed 1001 in 152.60 s wall time and 138.30 s simulation time. Its independent
-evaluator recorded all four stable placements, drawer opening by arm A, spoon and fork
-retrieval, the A-to-B spoon handoff, zero forbidden collisions, and
-`full_task_success=true`. It retained 70 frames from each camera plus the complete
-trace, summary, timing CSV and checksum manifest under
-`artifacts/full_integration_check_v2/d47ac0311efe`.
-
-The current seeded controller was then evaluated on the predeclared seeds 1001–1010
-with small bounded position, mass and friction variations: **10/10 passed** with zero
-forbidden collisions. Seed 1001 visibly missed the first spoon placement, selected a
-cost-selected arm-B table regrasp, recovered without resetting, and preserved the
-earlier goals. Final production run `d1ca00774909` also executes the independent
-drawer and mug nodes concurrently. With the smoother overhead stream, it passed in
-143.56 s wall time and 132.30 s
-simulation time with zero forbidden collisions, one persisted recovery outcome,
-265 overhead frames, 67 frames from each wrist, and a valid checksum manifest. Raw fixed-seed results are in
-`artifacts/evaluations/full_task_fixed_seeds.json` and the adjacent CSV. This small
-suite validates the declared envelope; it does not establish broad generalization.
-
-A retained earlier matched comparison ran the same ten seeds, scene, task, time budget, and
-visual verifier in three modes. No recovery passed **9/10**; a blind repeat also
-passed **9/10**; monitored cost-selected recovery passed **10/10** with one physical
-regrasp and no reset. The raw JSON and CSV are
-`artifacts/evaluations/recovery_matched_seeds.*`. These counts belong to that recorded
-controller revision; the current optimized ten-seed suite uses eight recoveries and
-passes 10/10. Run `make eval-recovery` to measure the current revision separately.
-
-The final camera recording suite also passed **10/10** without selective reruns.
-Its compact GitHub preview is 1 minute 5 seconds; the full 3 minute 46 second 24 FPS presentation copy,
-selection manifest, per-seed JSON, and CSV are retained under `docs/evidence`.
-
-## Container
+The VLA-guided evaluator loads the learned progress/skill gate and authorizes execution through the validated task graph:
 
 ```bash
-docker build -t mise:console .
-docker run --rm -p 127.0.0.1:8000:8000 -v "$PWD/artifacts:/app/artifacts" mise:console
-docker run --rm mise:console make test
+MUJOCO_GL=osmesa python3 scripts/evaluate_vla_guided_full_task.py \
+  --seed 1001 \
+  --device cpu
 ```
 
-The image bundles the compiled frontend and the official
-[SO-101 assets](https://github.com/TheRobotStudio/SO-ARM100). Clone with submodules
-before building. Software rendering is a local development path;
-Intel device/driver access must be tested separately on the final demonstration host.
+The final fixed-seed suite uses seeds `1001` through `1010`.
+
+The browser console and the VLA-guided evaluator are separate execution entry points; the reported VLA-guided 10/10 result comes from the dedicated evaluator.
+
+---
+
+## VLA Training and Evaluation
+
+Build the VLA dataset:
+
+```bash
+python3 scripts/build_vla_planner_dataset.py
+```
+
+Train:
+
+```bash
+python3 scripts/train_vla_planner.py
+```
+
+Run causal evaluation:
+
+```bash
+python3 scripts/evaluate_vla_planner_causal.py
+```
+
+Export to OpenVINO:
+
+```bash
+python3 scripts/export_vla_planner.py
+```
+
+Run the Intel hardware benchmark on the Intel target system:
+
+```bash
+python scripts/benchmark_vla_intel.py
+```
+
+---
+
+## Multi-Camera Evidence
+
+Each recorded full-task run can retain:
+
+```text
+top
+wrist_a
+wrist_b
+side_a
+side_b
+```
+
+The controller uses calibrated task observations for execution, while the additional views provide visual evidence and replay support.
+
+Final submission videos are retained under:
+
+```text
+docs/evidence/videos/
+```
+
+---
+
+## Repository Highlights
+
+```text
+src/mise/
+├── full_task.py
+├── planner.py
+├── scheduler.py
+├── supervisor.py
+├── recovery_memory.py
+└── learning/
+    ├── vla_planner.py
+    ├── vla_runtime.py
+    ├── vla_openvino_runtime.py
+    ├── full_task_model.py
+    └── full_task_runtime.py
+
+scripts/
+├── build_vla_planner_dataset.py
+├── train_vla_planner.py
+├── evaluate_vla_planner_causal.py
+├── evaluate_vla_guided_full_task.py
+├── export_vla_planner.py
+├── benchmark_vla_intel.py
+└── evaluate_full_task_policy.py
+
+docs/
+├── images/
+│   └── mise_architecture.png
+└── evidence/
+    ├── intel/
+    │   ├── intel_openvino_benchmark.png
+    │   └── intel_vla_openvino_benchmark.json
+    └── videos/
+        ├── top.mp4
+        ├── side_a.mp4
+        ├── side_b.mp4
+        ├── wrist_a.mp4
+        └── wrist_b.mp4
+```
+
+---
+
+## Scope and Transparency
+
+MISE is intentionally scoped to a bounded table-setting environment.
+
+- The VLA component is a **task-specific progress/skill gate**, not a general-purpose foundation-model VLA.
+- The complete low-level table-setting controller is not learned end-to-end.
+- The validated dependency graph supplies legal task successors.
+- Recovery selection is adaptive, while recovery trajectories are predefined validated skills.
+- The physical evaluation is performed in MuJoCo simulation rather than on real SO-101 hardware.
+- Intel measurements evaluate the learned VLA inference component, not full MuJoCo simulation throughput.
+- The 10-seed evaluation measures performance inside the declared randomization envelope and should not be interpreted as unrestricted generalization.
+
+A full-table ACT controller was also explored during development. Although it achieved low offline validation error, it did not pass closed-loop physical validation and is therefore retained only as an experimental research component rather than presented as the final controller.
+
+---
+
+## Evidence Summary
+
+| Capability | Final evidence |
+|---|---|
+| Full VLA-guided task | **10/10 fixed seeds** |
+| Adaptive recovery | **8/10 successful runs used recovery** |
+| Physical inter-arm handoff | **Verified** |
+| Parallel two-arm execution | **Drawer + mug** |
+| Full VLA test split | **1,665 records** |
+| Visual causal intervention | **Decision changes with phase image** |
+| Language causal intervention | **100% paired command switching** |
+| OpenVINO prediction parity | **Passed** |
+| Intel CPU execution | **Verified** |
+| Intel Arc iGPU execution | **Verified** |
+| Intel AI Boost NPU execution | **Verified** |
+| Intel Arc iGPU p50 | **0.964 ms** |
+| Multi-camera evidence | **5 synchronized views** |
+
+---
+
+## Project
+
+**MISE — Multi-modal Instruction to Skill Execution**
+
+A bounded Physical AI system combining multimodal task-state estimation, dependency-aware bimanual execution, camera-grounded verification, adaptive recovery, and efficient Intel OpenVINO deployment.
