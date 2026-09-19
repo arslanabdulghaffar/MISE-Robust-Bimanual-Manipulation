@@ -1,0 +1,33 @@
+feature: receiver_grasp.end_actual_std
+window_frames: 10
+threshold: 0.003489705660270892
+decision_rule: secure_if_less_than_or_equal
+
+development:
+  seed_file: eval/research/robustness_100.yaml
+  severity: 2.0
+  episodes_reaching_handoff: 94
+  certified_handoffs: 70
+  failed_handoffs: 24
+  tp: 58
+  fp: 0
+  tn: 24
+  fn: 12
+  sensitivity: 0.8285714285714286
+  specificity: 1.0
+  balanced_accuracy: 0.9142857142857144
+  selection_method: maximize balanced accuracy on development data
+
+confirmatory_protocol:
+  severity: 2.0
+  threshold_retuning_allowed: false
+  feature_retuning_allowed: false
+  primary_requirement:
+    specificity_at_least: 0.90
+  secondary_requirement:
+    sensitivity_at_least: 0.60
+
+notes:
+  - The threshold is frozen before confirmatory evaluation.
+  - Privileged contact state is used only as the offline ground-truth label.
+  - Runtime readiness uses robot gripper proprioception only.
