@@ -1,0 +1,43 @@
+{
+  "schema_version": "mise.research.handoff-readiness-confirmatory.v1",
+  "threshold": 0.003489705660270892,
+  "feature": "receiver_grasp.end_actual_std",
+  "window_frames": 10,
+  "episodes_total": 100,
+  "episodes_reaching_handoff": 93,
+  "tp": 56,
+  "fp": 0,
+  "tn": 27,
+  "fn": 10,
+  "sensitivity": 0.8484848484848485,
+  "sensitivity_wilson95": [
+    0.7430709513021234,
+    0.9155636301732872
+  ],
+  "specificity": 1.0,
+  "specificity_wilson95": [
+    0.8754449702581328,
+    0.9999999999999998
+  ],
+  "balanced_accuracy": 0.9242424242424243,
+  "false_secure_seeds": [],
+  "false_insecure_seeds": [
+    5003,
+    5030,
+    5050,
+    5054,
+    5057,
+    5062,
+    5067,
+    5071,
+    5082,
+    5098
+  ],
+  "criteria": {
+    "specificity_at_least": 0.9,
+    "sensitivity_at_least": 0.6,
+    "specificity_pass": true,
+    "sensitivity_pass": true
+  },
+  "interpretation_limit": "Performance is conditional on episodes that reached the receiver-grasp phase."
+}
