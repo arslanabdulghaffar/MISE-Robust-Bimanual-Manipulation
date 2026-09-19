@@ -1,0 +1,2180 @@
+{
+  "created_at": "2026-09-19T17:47:58.359046+00:00",
+  "development_only": true,
+  "frozen_threshold": 0.003489705660270892,
+  "privileged_policy_input": false,
+  "readiness_feature": "B_gripper_joint_std",
+  "readiness_window_frames": 10,
+  "runtime_policy_inputs": [
+    "robot_joint_positions",
+    "commanded action history"
+  ],
+  "schema_version": "mise.research.handoff-readiness-gate.v1",
+  "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+  ],
+  "severity": 2.0,
+  "variants": {
+    "always_regrasp": {
+      "certified_handoffs": 0,
+      "episodes": 20,
+      "full_task_success_rate": 0.0,
+      "full_task_successes": 0,
+      "gate_stop_episodes": 0,
+      "handoff_rate_given_reached": 0.0,
+      "reached_handoff": 20,
+      "regrasp_episodes": 20,
+      "results": [
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004618246315382487,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132298,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6001,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.43955403426662
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.00046275756886969647,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132298,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6002,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.424622321035713
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004683892208274979,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6003,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.49725913722068
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [0.092, 0.192, 0.9]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.004336645515700193,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132299,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6004,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.591381744947284
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004699280655118164,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132298,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6005,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.599877352826297
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [0.093, 0.189, 0.9]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.005130484032221618,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6006,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.621191010810435
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [0.085, 0.178, 0.9]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0006329032556635372,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132299,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6007,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.635221996810287
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.00045393552291949583,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132301,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6008,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.847110820934176
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "The spoon is not sufficiently visible in RGB.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.00701177354119996,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6009,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.386607395950705
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.016606949375080875,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132301,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6010,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.519635641016066
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [0.091, 0.176, 0.9]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0005322371158799134,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132299,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6011,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.4957082150504
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [0.086, 0.177, 0.9]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004994126729043065,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6012,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.701549701858312
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [0.086, 0.192, 0.9]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.004815897367806943,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132299,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6013,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.457580249756575
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004904464014395049,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132301,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6014,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.47620844701305
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [0.082, 0.177, 0.9]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0005647213608359553,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132299,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6015,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.39996178727597
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [0.081, 0.187, 0.9]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.004035295652675849,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132301,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6016,
+          "severity": 2.0,
+          "simulation_seconds": 99.09999999995044,
+          "variant": "always_regrasp",
+          "wall_seconds": 8.546588774770498
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5
+          ],
+          "direct_object_write": false,
+          "failure": "No untried feasible fork correction fits the instruction and episode budgets.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.00046458390175784013,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132299,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 2,
+          "seed": 6017,
+          "severity": 2.0,
+          "simulation_seconds": 160.10000000003635,
+          "variant": "always_regrasp",
+          "wall_seconds": 12.754971500020474
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004746858738343995,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6018,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.472888291813433
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.011909615982096267,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132301,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6019,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.562597885262221
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.011105336793315043,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6020,
+          "severity": 2.0,
+          "simulation_seconds": 142.0999999999504,
+          "variant": "always_regrasp",
+          "wall_seconds": 11.593531648162752
+        }
+      ]
+    },
+    "baseline": {
+      "certified_handoffs": 14,
+      "episodes": 20,
+      "full_task_success_rate": 0.7,
+      "full_task_successes": 14,
+      "gate_stop_episodes": 0,
+      "handoff_rate_given_reached": 0.7,
+      "reached_handoff": 20,
+      "regrasp_episodes": 0,
+      "results": [
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6001,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 12.702150194905698
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6002,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.765113211702555
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 0,
+          "seed": 6003,
+          "severity": 2.0,
+          "simulation_seconds": 123.99999999989241,
+          "variant": "baseline",
+          "wall_seconds": 11.153012913186103
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6004,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 12.77890024986118
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 0,
+          "seed": 6005,
+          "severity": 2.0,
+          "simulation_seconds": 123.99999999989241,
+          "variant": "baseline",
+          "wall_seconds": 11.004336662124842
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: placement:fork, physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6006,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.851739425677806
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6007,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.95028179185465
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6008,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.758164584171027
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "failure": "The spoon is not sufficiently visible in RGB.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 0,
+          "seed": 6009,
+          "severity": 2.0,
+          "simulation_seconds": 94.99999999996,
+          "variant": "baseline",
+          "wall_seconds": 8.200554657261819
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6010,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.473276750184596
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6011,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.400111754890531
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6012,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.772981632966548
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6013,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.391076244879514
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6014,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.38296987907961
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6015,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.414243955165148
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5
+          ],
+          "direct_object_write": false,
+          "failure": "No reachable downward grasp pose at [-0.015, 0.19, 0.91]",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6016,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.327877257019281
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6017,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.468772701919079
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6018,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.370047250762582
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6019,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.533944515045732
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": "Independent evaluation failed: physical_handoff",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [],
+          "recovery_attempts": 1,
+          "seed": 6020,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "baseline",
+          "wall_seconds": 11.421682538930327
+        }
+      ]
+    },
+    "gated_regrasp": {
+      "certified_handoffs": 12,
+      "episodes": 20,
+      "full_task_success_rate": 0.6,
+      "full_task_successes": 12,
+      "gate_stop_episodes": 8,
+      "handoff_rate_given_reached": 0.6,
+      "reached_handoff": 20,
+      "regrasp_episodes": 8,
+      "results": [
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004618246315382487,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6001,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.450235431082547
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.00046275756886969647,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6002,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.334251635242254
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004683892208274979,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6003,
+          "severity": 2.0,
+          "simulation_seconds": 123.99999999989241,
+          "variant": "gated_regrasp",
+          "wall_seconds": 10.471645181067288
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3
+          ],
+          "direct_object_write": false,
+          "failure": "Receiver grasp remained proprioceptively insecure after one bounded regrasp.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": true,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.004336645515700193,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132299,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6004,
+          "severity": 2.0,
+          "simulation_seconds": 81.09999999999239,
+          "variant": "gated_regrasp",
+          "wall_seconds": 6.743721237871796
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004699280655118164,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6005,
+          "severity": 2.0,
+          "simulation_seconds": 123.99999999989241,
+          "variant": "gated_regrasp",
+          "wall_seconds": 10.55508820200339
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3
+          ],
+          "direct_object_write": false,
+          "failure": "Receiver grasp remained proprioceptively insecure after one bounded regrasp.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": true,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.005130484032221618,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6006,
+          "severity": 2.0,
+          "simulation_seconds": 81.09999999999239,
+          "variant": "gated_regrasp",
+          "wall_seconds": 6.768723708577454
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0006329032556635372,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6007,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.491792288608849
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.00045393552291949583,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6008,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.526591006666422
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3
+          ],
+          "direct_object_write": false,
+          "failure": "Receiver grasp remained proprioceptively insecure after one bounded regrasp.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": true,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.00701177354119996,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6009,
+          "severity": 2.0,
+          "simulation_seconds": 81.09999999999239,
+          "variant": "gated_regrasp",
+          "wall_seconds": 6.545980876777321
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3
+          ],
+          "direct_object_write": false,
+          "failure": "Receiver grasp remained proprioceptively insecure after one bounded regrasp.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": true,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.016606949375080875,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132301,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6010,
+          "severity": 2.0,
+          "simulation_seconds": 81.09999999999239,
+          "variant": "gated_regrasp",
+          "wall_seconds": 6.700056235771626
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0005322371158799134,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6011,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.43366057984531
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004994126729043065,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6012,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.67412669211626
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3
+          ],
+          "direct_object_write": false,
+          "failure": "Receiver grasp remained proprioceptively insecure after one bounded regrasp.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": true,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.004815897367806943,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132299,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6013,
+          "severity": 2.0,
+          "simulation_seconds": 81.09999999999239,
+          "variant": "gated_regrasp",
+          "wall_seconds": 6.635652052238584
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004904464014395049,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6014,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.342914660926908
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0005647213608359553,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6015,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.424397367052734
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3
+          ],
+          "direct_object_write": false,
+          "failure": "Receiver grasp remained proprioceptively insecure after one bounded regrasp.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": true,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.004035295652675849,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132301,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6016,
+          "severity": 2.0,
+          "simulation_seconds": 81.09999999999239,
+          "variant": "gated_regrasp",
+          "wall_seconds": 6.738612482789904
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.00046458390175784013,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6017,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.419842705130577
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "failure": null,
+          "full_task_success": true,
+          "handoff_complete": true,
+          "handoff_gate_stop": false,
+          "handoff_regrasp_count": 0,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": true,
+              "stage": "initial_receiver_grasp",
+              "std": 0.0004746858738343995,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 1,
+          "seed": 6018,
+          "severity": 2.0,
+          "simulation_seconds": 137.99999999993082,
+          "variant": "gated_regrasp",
+          "wall_seconds": 11.491187237203121
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3
+          ],
+          "direct_object_write": false,
+          "failure": "Receiver grasp remained proprioceptively insecure after one bounded regrasp.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": true,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.011909615982096267,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132301,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6019,
+          "severity": 2.0,
+          "simulation_seconds": 81.09999999999239,
+          "variant": "gated_regrasp",
+          "wall_seconds": 6.781203979160637
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3
+          ],
+          "direct_object_write": false,
+          "failure": "Receiver grasp remained proprioceptively insecure after one bounded regrasp.",
+          "full_task_success": false,
+          "handoff_complete": false,
+          "handoff_gate_stop": true,
+          "handoff_regrasp_count": 1,
+          "reached_handoff": true,
+          "readiness": [
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "initial_receiver_grasp",
+              "std": 0.011105336793315043,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            },
+            {
+              "feature": "B_gripper_joint_std",
+              "policy_input": "robot_joint_positions",
+              "secure": false,
+              "stage": "post_regrasp",
+              "std": 0.007011773814132294,
+              "threshold": 0.003489705660270892,
+              "window_frames": 10
+            }
+          ],
+          "recovery_attempts": 0,
+          "seed": 6020,
+          "severity": 2.0,
+          "simulation_seconds": 81.09999999999239,
+          "variant": "gated_regrasp",
+          "wall_seconds": 6.682105102110654
+        }
+      ]
+    }
+  }
+}
