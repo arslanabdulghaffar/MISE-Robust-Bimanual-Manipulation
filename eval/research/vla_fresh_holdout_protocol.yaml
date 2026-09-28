@@ -1,0 +1,107 @@
+schema_version: mise.research.vla-fresh-trajectory-holdout.v1
+status: frozen_before_source_collection
+purpose: fresh_in_distribution_trajectory_level_holdout_for_fixed_vla_progress_skill_gate
+no_ood_or_general_vlm_claim: true
+
+population:
+  planned_seed_first: 8001
+  planned_seed_last: 8025
+  planned_seed_count: 25
+  source_episode_ids: test-8001_through_test-8025
+  original_seed_block_reuse_allowed: false
+  replacement_for_failed_source_trajectory_allowed: false
+  denominator_planned: all_25_source_trajectories
+  denominator_source_success: independently_verified_full_task_successes_among_25
+  denominator_represented: successful_source_trajectories_with_usable_sampled_frames
+  independent_unit: source_trajectory
+
+source_collection:
+  command: Set the table.
+  collector: scripts/collect_full_task_data.py:collect_episode
+  collector_sha256: 55620b0335645005f7e0f12113b05f0bce829cf3e244fe1830556fcd9ccd4247
+  scene_constructor: src/mise/full_task.py:create_full_env
+  controller_sha256: cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7
+  scene_builder_sha256: 16bad244f5d39c6783419e95e5d22eeec2dd8c3070e3115b46e75c99bf25d75c
+  evaluator_config_sha256: 1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628
+  randomization: nominal_full_task_fixed_per_object_jitter
+  object_xy_jitter_m: {plate: 0.006, mug: 0.006, spoon: 0.003, fork: 0.003}
+  mass_scale_range: [0.97, 1.03]
+  friction_scale_range: [0.95, 1.05]
+  recovery_mode: adaptive
+  memory_write: false
+  control_step_budget: 7500
+  control_hz: 30
+  record_hz: 10
+  cameras: [top, wrist_a, wrist_b]
+  source_output: data/full_task_vla_fresh_holdout_v1
+  success_definition: controller_done_and_independent_full_task_evaluator_success_and_no_controller_failure
+  preserve_source_failures_with_reason_and_frames: true
+  no_controller_or_evaluator_changes_to_increase_source_success: true
+
+transformation:
+  builder: scripts/build_vla_planner_dataset.py
+  builder_sha256: 9f860000fcfaa89417811b319bc9d913c01e7733e703eab4a16ac049870795eb
+  output: data/vla_planner_fresh_holdout_v1
+  output_split_label: test
+  stride_recorded_observations: 10
+  command_variant_random_seed: 2026
+  variants_per_usable_image: [full_task, matching_skill, blocked_skill]
+  image_format: jpeg_quality_90_optimize_true
+  preprocessing: resize_to_128x128_bilinear_rgb_imagenet_mean_std
+  label_set: [0, 1, 2, 3, 4, 5, 6]
+  label_names:
+    0: WAIT_OR_BLOCKED
+    1: drawer_and_mug_parallel
+    2: plate_center
+    3: retrieve_spoon
+    4: spoon_handoff
+    5: spoon_right
+    6: fork_left
+  failed_source_trajectories_in_vla_examples: false
+  original_dataset_must_remain_unchanged: data/vla_planner_v1
+  original_records_sha256: 15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82
+
+frozen_models:
+  directory_pattern: artifacts/models/vla_planner_multiseed/seed_{seed}/checkpoint.pt
+  train_seed_checkpoint_sha256:
+    42: 0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6
+    123: 8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347
+    2026: 6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98
+    3407: aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5
+    7777: 1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22
+  retraining_allowed: false
+  checkpoint_selection_from_fresh_holdout_allowed: false
+  tuning_from_fresh_holdout_allowed: false
+
+audit_before_evaluation:
+  fresh_trajectory_ids_unique: required
+  exact_image_path_hashes_and_image_sha256: required
+  compare_to_original_train_validation_test: required
+  expected_trajectory_overlap: 0
+  expected_exact_image_sha256_overlap: 0
+  expected_exact_image_command_pair_overlap: 0
+  stop_if_any_exact_cross_dataset_overlap: true
+  report_class_counts_unique_images_examples_per_trajectory_and_command_variants_per_image: true
+
+outcomes:
+  frame_command_level: [accuracy, macro_recall, macro_f1, per_class_precision_recall_f1, confusion_matrix]
+  per_represented_trajectory: [record_count, accuracy, macro_recall, macro_f1, all_examples_correct, failures_by_class]
+  trajectory_perfect_proportion_interval: wilson_95_percent
+  causal_visual: [normal_full_task_accuracy, different_phase_image_accuracy, causal_accuracy_drop]
+  causal_language: [matching_command_accuracy, blocked_command_accuracy, paired_command_switch_accuracy]
+  causal_intervention_definitions: unchanged_from_scripts/evaluate_vla_planner_causal.py
+  causal_evaluator_sha256: 0add715c1cbde4789285531f7086f68032711cf320182930f8559159ab406bb6
+  model_seed_aggregate: mean_and_sample_standard_deviation_across_five_frozen_models
+  trajectory_aggregate: mean_min_max_and_perfect_trajectory_count_on_represented_source_trajectories
+  no_frame_independence_significance_test: true
+  save_machine_readable_heatmap_intervention_and_confusion_data: true
+
+limitations_to_report:
+  - same_bounded_table_setting_task_and_nominal_scene_randomization
+  - current_validated_controller_may_differ_from_original_source_collection_revision
+  - success_conditioned_vla_examples_exclude_failed_source_trajectories
+  - adjacent_frames_and_three_commands_per_image_are_correlated
+
+stop_after_this_phase: true
+closed_loop_vla_evaluation_allowed: false
+controlled_ood_evaluation_allowed: false
