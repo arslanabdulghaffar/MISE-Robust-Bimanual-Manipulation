@@ -1,0 +1,87 @@
+schema_version: mise.research.handoff-dwell-confirmatory-protocol.v1
+status: frozen_before_confirmatory_outcomes
+research_question: Does one second of receiver stabilization improve physical handoff?
+development_result: artifacts/research/handoff_stability_dwell_dev_20.json
+controller_source_revision: eaeb989
+controller_source_path: scripts/research_handoff_stability_dwell.py
+production_controller_changes_allowed: false
+
+population:
+  seed_file: eval/research/handoff_dwell_confirm_100.yaml
+  first_seed: 7001
+  last_seed: 7100
+  episodes_per_variant: 100
+  severity: 2.0
+  scene_construction: scripts/research_robustness_severity.py:create_scaled_env
+  control_step_budget: 7500
+  recovery_mode: adaptive
+  evaluator: mise.full_task.FullTaskEvaluator
+
+intervention:
+  stabilization_dwell_seconds: 1.0
+  timing: after_original_receiver_grasp_before_donor_release
+  arm_A: hold_spoon_at_executed_pose
+  arm_B: retain_closed_gripper_at_executed_cartesian_pose
+  regrasp: false
+  cartesian_repositioning: false
+  reopen_receiver: false
+  post_dwell_readiness_test: false
+  privileged_policy_input: false
+
+readiness:
+  source: eval/research/handoff_readiness_threshold.yaml
+  feature: std_of_actual_arm_B_gripper_joint_last_10_original_receiver_grasp_frames
+  window_frames: 10
+  secure_if_std_lte: 0.003489705660270892
+  threshold_retuning_allowed: false
+
+variants:
+  - baseline
+  - always_dwell
+  - gated_dwell
+
+primary_analysis:
+  comparison: [baseline, gated_dwell]
+  endpoint: independently_certified_physical_handoff
+  reach_handoff_check: compare_reached_handoff_for_every_matched_seed_first
+  if_reach_status_identical: compare_handoff_outcome_on_all_matched_seeds_reaching_handoff
+  if_reach_status_differs:
+    handoff_population: seeds_reaching_handoff_in_both_variants
+    disclose_all_reach_mismatches: true
+    full_task_population: all_100_matched_seeds
+  report:
+    - successes_and_denominator
+    - absolute_percentage_point_difference
+    - wilson_95_percent_interval_for_each_rate
+    - paired_transition_table_both_success_baseline_only_gated_only_both_fail
+    - exact_two_sided_mcnemar_p_value
+    - per_seed_transitions
+  significance_rule: two_sided_exact_p_below_0.05_with_positive_effect
+
+secondary_analysis:
+  comparisons:
+    - [baseline, always_dwell]
+    - [gated_dwell, always_dwell]
+  endpoint: full_task_success_on_all_100_matched_seeds
+  report:
+    - handoff_certification_conditional_on_reach
+    - full_task_success
+    - intervention_counts
+    - nominal_inserted_simulation_seconds
+    - total_simulation_time_and_paired_deltas
+    - wall_time_and_paired_deltas_descriptive_only
+    - recovery_attempts
+    - direct_object_write_audit
+    - failure_taxonomy
+    - per_seed_matched_transitions
+  inference_rule: exploratory_secondary_comparisons_no_unadjusted_superiority_claim
+
+integrity:
+  same_scene_randomization_for_all_variants: true
+  same_independent_evaluator_for_all_variants: true
+  no_object_qpos_write_in_controller: true
+  no_success_threshold_changes: true
+  no_dwell_duration_tuning: true
+  no_readiness_threshold_tuning: true
+  no_regrasp_or_other_controller_changes: true
+  stop_handoff_timing_optimization_after_confirmation: true
