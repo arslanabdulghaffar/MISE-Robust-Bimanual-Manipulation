@@ -1,5 +1,5 @@
 schema_version: mise.research.vla-reproducibility-five-seed-protocol.v1
-status: frozen_plan_execution_blocked_pending_training_integrity_fix
+status: ready_frozen_before_five_seed_outcomes
 scope: task_specific_learned_vision_language_progress_skill_gate_for_bounded_bimanual_manipulation
 not_claimed:
   - end_to_end_learned_manipulation
@@ -37,6 +37,9 @@ training:
   loss: weighted_cross_entropy
   class_weight_source: train_records_only
   frozen_train_class_counts: [2794, 880, 760, 1120, 600, 1068, 1160]
+  corrected_implementation_git_commit_sha: 59403dc8f31c76fff30f96e90b6817ed20539d61
+  corrected_script_sha256: 94747d39efe1edc4678eb6d7f3ce0b3531bd60e33754d391426719b8c15de4fa
+  test_evaluator_sha256: 55ae9c9d77079bc8ea18aff3edaae80eac3ff0d3ec09aa9152e309646b6449df
   checkpoint_selection: maximum_validation_macro_recall
   tie_break: earliest_epoch_strict_greater_than_update
   test_for_checkpoint_selection: prohibited
@@ -47,18 +50,32 @@ training:
     - dropout_randomness
   augmentation: none_in_current_pipeline
   python_numpy_torch_and_cuda_seed: per_run_seed
-  explicit_dataloader_generator_and_worker_seeding: required_before_execution
-  deterministic_cuda_algorithms: required_before_execution_or_documented_exception
-  pretrained_weight_source_and_hash: record_before_execution
+  explicit_dataloader_generator_and_worker_seeding: enabled
+  deterministic_cuda_algorithms: enabled_and_smoke_verified
+  cublas_workspace_config: ':4096:8'
+  cudnn_deterministic: true
+  cudnn_benchmark: false
+  pretrained_weight_source: torchvision_ResNet18_Weights_IMAGENET1K_V1
+  pretrained_weight_sha256: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
   parameter_count_expected: 11415623
 
-pre_execution_gates:
-  - correct_training_loss_weights_to_use_only_train_labels
-  - verify_no_test_derived_metadata_enters_training_or_checkpoint_selection
-  - implement_and_verify_explicit_training_rng_and_cuda_determinism_controls
-  - verify_all_five_runs_use_identical_dataset_and_code_hashes_except_seed
-  - do_not_reinterpret_previously_seen_test_as_pristine_confirmation
-  - record_final_training_implementation_hash_before_first_run
+pre_execution_verification:
+  train_only_loss_weights: passed_static_review_and_smoke
+  no_test_derived_metadata_in_training_decisions: passed_static_review
+  metadata_sha256_use: provenance_only
+  explicit_python_numpy_torch_cuda_and_worker_seeding: passed_static_review_and_smoke
+  strict_cuda_determinism: passed_one_epoch_smoke_on_h100_mig
+  historical_checkpoint_preserved: true
+  smoke_seed: 99991
+  smoke_runs: 2
+  smoke_epochs_each: 1
+  smoke_checkpoint_sha256_identical: 276fe632e5439e5ee143c584ab9663366b7b1988021959aac1cf5d6a894fabd4
+  smoke_train_loss_identical: 0.27045423200163315
+  smoke_validation_macro_recall_identical: 0.9965649626187109
+  smoke_wall_seconds_train_epoch: [20.07831090129912, 18.07135755289346]
+  smoke_artifacts: temporary_non_study_vla_planner_smoke_directory_not_committed
+  five_run_hash_comparison: required_during_analysis
+  no_pristine_holdout_claim: true
 
 per_run_report:
   - seed
