@@ -1,0 +1,802 @@
+{
+  "inputs": {
+    "metadata": "data/vla_planner_v1/metadata.json",
+    "metadata_sha256": "41d004c068d78905ab3c8cf222205915a1da69962df5bb69f5aba6f7c2558e91",
+    "records": "data/vla_planner_v1/records.jsonl",
+    "records_sha256": "15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82",
+    "source_manifest": "data/full_task_v1/manifest.json",
+    "source_manifest_sha256": "8a33bb7700855cfce8937ef9aac378b754cab01355bbb71fb2de11e49d7764a9",
+    "source_summary": "data/full_task_v1/summary.json",
+    "source_summary_sha256": "787a215ce6412ffee8fec25176ba1180b9bed524e456eb97461a1810b0b6b213"
+  },
+  "integrity_flags": {
+    "every_stored_image_referenced_three_times": true,
+    "exact_image_sha256_disjoint": true,
+    "image_command_pair_disjoint": true,
+    "image_path_disjoint": true,
+    "represented_source_trajectories_successful": true,
+    "seed_disjoint": true,
+    "trajectory_disjoint": true
+  },
+  "limitations": [
+    "Exact JPEG hashes do not detect perceptually near-identical images from distinct trajectories.",
+    "Three command variants of one image are dependent examples, not three independent trajectories."
+  ],
+  "metadata_global_class_counts": {
+    "0": 4056,
+    "1": 1276,
+    "2": 1102,
+    "3": 1624,
+    "4": 870,
+    "5": 1558,
+    "6": 1682
+  },
+  "metadata_matches_records": {
+    "class_counts": true,
+    "image_count": true,
+    "kind_counts": true,
+    "record_count": true,
+    "split_counts": true
+  },
+  "method": "read-only stored-JPEG SHA256 and manifest/record comparison",
+  "overlap": {
+    "exact_image_paths": {
+      "train_vs_test": [],
+      "train_vs_validation": [],
+      "validation_vs_test": []
+    },
+    "exact_image_sha256": {
+      "train_vs_test": [],
+      "train_vs_validation": [],
+      "validation_vs_test": []
+    },
+    "image_path_command_pairs": {
+      "train_vs_test": [],
+      "train_vs_validation": [],
+      "validation_vs_test": []
+    },
+    "image_sha256_command_pairs": {
+      "train_vs_test": [],
+      "train_vs_validation": [],
+      "validation_vs_test": []
+    },
+    "seed_ids": {
+      "train_vs_test": [],
+      "train_vs_validation": [],
+      "validation_vs_test": []
+    },
+    "trajectory_ids": {
+      "train_vs_test": [],
+      "train_vs_validation": [],
+      "validation_vs_test": []
+    }
+  },
+  "schema_version": "mise.research.vla-split-audit.v1",
+  "splits": {
+    "test": {
+      "class_counts": {
+        "0": 555,
+        "1": 176,
+        "2": 152,
+        "3": 224,
+        "4": 120,
+        "5": 206,
+        "6": 232
+      },
+      "class_counts_per_trajectory": {
+        "62000": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "62002": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "62003": {
+          "0": 124,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 22,
+          "6": 58
+        },
+        "62004": {
+          "0": 155,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 84,
+          "6": 58
+        }
+      },
+      "command_variants_per_image_histogram": {
+        "3": 555
+      },
+      "duplicate_image_hash_extra_paths": 0,
+      "duplicate_image_hash_group_count": 0,
+      "duplicate_image_hash_groups": {},
+      "example_count": 1665,
+      "examples_per_trajectory": {
+        "62000": 414,
+        "62002": 414,
+        "62003": 372,
+        "62004": 465
+      },
+      "images_per_trajectory": {
+        "62000": 138,
+        "62002": 138,
+        "62003": 124,
+        "62004": 155
+      },
+      "kind_counts": {
+        "blocked_skill": 555,
+        "full_task": 555,
+        "matching_skill": 555
+      },
+      "kind_counts_per_trajectory": {
+        "62000": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "62002": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "62003": {
+          "blocked_skill": 124,
+          "full_task": 124,
+          "matching_skill": 124
+        },
+        "62004": {
+          "blocked_skill": 155,
+          "full_task": 155,
+          "matching_skill": 155
+        }
+      },
+      "planned_trajectory_count": 5,
+      "planned_trajectory_ids": [
+        "test-62000",
+        "test-62001",
+        "test-62002",
+        "test-62003",
+        "test-62004"
+      ],
+      "represented_seed_ids": [
+        62000,
+        62002,
+        62003,
+        62004
+      ],
+      "represented_trajectory_count": 4,
+      "represented_trajectory_ids": [
+        "test-62000",
+        "test-62002",
+        "test-62003",
+        "test-62004"
+      ],
+      "successful_source_trajectory_count": 4,
+      "successful_source_trajectory_ids": [
+        "test-62000",
+        "test-62002",
+        "test-62003",
+        "test-62004"
+      ],
+      "unique_image_paths": 555,
+      "unique_image_sha256": 555
+    },
+    "train": {
+      "class_counts": {
+        "0": 2794,
+        "1": 880,
+        "2": 760,
+        "3": 1120,
+        "4": 600,
+        "5": 1068,
+        "6": 1160
+      },
+      "class_counts_per_trajectory": {
+        "60000": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60001": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60002": {
+          "0": 155,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 84,
+          "6": 58
+        },
+        "60003": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60004": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60005": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60006": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60007": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60008": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60009": {
+          "0": 155,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 84,
+          "6": 58
+        },
+        "60010": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60011": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60012": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60013": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60014": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60015": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60016": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60017": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60018": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "60019": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        }
+      },
+      "command_variants_per_image_histogram": {
+        "3": 2794
+      },
+      "duplicate_image_hash_extra_paths": 0,
+      "duplicate_image_hash_group_count": 0,
+      "duplicate_image_hash_groups": {},
+      "example_count": 8382,
+      "examples_per_trajectory": {
+        "60000": 414,
+        "60001": 414,
+        "60002": 465,
+        "60003": 414,
+        "60004": 414,
+        "60005": 414,
+        "60006": 414,
+        "60007": 414,
+        "60008": 414,
+        "60009": 465,
+        "60010": 414,
+        "60011": 414,
+        "60012": 414,
+        "60013": 414,
+        "60014": 414,
+        "60015": 414,
+        "60016": 414,
+        "60017": 414,
+        "60018": 414,
+        "60019": 414
+      },
+      "images_per_trajectory": {
+        "60000": 138,
+        "60001": 138,
+        "60002": 155,
+        "60003": 138,
+        "60004": 138,
+        "60005": 138,
+        "60006": 138,
+        "60007": 138,
+        "60008": 138,
+        "60009": 155,
+        "60010": 138,
+        "60011": 138,
+        "60012": 138,
+        "60013": 138,
+        "60014": 138,
+        "60015": 138,
+        "60016": 138,
+        "60017": 138,
+        "60018": 138,
+        "60019": 138
+      },
+      "kind_counts": {
+        "blocked_skill": 2794,
+        "full_task": 2794,
+        "matching_skill": 2794
+      },
+      "kind_counts_per_trajectory": {
+        "60000": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60001": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60002": {
+          "blocked_skill": 155,
+          "full_task": 155,
+          "matching_skill": 155
+        },
+        "60003": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60004": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60005": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60006": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60007": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60008": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60009": {
+          "blocked_skill": 155,
+          "full_task": 155,
+          "matching_skill": 155
+        },
+        "60010": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60011": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60012": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60013": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60014": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60015": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60016": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60017": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60018": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "60019": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        }
+      },
+      "planned_trajectory_count": 20,
+      "planned_trajectory_ids": [
+        "train-60000",
+        "train-60001",
+        "train-60002",
+        "train-60003",
+        "train-60004",
+        "train-60005",
+        "train-60006",
+        "train-60007",
+        "train-60008",
+        "train-60009",
+        "train-60010",
+        "train-60011",
+        "train-60012",
+        "train-60013",
+        "train-60014",
+        "train-60015",
+        "train-60016",
+        "train-60017",
+        "train-60018",
+        "train-60019"
+      ],
+      "represented_seed_ids": [
+        60000,
+        60001,
+        60002,
+        60003,
+        60004,
+        60005,
+        60006,
+        60007,
+        60008,
+        60009,
+        60010,
+        60011,
+        60012,
+        60013,
+        60014,
+        60015,
+        60016,
+        60017,
+        60018,
+        60019
+      ],
+      "represented_trajectory_count": 20,
+      "represented_trajectory_ids": [
+        "train-60000",
+        "train-60001",
+        "train-60002",
+        "train-60003",
+        "train-60004",
+        "train-60005",
+        "train-60006",
+        "train-60007",
+        "train-60008",
+        "train-60009",
+        "train-60010",
+        "train-60011",
+        "train-60012",
+        "train-60013",
+        "train-60014",
+        "train-60015",
+        "train-60016",
+        "train-60017",
+        "train-60018",
+        "train-60019"
+      ],
+      "successful_source_trajectory_count": 20,
+      "successful_source_trajectory_ids": [
+        "train-60000",
+        "train-60001",
+        "train-60002",
+        "train-60003",
+        "train-60004",
+        "train-60005",
+        "train-60006",
+        "train-60007",
+        "train-60008",
+        "train-60009",
+        "train-60010",
+        "train-60011",
+        "train-60012",
+        "train-60013",
+        "train-60014",
+        "train-60015",
+        "train-60016",
+        "train-60017",
+        "train-60018",
+        "train-60019"
+      ],
+      "unique_image_paths": 2794,
+      "unique_image_sha256": 2794
+    },
+    "validation": {
+      "class_counts": {
+        "0": 707,
+        "1": 220,
+        "2": 190,
+        "3": 280,
+        "4": 150,
+        "5": 284,
+        "6": 290
+      },
+      "class_counts_per_trajectory": {
+        "61000": {
+          "0": 155,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 84,
+          "6": 58
+        },
+        "61001": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "61002": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "61003": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        },
+        "61004": {
+          "0": 138,
+          "1": 44,
+          "2": 38,
+          "3": 56,
+          "4": 30,
+          "5": 50,
+          "6": 58
+        }
+      },
+      "command_variants_per_image_histogram": {
+        "3": 707
+      },
+      "duplicate_image_hash_extra_paths": 0,
+      "duplicate_image_hash_group_count": 0,
+      "duplicate_image_hash_groups": {},
+      "example_count": 2121,
+      "examples_per_trajectory": {
+        "61000": 465,
+        "61001": 414,
+        "61002": 414,
+        "61003": 414,
+        "61004": 414
+      },
+      "images_per_trajectory": {
+        "61000": 155,
+        "61001": 138,
+        "61002": 138,
+        "61003": 138,
+        "61004": 138
+      },
+      "kind_counts": {
+        "blocked_skill": 707,
+        "full_task": 707,
+        "matching_skill": 707
+      },
+      "kind_counts_per_trajectory": {
+        "61000": {
+          "blocked_skill": 155,
+          "full_task": 155,
+          "matching_skill": 155
+        },
+        "61001": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "61002": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "61003": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        },
+        "61004": {
+          "blocked_skill": 138,
+          "full_task": 138,
+          "matching_skill": 138
+        }
+      },
+      "planned_trajectory_count": 5,
+      "planned_trajectory_ids": [
+        "validation-61000",
+        "validation-61001",
+        "validation-61002",
+        "validation-61003",
+        "validation-61004"
+      ],
+      "represented_seed_ids": [
+        61000,
+        61001,
+        61002,
+        61003,
+        61004
+      ],
+      "represented_trajectory_count": 5,
+      "represented_trajectory_ids": [
+        "validation-61000",
+        "validation-61001",
+        "validation-61002",
+        "validation-61003",
+        "validation-61004"
+      ],
+      "successful_source_trajectory_count": 5,
+      "successful_source_trajectory_ids": [
+        "validation-61000",
+        "validation-61001",
+        "validation-61002",
+        "validation-61003",
+        "validation-61004"
+      ],
+      "unique_image_paths": 707,
+      "unique_image_sha256": 707
+    }
+  },
+  "total_examples": 12168,
+  "total_image_paths": 4056,
+  "total_unique_image_sha256": 4056,
+  "train_only_class_counts": {
+    "0": 2794,
+    "1": 880,
+    "2": 760,
+    "3": 1120,
+    "4": 600,
+    "5": 1068,
+    "6": 1160
+  }
+}

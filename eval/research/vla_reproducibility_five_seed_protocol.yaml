@@ -1,0 +1,99 @@
+schema_version: mise.research.vla-reproducibility-five-seed-protocol.v1
+status: frozen_plan_execution_blocked_pending_training_integrity_fix
+scope: task_specific_learned_vision_language_progress_skill_gate_for_bounded_bimanual_manipulation
+not_claimed:
+  - end_to_end_learned_manipulation
+  - general_vlm_planning
+  - learned_low_level_motor_control
+  - general_language_understanding
+
+dataset:
+  directory: data/vla_planner_v1
+  records_sha256: 15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82
+  metadata_sha256: 41d004c068d78905ab3c8cf222205915a1da69962df5bb69f5aba6f7c2558e91
+  source_manifest_sha256: 8a33bb7700855cfce8937ef9aac378b754cab01355bbb71fb2de11e49d7764a9
+  fixed_split: true
+  regenerate_or_resplit_allowed: false
+  train_trajectories: 20
+  validation_trajectories: 5
+  represented_test_trajectories: 4
+  test_trajectory_caveat: test_62001_failed_source_demo_and_is_absent_from_examples
+  prior_test_use_caveat: same_test_split_was_previously_reported_for_one_checkpoint
+  independent_unit_for_generalization: trajectory
+
+training:
+  seeds: [42, 123, 2026, 3407, 7777]
+  independent_runs: 5
+  architecture: resnet18_imagenet1k_v1_visual_encoder_plus_text_embedding_plus_fusion_mlp
+  image_size: 128
+  tokenizer: src/mise/learning/vla_planner.py:tokenize
+  preprocessing: scripts/train_vla_planner.py:PlannerDataset._image
+  optimizer: AdamW
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  scheduler: cosine_annealing
+  epochs: 12
+  batch_size: 128
+  loss: weighted_cross_entropy
+  class_weight_source: train_records_only
+  frozen_train_class_counts: [2794, 880, 760, 1120, 600, 1068, 1160]
+  checkpoint_selection: maximum_validation_macro_recall
+  tie_break: earliest_epoch_strict_greater_than_update
+  test_for_checkpoint_selection: prohibited
+  output_directory_pattern: artifacts/models/vla_planner_multiseed/seed_{seed}
+  vary_only:
+    - model_initialization
+    - training_minibatch_order
+    - dropout_randomness
+  augmentation: none_in_current_pipeline
+  python_numpy_torch_and_cuda_seed: per_run_seed
+  explicit_dataloader_generator_and_worker_seeding: required_before_execution
+  deterministic_cuda_algorithms: required_before_execution_or_documented_exception
+  pretrained_weight_source_and_hash: record_before_execution
+  parameter_count_expected: 11415623
+
+pre_execution_gates:
+  - correct_training_loss_weights_to_use_only_train_labels
+  - verify_no_test_derived_metadata_enters_training_or_checkpoint_selection
+  - implement_and_verify_explicit_training_rng_and_cuda_determinism_controls
+  - verify_all_five_runs_use_identical_dataset_and_code_hashes_except_seed
+  - do_not_reinterpret_previously_seen_test_as_pristine_confirmation
+  - record_final_training_implementation_hash_before_first_run
+
+per_run_report:
+  - seed
+  - best_epoch
+  - best_validation_macro_recall
+  - final_epoch_validation_macro_recall
+  - held_out_test_frame_accuracy
+  - held_out_test_macro_recall_and_macro_f1
+  - test_per_trajectory_metrics
+  - checkpoint_path_and_sha256
+  - wall_seconds
+  - gpu_device_and_software_versions
+  - parameter_count
+  - normal_test_accuracy
+  - normal_full_task_accuracy
+  - different_phase_image_accuracy
+  - visual_causal_accuracy_drop
+  - matching_command_accuracy
+  - blocked_command_accuracy
+  - paired_command_switch_accuracy
+  - per_class_accuracy_and_confusion_matrix
+
+causal_evaluation:
+  evaluator: scripts/evaluate_vla_planner_causal.py
+  evaluator_sha256_at_freeze: 0add715c1cbde4789285531f7086f68032711cf320182930f8559159ab406bb6
+  split: test_only
+  visual_intervention: replace_full_task_image_with_different_phase_test_image_keep_original_command_and_label
+  language_intervention: same_test_image_matching_versus_incompatible_command
+  paired_image_source: represented_held_out_test_trajectories_only
+  report_frame_level_and_trajectory_level_denominators: true
+  aggregate_across_model_seeds: mean_and_sample_standard_deviation
+  do_not_treat_frames_or_three_command_variants_as_independent_trajectories: true
+
+closed_loop:
+  status: not_authorized_in_this_phase
+  requirement_before_future_run: separately_freeze_matched_fresh_seed_list_recovery_success_rejection_and_aggregation
+  learned_component_role: progress_skill_authorization_only
+  dag_legality_and_deterministic_motor_controller: unchanged
