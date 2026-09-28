@@ -1,0 +1,145 @@
+{
+  "development_only": true,
+  "dwell_seconds": 1.0,
+  "frozen_threshold": 0.003489705660270892,
+  "paired_vs_baseline": {
+    "always_dwell": {
+      "absolute_handoff_rate_difference": 0.15,
+      "exact_mcnemar_two_sided_p": 0.25,
+      "lost_seeds": [],
+      "mean_total_simulation_time_delta_seconds": 1.0750000000133035,
+      "mean_wall_time_delta_seconds_descriptive_only": -0.10544136769603937,
+      "rescued_seeds": [
+        6004,
+        6006,
+        6020
+      ],
+      "seeds_reaching_handoff_in_both": 20,
+      "untreated_outcomes_and_sim_time_match_baseline": true,
+      "untreated_seeds": []
+    },
+    "gated_dwell": {
+      "absolute_handoff_rate_difference": 0.15,
+      "exact_mcnemar_two_sided_p": 0.25,
+      "lost_seeds": [],
+      "mean_total_simulation_time_delta_seconds": -0.9249999999934027,
+      "mean_wall_time_delta_seconds_descriptive_only": -0.19778611271176488,
+      "rescued_seeds": [
+        6004,
+        6006,
+        6020
+      ],
+      "seeds_reaching_handoff_in_both": 20,
+      "untreated_outcomes_and_sim_time_match_baseline": true,
+      "untreated_seeds": [
+        6001,
+        6002,
+        6003,
+        6005,
+        6007,
+        6008,
+        6011,
+        6012,
+        6014,
+        6015,
+        6017,
+        6018
+      ]
+    }
+  },
+  "readiness_window_frames": 10,
+  "replay": {
+    "compared_rows": 60,
+    "core_field_mismatches": [],
+    "core_fields_identical": true,
+    "created_at": "2026-09-28T07:35:05.895827+00:00"
+  },
+  "seeds": [
+    6001,
+    6002,
+    6003,
+    6004,
+    6005,
+    6006,
+    6007,
+    6008,
+    6009,
+    6010,
+    6011,
+    6012,
+    6013,
+    6014,
+    6015,
+    6016,
+    6017,
+    6018,
+    6019,
+    6020
+  ],
+  "severity": 2.0,
+  "source_created_at": "2026-09-19T22:09:58.022664+00:00",
+  "source_schema_version": "mise.research.handoff-stability-dwell.v1",
+  "variants": {
+    "always_dwell": {
+      "certified_handoffs": 17,
+      "dwell_interventions": 20,
+      "episodes": 20,
+      "failure_reasons": {
+        "Independent evaluation failed: physical_handoff": 1,
+        "No reachable downward grasp pose at [0.082, 0.182, 0.9]": 1,
+        "The spoon is not sufficiently visible in RGB.": 1
+      },
+      "full_task_successes": 17,
+      "handoff_rate_given_reached": 0.85,
+      "handoff_wilson95_given_reached": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "mean_simulation_seconds": 135.52499999994174,
+      "mean_wall_seconds": 11.17235593192745,
+      "nominal_inserted_dwell_seconds": 20.0,
+      "reached_handoff": 20
+    },
+    "baseline": {
+      "certified_handoffs": 14,
+      "dwell_interventions": 0,
+      "episodes": 20,
+      "failure_reasons": {
+        "Independent evaluation failed: physical_handoff": 3,
+        "Independent evaluation failed: placement:fork, physical_handoff": 1,
+        "No reachable downward grasp pose at [-0.015, 0.19, 0.91]": 1,
+        "The spoon is not sufficiently visible in RGB.": 1
+      },
+      "full_task_successes": 14,
+      "handoff_rate_given_reached": 0.7,
+      "handoff_wilson95_given_reached": [
+        0.4810271816464765,
+        0.8545227551323956
+      ],
+      "mean_simulation_seconds": 134.44999999992845,
+      "mean_wall_seconds": 11.27779729962349,
+      "nominal_inserted_dwell_seconds": 0.0,
+      "reached_handoff": 20
+    },
+    "gated_dwell": {
+      "certified_handoffs": 17,
+      "dwell_interventions": 8,
+      "episodes": 20,
+      "failure_reasons": {
+        "Independent evaluation failed: physical_handoff": 1,
+        "No reachable downward grasp pose at [0.082, 0.182, 0.9]": 1,
+        "The spoon is not sufficiently visible in RGB.": 1
+      },
+      "full_task_successes": 17,
+      "handoff_rate_given_reached": 0.85,
+      "handoff_wilson95_given_reached": [
+        0.6395811352592431,
+        0.9476312541037835
+      ],
+      "mean_simulation_seconds": 133.52499999993503,
+      "mean_wall_seconds": 11.080011186911724,
+      "nominal_inserted_dwell_seconds": 8.0,
+      "reached_handoff": 20
+    }
+  }
+}
