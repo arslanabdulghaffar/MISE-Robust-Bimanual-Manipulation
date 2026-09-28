@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import platform
 import random
+import subprocess
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
+
+# cuBLAS reads this before the first CUDA context is initialized.
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
 import numpy as np
 import torch
@@ -30,6 +37,27 @@ STD = np.array(
     [0.229, 0.224, 0.225],
     dtype=np.float32,
 )[:, None, None]
+
+EXPECTED_TRAIN_CLASS_COUNTS = (2794, 880, 760, 1120, 600, 1068, 1160)
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def seed_worker(worker_id: int) -> None:
+    del worker_id
+    worker_seed = torch.initial_seed() % (2**32)
+    np.random.seed(worker_seed)
+    random.seed(worker_seed)
+
+
+def git_head() -> str:
+    return subprocess.check_output(
+        ["git", "rev-parse", "HEAD"],
+        cwd=Path(__file__).resolve().parents[1],
+        text=True,
+    ).strip()
 
 
 class PlannerDataset(Dataset):
@@ -396,6 +424,15 @@ def main():
 
     args = parser.parse_args()
 
+    if (args.output / "checkpoint.pt").exists():
+        raise FileExistsError(f"Refusing to overwrite existing checkpoint: {args.output}")
+    if os.environ["CUBLAS_WORKSPACE_CONFIG"] not in (":4096:8", ":16:8"):
+        raise ValueError("CUBLAS_WORKSPACE_CONFIG must be :4096:8 or :16:8")
+
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
     random.seed(
         args.seed
     )
@@ -412,6 +449,9 @@ def main():
         torch.cuda.manual_seed_all(
             args.seed
         )
+
+    train_generator = torch.Generator().manual_seed(args.seed)
+    validation_generator = torch.Generator().manual_seed(args.seed + 1)
 
     config = VLAPlannerConfig()
 
@@ -447,6 +487,8 @@ def main():
         pin_memory=args.device.startswith(
             "cuda"
         ),
+        generator=train_generator,
+        worker_init_fn=seed_worker,
     )
 
     validation_loader = DataLoader(
@@ -457,6 +499,8 @@ def main():
         pin_memory=args.device.startswith(
             "cuda"
         ),
+        generator=validation_generator,
+        worker_init_fn=seed_worker,
     )
 
     model = VLAPlanner(
@@ -487,20 +531,51 @@ def main():
         )
     )
 
-    metadata = json.loads(
-        (
-            args.data
-            / "metadata.json"
-        ).read_text()
+    # The historical metadata class histogram pooled all splits. Never use it
+    # for training: held-out labels must not influence the objective.
+    class_counts = Counter(int(row["label"]) for row in train_dataset.records)
+    count_vector = tuple(class_counts.get(i, 0) for i in range(config.classes))
+    if count_vector != EXPECTED_TRAIN_CLASS_COUNTS:
+        raise ValueError(f"Unexpected train-only class counts: {count_vector}")
+    records_sha256 = sha256(args.data / "records.jsonl")
+    metadata_sha256 = sha256(args.data / "metadata.json")  # provenance only
+    script_sha256 = sha256(Path(__file__))
+    implementation_commit = git_head()
+    from torchvision.models import ResNet18_Weights
+    pretrained_path = (
+        Path(torch.hub.get_dir()) / "checkpoints"
+        / Path(ResNet18_Weights.IMAGENET1K_V1.url).name
     )
-
-    class_counts = {
-        int(k): int(v)
-        for k, v
-        in metadata[
-            "class_counts"
-        ].items()
+    pretrained_sha256 = sha256(pretrained_path)
+    parameter_count = sum(parameter.numel() for parameter in model.parameters())
+    gpu_model = torch.cuda.get_device_name(args.device) if args.device.startswith("cuda") else None
+    provenance = {
+        "seed": args.seed,
+        "training_implementation_git_commit_sha": implementation_commit,
+        "training_script_sha256": script_sha256,
+        "records_sha256": records_sha256,
+        "dataset_metadata_sha256_provenance_only": metadata_sha256,
+        "train_only_class_counts": list(count_vector),
+        "python_version": platform.python_version(),
+        "torch_version": str(torch.__version__),
+        "cuda_version": torch.version.cuda,
+        "gpu_model": gpu_model,
+        "pretrained_backbone_sha256": pretrained_sha256,
+        "epochs": args.epochs,
+        "batch_size": args.batch_size,
+        "learning_rate": args.learning_rate,
+        "weight_decay": 1e-4,
+        "parameter_count": parameter_count,
+        "determinism": {
+            "torch_deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+            "cudnn_deterministic": torch.backends.cudnn.deterministic,
+            "cudnn_benchmark": torch.backends.cudnn.benchmark,
+            "cublas_workspace_config": os.environ["CUBLAS_WORKSPACE_CONFIG"],
+            "dataloader_generator_seed": args.seed,
+            "worker_seed_rule": "torch.initial_seed() modulo 2**32 -> NumPy and Python",
+        },
     }
+    print(json.dumps({"training_provenance": provenance}, sort_keys=True), flush=True)
 
     weights = torch.tensor(
         [
@@ -539,6 +614,7 @@ def main():
 
     best = -1.0
     started = time.monotonic()
+    history = []
 
     for epoch in range(
         1,
@@ -651,6 +727,7 @@ def main():
             json.dumps(row),
             flush=True,
         )
+        history.append(row)
 
         score = validation[
             "macro_recall"
@@ -673,9 +750,7 @@ def main():
 
                     "validation":
                         validation,
-
-                    "dataset_metadata":
-                        metadata,
+                    "training_provenance": provenance,
                 },
                 args.output
                 / "checkpoint.pt",
@@ -761,6 +836,17 @@ def main():
                 ]
             ),
     }
+
+    provenance.update({
+        "best_epoch": payload["epoch"],
+        "best_validation_macro_recall": payload["validation"]["macro_recall"],
+        "final_epoch_validation_macro_recall": history[-1]["validation"]["macro_recall"],
+        "training_wall_seconds": time.monotonic() - started,
+        "checkpoint_sha256": sha256(args.output / "checkpoint.pt"),
+    })
+    (args.output / "training_provenance.json").write_text(
+        json.dumps({"provenance": provenance, "epochs": history}, indent=2, sort_keys=True) + "\n"
+    )
 
     (
         args.output
