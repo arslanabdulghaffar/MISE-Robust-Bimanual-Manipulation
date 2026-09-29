@@ -1,0 +1,261 @@
+{
+  "schema_version": "mise.research.vla-closed-loop-contrast-seed-audit.v1",
+  "status": "pre_study_read_only_audit_passed",
+  "base_research_commit": "8e8de5e3dd9e10ff92e79e3c0436579d26e9f2ea",
+  "observed_local_head": "8e8de5e3dd9e10ff92e79e3c0436579d26e9f2ea",
+  "observed_live_research_main": "8e8de5e3dd9e10ff92e79e3c0436579d26e9f2ea",
+  "proposed_environment_seeds": [
+    9101,
+    9102,
+    9103,
+    9104,
+    9105,
+    9106,
+    9107,
+    9108,
+    9109,
+    9110,
+    9111,
+    9112,
+    9113,
+    9114,
+    9115,
+    9116,
+    9117,
+    9118,
+    9119,
+    9120,
+    9121,
+    9122,
+    9123,
+    9124,
+    9125,
+    9126,
+    9127,
+    9128,
+    9129,
+    9130
+  ],
+  "proposed_environment_seed_count": 30,
+  "confirmed_prior_study_seed_overlap": [],
+  "confirmed_prior_study_seed_overlap_count": 0,
+  "method_reference": {
+    "artifact": "artifacts/research/vla_closed_loop_seed_audit.json",
+    "sha256": "b15ea3e6440ef2dc17e3ed1108ea52b5c0870061bdfed2361f0d76d3c543ca59"
+  },
+  "local_scope": {
+    "roots": [
+      "artifacts/eval",
+      "artifacts/research",
+      "eval/research",
+      "data",
+      "docs/research"
+    ],
+    "extension_filter": [
+      ".json",
+      ".jsonl",
+      ".yaml",
+      ".yml",
+      ".csv",
+      ".md",
+      ".log",
+      ".txt"
+    ],
+    "path_manifest_sha256": "cf3c2e27079b75523e44e76e91d1b60f72fbda1a70f04eabe73966369b76eb07",
+    "includes_ignored_preexisting_research_and_data_text": true,
+    "excluded_new_phase5_path_substrings": [
+      "vla_closed_loop_contrast",
+      "vla-closed-loop-contrast"
+    ],
+    "prior_phase4_paths_included": true,
+    "bytes_scanned": 83852290,
+    "file_or_blob_count": 587,
+    "numeric_substring_occurrences": 12737,
+    "parse_errors": [],
+    "parsed_structured_files": 566,
+    "seed_identifier_occurrences": [],
+    "standalone_integer_occurrences": [],
+    "typed_seed_hits": []
+  },
+  "history_scope": {
+    "roots": [
+      "artifacts",
+      "eval",
+      "data",
+      "docs/research",
+      "scripts",
+      "src/mise",
+      "configs"
+    ],
+    "extension_filter": [
+      ".json",
+      ".jsonl",
+      ".yaml",
+      ".yml",
+      ".csv",
+      ".md",
+      ".log",
+      ".txt",
+      ".py"
+    ],
+    "reachable_commit_count": 69,
+    "unique_candidate_blob_manifest_sha256": "0016000fd292090cd27d5e42224f58ddc4c02cef062a73d1dc573b50f8283c5b",
+    "history_cutoff": "8e8de5e3dd9e10ff92e79e3c0436579d26e9f2ea",
+    "bytes_scanned": 80048157,
+    "file_or_blob_count": 619,
+    "numeric_substring_occurrences": 12065,
+    "parse_errors": [],
+    "parsed_structured_files": 472,
+    "seed_identifier_occurrences": [],
+    "standalone_integer_occurrences": [],
+    "typed_seed_hits": []
+  },
+  "scan_method": {
+    "discovery": "Local files discovered with rg --files -uuu under the listed roots/extensions. Historical unique candidate blobs obtained with git rev-list --objects at the verified Phase4 HEAD and read using git cat-file blob.",
+    "standalone_integer_regex": "(?<![0-9A-Za-z_.])91(?:0[1-9]|[12][0-9]|30)(?![0-9A-Za-z_.])",
+    "explicit_seed_identifier_regex": "(?i)(?:seed|test|train|validation|vla-guided)[_:= /-]*(91(?:0[1-9]|[12][0-9]|30))(?![0-9])",
+    "structured_contexts": "JSON, JSONL, YAML and CSV inspected recursively for target integer or integer-string values in seed-related fields, required/optional lists, and numeric keys of seed/trajectory maps.",
+    "structured_parse_errors": 0,
+    "numeric_substring_distinction": "Raw target digit substrings inside decimals, hashes and longer identifiers are not seed evidence. The audit found no standalone target integer, explicit seed identifier or typed seed match.",
+    "contamination_control": "Historical scans stop at the verified Phase4 commit. Local scans exclude only new vla_closed_loop_contrast / vla-closed-loop-contrast paths; existing Phase3B contrast results and all retained Phase4 records remain included.",
+    "limitations": "Evidence is limited to retained Git history and preexisting local research/evaluation/data records. Undocumented or inaccessible external experiments cannot be excluded."
+  },
+  "contrast_and_checkpoint_audit": {
+    "checkpoint2026": {
+      "matches_Phase2_saved_result_Phase3B_and_Phase4_protocols": true,
+      "path": "artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt",
+      "sha256": "6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98"
+    },
+    "clean_transform": "convert RGB; return unchanged image when visual_family is None; no contrast operation",
+    "contrast_expression": "ImageEnhance.Contrast(image).enhance(value)",
+    "frozen_contrast": {
+      "implementation": "PIL_ImageEnhance_Contrast",
+      "mild": 0.8,
+      "moderate": 0.5,
+      "parameter": "factor",
+      "strong": 0.25
+    },
+    "implementation_function": "scripts/vla_ood_common.py:transform_image",
+    "phase3b_operation_space": "decoded_RGB_native_256x256_before_frozen_resize128",
+    "preserved_file_checks": [
+      {
+        "byte_identical_to_base": true,
+        "path": "eval/research/vla_ood_protocol.yaml",
+        "sha256": "a53e52353ffd3ca43e88e7e2965e23a1316ac9e86a01068a077e732bb6761179"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "scripts/vla_ood_common.py",
+        "sha256": "8d00b938d48457583cceac922bc33e0e8e89158a79dfbb0ae7edc88ef4a6f4ed"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "scripts/evaluate_vla_ood.py",
+        "sha256": "855e61b0ec72d1eead52a3b6d58b2f599364abaa29d80c876841c389f334f70e"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "artifacts/research/vla_ood_five_seed.json",
+        "sha256": "06af84eeeac91de94f5a3b5ee6ba5a18aad083769b09731b1518a4415d5c0778"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "artifacts/research/vla_ood_per_condition/contrast_moderate.json",
+        "sha256": "b3d8b041248b7fba68011b830578548733266262b48b0836b14bbc75d1177218"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "artifacts/research/vla_ood_per_condition/contrast_strong.json",
+        "sha256": "7229360ba39bd30bb42b40034b7d3279203a218427a1837e186a213de73e703e"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "eval/research/vla_closed_loop_50_protocol.yaml",
+        "sha256": "01b2d04395c1acea511df340ad007049defb05c85e476375f261c83803345cc1"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "artifacts/research/vla_closed_loop_50.json",
+        "sha256": "6e6da4f9708bff7a1ad52e16d0c7c44fcc5b0e413cd28fe675a792e50a74a24e"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "artifacts/research/vla_closed_loop_50_analysis.json",
+        "sha256": "15fd3daa8d1f0ce61d44955554565af0183a842a1ccc0ae1e8b2eab215786d1d"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "artifacts/research/vla_closed_loop_final_audit.json",
+        "sha256": "5c2ae415c4ed080bc74ebe79049f071122825c6e4988caffa83092aef752d651"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "src/mise/full_task.py",
+        "sha256": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7"
+      },
+      {
+        "byte_identical_to_base": true,
+        "path": "src/mise/learning/vla_runtime.py",
+        "sha256": "988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27"
+      }
+    ],
+    "randomness": "A path-seeded RNG is constructed for nonclean families but Contrast does not use it; output deterministic from image and factor.",
+    "saved_condition_consistency": [
+      {
+        "current_pillow_version": "12.2.0",
+        "pillow_version_recorded_phase3b": "12.2.0",
+        "saved_condition": {
+          "family": "contrast",
+          "id": "contrast_moderate",
+          "language_set": null,
+          "severity": "moderate",
+          "visual_family": "contrast",
+          "visual_value": 0.5
+        },
+        "severity": "moderate"
+      },
+      {
+        "current_pillow_version": "12.2.0",
+        "pillow_version_recorded_phase3b": "12.2.0",
+        "saved_condition": {
+          "family": "contrast",
+          "id": "contrast_strong",
+          "language_set": null,
+          "severity": "strong",
+          "visual_family": "contrast",
+          "visual_value": 0.25
+        },
+        "severity": "strong"
+      }
+    ],
+    "selected_contrast_conditions": {
+      "clean": {
+        "visual_family": null,
+        "visual_value": null,
+        "operation": "RGB conversion followed by unchanged return; no contrast enhancement"
+      },
+      "moderate": {
+        "visual_family": "contrast",
+        "visual_value": 0.5,
+        "operation": "PIL.ImageEnhance.Contrast(image).enhance(0.5)"
+      },
+      "strong": {
+        "visual_family": "contrast",
+        "visual_value": 0.25,
+        "operation": "PIL.ImageEnhance.Contrast(image).enhance(0.25)"
+      }
+    },
+    "contrast_reference_image": "Pillow computes an integer-rounded mean luminance image and blends the original image with it according to the enhancement factor.",
+    "required_operation_order": "native 256x256 RGB contrast operation before frozen bilinear resize to128x128 and ImageNet normalization",
+    "encoding_boundary": "Phase3B offline inputs are decoded stored JPEGs; the existing Phase4 live gate consumes raw rendered RGB. The identical contrast algorithm/levels can be applied to that live gate image while retaining its raw camera pipeline.",
+    "isolation_requirement": "Only the RGB copy passed to the VLA gate may be transformed. Controller localization, verification, recovery perception and independent physical evaluator remain unchanged.",
+    "no_parameter_retuning": true
+  },
+  "actions_performed": {
+    "simulator_execution": false,
+    "model_inference": false,
+    "experiment_reexecution": false,
+    "prior_artifact_modification": false,
+    "new_file_created_only": "artifacts/research/vla_closed_loop_contrast_seed_audit.json"
+  }
+}

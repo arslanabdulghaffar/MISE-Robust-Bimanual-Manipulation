@@ -1,0 +1,146 @@
+schema_version: mise.research.vla-closed-loop-contrast-protocol.v1
+status: frozen_before_study_outcomes
+base_research_commit: 8e8de5e3dd9e10ff92e79e3c0436579d26e9f2ea
+scientific_question: whether_existing_offline_contrast_weakness_translates_to_gate_rejection_or_physical_task_degradation
+scope: targeted_single_checkpoint_contrast_confirmation_not_broad_OOD_or_training_seed_study
+prohibitions: [rerunning_Phase4, retraining, calibration, retuning, new_contrast_levels, controller_changes, DAG_changes, recovery_changes, threshold_changes, timeout_changes, gate_semantic_changes, prior_artifact_overwrite, post_outcome_exclusion]
+
+population:
+  seeds: [9101, 9102, 9103, 9104, 9105, 9106, 9107, 9108, 9109, 9110, 9111, 9112, 9113, 9114, 9115, 9116, 9117, 9118, 9119, 9120, 9121, 9122, 9123, 9124, 9125, 9126, 9127, 9128, 9129, 9130]
+  independent_environment_seeds: 30
+  variants_per_seed: 4
+  total_episodes: 120
+  seed_audit: artifacts/research/vla_closed_loop_contrast_seed_audit.json
+  seed_audit_sha256: 2578ad95599e51057c0052971dc5a5bbcfe9b10419db5799382f19c734d5edf8
+  condition: nominal_full_task_scene_with_gate_only_contrast
+  command: Set the table.
+  scene_constructor: mise.full_task.create_full_env
+  recovery_mode: adaptive
+  persistent_recovery_memory: false
+  memory_write: false
+  control_step_budget: 7500
+  control_hz: 30
+  physics_hz: 500
+  object_xy_jitter_m: {plate: 0.006, mug: 0.006, spoon: 0.003, fork: 0.003}
+  mass_scale_range: [0.97, 1.03]
+  friction_scale_range: [0.95, 1.05]
+  initial_settling_physics_steps: 300
+  order: seed_major_then_variant_order_as_listed
+  execution: sequential_single_MuJoCo_episode
+  exclusions_or_seed_replacement: forbidden
+
+variants:
+  ungated: {model_seed: null, severity: clean, definition: normal_FullTaskController_without_authorizer}
+  vla_clean: {model_seed: 2026, severity: clean}
+  vla_moderate: {model_seed: 2026, severity: moderate}
+  vla_strong: {model_seed: 2026, severity: strong}
+
+model:
+  training_seed: 2026
+  checkpoint: artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt
+  checkpoint_sha256: 6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98
+  selection: user_prespecified_targeted_confirmation_not_best_checkpoint_selection
+  inputs: [native_256x256_overhead_RGB_after_selected_transform, canonical_command]
+  preprocessing: unchanged_TorchVLAPlanner_bilinear128_ImageNet_normalization_fixed_tokenizer
+  device: cuda
+  autocast: bfloat16
+  batch_size: 1
+  artificial_warmup: false
+  privileged_or_expected_phase_input: forbidden
+
+contrast:
+  source_protocol: eval/research/vla_ood_protocol.yaml
+  source_protocol_sha256: a53e52353ffd3ca43e88e7e2965e23a1316ac9e86a01068a077e732bb6761179
+  implementation: scripts/vla_ood_common.py
+  implementation_sha256: 8d00b938d48457583cceac922bc33e0e8e89158a79dfbb0ae7edc88ef4a6f4ed
+  function: transform_image
+  operation_space: native_256x256_RGB_before_frozen_resize128
+  clean: {visual_family: null, visual_value: null, definition: unchanged_RGB_pixels_independent_copy}
+  moderate: {visual_family: contrast, visual_value: 0.5, definition: PIL_ImageEnhance_Contrast_enhance}
+  strong: {visual_family: contrast, visual_value: 0.25, definition: PIL_ImageEnhance_Contrast_enhance}
+  RNG_effect: none_for_contrast_or_clean_path_identity_does_not_change_pixels
+  additional_transform_or_JPEG_roundtrip: forbidden
+  scope: only_separate_RGB_array_passed_to_VLA_predict
+  controller_localization_verification_recovery_evaluator: unmodified_normal_pipeline
+
+authorization:
+  cadence: unchanged_new_step_preparation_only
+  accepted_if: predicted_equals_eligible_phase_OR_latest_completed_execution_phase
+  latest_completed_phase: max_completed_symbolic_ID_restricted_to_1_through_6_or_null
+  completed_phase_progress: deterministic_validated_DAG_supplies_successor
+  class_zero: immediate_fail_closed
+  any_other_phase: immediate_fail_closed
+  confidence_threshold: null
+  repeated_inference_or_remapping_or_post_hoc_waiting: forbidden
+  recovery_extra_gate_calls: none
+  parallel_mug: unchanged_deterministic_step7_parallel_with_drawer
+
+integrity:
+  inherited_frozen_sources: eval/research/vla_closed_loop_50_protocol.yaml
+  additional_frozen_sources: [scripts/run_vla_closed_loop_50.py, scripts/vla_closed_loop_support.py, scripts/analyze_vla_closed_loop_50.py, eval/research/vla_ood_protocol.yaml, scripts/vla_ood_common.py]
+  source_hash_origin: exact_blobs_from_base_research_commit_plus_Phase4_source_hashes
+  direct_object_write_check: same_28_free_object_qpos_values_before_and_after_controller_advance_before_physics
+  privileged_state_scope: read_only_independent_evaluation_integrity_and_offline_analysis_no_controller_feedback
+  matched_initial_environment: identical_randomization_and_initial_qpos_hash_all_four_variants_per_seed
+  gate_input_isolation: assert_original_RGB_unchanged_after_transform_and_inference_and_no_shared_array_memory
+  controller_render_audit: transparent_wrapper_records_original_returned_RGB_hash_and_returns_original_array_without_transform
+  gate_render: saved_original_renderer_bypasses_controller_trace
+  matched_controller_images: compare_common_render_trace_prefixes_against_ungated_and_clean_VLA
+  matched_gate_boundaries: compare_raw_RGB_and_execution_prefix_hashes_at_common_expected_phases
+  early_stop_handling: retain_shorter_prefix_due_to_rejection_do_not_require_unexecuted_future_images
+  mismatches: retain_and_report_no_post_outcome_correction_or_exclusion
+
+endpoints:
+  primary: controller_done_AND_independent_physical_success_AND_no_controller_failure_AND_no_object_write_AND_no_runner_exception
+  secondary: [episode_gate_rejection, class_zero_count, illegal_phase_count, rejection_phase, predicted_phase, expected_phase, latest_completed_phase, completed_steps, recovery_attempts, physical_failure_reasons, inference_latency, simulation_time, wall_time]
+  failure_categories: [success, vla_gate_failure, physical_controller_failure, mixed_other]
+  mixed_other: infrastructure_exception_or_integrity_violation
+  rejection_interpretation: observed_fail_closed_stop_not_proof_of_counterfactual_physical_success
+
+statistics:
+  denominator_each_variant: 30
+  interval: Wilson_95_z_1.959963984540054
+  primary_comparisons: [vla_moderate_vs_vla_clean, vla_strong_vs_vla_clean]
+  transition_order: [both_succeed, clean_only_succeeds, corrupted_only_succeeds, both_fail]
+  effect: corrupted_minus_clean_success_percentage_points
+  test: exact_two_sided_McNemar_twice_smaller_Binomial_tail_capped_at_one
+  zero_discordance_p: 1.0
+  multiplicity: report_raw_and_Holm_adjusted_p_across_two_primary_comparisons
+  baseline_clean_comparison: separate_descriptive_matched_diagnostic_not_in_two_test_family
+  no_equivalence_or_noninferiority_claim: true
+  independent_unit: environment_seed_not_decision_or_frame
+  single_checkpoint_no_model_seed_aggregation: true
+  quantiles: numpy_linear_percentile
+  latency_population: all_actual_calls_including_first_call_no_warmup_discard
+  prediction_latency: CUDA_synchronized_predict_call_includes_runtime_preprocessing_excludes_render_and_contrast_transform
+  transform_latency: measured_separately_per_decision
+  decision_analysis: eligible_vs_completed_progress_vs_rejection_fractions_and_predicted_to_expected_confusion
+
+visualization:
+  environment_seed: 9101
+  variants: [vla_clean, vla_moderate, vla_strong]
+  boundaries: all_reached_new_step_authorization_boundaries_including_rejection
+  images: exact_native_RGB256_raw_and_gate_input_lossless_PNG
+  selection: fixed_before_outcomes_no_replacement
+  metadata: full_decision_transform_hashes_and_episode_outcome
+  omitted_future_phases: retain_failure_sequence_never_rerun_or_fabricate
+  montage: deferred
+
+sanity:
+  seed: 99993
+  variants: [ungated, vla_clean, vla_moderate, vla_strong]
+  required: [clean_gate_calls_complete, original_images_unchanged, contrast_reaches_gate, matched_initial_scene, matched_controller_trace_prefixes, matched_raw_gate_boundaries, no_object_write, no_runner_exception, exclusive_result_logging]
+  outcome_tuning: forbidden
+  study_seed_debugging: forbidden
+  artifact: artifacts/research/vla_closed_loop_contrast_sanity_99993.json
+
+outputs:
+  episodes: artifacts/research/vla_closed_loop_contrast_episodes
+  results: artifacts/research/vla_closed_loop_contrast.json
+  analysis: artifacts/research/vla_closed_loop_contrast_analysis.json
+  visualization: artifacts/research/vla_closed_loop_contrast_visualization/seed_9101
+  note: docs/research/vla-closed-loop-contrast.md
+  no_overwrite: true
+
+stop_after_all_120_and_analysis: true
+additional_VLA_experiments: forbidden
