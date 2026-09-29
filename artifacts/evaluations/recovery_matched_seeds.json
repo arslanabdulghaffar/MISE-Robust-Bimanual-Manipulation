@@ -1,0 +1,3667 @@
+{
+  "command": "Set the table.",
+  "created_at": "2026-09-13T05:55:18.879864+00:00",
+  "fixed_conditions": [
+    "scene",
+    "seed",
+    "task",
+    "time budget",
+    "goal verifier"
+  ],
+  "limitations": "The nominal suite contains only the naturally occurring failures for these fixed seeds; the comparison does not establish broad generalization.",
+  "paired_success_gain_over_blind_retry": 1,
+  "schema_version": "mise.recovery-comparison.v1",
+  "scope": "matched_seed_full_task_recovery_comparison",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "source_sha256": {
+    "evaluator": "227b05e91926d4132fda88bbfb0ec6a22a3a1af78f5d17dfd5d6cf3c0ef6dfd2",
+    "full_task": "2a4fcd5d646764bffb780fef77cde99115bba63492743dac087070671699567c",
+    "supervisor": "65705131c47380ac7f80885c6fcc99b674e6990171bcc5e94b3906c189913d34"
+  },
+  "variants": {
+    "adaptive": {
+      "label": "Monitored cost-selected recovery",
+      "recovery_attempts": 1,
+      "results": [
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 131.6679999999036,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9997735917584666,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.198250326326411e-10,
+                  "center_error_m": 0.013621352330569152,
+                  "height_m": 0.7858230595521913,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.2325237241373712e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.3340000000159193,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07148989314845484
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.008246060762995791,
+                  "center_error_m": 0.004627230675155653,
+                  "height_m": 0.8147779295416787,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0002805747092899583,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 114.89999999990238,
+                  "table_supported": true,
+                  "tilt_degrees": 0.05286045016290693
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.002267021575169581,
+                  "center_error_m": 0.007520049594705454,
+                  "height_m": 0.7838176923387614,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.9125452087769815e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 37.29999999994361,
+                  "table_supported": true,
+                  "tilt_degrees": 0.01174295368444625
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 2.5362247327650166e-09,
+                  "center_error_m": 0.004040241397782329,
+                  "height_m": 0.7858223876812435,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.2388893540430775e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 31.833999999956347,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06447275997099407
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9680245007412709,
+            "mass_scale": 0.979132264270618,
+            "object_offsets_m": {
+              "fork": [
+                0.0007806059962384006,
+                -0.002408627198874154
+              ],
+              "mug": [
+                -0.003747725077416844,
+                0.004294680774493499
+              ],
+              "plate": [
+                0.0013511391428394108,
+                -0.005811594386156022
+              ],
+              "spoon": [
+                -0.0025428081943931146,
+                -0.0017934585333274553
+              ]
+            }
+          },
+          "recovery_attempts": 1,
+          "recovery_mode": "adaptive",
+          "seed": 1001,
+          "simulation_seconds": 132.2999999999036,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 11.00236025173217
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998050323088341,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.260355389270431e-10,
+                  "center_error_m": 0.014564472761749625,
+                  "height_m": 0.7858164389645035,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.2900368035128256e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07381154747184131
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.014111796060258225,
+                  "center_error_m": 0.004708584981193886,
+                  "height_m": 0.8147535251019102,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0004942595267637801,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0627530997498045
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0020568693358681087,
+                  "center_error_m": 0.007238201831726277,
+                  "height_m": 0.7838107864899024,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.1174154070218664e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.010435787575447403
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 6.837242778566431e-09,
+                  "center_error_m": 0.007847107028218206,
+                  "height_m": 0.7858156963876703,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0709837337169616e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06656632861899991
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9902700057465303,
+            "mass_scale": 1.0204209894751,
+            "object_offsets_m": {
+              "fork": [
+                -0.0018766895900125152,
+                -0.0022820857257787285
+              ],
+              "mug": [
+                0.002971347804818293,
+                -0.0013260969707410619
+              ],
+              "plate": [
+                -0.0014301460862026095,
+                -0.0017137279479486362
+              ],
+              "spoon": [
+                -0.00097721287920278,
+                0.0003293671771777444
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1002,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.076371470000595
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 1.0000000000118168,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.5962318294350758e-09,
+                  "center_error_m": 0.013423678489839884,
+                  "height_m": 0.7858151953842349,
+                  "held_by": [],
+                  "linear_speed_m_s": 3.497315173424518e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07424345288875793
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.01112307955023731,
+                  "center_error_m": 0.0058463039388606565,
+                  "height_m": 0.814729223135425,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.00037286396518176993,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.43399999990328,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0722297514418982
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.004936215200943093,
+                  "center_error_m": 0.007136650482890407,
+                  "height_m": 0.783809031539969,
+                  "held_by": [],
+                  "linear_speed_m_s": 5.554853246308461e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014360326757290274
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 2.4632270699425146e-09,
+                  "center_error_m": 0.0064639711836603116,
+                  "height_m": 0.7858144390827764,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3220435020111212e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06695574957917165
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.020670414046671,
+            "mass_scale": 1.0282346267507243,
+            "object_offsets_m": {
+              "fork": [
+                -0.0009573768029755192,
+                0.0005852435309889369
+              ],
+              "mug": [
+                -6.384807373378387e-05,
+                0.0019294986898102228
+              ],
+              "plate": [
+                -0.003746911580776399,
+                -0.002919530277374135
+              ],
+              "spoon": [
+                0.0015126771700564607,
+                0.001338587208838061
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1003,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.121722558978945
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9999999999183709,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.341486272895889e-10,
+                  "center_error_m": 0.01371524755579466,
+                  "height_m": 0.7858218793287354,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0750392677203865e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.299999999992309,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07190648230499838
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.015695512837672638,
+                  "center_error_m": 0.004741098136153722,
+                  "height_m": 0.8147297920208059,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0005110646820443592,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.43399999990328,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06561067726529787
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0053794144733219145,
+                  "center_error_m": 0.007241163735268654,
+                  "height_m": 0.7838160452137608,
+                  "held_by": [],
+                  "linear_speed_m_s": 7.427216351478569e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013926132365979768
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 5.9803237004943895e-09,
+                  "center_error_m": 0.00683300713424609,
+                  "height_m": 0.7858211951446504,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0140783440276786e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06484845498909184
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.0324986994830396,
+            "mass_scale": 0.9864549744965684,
+            "object_offsets_m": {
+              "fork": [
+                -0.002247045959642561,
+                0.00036286000463065307
+              ],
+              "mug": [
+                -0.004338271616416904,
+                -0.0014321443566331507
+              ],
+              "plate": [
+                -0.0059894345671114195,
+                -0.004438184254468423
+              ],
+              "spoon": [
+                0.0007240428291479259,
+                0.0020225566074959104
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1004,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.10823351982981
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9996809021804326,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 9.307751915201986e-10,
+                  "center_error_m": 0.014156110398149468,
+                  "height_m": 0.7858176212659921,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.4991109300874236e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07339968796006899
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.007656826203912147,
+                  "center_error_m": 0.004725748870228653,
+                  "height_m": 0.8147593781300144,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0002683459843846219,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06618786859578486
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.001387280421326024,
+                  "center_error_m": 0.007270945118585297,
+                  "height_m": 0.7838114614917415,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.6297604299401287e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014553909064571994
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 1.198408659852292e-08,
+                  "center_error_m": 0.0035467556378441633,
+                  "height_m": 0.7858168916071913,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.5745663772829488e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06619496509499716
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9840003689899921,
+            "mass_scale": 1.0130096281000938,
+            "object_offsets_m": {
+              "fork": [
+                -0.0020265917754590523,
+                -1.9172071327730206e-05
+              ],
+              "mug": [
+                -0.0025525916595867545,
+                0.0016626965834459833
+              ],
+              "plate": [
+                -0.005013369923185275,
+                0.005166744508663244
+              ],
+              "spoon": [
+                0.002008756347264518,
+                0.0028603320207182415
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1005,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.632952759973705
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998841269761388,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.2563895618809528e-09,
+                  "center_error_m": 0.014577028360963811,
+                  "height_m": 0.7858180236215367,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.9250042433490605e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07325925139814549
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.009594084944135241,
+                  "center_error_m": 0.004702376922273678,
+                  "height_m": 0.8147492143298346,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0003337570397897786,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.060265534112599946
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0024806994005040716,
+                  "center_error_m": 0.0072264376454587685,
+                  "height_m": 0.7838123306121023,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.824822064719531e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013092742686172306
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 5.432937822057357e-09,
+                  "center_error_m": 0.0034275163577840995,
+                  "height_m": 0.7858172983303893,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3036885203216352e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06606833375983143
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9988945629211022,
+            "mass_scale": 1.010491236623289,
+            "object_offsets_m": {
+              "fork": [
+                -0.000565359664423083,
+                -0.000861385906974941
+              ],
+              "mug": [
+                -0.0024260244070898936,
+                -0.0031491306636531225
+              ],
+              "plate": [
+                -0.001956942797126107,
+                0.001210283325595858
+              ],
+              "spoon": [
+                0.0017986191369944362,
+                -0.0009897290688281077
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1006,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.114944668021053
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9995883217604107,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.481419206558664e-10,
+                  "center_error_m": 0.012844494996485071,
+                  "height_m": 0.7858210710278312,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0995047915867253e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07219111686931244
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.008221178068175437,
+                  "center_error_m": 0.0046352751920862596,
+                  "height_m": 0.8147843391238301,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.00026492617421663257,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0632568859627369
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.00022139409944996915,
+                  "center_error_m": 0.007270472162797922,
+                  "height_m": 0.7838157012237716,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.6820489886486873e-06,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.010263290643717773
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 4.508728527927597e-09,
+                  "center_error_m": 0.00725340155933259,
+                  "height_m": 0.785820378337926,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.1885607174126147e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06510514092277955
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9542958997932729,
+            "mass_scale": 0.9914794204517241,
+            "object_offsets_m": {
+              "fork": [
+                -0.0002929148419869112,
+                -0.001814288558400024
+              ],
+              "mug": [
+                0.0017151421550238872,
+                -0.0036408570620682186
+              ],
+              "plate": [
+                -0.005145300750469371,
+                0.0037917641421353187
+              ],
+              "spoon": [
+                0.0005329127611000198,
+                0.002372022909709959
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1007,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.124297239352018
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9999248820278388,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.2010159932719466e-09,
+                  "center_error_m": 0.014232769961703405,
+                  "height_m": 0.7858219260612533,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.5657386734146835e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0718900088182561
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.0007756146736074917,
+                  "center_error_m": 0.004620359073572409,
+                  "height_m": 0.8147626288706686,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.5156925485014984e-05,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06717274210261241
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0012800484754355496,
+                  "center_error_m": 0.007248105882796801,
+                  "height_m": 0.783816214068467,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.1230283439868609e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014229619211119133
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 7.43369641837341e-09,
+                  "center_error_m": 0.005614617826440248,
+                  "height_m": 0.7858212423673252,
+                  "held_by": [],
+                  "linear_speed_m_s": 9.484185024567894e-11,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06483359911876427
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9872669134155428,
+            "mass_scale": 0.9861647137810045,
+            "object_offsets_m": {
+              "fork": [
+                -0.0006067583760918835,
+                -0.0028635802781908294
+              ],
+              "mug": [
+                -0.0033908060494290985,
+                0.005805233454586329
+              ],
+              "plate": [
+                -0.0039929670113445755,
+                0.0037566089727453494
+              ],
+              "spoon": [
+                0.0028991296448592436,
+                0.0020656541300095067
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1008,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.183008617721498
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998019567139043,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 4.880649228895626e-10,
+                  "center_error_m": 0.013400738184068126,
+                  "height_m": 0.785824261784575,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.7262756695842492e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07106433854793387
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.013611311867743833,
+                  "center_error_m": 0.00471013658685642,
+                  "height_m": 0.8147811138826411,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0004403746767521892,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.05735767610735416
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0030382292245990177,
+                  "center_error_m": 0.007259149956169625,
+                  "height_m": 0.783818149768929,
+                  "held_by": [],
+                  "linear_speed_m_s": 4.351454026028441e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014179239053286991
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 4.541073697818356e-09,
+                  "center_error_m": 0.004343560900231437,
+                  "height_m": 0.7858236023260021,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0894927783895718e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06408896558802911
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9652262009898916,
+            "mass_scale": 0.9716895226247423,
+            "object_offsets_m": {
+              "fork": [
+                0.0003739427469910076,
+                -1.2202698426568102e-05
+              ],
+              "mug": [
+                -0.005401782455121621,
+                -0.0026240829788840908
+              ],
+              "plate": [
+                -0.005321994455358729,
+                -0.0020770129479256586
+              ],
+              "spoon": [
+                0.001955075234864514,
+                0.0006538648981747595
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1009,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.644363790284842
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 1.0000000000117872,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.202100183887432e-10,
+                  "center_error_m": 0.012709419208812687,
+                  "height_m": 0.7858237211493374,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0429079832797514e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07125585626834487
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.011161700065575287,
+                  "center_error_m": 0.007432528543893993,
+                  "height_m": 0.8147463954741264,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0003811929439817852,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.04004539316571008
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0010657507589991943,
+                  "center_error_m": 0.007237159749327476,
+                  "height_m": 0.7838182584945071,
+                  "held_by": [],
+                  "linear_speed_m_s": 8.860686496790363e-06,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013014016546967551
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 3.89531513322481e-09,
+                  "center_error_m": 0.006682748526519238,
+                  "height_m": 0.7858230561253113,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3690878456610232e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06426169123538988
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.0146896492473527,
+            "mass_scale": 0.9750344144487091,
+            "object_offsets_m": {
+              "fork": [
+                -0.000543470109976258,
+                0.0003894895927200651
+              ],
+              "mug": [
+                0.005012120797361529,
+                0.005777590186665637
+              ],
+              "plate": [
+                -0.004860092604461133,
+                0.000429668774842123
+              ],
+              "spoon": [
+                0.0020929172348741676,
+                0.001476869135774374
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "adaptive",
+          "seed": 1010,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Monitored cost-selected recovery",
+          "wall_seconds": 10.169389242772013
+        }
+      ],
+      "successes": 10,
+      "total": 10,
+      "total_simulation_seconds": 1201.4999999990443,
+      "wilson95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ]
+    },
+    "blind_retry": {
+      "label": "Bounded blind retry",
+      "recovery_attempts": 1,
+      "results": [
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 100.16799999994647,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998682242998902,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 7.84528031755627e-06,
+                  "center_error_m": 0.3280884584666581,
+                  "height_m": 0.8386929979994158,
+                  "held_by": [],
+                  "linear_speed_m_s": 5.487663206359624e-05,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 0,
+                  "table_supported": false,
+                  "tilt_degrees": 1.2290135425422795
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.015634257650256802,
+                  "center_error_m": 0.004616310069145024,
+                  "height_m": 0.8147772121620661,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0005179929334148619,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 83.39999999994524,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07077549141986021
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0011624880617534664,
+                  "center_error_m": 0.007230064761354712,
+                  "height_m": 0.7838177154938384,
+                  "held_by": [],
+                  "linear_speed_m_s": 8.338368186321096e-06,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 65.59999999994943,
+                  "table_supported": true,
+                  "tilt_degrees": 0.011249424155269468
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 7.847790287528723e-09,
+                  "center_error_m": 0.11445425793834427,
+                  "height_m": 0.7858223876812489,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0203589139154937e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 0,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06447276006709514
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": false,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": false,
+              "mug": true,
+              "plate": true,
+              "spoon": false
+            },
+            "violations": []
+          },
+          "failure": "RGB verification found the spoon outside its goal after bounded retry.",
+          "randomization": {
+            "friction_scale": 0.9680245007412709,
+            "mass_scale": 0.979132264270618,
+            "object_offsets_m": {
+              "fork": [
+                0.0007806059962384006,
+                -0.002408627198874154
+              ],
+              "mug": [
+                -0.003747725077416844,
+                0.004294680774493499
+              ],
+              "plate": [
+                0.0013511391428394108,
+                -0.005811594386156022
+              ],
+              "spoon": [
+                -0.0025428081943931146,
+                -0.0017934585333274553
+              ]
+            }
+          },
+          "recovery_attempts": 1,
+          "recovery_mode": "blind_retry",
+          "seed": 1001,
+          "simulation_seconds": 100.79999999994648,
+          "success": false,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 9.35125190904364
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998050323088341,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.260355389270431e-10,
+                  "center_error_m": 0.014564472761749625,
+                  "height_m": 0.7858164389645035,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.2900368035128256e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07381154747184131
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.014111796060258225,
+                  "center_error_m": 0.004708584981193886,
+                  "height_m": 0.8147535251019102,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0004942595267637801,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0627530997498045
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0020568693358681087,
+                  "center_error_m": 0.007238201831726277,
+                  "height_m": 0.7838107864899024,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.1174154070218664e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.010435787575447403
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 6.837242778566431e-09,
+                  "center_error_m": 0.007847107028218206,
+                  "height_m": 0.7858156963876703,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0709837337169616e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06656632861899991
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9902700057465303,
+            "mass_scale": 1.0204209894751,
+            "object_offsets_m": {
+              "fork": [
+                -0.0018766895900125152,
+                -0.0022820857257787285
+              ],
+              "mug": [
+                0.002971347804818293,
+                -0.0013260969707410619
+              ],
+              "plate": [
+                -0.0014301460862026095,
+                -0.0017137279479486362
+              ],
+              "spoon": [
+                -0.00097721287920278,
+                0.0003293671771777444
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1002,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.739782945718616
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 1.0000000000118168,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.5962318294350758e-09,
+                  "center_error_m": 0.013423678489839884,
+                  "height_m": 0.7858151953842349,
+                  "held_by": [],
+                  "linear_speed_m_s": 3.497315173424518e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07424345288875793
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.01112307955023731,
+                  "center_error_m": 0.0058463039388606565,
+                  "height_m": 0.814729223135425,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.00037286396518176993,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.43399999990328,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0722297514418982
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.004936215200943093,
+                  "center_error_m": 0.007136650482890407,
+                  "height_m": 0.783809031539969,
+                  "held_by": [],
+                  "linear_speed_m_s": 5.554853246308461e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014360326757290274
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 2.4632270699425146e-09,
+                  "center_error_m": 0.0064639711836603116,
+                  "height_m": 0.7858144390827764,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3220435020111212e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06695574957917165
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.020670414046671,
+            "mass_scale": 1.0282346267507243,
+            "object_offsets_m": {
+              "fork": [
+                -0.0009573768029755192,
+                0.0005852435309889369
+              ],
+              "mug": [
+                -6.384807373378387e-05,
+                0.0019294986898102228
+              ],
+              "plate": [
+                -0.003746911580776399,
+                -0.002919530277374135
+              ],
+              "spoon": [
+                0.0015126771700564607,
+                0.001338587208838061
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1003,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.472985038999468
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9999999999183709,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.341486272895889e-10,
+                  "center_error_m": 0.01371524755579466,
+                  "height_m": 0.7858218793287354,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0750392677203865e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.299999999992309,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07190648230499838
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.015695512837672638,
+                  "center_error_m": 0.004741098136153722,
+                  "height_m": 0.8147297920208059,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0005110646820443592,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.43399999990328,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06561067726529787
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0053794144733219145,
+                  "center_error_m": 0.007241163735268654,
+                  "height_m": 0.7838160452137608,
+                  "held_by": [],
+                  "linear_speed_m_s": 7.427216351478569e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013926132365979768
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 5.9803237004943895e-09,
+                  "center_error_m": 0.00683300713424609,
+                  "height_m": 0.7858211951446504,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0140783440276786e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06484845498909184
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.0324986994830396,
+            "mass_scale": 0.9864549744965684,
+            "object_offsets_m": {
+              "fork": [
+                -0.002247045959642561,
+                0.00036286000463065307
+              ],
+              "mug": [
+                -0.004338271616416904,
+                -0.0014321443566331507
+              ],
+              "plate": [
+                -0.0059894345671114195,
+                -0.004438184254468423
+              ],
+              "spoon": [
+                0.0007240428291479259,
+                0.0020225566074959104
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1004,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.111430424731225
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9996809021804326,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 9.307751915201986e-10,
+                  "center_error_m": 0.014156110398149468,
+                  "height_m": 0.7858176212659921,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.4991109300874236e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07339968796006899
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.007656826203912147,
+                  "center_error_m": 0.004725748870228653,
+                  "height_m": 0.8147593781300144,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0002683459843846219,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06618786859578486
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.001387280421326024,
+                  "center_error_m": 0.007270945118585297,
+                  "height_m": 0.7838114614917415,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.6297604299401287e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014553909064571994
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 1.198408659852292e-08,
+                  "center_error_m": 0.0035467556378441633,
+                  "height_m": 0.7858168916071913,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.5745663772829488e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06619496509499716
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9840003689899921,
+            "mass_scale": 1.0130096281000938,
+            "object_offsets_m": {
+              "fork": [
+                -0.0020265917754590523,
+                -1.9172071327730206e-05
+              ],
+              "mug": [
+                -0.0025525916595867545,
+                0.0016626965834459833
+              ],
+              "plate": [
+                -0.005013369923185275,
+                0.005166744508663244
+              ],
+              "spoon": [
+                0.002008756347264518,
+                0.0028603320207182415
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1005,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.585702128708363
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998841269761388,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.2563895618809528e-09,
+                  "center_error_m": 0.014577028360963811,
+                  "height_m": 0.7858180236215367,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.9250042433490605e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07325925139814549
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.009594084944135241,
+                  "center_error_m": 0.004702376922273678,
+                  "height_m": 0.8147492143298346,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0003337570397897786,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.060265534112599946
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0024806994005040716,
+                  "center_error_m": 0.0072264376454587685,
+                  "height_m": 0.7838123306121023,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.824822064719531e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013092742686172306
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 5.432937822057357e-09,
+                  "center_error_m": 0.0034275163577840995,
+                  "height_m": 0.7858172983303893,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3036885203216352e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06606833375983143
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9988945629211022,
+            "mass_scale": 1.010491236623289,
+            "object_offsets_m": {
+              "fork": [
+                -0.000565359664423083,
+                -0.000861385906974941
+              ],
+              "mug": [
+                -0.0024260244070898936,
+                -0.0031491306636531225
+              ],
+              "plate": [
+                -0.001956942797126107,
+                0.001210283325595858
+              ],
+              "spoon": [
+                0.0017986191369944362,
+                -0.0009897290688281077
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1006,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.182862832210958
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9995883217604107,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.481419206558664e-10,
+                  "center_error_m": 0.012844494996485071,
+                  "height_m": 0.7858210710278312,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0995047915867253e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07219111686931244
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.008221178068175437,
+                  "center_error_m": 0.0046352751920862596,
+                  "height_m": 0.8147843391238301,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.00026492617421663257,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0632568859627369
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.00022139409944996915,
+                  "center_error_m": 0.007270472162797922,
+                  "height_m": 0.7838157012237716,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.6820489886486873e-06,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.010263290643717773
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 4.508728527927597e-09,
+                  "center_error_m": 0.00725340155933259,
+                  "height_m": 0.785820378337926,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.1885607174126147e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06510514092277955
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9542958997932729,
+            "mass_scale": 0.9914794204517241,
+            "object_offsets_m": {
+              "fork": [
+                -0.0002929148419869112,
+                -0.001814288558400024
+              ],
+              "mug": [
+                0.0017151421550238872,
+                -0.0036408570620682186
+              ],
+              "plate": [
+                -0.005145300750469371,
+                0.0037917641421353187
+              ],
+              "spoon": [
+                0.0005329127611000198,
+                0.002372022909709959
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1007,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.119480034802109
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9999248820278388,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.2010159932719466e-09,
+                  "center_error_m": 0.014232769961703405,
+                  "height_m": 0.7858219260612533,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.5657386734146835e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0718900088182561
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.0007756146736074917,
+                  "center_error_m": 0.004620359073572409,
+                  "height_m": 0.8147626288706686,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.5156925485014984e-05,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06717274210261241
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0012800484754355496,
+                  "center_error_m": 0.007248105882796801,
+                  "height_m": 0.783816214068467,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.1230283439868609e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014229619211119133
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 7.43369641837341e-09,
+                  "center_error_m": 0.005614617826440248,
+                  "height_m": 0.7858212423673252,
+                  "held_by": [],
+                  "linear_speed_m_s": 9.484185024567894e-11,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06483359911876427
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9872669134155428,
+            "mass_scale": 0.9861647137810045,
+            "object_offsets_m": {
+              "fork": [
+                -0.0006067583760918835,
+                -0.0028635802781908294
+              ],
+              "mug": [
+                -0.0033908060494290985,
+                0.005805233454586329
+              ],
+              "plate": [
+                -0.0039929670113445755,
+                0.0037566089727453494
+              ],
+              "spoon": [
+                0.0028991296448592436,
+                0.0020656541300095067
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1008,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.10749171441421
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998019567139043,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 4.880649228895626e-10,
+                  "center_error_m": 0.013400738184068126,
+                  "height_m": 0.785824261784575,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.7262756695842492e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07106433854793387
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.013611311867743833,
+                  "center_error_m": 0.00471013658685642,
+                  "height_m": 0.8147811138826411,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0004403746767521892,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.05735767610735416
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0030382292245990177,
+                  "center_error_m": 0.007259149956169625,
+                  "height_m": 0.783818149768929,
+                  "held_by": [],
+                  "linear_speed_m_s": 4.351454026028441e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014179239053286991
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 4.541073697818356e-09,
+                  "center_error_m": 0.004343560900231437,
+                  "height_m": 0.7858236023260021,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0894927783895718e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06408896558802911
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9652262009898916,
+            "mass_scale": 0.9716895226247423,
+            "object_offsets_m": {
+              "fork": [
+                0.0003739427469910076,
+                -1.2202698426568102e-05
+              ],
+              "mug": [
+                -0.005401782455121621,
+                -0.0026240829788840908
+              ],
+              "plate": [
+                -0.005321994455358729,
+                -0.0020770129479256586
+              ],
+              "spoon": [
+                0.001955075234864514,
+                0.0006538648981747595
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1009,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.545960732735693
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 1.0000000000117872,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.202100183887432e-10,
+                  "center_error_m": 0.012709419208812687,
+                  "height_m": 0.7858237211493374,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0429079832797514e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07125585626834487
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.011161700065575287,
+                  "center_error_m": 0.007432528543893993,
+                  "height_m": 0.8147463954741264,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0003811929439817852,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.04004539316571008
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0010657507589991943,
+                  "center_error_m": 0.007237159749327476,
+                  "height_m": 0.7838182584945071,
+                  "held_by": [],
+                  "linear_speed_m_s": 8.860686496790363e-06,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013014016546967551
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 3.89531513322481e-09,
+                  "center_error_m": 0.006682748526519238,
+                  "height_m": 0.7858230561253113,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3690878456610232e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06426169123538988
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.0146896492473527,
+            "mass_scale": 0.9750344144487091,
+            "object_offsets_m": {
+              "fork": [
+                -0.000543470109976258,
+                0.0003894895927200651
+              ],
+              "mug": [
+                0.005012120797361529,
+                0.005777590186665637
+              ],
+              "plate": [
+                -0.004860092604461133,
+                0.000429668774842123
+              ],
+              "spoon": [
+                0.0020929172348741676,
+                0.001476869135774374
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "blind_retry",
+          "seed": 1010,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "Bounded blind retry",
+          "wall_seconds": 10.132840396370739
+        }
+      ],
+      "successes": 9,
+      "total": 10,
+      "total_simulation_seconds": 1169.9999999990873,
+      "wilson95": [
+        0.5958499732047615,
+        0.9821237869049271
+      ]
+    },
+    "none": {
+      "label": "No recovery",
+      "recovery_attempts": 0,
+      "results": [
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 89.16799999997211,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.999868224241493,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 7.913063017758474e-06,
+                  "center_error_m": 0.32784567476977833,
+                  "height_m": 0.838702089824444,
+                  "held_by": [],
+                  "linear_speed_m_s": 5.473382597420054e-05,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 0,
+                  "table_supported": false,
+                  "tilt_degrees": 1.2260168357399912
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.010994321354416567,
+                  "center_error_m": 0.004614376388655188,
+                  "height_m": 0.8147772003014895,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0003520497115692991,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 72.39999999997087,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07503980096827827
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.002836650178614026,
+                  "center_error_m": 0.007230042327931605,
+                  "height_m": 0.7838177246418938,
+                  "held_by": [],
+                  "linear_speed_m_s": 3.238354962010095e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 54.59999999997506,
+                  "table_supported": true,
+                  "tilt_degrees": 0.012415601633735356
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 1.3218209727900633e-09,
+                  "center_error_m": 0.11445425851613321,
+                  "height_m": 0.785822387681249,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.1509115619652664e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 0,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06447276002187109
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": false,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": false,
+              "mug": true,
+              "plate": true,
+              "spoon": false
+            },
+            "violations": []
+          },
+          "failure": "RGB verification found the spoon outside its goal; recovery is disabled.",
+          "randomization": {
+            "friction_scale": 0.9680245007412709,
+            "mass_scale": 0.979132264270618,
+            "object_offsets_m": {
+              "fork": [
+                0.0007806059962384006,
+                -0.002408627198874154
+              ],
+              "mug": [
+                -0.003747725077416844,
+                0.004294680774493499
+              ],
+              "plate": [
+                0.0013511391428394108,
+                -0.005811594386156022
+              ],
+              "spoon": [
+                -0.0025428081943931146,
+                -0.0017934585333274553
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1001,
+          "simulation_seconds": 89.79999999997212,
+          "success": false,
+          "variant_label": "No recovery",
+          "wall_seconds": 8.981766845099628
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998050323088341,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.260355389270431e-10,
+                  "center_error_m": 0.014564472761749625,
+                  "height_m": 0.7858164389645035,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.2900368035128256e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07381154747184131
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.014111796060258225,
+                  "center_error_m": 0.004708584981193886,
+                  "height_m": 0.8147535251019102,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0004942595267637801,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0627530997498045
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0020568693358681087,
+                  "center_error_m": 0.007238201831726277,
+                  "height_m": 0.7838107864899024,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.1174154070218664e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.010435787575447403
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 6.837242778566431e-09,
+                  "center_error_m": 0.007847107028218206,
+                  "height_m": 0.7858156963876703,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0709837337169616e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06656632861899991
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9902700057465303,
+            "mass_scale": 1.0204209894751,
+            "object_offsets_m": {
+              "fork": [
+                -0.0018766895900125152,
+                -0.0022820857257787285
+              ],
+              "mug": [
+                0.002971347804818293,
+                -0.0013260969707410619
+              ],
+              "plate": [
+                -0.0014301460862026095,
+                -0.0017137279479486362
+              ],
+              "spoon": [
+                -0.00097721287920278,
+                0.0003293671771777444
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1002,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.599501787684858
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 1.0000000000118168,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.5962318294350758e-09,
+                  "center_error_m": 0.013423678489839884,
+                  "height_m": 0.7858151953842349,
+                  "held_by": [],
+                  "linear_speed_m_s": 3.497315173424518e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07424345288875793
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.01112307955023731,
+                  "center_error_m": 0.0058463039388606565,
+                  "height_m": 0.814729223135425,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.00037286396518176993,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.43399999990328,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0722297514418982
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.004936215200943093,
+                  "center_error_m": 0.007136650482890407,
+                  "height_m": 0.783809031539969,
+                  "held_by": [],
+                  "linear_speed_m_s": 5.554853246308461e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014360326757290274
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 2.4632270699425146e-09,
+                  "center_error_m": 0.0064639711836603116,
+                  "height_m": 0.7858144390827764,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3220435020111212e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06695574957917165
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.020670414046671,
+            "mass_scale": 1.0282346267507243,
+            "object_offsets_m": {
+              "fork": [
+                -0.0009573768029755192,
+                0.0005852435309889369
+              ],
+              "mug": [
+                -6.384807373378387e-05,
+                0.0019294986898102228
+              ],
+              "plate": [
+                -0.003746911580776399,
+                -0.002919530277374135
+              ],
+              "spoon": [
+                0.0015126771700564607,
+                0.001338587208838061
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1003,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.377707299310714
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9999999999183709,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.341486272895889e-10,
+                  "center_error_m": 0.01371524755579466,
+                  "height_m": 0.7858218793287354,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0750392677203865e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.299999999992309,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07190648230499838
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.015695512837672638,
+                  "center_error_m": 0.004741098136153722,
+                  "height_m": 0.8147297920208059,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0005110646820443592,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.43399999990328,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06561067726529787
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0053794144733219145,
+                  "center_error_m": 0.007241163735268654,
+                  "height_m": 0.7838160452137608,
+                  "held_by": [],
+                  "linear_speed_m_s": 7.427216351478569e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013926132365979768
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 5.9803237004943895e-09,
+                  "center_error_m": 0.00683300713424609,
+                  "height_m": 0.7858211951446504,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0140783440276786e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06484845498909184
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.0324986994830396,
+            "mass_scale": 0.9864549744965684,
+            "object_offsets_m": {
+              "fork": [
+                -0.002247045959642561,
+                0.00036286000463065307
+              ],
+              "mug": [
+                -0.004338271616416904,
+                -0.0014321443566331507
+              ],
+              "plate": [
+                -0.0059894345671114195,
+                -0.004438184254468423
+              ],
+              "spoon": [
+                0.0007240428291479259,
+                0.0020225566074959104
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1004,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.263499579392374
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9996809021804326,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 9.307751915201986e-10,
+                  "center_error_m": 0.014156110398149468,
+                  "height_m": 0.7858176212659921,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.4991109300874236e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07339968796006899
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.007656826203912147,
+                  "center_error_m": 0.004725748870228653,
+                  "height_m": 0.8147593781300144,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0002683459843846219,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06618786859578486
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.001387280421326024,
+                  "center_error_m": 0.007270945118585297,
+                  "height_m": 0.7838114614917415,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.6297604299401287e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014553909064571994
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 1.198408659852292e-08,
+                  "center_error_m": 0.0035467556378441633,
+                  "height_m": 0.7858168916071913,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.5745663772829488e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06619496509499716
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9840003689899921,
+            "mass_scale": 1.0130096281000938,
+            "object_offsets_m": {
+              "fork": [
+                -0.0020265917754590523,
+                -1.9172071327730206e-05
+              ],
+              "mug": [
+                -0.0025525916595867545,
+                0.0016626965834459833
+              ],
+              "plate": [
+                -0.005013369923185275,
+                0.005166744508663244
+              ],
+              "spoon": [
+                0.002008756347264518,
+                0.0028603320207182415
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1005,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.889123406261206
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998841269761388,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.2563895618809528e-09,
+                  "center_error_m": 0.014577028360963811,
+                  "height_m": 0.7858180236215367,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.9250042433490605e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07325925139814549
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.009594084944135241,
+                  "center_error_m": 0.004702376922273678,
+                  "height_m": 0.8147492143298346,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0003337570397897786,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.060265534112599946
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0024806994005040716,
+                  "center_error_m": 0.0072264376454587685,
+                  "height_m": 0.7838123306121023,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.824822064719531e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013092742686172306
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 5.432937822057357e-09,
+                  "center_error_m": 0.0034275163577840995,
+                  "height_m": 0.7858172983303893,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3036885203216352e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06606833375983143
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9988945629211022,
+            "mass_scale": 1.010491236623289,
+            "object_offsets_m": {
+              "fork": [
+                -0.000565359664423083,
+                -0.000861385906974941
+              ],
+              "mug": [
+                -0.0024260244070898936,
+                -0.0031491306636531225
+              ],
+              "plate": [
+                -0.001956942797126107,
+                0.001210283325595858
+              ],
+              "spoon": [
+                0.0017986191369944362,
+                -0.0009897290688281077
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1006,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.393154063727707
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9995883217604107,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.481419206558664e-10,
+                  "center_error_m": 0.012844494996485071,
+                  "height_m": 0.7858210710278312,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0995047915867253e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07219111686931244
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.008221178068175437,
+                  "center_error_m": 0.0046352751920862596,
+                  "height_m": 0.8147843391238301,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.00026492617421663257,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0632568859627369
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.00022139409944996915,
+                  "center_error_m": 0.007270472162797922,
+                  "height_m": 0.7838157012237716,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.6820489886486873e-06,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.010263290643717773
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 4.508728527927597e-09,
+                  "center_error_m": 0.00725340155933259,
+                  "height_m": 0.785820378337926,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.1885607174126147e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06510514092277955
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9542958997932729,
+            "mass_scale": 0.9914794204517241,
+            "object_offsets_m": {
+              "fork": [
+                -0.0002929148419869112,
+                -0.001814288558400024
+              ],
+              "mug": [
+                0.0017151421550238872,
+                -0.0036408570620682186
+              ],
+              "plate": [
+                -0.005145300750469371,
+                0.0037917641421353187
+              ],
+              "spoon": [
+                0.0005329127611000198,
+                0.002372022909709959
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1007,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.243235989008099
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9999248820278388,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 1.2010159932719466e-09,
+                  "center_error_m": 0.014232769961703405,
+                  "height_m": 0.7858219260612533,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.5657386734146835e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.0718900088182561
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.0007756146736074917,
+                  "center_error_m": 0.004620359073572409,
+                  "height_m": 0.8147626288706686,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.5156925485014984e-05,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06717274210261241
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0012800484754355496,
+                  "center_error_m": 0.007248105882796801,
+                  "height_m": 0.783816214068467,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.1230283439868609e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014229619211119133
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 7.43369641837341e-09,
+                  "center_error_m": 0.005614617826440248,
+                  "height_m": 0.7858212423673252,
+                  "held_by": [],
+                  "linear_speed_m_s": 9.484185024567894e-11,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06483359911876427
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9872669134155428,
+            "mass_scale": 0.9861647137810045,
+            "object_offsets_m": {
+              "fork": [
+                -0.0006067583760918835,
+                -0.0028635802781908294
+              ],
+              "mug": [
+                -0.0033908060494290985,
+                0.005805233454586329
+              ],
+              "plate": [
+                -0.0039929670113445755,
+                0.0037566089727453494
+              ],
+              "spoon": [
+                0.0028991296448592436,
+                0.0020656541300095067
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1008,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.282149499747902
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 0.9998019567139043,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 4.880649228895626e-10,
+                  "center_error_m": 0.013400738184068126,
+                  "height_m": 0.785824261784575,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.7262756695842492e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07106433854793387
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.013611311867743833,
+                  "center_error_m": 0.00471013658685642,
+                  "height_m": 0.8147811138826411,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0004403746767521892,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.05735767610735416
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0030382292245990177,
+                  "center_error_m": 0.007259149956169625,
+                  "height_m": 0.783818149768929,
+                  "held_by": [],
+                  "linear_speed_m_s": 4.351454026028441e-05,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.014179239053286991
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 4.541073697818356e-09,
+                  "center_error_m": 0.004343560900231437,
+                  "height_m": 0.7858236023260021,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.0894927783895718e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.33399999991998,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06408896558802911
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 0.9652262009898916,
+            "mass_scale": 0.9716895226247423,
+            "object_offsets_m": {
+              "fork": [
+                0.0003739427469910076,
+                -1.2202698426568102e-05
+              ],
+              "mug": [
+                -0.005401782455121621,
+                -0.0026240829788840908
+              ],
+              "plate": [
+                -0.005321994455358729,
+                -0.0020770129479256586
+              ],
+              "spoon": [
+                0.001955075234864514,
+                0.0006538648981747595
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1009,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.79488235199824
+        },
+        {
+          "completed_steps": [
+            1,
+            7,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "direct_object_write": false,
+          "evaluation": {
+            "drawer_open": true,
+            "elapsed_s": 118.16799999990452,
+            "evidence": {
+              "certification_limit": null,
+              "collision_geometry_validated": true,
+              "drawer_arm_A_contact_observed": true,
+              "drawer_open_fraction": 1.0000000000117872,
+              "geometry_validated": true,
+              "gripper_contacts_validated": true,
+              "handoff_phase": "B_retains",
+              "objects": {
+                "fork": {
+                  "angular_speed_rad_s": 8.202100183887432e-10,
+                  "center_error_m": 0.012709419208812687,
+                  "height_m": 0.7858237211493374,
+                  "held_by": [],
+                  "linear_speed_m_s": 2.0429079832797514e-11,
+                  "region": "fork_left",
+                  "released": true,
+                  "stable_duration_s": 3.33399999999223,
+                  "table_supported": true,
+                  "tilt_degrees": 0.07125585626834487
+                },
+                "mug": {
+                  "angular_speed_rad_s": 0.011161700065575287,
+                  "center_error_m": 0.007432528543893993,
+                  "height_m": 0.8147463954741264,
+                  "held_by": [],
+                  "linear_speed_m_s": 0.0003811929439817852,
+                  "region": "mug_upper_right",
+                  "released": true,
+                  "stable_duration_s": 101.39999999990329,
+                  "table_supported": true,
+                  "tilt_degrees": 0.04004539316571008
+                },
+                "plate": {
+                  "angular_speed_rad_s": 0.0010657507589991943,
+                  "center_error_m": 0.007237159749327476,
+                  "height_m": 0.7838182584945071,
+                  "held_by": [],
+                  "linear_speed_m_s": 8.860686496790363e-06,
+                  "region": "plate_center",
+                  "released": true,
+                  "stable_duration_s": 83.59999999990748,
+                  "table_supported": true,
+                  "tilt_degrees": 0.013014016546967551
+                },
+                "spoon": {
+                  "angular_speed_rad_s": 3.89531513322481e-09,
+                  "center_error_m": 0.006682748526519238,
+                  "height_m": 0.7858230561253113,
+                  "held_by": [],
+                  "linear_speed_m_s": 1.3690878456610232e-10,
+                  "region": "spoon_right",
+                  "released": true,
+                  "stable_duration_s": 34.3679999999199,
+                  "table_supported": true,
+                  "tilt_degrees": 0.06426169123538988
+                }
+              },
+              "role": "privileged_evaluator",
+              "utensils_retrieved_from_drawer": [
+                "fork",
+                "spoon"
+              ]
+            },
+            "forbidden_collision_count": 0,
+            "full_task_success": true,
+            "handoff_complete": true,
+            "objects_in_goal": {
+              "fork": true,
+              "mug": true,
+              "plate": true,
+              "spoon": true
+            },
+            "violations": []
+          },
+          "failure": null,
+          "randomization": {
+            "friction_scale": 1.0146896492473527,
+            "mass_scale": 0.9750344144487091,
+            "object_offsets_m": {
+              "fork": [
+                -0.000543470109976258,
+                0.0003894895927200651
+              ],
+              "mug": [
+                0.005012120797361529,
+                0.005777590186665637
+              ],
+              "plate": [
+                -0.004860092604461133,
+                0.000429668774842123
+              ],
+              "spoon": [
+                0.0020929172348741676,
+                0.001476869135774374
+              ]
+            }
+          },
+          "recovery_attempts": 0,
+          "recovery_mode": "none",
+          "seed": 1010,
+          "simulation_seconds": 118.79999999990453,
+          "success": true,
+          "variant_label": "No recovery",
+          "wall_seconds": 10.235723357181996
+        }
+      ],
+      "successes": 9,
+      "total": 10,
+      "total_simulation_seconds": 1158.9999999991128,
+      "wilson95": [
+        0.5958499732047615,
+        0.9821237869049271
+      ]
+    }
+  }
+}

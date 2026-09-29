@@ -1,0 +1,164 @@
+{
+  "seed": 63000,
+  "controller_done": true,
+  "controller_failure": null,
+  "full_task_success": false,
+  "phase": 6,
+  "total_actions": 4131,
+  "simulation_seconds": 139.29999999993703,
+  "wall_seconds": 863.8157276292332,
+  "phase_action_budgets": {
+    "1": 636,
+    "2": 570,
+    "3": 840,
+    "4": 465,
+    "5": 750,
+    "6": 870
+  },
+  "physics_evidence": {
+    "role": "privileged_evaluator",
+    "geometry_validated": true,
+    "drawer_open_fraction": 8.630378702401287e-05,
+    "drawer_arm_A_contact_observed": false,
+    "objects": {
+      "plate": {
+        "region": "plate_center",
+        "center_error_m": 0.14346551707062719,
+        "height_m": 0.7838108442287195,
+        "linear_speed_m_s": 3.9801425122509855e-05,
+        "angular_speed_rad_s": 0.003220094863062232,
+        "tilt_degrees": 0.012231384971320378,
+        "axis_error_degrees": null,
+        "released": true,
+        "table_supported": true,
+        "held_by": [],
+        "stable_duration_s": 0
+      },
+      "fork": {
+        "region": "fork_left",
+        "center_error_m": 0.4211085110517202,
+        "height_m": 0.8351989157012364,
+        "linear_speed_m_s": 1.2541844897720312e-07,
+        "angular_speed_rad_s": 1.8542432638106147e-08,
+        "tilt_degrees": 9.360155350676932,
+        "axis_error_degrees": 89.96804506722987,
+        "released": true,
+        "table_supported": false,
+        "held_by": [],
+        "stable_duration_s": 0
+      },
+      "spoon": {
+        "region": "spoon_right",
+        "center_error_m": 0.3519329584696567,
+        "height_m": 0.8218897874173586,
+        "linear_speed_m_s": 3.1529097083375824e-14,
+        "angular_speed_rad_s": 8.335229993555384e-13,
+        "tilt_degrees": 0.04164012520039802,
+        "axis_error_degrees": 77.18743516138066,
+        "released": true,
+        "table_supported": false,
+        "held_by": [],
+        "stable_duration_s": 0
+      },
+      "mug": {
+        "region": "mug_upper_right",
+        "center_error_m": 0.3363175206842674,
+        "height_m": 0.8015739390358931,
+        "linear_speed_m_s": 0.0014989455010777145,
+        "angular_speed_rad_s": 0.06877565896993708,
+        "tilt_degrees": 89.99999998721027,
+        "axis_error_degrees": null,
+        "released": true,
+        "table_supported": true,
+        "held_by": [],
+        "stable_duration_s": 0
+      }
+    },
+    "utensils_retrieved_from_drawer": [],
+    "handoff_phase": "awaiting_A",
+    "gripper_contacts_validated": true,
+    "collision_geometry_validated": true,
+    "certification_limit": null
+  },
+  "controller_evidence": {
+    "learned_policy": true,
+    "method": "FullTaskACT",
+    "controller_inputs": [
+      "overhead_rgb",
+      "wrist_a_rgb",
+      "wrist_b_rgb",
+      "robot_joint_positions",
+      "execution_phase_id"
+    ],
+    "execution_steps": 3,
+    "action_delta_limit_rad": 0.08,
+    "phase_schedule_source": "median action counts from successful training demonstrations"
+  },
+  "events": [
+    {
+      "type": "phase_started",
+      "phase": 1,
+      "budget_actions": 636
+    },
+    {
+      "type": "phase_completed",
+      "phase": 1,
+      "actions": 636
+    },
+    {
+      "type": "phase_started",
+      "phase": 2,
+      "budget_actions": 570
+    },
+    {
+      "type": "phase_completed",
+      "phase": 2,
+      "actions": 570
+    },
+    {
+      "type": "phase_started",
+      "phase": 3,
+      "budget_actions": 840
+    },
+    {
+      "type": "phase_completed",
+      "phase": 3,
+      "actions": 840
+    },
+    {
+      "type": "phase_started",
+      "phase": 4,
+      "budget_actions": 465
+    },
+    {
+      "type": "phase_completed",
+      "phase": 4,
+      "actions": 465
+    },
+    {
+      "type": "phase_started",
+      "phase": 5,
+      "budget_actions": 750
+    },
+    {
+      "type": "phase_completed",
+      "phase": 5,
+      "actions": 750
+    },
+    {
+      "type": "phase_started",
+      "phase": 6,
+      "budget_actions": 870
+    },
+    {
+      "type": "phase_completed",
+      "phase": 6,
+      "actions": 870
+    }
+  ],
+  "inference": {
+    "calls": 1377,
+    "p50_ms": 9.035451337695122,
+    "p95_ms": 9.902793262153864
+  }
+}

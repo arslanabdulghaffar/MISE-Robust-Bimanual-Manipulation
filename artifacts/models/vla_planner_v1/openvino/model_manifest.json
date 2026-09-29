@@ -1,0 +1,306 @@
+{
+  "schema_version": "mise.vla-openvino.v1",
+  "source_checkpoint_sha256": "d0666bf0a1c1ab147e42e0e02504fd03556e80fe0aa29f428e132e9febe41fa9",
+  "config": {
+    "image_size": 128,
+    "text_dim": 96,
+    "visual_dim": 256,
+    "hidden_dim": 256,
+    "classes": 7,
+    "max_tokens": 24
+  },
+  "checkpoint_epoch": 2,
+  "device": "CPU",
+  "precision": "FP32",
+  "host": "hf139b77ae3e24a34f021c7a91eb25cfa-6007",
+  "processor": "x86_64",
+  "openvino_version": "2026.0.0-20965-c6d6a13a886-releases/2026/0",
+  "torch_version": "2.14.0+cu130",
+  "conversion_seconds": 0.7783391117118299,
+  "compilation_seconds": 0.1554011539556086,
+  "held_out_samples": 30,
+  "torch_accuracy": 1.0,
+  "openvino_accuracy": 1.0,
+  "prediction_parity": true,
+  "max_absolute_logit_error": 2.86102294921875e-06,
+  "acceptance_max_logit_error": 0.001,
+  "numerical_parity_passed": true,
+  "warm_p50_ms": 6.074582459405065,
+  "warm_p95_ms": 6.5686814254149795,
+  "files_sha256": {
+    "vla_planner.xml": "55b43178fa262e15733c971456bae3d7a618fbd183bbbd7534e862783fd9eb9d",
+    "vla_planner.bin": "1d6604bf740cf72d88aa7598b1f1ebd578253ba9d8bbff35984d8c98d41618b2"
+  },
+  "per_sample": [
+    {
+      "record": 0,
+      "target": 1,
+      "torch_prediction": 1,
+      "openvino_prediction": 1,
+      "max_absolute_logit_error": 2.205371856689453e-06,
+      "mean_absolute_logit_error": 8.557523756280716e-07,
+      "warm_inference_ms": 6.571176927536726
+    },
+    {
+      "record": 57,
+      "target": 1,
+      "torch_prediction": 1,
+      "openvino_prediction": 1,
+      "max_absolute_logit_error": 1.1920928955078125e-06,
+      "mean_absolute_logit_error": 6.130763381406723e-07,
+      "warm_inference_ms": 6.565631367266178
+    },
+    {
+      "record": 114,
+      "target": 2,
+      "torch_prediction": 2,
+      "openvino_prediction": 2,
+      "max_absolute_logit_error": 1.9073486328125e-06,
+      "mean_absolute_logit_error": 6.386212021425308e-07,
+      "warm_inference_ms": 6.6575659438967705
+    },
+    {
+      "record": 172,
+      "target": 3,
+      "torch_prediction": 3,
+      "openvino_prediction": 3,
+      "max_absolute_logit_error": 1.5497207641601562e-06,
+      "mean_absolute_logit_error": 7.663454084649857e-07,
+      "warm_inference_ms": 6.512804888188839
+    },
+    {
+      "record": 229,
+      "target": 4,
+      "torch_prediction": 4,
+      "openvino_prediction": 4,
+      "max_absolute_logit_error": 1.1920928955078125e-06,
+      "mean_absolute_logit_error": 4.5980726781635894e-07,
+      "warm_inference_ms": 6.21775584295392
+    },
+    {
+      "record": 286,
+      "target": 5,
+      "torch_prediction": 5,
+      "openvino_prediction": 5,
+      "max_absolute_logit_error": 1.430511474609375e-06,
+      "mean_absolute_logit_error": 6.471361189142044e-07,
+      "warm_inference_ms": 6.270908750593662
+    },
+    {
+      "record": 344,
+      "target": 0,
+      "torch_prediction": 0,
+      "openvino_prediction": 0,
+      "max_absolute_logit_error": 9.5367431640625e-07,
+      "mean_absolute_logit_error": 6.258487701416016e-07,
+      "warm_inference_ms": 6.239542737603188
+    },
+    {
+      "record": 401,
+      "target": 0,
+      "torch_prediction": 0,
+      "openvino_prediction": 0,
+      "max_absolute_logit_error": 9.5367431640625e-07,
+      "mean_absolute_logit_error": 5.747590989813034e-07,
+      "warm_inference_ms": 6.21046032756567
+    },
+    {
+      "record": 459,
+      "target": 1,
+      "torch_prediction": 1,
+      "openvino_prediction": 1,
+      "max_absolute_logit_error": 9.5367431640625e-07,
+      "mean_absolute_logit_error": 4.0871756823435135e-07,
+      "warm_inference_ms": 6.261074915528297
+    },
+    {
+      "record": 516,
+      "target": 2,
+      "torch_prediction": 2,
+      "openvino_prediction": 2,
+      "max_absolute_logit_error": 1.430511474609375e-06,
+      "mean_absolute_logit_error": 5.705015837520477e-07,
+      "warm_inference_ms": 6.167437881231308
+    },
+    {
+      "record": 573,
+      "target": 3,
+      "torch_prediction": 3,
+      "openvino_prediction": 3,
+      "max_absolute_logit_error": 1.3113021850585938e-06,
+      "mean_absolute_logit_error": 5.705015837520477e-07,
+      "warm_inference_ms": 6.108053959906101
+    },
+    {
+      "record": 631,
+      "target": 4,
+      "torch_prediction": 4,
+      "openvino_prediction": 4,
+      "max_absolute_logit_error": 1.1920928955078125e-06,
+      "mean_absolute_logit_error": 3.0653816907033615e-07,
+      "warm_inference_ms": 6.226567085832357
+    },
+    {
+      "record": 688,
+      "target": 5,
+      "torch_prediction": 5,
+      "openvino_prediction": 5,
+      "max_absolute_logit_error": 1.1920928955078125e-06,
+      "mean_absolute_logit_error": 4.4277734900788346e-07,
+      "warm_inference_ms": 5.8820522390306
+    },
+    {
+      "record": 745,
+      "target": 6,
+      "torch_prediction": 6,
+      "openvino_prediction": 6,
+      "max_absolute_logit_error": 1.6689300537109375e-06,
+      "mean_absolute_logit_error": 6.811959565311554e-07,
+      "warm_inference_ms": 5.9991031885147095
+    },
+    {
+      "record": 803,
+      "target": 0,
+      "torch_prediction": 0,
+      "openvino_prediction": 0,
+      "max_absolute_logit_error": 1.430511474609375e-06,
+      "mean_absolute_logit_error": 3.746577590391098e-07,
+      "warm_inference_ms": 6.085661239922047
+    },
+    {
+      "record": 860,
+      "target": 0,
+      "torch_prediction": 0,
+      "openvino_prediction": 0,
+      "max_absolute_logit_error": 1.430511474609375e-06,
+      "mean_absolute_logit_error": 6.556510925292969e-07,
+      "warm_inference_ms": 6.317682098597288
+    },
+    {
+      "record": 918,
+      "target": 2,
+      "torch_prediction": 2,
+      "openvino_prediction": 2,
+      "max_absolute_logit_error": 9.5367431640625e-07,
+      "mean_absolute_logit_error": 5.534716933652817e-07,
+      "warm_inference_ms": 5.94730069860816
+    },
+    {
+      "record": 975,
+      "target": 3,
+      "torch_prediction": 3,
+      "openvino_prediction": 3,
+      "max_absolute_logit_error": 2.86102294921875e-06,
+      "mean_absolute_logit_error": 7.493155180782196e-07,
+      "warm_inference_ms": 6.073622032999992
+    },
+    {
+      "record": 1032,
+      "target": 3,
+      "torch_prediction": 3,
+      "openvino_prediction": 3,
+      "max_absolute_logit_error": 1.1920928955078125e-06,
+      "mean_absolute_logit_error": 6.045614213689987e-07,
+      "warm_inference_ms": 6.008754018694162
+    },
+    {
+      "record": 1090,
+      "target": 5,
+      "torch_prediction": 5,
+      "openvino_prediction": 5,
+      "max_absolute_logit_error": 1.430511474609375e-06,
+      "mean_absolute_logit_error": 5.790165573671402e-07,
+      "warm_inference_ms": 5.849281791597605
+    },
+    {
+      "record": 1147,
+      "target": 6,
+      "torch_prediction": 6,
+      "openvino_prediction": 6,
+      "max_absolute_logit_error": 1.430511474609375e-06,
+      "mean_absolute_logit_error": 7.833753556951706e-07,
+      "warm_inference_ms": 6.075542885810137
+    },
+    {
+      "record": 1204,
+      "target": 1,
+      "torch_prediction": 1,
+      "openvino_prediction": 1,
+      "max_absolute_logit_error": 7.152557373046875e-07,
+      "mean_absolute_logit_error": 3.0653816907033615e-07,
+      "warm_inference_ms": 6.040243897587061
+    },
+    {
+      "record": 1262,
+      "target": 0,
+      "torch_prediction": 0,
+      "openvino_prediction": 0,
+      "max_absolute_logit_error": 9.685754776000977e-07,
+      "mean_absolute_logit_error": 4.0765320363789215e-07,
+      "warm_inference_ms": 6.037300918251276
+    },
+    {
+      "record": 1319,
+      "target": 0,
+      "torch_prediction": 0,
+      "openvino_prediction": 0,
+      "max_absolute_logit_error": 9.5367431640625e-07,
+      "mean_absolute_logit_error": 4.257474586211174e-07,
+      "warm_inference_ms": 5.822144914418459
+    },
+    {
+      "record": 1377,
+      "target": 3,
+      "torch_prediction": 3,
+      "openvino_prediction": 3,
+      "max_absolute_logit_error": 1.0728836059570312e-06,
+      "mean_absolute_logit_error": 5.449567765936081e-07,
+      "warm_inference_ms": 5.895867012441158
+    },
+    {
+      "record": 1434,
+      "target": 4,
+      "torch_prediction": 4,
+      "openvino_prediction": 4,
+      "max_absolute_logit_error": 7.152557373046875e-07,
+      "mean_absolute_logit_error": 3.8317270423249283e-07,
+      "warm_inference_ms": 5.772505886852741
+    },
+    {
+      "record": 1491,
+      "target": 5,
+      "torch_prediction": 5,
+      "openvino_prediction": 5,
+      "max_absolute_logit_error": 1.0132789611816406e-06,
+      "mean_absolute_logit_error": 3.480485588625015e-07,
+      "warm_inference_ms": 5.884923972189426
+    },
+    {
+      "record": 1549,
+      "target": 5,
+      "torch_prediction": 5,
+      "openvino_prediction": 5,
+      "max_absolute_logit_error": 1.430511474609375e-06,
+      "mean_absolute_logit_error": 5.279268293634232e-07,
+      "warm_inference_ms": 5.949798971414566
+    },
+    {
+      "record": 1606,
+      "target": 6,
+      "torch_prediction": 6,
+      "openvino_prediction": 6,
+      "max_absolute_logit_error": 1.3113021850585938e-06,
+      "mean_absolute_logit_error": 5.449567765936081e-07,
+      "warm_inference_ms": 5.885448306798935
+    },
+    {
+      "record": 1664,
+      "target": 0,
+      "torch_prediction": 0,
+      "openvino_prediction": 0,
+      "max_absolute_logit_error": 1.430511474609375e-06,
+      "mean_absolute_logit_error": 6.811959565311554e-07,
+      "warm_inference_ms": 5.892313085496426
+    }
+  ]
+}
