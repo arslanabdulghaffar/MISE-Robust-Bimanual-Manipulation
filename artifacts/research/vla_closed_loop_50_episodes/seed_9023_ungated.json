@@ -1,0 +1,449 @@
+{
+  "fingerprint": {
+    "protocol_sha256": "01b2d04395c1acea511df340ad007049defb05c85e476375f261c83803345cc1",
+    "runner_sha256": "4419156ac74c11ae97066a95fa234cf4cce4ecf3750940508343b8c28a15b790",
+    "source_sha256": {
+      "configs/full_evaluator.yaml": "1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628",
+      "scripts/build_contact_scene.py": "6b95b15d51cc8e42ca45a97d8d877421558553f35ae516efc45f1ea1099b982b",
+      "scripts/build_full_scene.py": "16bad244f5d39c6783419e95e5d22eeec2dd8c3070e3115b46e75c99bf25d75c",
+      "scripts/build_scene.py": "a1f7aa60b29ce3717f4f6956cd7f0d2b83798ce29ca19220c588be43a1ab813d",
+      "src/mise/evaluation.py": "58bce5f644d24eaedf93ea3753410d3439c8ada47c6b5c00088abe39a7bd1d4b",
+      "src/mise/full_task.py": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7",
+      "src/mise/full_vision.py": "6417e1d2d4f96d00f4acfa5cbce50beb765b2fb5fc7f91f167975d2276cdf08a",
+      "src/mise/kinematics.py": "92a3836d035061ccf2820f1c502d9cda84c19e00a477d1d8fbee22721f3d7945",
+      "src/mise/learning/vla_planner.py": "1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7",
+      "src/mise/learning/vla_runtime.py": "988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27",
+      "src/mise/manipulation.py": "263b9ab1067d448c1a83e77ec926f713abaad8f5c3a7cc27b198ee4f9c09f3e1",
+      "src/mise/planner.py": "30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14",
+      "src/mise/recovery_memory.py": "7a9f47ca8457c26aeee75a9b589071feea23a01cbf96287bf2a938de3641f25b",
+      "src/mise/sim.py": "c0a3fcfade98f0081811207104d6db3ed636a6244a8e761d409640aab07486d3",
+      "src/mise/supervisor.py": "65705131c47380ac7f80885c6fcc99b674e6990171bcc5e94b3906c189913d34"
+    },
+    "support_sha256": "9758ef1719b3cda42778620521c7d226b13c55d6ed1d27b655b2ceaaa94ce9f7"
+  },
+  "result": {
+    "action_sha256": "c4026e16ba6dcb05dd3bbef474eb9fb1db8d7ed01e9fe908b6fa16382dc9e05f",
+    "command": "Set the table.",
+    "completed_steps": [
+      1,
+      7,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "control_steps": 4122,
+    "controller_done": true,
+    "controller_evidence": {
+      "controller_inputs": [
+        "overhead_rgb",
+        "robot_joint_positions",
+        "command_graph",
+        "action_history"
+      ],
+      "detections": [
+        {
+          "axis_error_degrees": null,
+          "centroid": [
+            114.01666666666667,
+            40.15
+          ],
+          "heading_radians": null,
+          "object": "drawer_handle",
+          "pixels": 120,
+          "step": 1,
+          "xy": [
+            -0.05021549211689447,
+            0.32531445511080825
+          ]
+        },
+        {
+          "axis_error_degrees": null,
+          "centroid": [
+            182.05,
+            141.11
+          ],
+          "heading_radians": null,
+          "object": "mug",
+          "pixels": 100,
+          "step": 7,
+          "xy": [
+            0.21260783500838829,
+            -0.053044777900351364
+          ]
+        },
+        {
+          "axis_error_degrees": null,
+          "centroid": [
+            119.24052863436124,
+            157.33127753303964
+          ],
+          "heading_radians": null,
+          "object": "plate",
+          "pixels": 1135,
+          "step": 2,
+          "xy": [
+            -0.03326420903527602,
+            -0.12014253790825045
+          ]
+        },
+        {
+          "axis_error_degrees": 88.47974017263948,
+          "centroid": [
+            121.9327731092437,
+            37.84873949579832
+          ],
+          "heading_radians": 1.5442627873216548,
+          "object": "spoon",
+          "pixels": 119,
+          "step": 3,
+          "xy": [
+            -0.021698186182294743,
+            0.3494144894880173
+          ]
+        },
+        {
+          "axis_error_degrees": 89.69845497988676,
+          "centroid": [
+            122.1078431372549,
+            51.549019607843135
+          ],
+          "heading_radians": 1.5655333733509282,
+          "object": "fork",
+          "pixels": 102,
+          "step": 6,
+          "xy": [
+            -0.021015853283480438,
+            0.29601784615840543
+          ]
+        }
+      ],
+      "learned_policy": false,
+      "object_attachment_used": false,
+      "object_state_used_for_targets": false,
+      "perception": "calibrated color fiducials in overhead RGB",
+      "recoveries": [
+        {
+          "action": "arm_B_direct_table_regrasp",
+          "attempt": 1,
+          "duration_s": 13.999999999967372,
+          "failure_kind": "spoon_outside_goal",
+          "outcome": "success",
+          "reset_used": false,
+          "step": 5
+        }
+      ],
+      "recovery": {
+        "candidate_registry": [
+          {
+            "arm": "B",
+            "estimated_duration_s": 14.0,
+            "expected_cost": 14.73684210526316,
+            "name": "arm_B_direct_table_regrasp",
+            "validation_count": 1,
+            "validation_success_rate": 0.95
+          },
+          {
+            "arm": "B",
+            "estimated_duration_s": 16.5,
+            "expected_cost": 18.88888888888889,
+            "name": "arm_B_cautious_table_regrasp",
+            "validation_count": 1,
+            "validation_success_rate": 0.9
+          },
+          {
+            "arm": "A",
+            "estimated_duration_s": 18.0,
+            "expected_cost": 18.0,
+            "name": "arm_A_oriented_fork_regrasp",
+            "validation_count": 1,
+            "validation_success_rate": 1.0
+          }
+        ],
+        "memory_updates_enabled": false,
+        "mode": "adaptive",
+        "persistent_memory": false
+      },
+      "sequence": "DAG-ready execution; goal command starts drawer and mug in parallel",
+      "visual_verifications": [
+        {
+          "detection": {
+            "axis_error_degrees": null,
+            "centroid": [
+              192.71698113207546,
+              75.5754716981132
+            ],
+            "heading_radians": null,
+            "pixels": 106,
+            "xy": [
+              0.2541822394917226,
+              0.20237509708700152
+            ]
+          },
+          "goal_error_m": 0.004809595964195644,
+          "object": "mug",
+          "parallel_with": 1,
+          "source": "overhead_rgb",
+          "step": 7
+        },
+        {
+          "detection": {
+            "axis_error_degrees": null,
+            "centroid": [
+              68.58474576271186,
+              40.17796610169491
+            ],
+            "heading_radians": null,
+            "pixels": 118,
+            "xy": [
+              -0.21941595683936038,
+              0.32521030196673895
+            ]
+          },
+          "object": "drawer_handle",
+          "source": "overhead_rgb",
+          "step": 1,
+          "visual_travel_m": 0.16920046472246592
+        },
+        {
+          "detection": {
+            "axis_error_degrees": null,
+            "centroid": [
+              137.77292576419214,
+              127.43668122270742
+            ],
+            "heading_radians": null,
+            "pixels": 1145,
+            "xy": [
+              0.041373198706831815,
+              0.000255010151434257
+            ]
+          },
+          "goal_error_m": 0.008630569548363703,
+          "object": "plate",
+          "source": "overhead_rgb",
+          "step": 2
+        },
+        {
+          "object": "spoon",
+          "source": "overhead_rgb",
+          "step": 3,
+          "transition": "presented"
+        },
+        {
+          "object": "spoon",
+          "source": "overhead_rgb",
+          "step": 4,
+          "transition": "A_to_B_commanded"
+        },
+        {
+          "axis_error_degrees": 0.0,
+          "detection": {
+            "axis_error_degrees": 0.0,
+            "centroid": [
+              188.5,
+              127.0
+            ],
+            "heading_radians": 0.0,
+            "pixels": 116,
+            "xy": [
+              0.25095476196631217,
+              0.0020570062456255096
+            ]
+          },
+          "goal_error_m": 0.002267784184365574,
+          "object": "spoon",
+          "source": "overhead_rgb",
+          "step": 5
+        },
+        {
+          "axis_error_degrees": 0.0,
+          "detection": {
+            "axis_error_degrees": 0.0,
+            "centroid": [
+              90.5,
+              124.0
+            ],
+            "heading_radians": 0.0,
+            "pixels": 116,
+            "xy": [
+              -0.1522184621762877,
+              0.014399043719378567
+            ]
+          },
+          "goal_error_m": 0.014568940745990923,
+          "object": "fork",
+          "source": "overhead_rgb",
+          "step": 6
+        }
+      ]
+    },
+    "controller_failure": null,
+    "decision_count": 0,
+    "decisions": [],
+    "direct_object_write": false,
+    "evaluation": {
+      "drawer_open": true,
+      "elapsed_s": 137.36799999993082,
+      "evidence": {
+        "certification_limit": null,
+        "collision_geometry_validated": true,
+        "drawer_arm_A_contact_observed": true,
+        "drawer_open_fraction": 0.9998863181109962,
+        "geometry_validated": true,
+        "gripper_contacts_validated": true,
+        "handoff_phase": "B_retains",
+        "objects": {
+          "fork": {
+            "angular_speed_rad_s": 1.8331888257543273e-09,
+            "axis_error_degrees": 0.5695244772859182,
+            "center_error_m": 0.015064779382815516,
+            "height_m": 0.7858153204929504,
+            "held_by": [],
+            "linear_speed_m_s": 3.9012631633582114e-11,
+            "region": "fork_left",
+            "released": true,
+            "stable_duration_s": 3.3340000000159193,
+            "table_supported": true,
+            "tilt_degrees": 0.07420006231684317
+          },
+          "mug": {
+            "angular_speed_rad_s": 0.015954290698309892,
+            "axis_error_degrees": null,
+            "center_error_m": 0.00557444547366107,
+            "height_m": 0.814717816027926,
+            "held_by": [],
+            "linear_speed_m_s": 0.0005035487455429348,
+            "region": "mug_upper_right",
+            "released": true,
+            "stable_duration_s": 121.79999999992893,
+            "table_supported": true,
+            "tilt_degrees": 0.08308131552197712
+          },
+          "plate": {
+            "angular_speed_rad_s": 0.0009324522499120579,
+            "axis_error_degrees": null,
+            "center_error_m": 0.007267682638740382,
+            "height_m": 0.7838098527007127,
+            "held_by": [],
+            "linear_speed_m_s": 6.155384911592229e-06,
+            "region": "plate_center",
+            "released": true,
+            "stable_duration_s": 103.09999999993414,
+            "table_supported": true,
+            "tilt_degrees": 0.009066100028712188
+          },
+          "spoon": {
+            "angular_speed_rad_s": 8.455096699907925e-09,
+            "axis_error_degrees": 0.09761929128948907,
+            "center_error_m": 0.004255026319592138,
+            "height_m": 0.7858145655784983,
+            "held_by": [],
+            "linear_speed_m_s": 1.042372135220599e-10,
+            "region": "spoon_right",
+            "released": true,
+            "stable_duration_s": 32.367999999995604,
+            "table_supported": true,
+            "tilt_degrees": 0.06691662796268646
+          }
+        },
+        "role": "privileged_evaluator",
+        "utensils_retrieved_from_drawer": [
+          "fork",
+          "spoon"
+        ]
+      },
+      "forbidden_collision_count": 0,
+      "full_task_success": true,
+      "handoff_complete": true,
+      "objects_in_goal": {
+        "fork": true,
+        "mug": true,
+        "plate": true,
+        "spoon": true
+      },
+      "violations": []
+    },
+    "failure": null,
+    "failure_category": "success",
+    "failure_step": null,
+    "gate_failure_reason": null,
+    "gate_rejection": null,
+    "independent_full_task_success": true,
+    "initial_qpos_sha256": "bef98cc135e2eda3ca769b5e5a6cc4cbb5099859ab73069c265bbf5f8166f847",
+    "model_seed": null,
+    "object_write_audit": {
+      "checks": 4123,
+      "qpos_addresses": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "violations": []
+    },
+    "physical_failure_reason": null,
+    "physics_qpos_sha256": "f0c5f524b2cd9dc3a6088922844975c0e4457e24f4aafd7de666291033bba594",
+    "randomization": {
+      "friction_scale": 1.035522267584028,
+      "mass_scale": 1.0274477012847696,
+      "object_offsets_m": {
+        "fork": [
+          -0.001233961984684374,
+          -0.00260678282060427
+        ],
+        "mug": [
+          -0.005944561458065105,
+          -0.0032145288676130902
+        ],
+        "plate": [
+          0.005804719553872536,
+          -0.003792558447674852
+        ],
+        "spoon": [
+          -0.0012612677029743339,
+          0.0012401221544284559
+        ]
+      }
+    },
+    "recovery_attempts": 1,
+    "runner_exception": null,
+    "sanity_render_check": null,
+    "seed": 9023,
+    "simulation_seconds": 137.99999999993082,
+    "success": true,
+    "variant": "ungated",
+    "visualization_frames": [],
+    "vla_decision_count": 0,
+    "wall_seconds": 11.27034796308726
+  },
+  "saved_at": "2026-09-29T04:05:34.324963+00:00",
+  "schema_version": "mise.research.vla-closed-loop-episode.v1",
+  "seed": 9023,
+  "variant": "ungated"
+}

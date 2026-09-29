@@ -57,3 +57,172 @@ The sanity provenance records Python 3.12.3, MuJoCo 3.13.0, NumPy 2.4.4, Pillow 
 The visualization stream was selected before outcomes: **environment 9001, model-training seed 2026**. It captures the initial scene, each of the six major execution boundaries, and the terminal scene. Boundary `qpos` snapshots are copied read-only during execution; afterward a separate copied model, data object, and renderer produce lossless 768×768 overhead PNGs. Exact raw 256×256 gate observations are saved alongside their decision metadata. Only the copied visualization model's offscreen dimensions change. Frame metadata includes simulation time, active step, completed steps, corresponding decision, failure, and provenance hashes.
 
 The fixed artifact directory is `artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026`, with `manifest.json` identifying each saved frame. If this episode stops early, only reached boundaries and its terminal failure are retained; no replacement episode or fabricated later phase is permitted. Publication montage design is deferred. OOD closed-loop execution is outside this protocol.
+
+## FACT: completed study and primary results
+
+All **350/350 planned episodes** completed once, sequentially, with no seed exclusions, replacements, or reruns. Collection ran on 2026-09-29 from 03:32:15.974 to 04:47:35.068 UTC. The summed episode wall time was **4,508.505 s (75.142 min)**; the collection interval including shared startup/bookkeeping was 75.318 min. The frozen inputs passed their end-of-study hash checks. The reviewed analysis and methods implementation was committed as `0dcd94d` during collection; only synthetic data were used for its consistency tests, and no study setting was changed. All 26 gate, rendering-isolation, and statistical tests pass.
+
+The complete [episode aggregate](../../artifacts/research/vla_closed_loop_50.json) has SHA-256 `6e6da4f9708bff7a1ad52e16d0c7c44fcc5b0e413cd28fe675a792e50a74a24e`. The [paired analysis](../../artifacts/research/vla_closed_loop_50_analysis.json) has SHA-256 `15fd3daa8d1f0ce61d44955554565af0183a842a1ccc0ae1e8b2eab215786d1d`; its implementation SHA-256 is `c66746398aea637a83a088247fa97d9ad96ece7e82ac423835e74ca506993b9e`. The aggregate retains paths and SHA-256 values for all 350 exclusive per-episode JSON files under `artifacts/research/vla_closed_loop_50_episodes/`. The analyzer verified every wrapper, population, frozen source/checkpoint hash, decision log, and visualization image/state hash before writing its result.
+
+| Variant | Independent success | Success rate | Wilson 95% interval | Gate failures | Physical/controller failures | Mixed/other |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Ungated | 47/50 | 94.00% | 83.783–97.939% | 0 | 3 | 0 |
+| Oracle structural gate | 47/50 | 94.00% | 83.783–97.939% | 0 | 3 | 0 |
+| VLA-42 | 47/50 | 94.00% | 83.783–97.939% | 0 | 3 | 0 |
+| VLA-123 | 47/50 | 94.00% | 83.783–97.939% | 0 | 3 | 0 |
+| VLA-2026 | 47/50 | 94.00% | 83.783–97.939% | 0 | 3 | 0 |
+| VLA-3407 | 47/50 | 94.00% | 83.783–97.939% | 0 | 3 | 0 |
+| VLA-7777 | 47/50 | 94.00% | 83.783–97.939% | 0 | 3 | 0 |
+
+The two controls matched exactly on every preregistered structural field for all 50 seeds, including actions and post-physics state hashes. All seven variants had identical initial-state hashes and randomization within each seed. There were **zero direct-object-write violations in 1,451,030 checks** across 350 episodes and no runner exceptions. The additional [independent final integrity audit](../../artifacts/research/vla_closed_loop_final_audit.json) also found matching action and post-physics state hashes between each learned variant and the ungated baseline on every seed. All 3,663 previously tracked files from `bfa24ed` remain unchanged; the six unrelated untracked files were preserved.
+
+### Matched comparisons
+
+Each tuple below is **(both succeed, control only succeeds, VLA only succeeds, both fail)**. The two control comparisons are retained separately in the structured artifact, even though their observed tables coincide.
+
+| Model | Versus ungated | Versus oracle | Difference versus either control | Exact McNemar p, each comparison | Holm-adjusted p, each comparison |
+| --- | --- | --- | ---: | ---: | ---: |
+| 42 | (47, 0, 0, 3) | (47, 0, 0, 3) | 0.00 pp | 1.000 | 1.000 |
+| 123 | (47, 0, 0, 3) | (47, 0, 0, 3) | 0.00 pp | 1.000 | 1.000 |
+| 2026 | (47, 0, 0, 3) | (47, 0, 0, 3) | 0.00 pp | 1.000 | 1.000 |
+| 3407 | (47, 0, 0, 3) | (47, 0, 0, 3) | 0.00 pp | 1.000 | 1.000 |
+| 7777 | (47, 0, 0, 3) | (47, 0, 0, 3) | 0.00 pp | 1.000 | 1.000 |
+
+All ten comparisons have zero discordant pairs. The separate ungated-versus-oracle diagnostic is also (47, 0, 0, 3), 0.00 pp, p = 1. These are exact observed matches, **not a statistical demonstration of equivalence or noninferiority**.
+
+### Failure attribution and recovery
+
+The universally failed environment seeds are **9004, 9007, and 9043**. In every variant they completed all seven symbolic steps and achieved all four final object-goal checks with the drawer open, but the independent evaluator reported `handoff_complete=false`, `handoff_phase="awaiting_A"`, and `Independent evaluation failed: physical_handoff`. The evaluator recorded no forbidden collisions or other violations. Consequently these are physical/controller failures detected at **final independent evaluation**, with a handoff-certification deficit; they are not gate rejections or demonstrated failures of the gate's handoff-phase classification. The saved snapshots do not by themselves establish the underlying contact-dynamics cause, and no threshold or controller change was made to make these episodes pass.
+
+Every variant made **52 recovery attempts** across 50 episodes, with 48 episodes needing recovery: 2 episodes had zero attempts, 44 had one, and 4 had two. Mean recovery was **1.04 attempts/episode**, sample SD across environments **0.348**, p50 1 and p95 2. Each variant's mean simulation time was **138.760 s**, sample SD **5.444 s**, p50 138.000 s and p95 154.500 s. All 350 episodes completed the seven symbolic steps; independent physical success, not symbolic completion or final appearance alone, determined the 47/50 primary endpoint.
+
+### Gate decisions and latency
+
+Each learned checkpoint made **300 decisions**, exactly six per episode. For every checkpoint, **100/300 (33.333%)** used `eligible_phase`, **200/300 (66.667%)** used `completed_phase_progress`, and **0/300** were rejected. Gate-rejection episode rate was **0/50 (0%)** for each model, including zero class-0 rejections. The predicted-to-expected rejection confusion matrices contain only zeros, so there is no observed gate-failure cluster at any phase. The structural control made 300 eligible-phase authorizations; the ungated baseline made none.
+
+The following boundary mapping was observed on all 50 seeds for each of the five models:
+
+| Eligible phase | Physical stage about to execute | Predicted phase | Acceptance reason |
+| ---: | --- | ---: | --- |
+| 1 | Drawer/mug | 1 | eligible_phase |
+| 2 | Plate | 1 | completed_phase_progress |
+| 3 | Spoon retrieval | 2 | completed_phase_progress |
+| 4 | Handoff | 3 | completed_phase_progress |
+| 5 | Spoon placement | 5 | eligible_phase |
+| 6 | Fork placement | 5 | completed_phase_progress |
+
+Thus legal progress authorization must not be presented as six-of-six exact next-skill classification: the graph supplied the successor on four of six boundaries.
+
+| Variant | Decisions | Prediction mean ms | p50 ms | p95 ms | Mean episode wall s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ungated | 0 | — | — | — | 11.480 |
+| Oracle structural gate | 300 | — | — | — | 11.417 |
+| VLA-42 | 300 | 6.777 | 5.604 | 6.880 | 13.459 |
+| VLA-123 | 300 | 5.464 | 5.506 | 6.692 | 13.495 |
+| VLA-2026 | 300 | 5.498 | 5.523 | 6.585 | 13.471 |
+| VLA-3407 | 300 | 5.462 | 5.502 | 6.490 | 13.400 |
+| VLA-7777 | 300 | 5.468 | 5.497 | 6.554 | 13.447 |
+
+The first VLA-42 prediction took **345.993 ms** and remains included as preregistered; this is the maximum recorded latency and raises that model's mean. The sequential order was fixed rather than randomized, so latency differences should not be attributed solely to model-training seed. Prediction latency excludes the overhead camera render; episode wall time includes it and other bookkeeping. The VLA-2026 visualization episode additionally includes the fixed offline high-resolution frame rendering.
+
+Across the **five models**, mean ± **sample SD** is:
+
+| Metric | Across-model mean ± sample SD |
+| --- | ---: |
+| Full-task success rate | 94.00% ± 0.00 pp |
+| Gate-rejection rate | 0.00% ± 0.00 pp |
+| Mean VLA decisions/episode | 6.000 ± 0.000 |
+| Mean inference latency | 5.734 ± 0.584 ms |
+| p50 inference latency | 5.526 ± 0.044 ms |
+| p95 inference latency | 6.640 ± 0.153 ms |
+| Mean recovery attempts/episode | 1.040 ± 0.000 |
+
+These summarize five fits evaluated on the **same 50 environments**; they do not create 250 independent physical trials. Binary closed-loop outcomes agreed across all five models on **50/50 seeds**. There were 47 seeds with five learned-model successes, three with zero, and none with one through four. No seed showed model-training-seed outcome sensitivity, and no successful-baseline seed had a VLA rejection.
+
+### Seed × variant outcome table
+
+`S` = independently verified success; `P` = physical/controller failure at final handoff verification. No gate-failure or mixed/other outcomes occurred. Full failure, recovery, and completed-step metadata are in the analysis's `environment_seed_outcome_matrix`; numeric arrays for future plots are in `figure_data`.
+
+| Environment seed | Ungated | Oracle | VLA-42 | VLA-123 | VLA-2026 | VLA-3407 | VLA-7777 | VLA successes / 5 |
+| ---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | ---: |
+| 9001 | S | S | S | S | S | S | S | 5 |
+| 9002 | S | S | S | S | S | S | S | 5 |
+| 9003 | S | S | S | S | S | S | S | 5 |
+| 9004 | P | P | P | P | P | P | P | 0 |
+| 9005 | S | S | S | S | S | S | S | 5 |
+| 9006 | S | S | S | S | S | S | S | 5 |
+| 9007 | P | P | P | P | P | P | P | 0 |
+| 9008 | S | S | S | S | S | S | S | 5 |
+| 9009 | S | S | S | S | S | S | S | 5 |
+| 9010 | S | S | S | S | S | S | S | 5 |
+| 9011 | S | S | S | S | S | S | S | 5 |
+| 9012 | S | S | S | S | S | S | S | 5 |
+| 9013 | S | S | S | S | S | S | S | 5 |
+| 9014 | S | S | S | S | S | S | S | 5 |
+| 9015 | S | S | S | S | S | S | S | 5 |
+| 9016 | S | S | S | S | S | S | S | 5 |
+| 9017 | S | S | S | S | S | S | S | 5 |
+| 9018 | S | S | S | S | S | S | S | 5 |
+| 9019 | S | S | S | S | S | S | S | 5 |
+| 9020 | S | S | S | S | S | S | S | 5 |
+| 9021 | S | S | S | S | S | S | S | 5 |
+| 9022 | S | S | S | S | S | S | S | 5 |
+| 9023 | S | S | S | S | S | S | S | 5 |
+| 9024 | S | S | S | S | S | S | S | 5 |
+| 9025 | S | S | S | S | S | S | S | 5 |
+| 9026 | S | S | S | S | S | S | S | 5 |
+| 9027 | S | S | S | S | S | S | S | 5 |
+| 9028 | S | S | S | S | S | S | S | 5 |
+| 9029 | S | S | S | S | S | S | S | 5 |
+| 9030 | S | S | S | S | S | S | S | 5 |
+| 9031 | S | S | S | S | S | S | S | 5 |
+| 9032 | S | S | S | S | S | S | S | 5 |
+| 9033 | S | S | S | S | S | S | S | 5 |
+| 9034 | S | S | S | S | S | S | S | 5 |
+| 9035 | S | S | S | S | S | S | S | 5 |
+| 9036 | S | S | S | S | S | S | S | 5 |
+| 9037 | S | S | S | S | S | S | S | 5 |
+| 9038 | S | S | S | S | S | S | S | 5 |
+| 9039 | S | S | S | S | S | S | S | 5 |
+| 9040 | S | S | S | S | S | S | S | 5 |
+| 9041 | S | S | S | S | S | S | S | 5 |
+| 9042 | S | S | S | S | S | S | S | 5 |
+| 9043 | P | P | P | P | P | P | P | 0 |
+| 9044 | S | S | S | S | S | S | S | 5 |
+| 9045 | S | S | S | S | S | S | S | 5 |
+| 9046 | S | S | S | S | S | S | S | 5 |
+| 9047 | S | S | S | S | S | S | S | 5 |
+| 9048 | S | S | S | S | S | S | S | 5 |
+| 9049 | S | S | S | S | S | S | S | 5 |
+| 9050 | S | S | S | S | S | S | S | 5 |
+
+### Saved visualization evidence
+
+The preregistered seed-9001/model-2026 episode succeeded. Its [manifest and decision metadata](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/manifest.json) retain **eight 768×768 RGB PNGs** and **six exact 256×256 gate observations**. Initial and phase-1 boundary snapshots share the same state, so the eight high-resolution files contain seven unique images. These are fixed-view boundary snapshots (with the terminal frame taken after execution), not direct proof of continuous motion or contact certification; part of the right arm is outside the camera field of view. No publication montage was made.
+
+| Boundary | Simulation time s | High-resolution frame |
+| --- | ---: | --- |
+| Initial scene | 0.600 | [00_initial_overhead768.png](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/00_initial_overhead768.png) |
+| Drawer/mug start | 0.600 | [01_drawer_mug_start_overhead768.png](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/01_drawer_mug_start_overhead768.png) |
+| Plate start, after drawer/mug | 21.500 | [02_plate_start_after_drawer_mug_overhead768.png](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/02_plate_start_after_drawer_mug_overhead768.png) |
+| Spoon retrieval start, after plate | 40.500 | [03_retrieval_start_after_plate_overhead768.png](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/03_retrieval_start_after_plate_overhead768.png) |
+| Handoff start, after retrieval | 68.500 | [04_handoff_start_after_retrieval_overhead768.png](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/04_handoff_start_after_retrieval_overhead768.png) |
+| Spoon placement start, after handoff | 84.000 | [05_spoon_placement_start_after_handoff_overhead768.png](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/05_spoon_placement_start_after_handoff_overhead768.png) |
+| Fork start, after spoon placement | 109.000 | [06_fork_start_after_spoon_placement_overhead768.png](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/06_fork_start_after_spoon_placement_overhead768.png) |
+| Terminal scene | 138.000 | [07_terminal_overhead768.png](../../artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/07_terminal_overhead768.png) |
+
+## INFERENCE
+
+The frozen learned progress/skill gate was **practically compatible with this clean bounded closed-loop task**, with no observed success-rate degradation relative to deterministic execution: every model and both controls succeeded on the same 47/50 seeds. There was no observed training-seed sensitivity in binary task outcomes or gate rejection. The structural callback itself also preserved the recorded physical execution exactly.
+
+The earlier **97.333% fresh offline record accuracy** is now complemented by **94% independently verified closed-loop success**, equal to the physical baseline in this study. This supports clean-domain integration, but is not a numerical conversion of record accuracy into task reliability: the units, observation pipeline, and acceptance semantics differ. In particular, two thirds of decisions relied on the already-frozen completed-phase-plus-DAG-successor rule. Neither successful gate authorization nor completed symbolic steps certify physical handoff. This remains a learned task-specific authorization component embedded in deterministic execution, **not end-to-end learned robotic control**.
+
+## RISK
+
+The remaining observed weakness is independent physical-handoff certification: three matched seeds failed it even though all final placements and symbolic steps completed. The causal contact-dynamics explanation is unresolved by these endpoint records. Fifty matched environments give finite precision (success Wilson interval 83.783–97.939% per variant); zero observed gate rejections and p = 1 with zero discordance are not proof of zero rejection risk, equivalence, or noninferiority. Five fitted models sharing those environments do not increase the independent environment denominator to 250.
+
+This nominal simulation distribution does not establish performance under camera corruption, language shift, novel objects, different tasks, hardware, or uncontrolled deployment. The prior Phase 3B offline contrast and language sensitivity remains relevant; identical clean closed-loop outcomes do not erase it. Timing is hardware-, rendering-, and fixed-order-dependent, and the preregistered inclusion of the first-call outlier should be retained in any later paper summary.
+
+## PROPOSED — not executed
+
+A **small, separately preregistered matched OOD closed-loop study is scientifically justified**, prioritizing an already-defined visual shift such as contrast from Phase 3B while keeping all five checkpoints, gate semantics, controls, recovery, and evaluator frozen. Its purpose would be to test whether the previously observed offline vulnerability causes fail-closed rejections or reduced physical success at actual decision boundaries. Choose fresh seeds and a bounded condition set before execution; do not tune perturbations or select the best checkpoint after outcomes. This is a proposal only. Phase 4 stops after committing and pushing the verified 350-episode milestone; **no OOD closed-loop episode was run**.
