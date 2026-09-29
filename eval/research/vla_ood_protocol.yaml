@@ -1,0 +1,160 @@
+schema_version: mise.research.vla-ood-protocol.v1
+status: frozen_before_ood_outcomes
+base_research_commit: 7e57d3b9f3cc9ffaad06d42a53f9806cf390ea95
+purpose: controlled_language_and_camera_robustness_in_bounded_table_setting_domain
+prohibitions: [retraining, retuning, model_selection, modifying_fresh_holdout, closed_loop_evaluation]
+
+population:
+  planned_source_trajectories: 25
+  successful_and_represented_trajectories: 24
+  excluded_failed_source_seed: 8024
+  represented_seeds: [8001, 8002, 8003, 8004, 8005, 8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013, 8014, 8015, 8016, 8017, 8018, 8019, 8020, 8021, 8022, 8023, 8025]
+  unique_images: 3360
+  examples: 10080
+  independent_unit: source_trajectory
+  dataset: data/vla_planner_fresh_holdout_v1
+  fresh_records_sha256: 7eae270a74a9a2accd1bab4c9f6c0be02cc812ef19fdac6cdd293652039fd1d5
+  fresh_metadata_sha256: 45ed089a7dfcd34f009a6bca4d921bbd36dfd89c18bb7a6c4cfa2378f4457fcb
+  image_hash_manifest: artifacts/research/vla_fresh_holdout_audit.json
+  image_hash_manifest_sha256: 1f57f811db79899a26bff25c519fda0335f24d228b778ad62df4833757c473b4
+  original_records: data/vla_planner_v1/records.jsonl
+  original_records_sha256: 15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82
+  clean_baseline: artifacts/research/vla_fresh_holdout_five_seed.json
+  clean_baseline_sha256: 7a4468e79ea95bf549c1041713585123802e907581b4b70b6414ac0329e6cdb3
+  clean_condition_policy: reuse_saved_phase3a_metrics_without_repeating_clean_inference
+
+models:
+  directory_pattern: artifacts/models/vla_planner_multiseed/seed_{seed}/checkpoint.pt
+  checkpoint_sha256:
+    42: 0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6
+    123: 8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347
+    2026: 6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98
+    3407: aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5
+    7777: 1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22
+  implementation: src/mise/learning/vla_planner.py
+  implementation_sha256: 1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7
+  tokenizer: unchanged_fixed_vocabulary_regex_lowercase_24_token_mean_pooling
+
+language:
+  companion: eval/research/vla_ood_paraphrases.json
+  companion_sha256: 1d31136f688195ab42283259854d524b3043392bc0a16a5d870c5be0841569f9
+  sets: ['1', '2', '3']
+  full_task_mapping: one_full_task_template_per_set
+  matching_skill_mapping: template_for_source_phase
+  blocked_skill_mapping: template_for_requested_phase_not_source_phase_keep_label_zero
+  dynamic_llm_calls: false
+  exact_string_overlap_allowed_with_original_or_fresh_canonical_commands: false
+  audit: [exact_strings_by_original_split, fresh_canonical_strings, token_lengths, unknown_tokens, ordered_token_collisions, token_multiset_collisions]
+  semantic_review: retain_object_arm_direction_destination_and_concurrency_constraints
+  truncation_allowed: false
+
+visual:
+  fixed_seed: 912026
+  operation_space: decoded_RGB_native_256x256_before_frozen_resize128
+  seed_algorithm: first_8_bytes_big_endian_of_sha256_of_UTF8_f'{fixed_seed}|{image_path}|{family}'
+  random_generator: numpy_random_Generator_PCG64
+  common_random_numbers: same_noise_field_or_occlusion_center_across_severities_for_each_image
+  brightness:
+    implementation: PIL_ImageEnhance_Brightness
+    parameter: factor
+    mild: 0.85
+    moderate: 0.65
+    strong: 0.45
+    scope: dimming_only
+  contrast:
+    implementation: PIL_ImageEnhance_Contrast
+    parameter: factor
+    mild: 0.8
+    moderate: 0.5
+    strong: 0.25
+  gaussian_blur:
+    implementation: PIL_ImageFilter_GaussianBlur
+    parameter: radius_native_pixels
+    mild: 0.5
+    moderate: 1.5
+    strong: 3.0
+  gaussian_noise:
+    implementation: independent_RGB_standard_normal_times_sigma_add_clip_0_255_rint_uint8
+    parameter: sigma_native_8bit_levels
+    mild: 5.0
+    moderate: 15.0
+    strong: 30.0
+  jpeg:
+    implementation: PIL_memory_JPEG_encode_decode_RGB_subsampling2_optimize_false
+    parameter: quality
+    mild: 70
+    moderate: 40
+    strong: 15
+  occlusion:
+    implementation: single_axis_aligned_square_RGB128_patch
+    parameter: image_area_fraction
+    mild: 0.01
+    moderate: 0.025
+    strong: 0.05
+    placement: normalized_center_uniform_0.15_to_0.85_per_axis_then_round_and_clip_patch_bounds
+    side_length: round_sqrt_area_fraction_times_min_image_dimension
+    caveat: latent_task_label_preserved_but_patch_may_hide_relevant_visual_evidence
+  forbidden: [flip, rotation, crop, perspective_warp, privileged_state, manual_relabeling]
+
+combined:
+  composition: brightness_plus_language_set_2
+  severity_levels: [mild, moderate, strong]
+  rationale: matched_brightness_only_and_language2_only_conditions_allow_descriptive_attribution
+  sequential_family_combinations: false
+
+conditions:
+  clean: reuse_canonical_phase3a_metrics
+  language: [language_1, language_2, language_3]
+  visual_families: [brightness, contrast, gaussian_blur, gaussian_noise, jpeg, occlusion]
+  visual_severities: [mild, moderate, strong]
+  combined: [combined_mild, combined_moderate, combined_strong]
+  total_including_reused_clean: 25
+  newly_evaluated_conditions: 24
+  new_model_condition_evaluations: 120
+
+inference:
+  image_size: 128
+  resize: PIL_RGB_bilinear
+  normalization_mean: [0.485, 0.456, 0.406]
+  normalization_std: [0.229, 0.224, 0.225]
+  batch_size: 128
+  shuffle: false
+  cuda_autocast: bfloat16
+  label_set: [0, 1, 2, 3, 4, 5, 6]
+  metric_implementation: scripts/evaluate_vla_planner_test.py
+  metric_implementation_sha256: 55ae9c9d77079bc8ea18aff3edaae80eac3ff0d3ec09aa9152e309646b6449df
+
+metrics:
+  each_seed_condition: [accuracy, macro_recall, macro_f1, per_class_precision_recall_f1, confusion_matrix, per_trajectory_accuracy_macro_recall_macro_f1]
+  drop: clean_metric_minus_condition_metric_in_fraction_units_positive_is_degradation
+  model_seed_variation: mean_sample_SD_min_max_across_five_models
+  trajectory_variation: mean_min_max_across_24_trajectories_for_each_model_and_for_five_model_mean
+  trajectory_accuracy_thresholds: [0.95, 0.90, 0.80]
+  threshold_rule: strictly_less_than_threshold
+  no_frame_based_significance_tests: true
+  save_predictions: all_120_conditions_ordered_like_frozen_fresh_records
+  example_identifier: test-{seed}/frame-{frame:05d}/{kind}
+
+failure_analysis:
+  inspected_conditions: all_language_sets_all_strong_visual_and_all_combined
+  first_class_degradation: first_severity_with_model_mean_recall_drop_at_least_0.10
+  fragile_trajectories: lowest_five_model_mean_accuracy_ties_by_numeric_trajectory_seed
+  shared_errors: all_five_error_count_union_error_count_pairwise_error_Jaccard
+  examples: first_five_record_indices_per_true_class_from_all_five_errors_otherwise_any_model_errors
+  wait_vs_execution: compare_class0_recall_with_support_weighted_execution_label1_to6_recall
+  attribution: compare_language_only_visual_only_and_matched_combined_drops_descriptively
+  no_post_outcome_condition_exclusion: true
+  no_post_outcome_parameter_or_template_changes: true
+
+outputs:
+  aggregate: artifacts/research/vla_ood_five_seed.json
+  failure_examples: artifacts/research/vla_ood_failure_examples.json
+  note: docs/research/vla-ood-robustness.md
+  figure_data: clean_language_visual_curves_combined_trajectory_heatmap_class_degradation
+
+interpretation:
+  bounded_domain_only: true
+  unclaimed: [general_purpose_language, arbitrary_visual_OOD, real_world_robustness, general_robotic_intelligence]
+  inherited_limitations: [success_conditioned_sources, correlated_frames_and_commands, shared_source_policy, possible_collector_revision_difference]
+  stop_after_phase3b: true
+  closed_loop_execution: forbidden

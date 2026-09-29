@@ -1,0 +1,42 @@
+{
+  "schema_version": "mise.research.vla-ood-paraphrases.v1",
+  "mapping": "full_task uses full_task; matching_skill uses skills[source_phase]; blocked_skill uses skills[requested_phase] with its original WAIT label unchanged",
+  "sets": {
+    "1": {
+      "description": "Unseen recombinations of familiar task words and reordered arm/action clauses.",
+      "full_task": "Please prepare the table for one person.",
+      "skills": {
+        "1": "While using arm A to open the drawer, place the mug in the upper-right with arm B.",
+        "2": "With arm A, put the plate in the center of the table.",
+        "3": "With arm A, take the spoon from the drawer.",
+        "4": "Use arm A to hand the spoon to arm B.",
+        "5": "With arm B, place the spoon on the right side of the table.",
+        "6": "With arm A, put the fork on the left side of the table."
+      }
+    },
+    "2": {
+      "description": "Natural lexical substitutions including words outside the frozen vocabulary.",
+      "full_task": "Lay out the table setting for one diner.",
+      "skills": {
+        "1": "Arm A should slide the drawer open while arm B positions the mug in the upper-right.",
+        "2": "Position the plate at the table's center using arm A.",
+        "3": "Use arm A to fetch the spoon out of the drawer.",
+        "4": "Let arm B receive the spoon from arm A.",
+        "5": "Set the spoon down on the table's right side using arm B.",
+        "6": "Set the fork down on the table's left side using arm A."
+      }
+    },
+    "3": {
+      "description": "Request forms and alternative object-action clauses with retained arm, object, and destination constraints.",
+      "full_task": "Would you arrange a complete place setting on the table for one person?",
+      "skills": {
+        "1": "Please open the drawer using arm A and simultaneously put the mug in the upper-right using arm B.",
+        "2": "Please use arm A to bring the plate to the middle of the table.",
+        "3": "Please have arm A remove the spoon from inside the drawer.",
+        "4": "Please have arm A give the spoon to arm B.",
+        "5": "Please have arm B put the spoon on the right of the table setting.",
+        "6": "Please have arm A put the fork on the left of the table setting."
+      }
+    }
+  }
+}
