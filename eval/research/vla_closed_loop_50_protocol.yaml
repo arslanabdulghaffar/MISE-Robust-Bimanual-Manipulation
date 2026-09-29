@@ -1,0 +1,165 @@
+schema_version: mise.research.vla-closed-loop-50-protocol.v1
+status: frozen_before_study_outcomes
+base_research_commit: bfa24edcbfd5f406f6efe4bed8914090d2823644
+scientific_question: compatibility_of_frozen_task_specific_VLA_progress_authorization_with_deterministic_physical_execution
+learned_component: RGB_and_language_progress_skill_gate_only
+deterministic_components: [validated_DAG, camera_guided_manipulation, visual_verification, bounded_adaptive_recovery, independent_physical_evaluator]
+prohibitions: [retraining, calibration, threshold_tuning, OOD_tuning, outcome_based_optimization, changing_prior_results, end_to_end_learned_control_claim]
+
+population:
+  seeds: [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014, 9015, 9016, 9017, 9018, 9019, 9020, 9021, 9022, 9023, 9024, 9025, 9026, 9027, 9028, 9029, 9030, 9031, 9032, 9033, 9034, 9035, 9036, 9037, 9038, 9039, 9040, 9041, 9042, 9043, 9044, 9045, 9046, 9047, 9048, 9049, 9050]
+  independent_environment_seeds: 50
+  variants_per_seed: 7
+  total_episodes: 350
+  seed_audit: artifacts/research/vla_closed_loop_seed_audit.json
+  seed_audit_sha256: b15ea3e6440ef2dc17e3ed1108ea52b5c0870061bdfed2361f0d76d3c543ca59
+  condition: clean_full_task_nominal
+  scene_constructor: mise.full_task.create_full_env
+  object_xy_jitter_m: {plate: 0.006, mug: 0.006, spoon: 0.003, fork: 0.003}
+  mass_scale_range: [0.97, 1.03]
+  friction_scale_range: [0.95, 1.05]
+  command: Set the table.
+  recovery_mode: adaptive
+  persistent_recovery_memory: false
+  memory_write: false
+  control_step_budget: 7500
+  control_hz: 30
+  physics_hz: 500
+  order: seed_major_then_variant_order_as_listed
+  execution: sequential_single_MuJoCo_episode_no_concurrent_research_experiment
+  exclusions_or_seed_replacement: forbidden
+
+variants:
+  ungated: {model_seed: null, definition: FullTaskController_without_step_authorizer}
+  oracle: {model_seed: null, definition: callback_returns_currently_eligible_DAG_phase_only}
+  vla_42: {model_seed: 42}
+  vla_123: {model_seed: 123}
+  vla_2026: {model_seed: 2026}
+  vla_3407: {model_seed: 3407}
+  vla_7777: {model_seed: 7777}
+oracle_scope: structural_callback_control_not_an_intelligent_or_privileged_policy
+
+models:
+  directory_pattern: artifacts/models/vla_planner_multiseed/seed_{seed}/checkpoint.pt
+  checkpoint_sha256:
+    42: 0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6
+    123: 8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347
+    2026: 6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98
+    3407: aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5
+    7777: 1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22
+  policy_inputs: [raw_256x256_overhead_RGB, canonical_command]
+  forbidden_policy_inputs: [object_ground_truth, contact_ground_truth, evaluator_state, expected_phase, completed_phase]
+  preprocessing: unchanged_TorchVLAPlanner_bilinear128_ImageNet_normalization_fixed_tokenizer
+  batch_size: 1
+  device: cuda
+  autocast: bfloat16
+  artificial_warmup: false
+  confidence_used_for_decisions: false
+
+authorization:
+  cadence: existing_controller_new_step_preparation_only
+  accepted_if: predicted_equals_eligible_phase_OR_latest_completed_execution_phase
+  latest_completed_phase: max_completed_symbolic_step_ID_restricted_to_1_through_6_or_null
+  acceptance_reasons: [eligible_phase, completed_phase_progress]
+  completed_phase_progress: unchanged_validated_DAG_supplies_legal_successor
+  class_zero: immediate_fail_closed_gate_rejection
+  other_illegal_phase: immediate_fail_closed_gate_rejection
+  confidence_threshold: null
+  wait_or_retry_until_prediction_changes: forbidden
+  convert_WAIT_to_skill: forbidden
+  recovery_gate_calls: unchanged_no_extra_inference_during_existing_recovery_segments
+  parallel_mug: unchanged_deterministic_parallel_execution_with_drawer_not_separate_learned_selection
+  command_for_every_decision: Set the table.
+
+integrity:
+  direct_object_write_check: compare_plate_fork_spoon_mug_free_joint_7_qpos_values_immediately_before_and_after_each_controller_advance
+  baseline_audit_reference: scripts/evaluate_full_task.py
+  direct_object_write_fails_primary_endpoint: true
+  initialization_randomization_before_execution: allowed_as_existing_scene_procedure
+  privileged_state_scope: independent_evaluator_read_only_integrity_audit_offline_analysis_and_visualization_only
+  controller_and_physics_unchanged: true
+  structural_control_match: compare_action_and_post_physics_qpos_hashes_outcomes_completed_steps_recoveries_failure_simulation_time_per_seed
+  structural_mismatch_rule: retain_and_report_all_mismatches_no_post_outcome_correction
+  environment_identical_per_matched_seed: require_same_randomization_and_initial_qpos_hash
+  frozen_source_sha256:
+    src/mise/full_task.py: cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7
+    src/mise/sim.py: c0a3fcfade98f0081811207104d6db3ed636a6244a8e761d409640aab07486d3
+    src/mise/full_vision.py: 6417e1d2d4f96d00f4acfa5cbce50beb765b2fb5fc7f91f167975d2276cdf08a
+    src/mise/planner.py: 30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14
+    src/mise/evaluation.py: 58bce5f644d24eaedf93ea3753410d3439c8ada47c6b5c00088abe39a7bd1d4b
+    src/mise/recovery_memory.py: 7a9f47ca8457c26aeee75a9b589071feea23a01cbf96287bf2a938de3641f25b
+    src/mise/supervisor.py: 65705131c47380ac7f80885c6fcc99b674e6990171bcc5e94b3906c189913d34
+    src/mise/kinematics.py: 92a3836d035061ccf2820f1c502d9cda84c19e00a477d1d8fbee22721f3d7945
+    src/mise/manipulation.py: 263b9ab1067d448c1a83e77ec926f713abaad8f5c3a7cc27b198ee4f9c09f3e1
+    src/mise/learning/vla_runtime.py: 988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27
+    src/mise/learning/vla_planner.py: 1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7
+    scripts/build_scene.py: a1f7aa60b29ce3717f4f6956cd7f0d2b83798ce29ca19220c588be43a1ab813d
+    scripts/build_contact_scene.py: 6b95b15d51cc8e42ca45a97d8d877421558553f35ae516efc45f1ea1099b982b
+    scripts/build_full_scene.py: 16bad244f5d39c6783419e95e5d22eeec2dd8c3070e3115b46e75c99bf25d75c
+    configs/full_evaluator.yaml: 1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628
+
+endpoints:
+  primary: controller_done_AND_independent_full_task_success_AND_no_controller_failure_AND_no_direct_object_write
+  secondary: [completed_symbolic_steps, physical_failure_reason, gate_failure_reason, recovery_attempts, simulation_time, wall_time, direct_object_write_audit, VLA_decision_count]
+  decisions: [active_step, expected_phase, predicted_phase, latest_completed_phase, accepted, acceptance_reason, rejection_reason, confidence, inference_latency_ms, command, simulation_time]
+  gate_failure: rejected_boundary_authorization_before_manipulation_continues_not_counterfactual_proof_of_physical_success
+  physical_controller_failure: no_gate_rejection_but_manipulation_perception_verification_recovery_timeout_or_independent_success_failed
+  mixed_other: infrastructure_exception_or_integrity_violation_only
+
+statistics:
+  denominator_each_variant: 50
+  confidence_interval: Wilson_95_z_1.959963984540054
+  matched_comparisons: five_VLA_models_each_against_ungated_and_oracle
+  transition_order: [both_succeed, control_only_succeeds, VLA_only_succeeds, both_fail]
+  effect: VLA_success_rate_minus_control_success_rate_percentage_points
+  test: exact_two_sided_McNemar_twice_smaller_Binomial_discordant_tail_capped_at_one
+  zero_discordance_p: 1.0
+  report_raw_p_values: true
+  multiple_comparisons: also_report_Holm_adjusted_p_across_ten_VLA_vs_control_tests
+  alpha_descriptive: 0.05
+  noninferiority_or_equivalence_claim: forbidden_no_margin_preregistered
+  structural_control_comparison: ungated_vs_oracle_separate_diagnostic_not_in_ten_test_family
+  model_seed_aggregation: mean_and_sample_SD_across_five_models
+  model_seed_metrics: [success_rate, gate_rejection_rate, mean_decisions_per_episode, mean_latency_ms, p50_latency_ms, p95_latency_ms, mean_recovery_attempts_per_episode]
+  latency_definition: wall_prediction_call_from_preprocessing_through_return_with_CUDA_synchronize_before_and_after_excludes_camera_render
+  latency_population: all_actual_VLA_decisions_including_first_calls_no_warmup_discard
+  quantile_definition: linear_interpolation_numpy_percentile
+  no_pooling_250_as_independent_environment_trials: true
+  no_frame_or_decision_independence_tests: true
+  seed_matrix: all_seven_outcomes_and_VLA_success_count0to5_agreement_training_seed_variation_physical_failure_all_variants_baseline_success_with_VLA_rejection
+  decision_analysis: acceptance_reason_fractions_and_predicted_to_expected_rejection_confusion_per_model
+
+visualization:
+  environment_seed: 9001
+  model_seed: 2026
+  variant: vla_2026
+  selection: fixed_before_outcomes_not_performance_selected
+  boundaries: [initial, drawer_mug_start, plate_start_after_drawer_mug, retrieval_start_after_plate, handoff_start_after_retrieval, spoon_placement_start_after_handoff, fork_start_after_spoon_placement, terminal]
+  high_quality_frames: lossless_PNG_768x768_overhead_RGB
+  gate_observation: save_exact_raw_256x256_RGB_PNG_alongside_each_decision
+  rendering: after_episode_from_read_only_boundary_state_snapshots_using_separate_copied_visualization_model
+  rendering_only_change: visualization_model_offscreen_buffer_768_native_controller_and_gate_stay256
+  metadata: include_simulation_time_active_step_completed_steps_corresponding_decision_and_failure
+  failure_rule: retain_reached_boundaries_and_terminal_failure_no_replacement_or_fabricated_later_phases
+  publication_montage: deferred
+
+sanity:
+  environment_seed: 99992
+  variants: [ungated, oracle, vla_2026, probe_wait, probe_illegal]
+  probe_wait_prediction: 0
+  probe_illegal_prediction_at_phase1: 6
+  required: [baseline_and_oracle_physical_match, VLA_runs_with_complete_decision_log, fail_closed_probes, zero_direct_object_writes, exclusive_JSON_output, independent_high_resolution_render_preserves_live_state]
+  no_accuracy_tuning: true
+  study_seed_debugging: forbidden
+  artifact: artifacts/research/vla_closed_loop_sanity_99992.json
+
+outputs:
+  episodes: artifacts/research/vla_closed_loop_50_episodes
+  results: artifacts/research/vla_closed_loop_50.json
+  analysis: artifacts/research/vla_closed_loop_50_analysis.json
+  visualization: artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026
+  note: docs/research/vla-closed-loop-five-seed.md
+  no_overwrite_completed_episode_or_result: true
+
+stop_after_all_350_and_analysis: true
+OOD_closed_loop_execution: forbidden

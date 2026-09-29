@@ -1,0 +1,404 @@
+{
+  "schema_version": "mise.research.vla-closed-loop-seed-audit.v1",
+  "status": "pre_study_read_only_audit_passed",
+  "base_research_commit": "bfa24edcbfd5f406f6efe4bed8914090d2823644",
+  "observed_local_head": "bfa24edcbfd5f406f6efe4bed8914090d2823644",
+  "observed_live_research_main": "bfa24edcbfd5f406f6efe4bed8914090d2823644",
+  "proposed_environment_seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    9006,
+    9007,
+    9008,
+    9009,
+    9010,
+    9011,
+    9012,
+    9013,
+    9014,
+    9015,
+    9016,
+    9017,
+    9018,
+    9019,
+    9020,
+    9021,
+    9022,
+    9023,
+    9024,
+    9025,
+    9026,
+    9027,
+    9028,
+    9029,
+    9030,
+    9031,
+    9032,
+    9033,
+    9034,
+    9035,
+    9036,
+    9037,
+    9038,
+    9039,
+    9040,
+    9041,
+    9042,
+    9043,
+    9044,
+    9045,
+    9046,
+    9047,
+    9048,
+    9049,
+    9050
+  ],
+  "proposed_environment_seed_count": 50,
+  "confirmed_prior_study_seed_overlap": [],
+  "confirmed_prior_study_seed_overlap_count": 0,
+  "history_scope": {
+    "roots": [
+      "artifacts",
+      "eval",
+      "data",
+      "docs/research",
+      "scripts",
+      "src/mise",
+      "configs"
+    ],
+    "reachable_commit_count": 66,
+    "unique_candidate_blob_manifest_sha256": "fdbc9ffb4c1521452b0ae93bd7802384927c224b52dd497ceb480c97d68c7691",
+    "extension_filter": [
+      ".json",
+      ".jsonl",
+      ".yaml",
+      ".yml",
+      ".csv",
+      ".md",
+      ".log",
+      ".txt",
+      ".py"
+    ],
+    "bytes_scanned": 66193896,
+    "file_or_blob_count": 257,
+    "numeric_substring_occurrences": 16286,
+    "parse_errors": [],
+    "parsed_structured_files": 115,
+    "seed_identifier_occurrences": [],
+    "standalone_integer_occurrences": [],
+    "typed_seed_hits": []
+  },
+  "local_scope": {
+    "roots": [
+      "artifacts/eval",
+      "artifacts/research",
+      "eval/research",
+      "data",
+      "docs/research"
+    ],
+    "path_manifest_sha256": "bb9fdd0ac12e55217cbdccff17714fc9990ef09de93284d877c3f1eecf8d6417",
+    "extension_filter": [
+      ".json",
+      ".jsonl",
+      ".yaml",
+      ".yml",
+      ".csv",
+      ".md",
+      ".log",
+      ".txt"
+    ],
+    "includes_ignored_preexisting_result_and_dataset_text": true,
+    "excluded_path_substring": "vla_closed_loop",
+    "bytes_scanned": 70077003,
+    "file_or_blob_count": 229,
+    "numeric_substring_occurrences": 17416,
+    "parse_errors": [],
+    "parsed_structured_files": 209,
+    "seed_identifier_occurrences": [],
+    "standalone_integer_occurrences": [],
+    "typed_seed_hits": []
+  },
+  "method": {
+    "discovery": "rg --files -uuu for existing local research/eval/data text; git rev-list --objects bfa24ed -- scoped roots for unique historical blobs; git cat-file blob for immutable history content.",
+    "standalone_integer_regex": "(?<![0-9A-Za-z_.])(?:900[1-9]|90[1-4][0-9]|9050)(?![0-9A-Za-z_.])",
+    "explicit_seed_identifier_regex": "(?i)(?:seed|test|train|validation|vla-guided)[_:= /-]*((?:900[1-9]|90[1-4][0-9]|9050))(?![0-9])",
+    "structured_scan": "JSON, JSONL, YAML and CSV recursively inspected for integer or integer-string target values under seed-related contexts, required/optional seed lists, and trajectory-key maps; conservative context propagation can include metrics but produced zero target hits.",
+    "numeric_substrings": "Raw four-digit substrings embedded in decimals, hashes or longer identifiers are not seed reuse. No standalone target integer or explicit seed identifier occurred in the audited historical/local texts.",
+    "contamination_control": "History is limited to commits reachable from the verified Phase3B base commit. New Phase4 protocol, scripts, audits, sanity outputs and study results are excluded from freshness evidence.",
+    "limitations": "This checks retained repository history and preexisting local experiment/data records. Undocumented or unavailable external experiments cannot be excluded."
+  },
+  "prior_artifacts": {
+    "phase2_results": "artifacts/research/vla_five_seed_reproducibility.json",
+    "phase2_results_sha256": "0f58fa511a851980c6f38e9a713f05a4d53b3232d6d36769614abd05e9124ec2",
+    "phase2_protocol_sha256": "a4c6655eb315140a820a422489b3ade17583b8b66fc146a43fa57b6200e03a3f",
+    "original_vla_records_sha256": "15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82",
+    "fresh_vla_records_sha256": "7eae270a74a9a2accd1bab4c9f6c0be02cc812ef19fdac6cdd293652039fd1d5",
+    "checkpoint_checks": [
+      {
+        "seed": 42,
+        "path": "artifacts/models/vla_planner_multiseed/seed_42/checkpoint.pt",
+        "sha256": "0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6",
+        "matches_phase3a_and_phase3b_protocol": true,
+        "matches_phase2_saved_checkpoint_hash": true
+      },
+      {
+        "seed": 123,
+        "path": "artifacts/models/vla_planner_multiseed/seed_123/checkpoint.pt",
+        "sha256": "8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347",
+        "matches_phase3a_and_phase3b_protocol": true,
+        "matches_phase2_saved_checkpoint_hash": true
+      },
+      {
+        "seed": 2026,
+        "path": "artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt",
+        "sha256": "6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98",
+        "matches_phase3a_and_phase3b_protocol": true,
+        "matches_phase2_saved_checkpoint_hash": true
+      },
+      {
+        "seed": 3407,
+        "path": "artifacts/models/vla_planner_multiseed/seed_3407/checkpoint.pt",
+        "sha256": "aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5",
+        "matches_phase3a_and_phase3b_protocol": true,
+        "matches_phase2_saved_checkpoint_hash": true
+      },
+      {
+        "seed": 7777,
+        "path": "artifacts/models/vla_planner_multiseed/seed_7777/checkpoint.pt",
+        "sha256": "1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22",
+        "matches_phase3a_and_phase3b_protocol": true,
+        "matches_phase2_saved_checkpoint_hash": true
+      }
+    ],
+    "phase3b_preserved_files": [
+      {
+        "path": "artifacts/research/vla_ood_failure_examples.json",
+        "sha256": "48321f0b217e65441ceae0dd984c15bb8bec0c4085d544b98ee29134ce0c775c"
+      },
+      {
+        "path": "artifacts/research/vla_ood_five_seed.json",
+        "sha256": "06af84eeeac91de94f5a3b5ee6ba5a18aad083769b09731b1518a4415d5c0778"
+      },
+      {
+        "path": "artifacts/research/vla_ood_input_audit.json",
+        "sha256": "0b4f0b41173507e40b0f4ad82e45ca3bf60c8c5c8851055fc98350accbc028f8"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/brightness_mild.json",
+        "sha256": "9bcf47f6070d348c0a332fa84477b06ccc0d15f95d1fd9d2d0dad00d9d86c54d"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/brightness_moderate.json",
+        "sha256": "89fdc1404025c29089d086c9e7abe7159304ccfa5e97e74945d19575d1288cac"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/brightness_strong.json",
+        "sha256": "f7a1f2398873964ad2e1a136301b015c518242f37a0a7fca228b7bcc949fdd4e"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/combined_mild.json",
+        "sha256": "9c11116c34b110becd12bd79ef7aa4e889fe62f522aeee39423472a86a999ae9"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/combined_moderate.json",
+        "sha256": "7e3ec21d895074be1f1f73be5388dd14fd7380ee98cc5513110ca160b336691c"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/combined_strong.json",
+        "sha256": "c49456c4ef07aecca56ba17ceba8b38145d84cf67c7a65e1132762067c6abf31"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/contrast_mild.json",
+        "sha256": "aae87282747b1d39095bb5f1cf8727bb9bdd691943b57d052c20e828de35b3f0"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/contrast_moderate.json",
+        "sha256": "b3d8b041248b7fba68011b830578548733266262b48b0836b14bbc75d1177218"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/contrast_strong.json",
+        "sha256": "7229360ba39bd30bb42b40034b7d3279203a218427a1837e186a213de73e703e"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/gaussian_blur_mild.json",
+        "sha256": "17be08f9acd4d2c7f77153439f8c7d949b20caee8bdaddac498ecd0fb8ab7a7a"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/gaussian_blur_moderate.json",
+        "sha256": "43c476d38cacbdb34afee2e55edebf1bf0d69cfa380b317450b3210591538512"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/gaussian_blur_strong.json",
+        "sha256": "f4151360dc9e10c93c8dbede434abe1efb9b3dda20c8b385397427fa7427b211"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/gaussian_noise_mild.json",
+        "sha256": "5e61a21ea9d1848f43ff335665ad01e3202523d52c9edd8c09237b63882d2ff8"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/gaussian_noise_moderate.json",
+        "sha256": "38c8dc9f7fedef15908d4740152331548365eef2a5f2616e7eeda2195bbf90e4"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/gaussian_noise_strong.json",
+        "sha256": "863ec08486b2bbdbac808abed8210f3214b5d3b4ec42d675b5307ed432b3cd0b"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/jpeg_mild.json",
+        "sha256": "3567b22ccb13fa42a79a4d23e6b006e67411551be95c2d6f43a3e9566e1203e4"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/jpeg_moderate.json",
+        "sha256": "ef601c61d2eff5c5fe38cadaab066f00d255b3de7680b6e2cfc278fa865d0fbd"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/jpeg_strong.json",
+        "sha256": "82fc4cded7a0a239f529a67d5a7e858fdbfccb64c01d34c033ac03445d3c62bb"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/language_1.json",
+        "sha256": "daec567c8bcf282af8aaaf06a8b0fbc2a0268e49f7440b7b88d832dddb94291a"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/language_2.json",
+        "sha256": "c57f4902050c0e6a2f2a4445f53c60d58bff315498e92e184b33f22a0bf175a8"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/language_3.json",
+        "sha256": "f3d2ee03fa801c88cc4a666c80bf628731483f76c5e8144b528374fc487a92e2"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/occlusion_mild.json",
+        "sha256": "596cc21c197ed562124d49bb78d02c71f792913d708c38d4db090b78ec7f6eea"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/occlusion_moderate.json",
+        "sha256": "4f0309c58e3d7280b95d4b1c3648949b12db6d047f0b46745faaf2d8ce55a653"
+      },
+      {
+        "path": "artifacts/research/vla_ood_per_condition/occlusion_strong.json",
+        "sha256": "1fcfba84872732c8f890026334e1a991bca27008d9b5ffdde4f45c1976fc5252"
+      },
+      {
+        "path": "docs/research/vla-ood-robustness.md",
+        "sha256": "81dace233b6f6cb7045bbe9561fda2b14c91e65ce383f2ac8a7c96da1b3b51db"
+      },
+      {
+        "path": "eval/research/vla_ood_paraphrases.json",
+        "sha256": "1d31136f688195ab42283259854d524b3043392bc0a16a5d870c5be0841569f9"
+      },
+      {
+        "path": "eval/research/vla_ood_protocol.yaml",
+        "sha256": "a53e52353ffd3ca43e88e7e2965e23a1316ac9e86a01068a077e732bb6761179"
+      },
+      {
+        "path": "scripts/analyze_vla_ood.py",
+        "sha256": "1b448d3029777e458a87b9f65e562d8330d57609d1665ef3a5372764e34e496d"
+      },
+      {
+        "path": "scripts/evaluate_vla_ood.py",
+        "sha256": "855e61b0ec72d1eead52a3b6d58b2f599364abaa29d80c876841c389f334f70e"
+      },
+      {
+        "path": "scripts/vla_ood_common.py",
+        "sha256": "8d00b938d48457583cceac922bc33e0e8e89158a79dfbb0ae7edc88ef4a6f4ed"
+      }
+    ],
+    "phase3b_preserved_file_count": 33,
+    "production_file_sha256": {
+      "src/mise/full_task.py": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7",
+      "src/mise/learning/vla_runtime.py": "988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27",
+      "src/mise/sim.py": "c0a3fcfade98f0081811207104d6db3ed636a6244a8e761d409640aab07486d3",
+      "scripts/build_full_scene.py": "16bad244f5d39c6783419e95e5d22eeec2dd8c3070e3115b46e75c99bf25d75c",
+      "scripts/build_scene.py": "a1f7aa60b29ce3717f4f6956cd7f0d2b83798ce29ca19220c588be43a1ab813d",
+      "configs/full_evaluator.yaml": "1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628",
+      "scripts/research_handoff_stability_dwell.py": "7a9579e7bb0d81ffc73fbfa2939ccb078d04b717d58cb6286dd2906a0050c8a7",
+      "scripts/research_recovery_candidate_ablation.py": "c0e1dbc7a518c7c8e40532c019939648cc424e8359fd0b995ec8af7f850b1a0e"
+    }
+  },
+  "implementation_audit": {
+    "controller": "src/mise/full_task.py:FullTaskController.advance",
+    "authorization_cadence": "When a new task step has no prepared segments; not continuous within motor execution or recovery.",
+    "latest_completed_phase": "max(completed_steps filtered to execution labels 1 through 6); parallel mug symbolic step 7 is excluded.",
+    "accepted_predictions": [
+      "predicted_phase == active_step.id",
+      "predicted_phase == latest_completed_execution_phase when one exists"
+    ],
+    "rejection": "All other predictions, including class0, raise ValueError and set controller.failed_reason; no confidence threshold, retry, wait loop or class remapping.",
+    "next_skill_source": "Registered deterministic DAG/controller active step, not the VLA prediction.",
+    "logging_caveat": "Acceptance metadata is added to controller.evidence after the existing event dictionary is copied; the old smoke runner's callback decision list omits acceptance/latest_completed fields.",
+    "independent_evaluator": "FullTaskEvaluator wrapping TaskEvaluator(configs/full_evaluator.yaml); privileged physical state is scoring-only.",
+    "original_integrity_check": {
+      "references": [
+        "scripts/research_recovery_candidate_ablation.py:evaluate",
+        "scripts/research_handoff_stability_dwell.py:evaluate"
+      ],
+      "manipulated_objects": [
+        "plate",
+        "fork",
+        "spoon",
+        "mug"
+      ],
+      "qpos_values_per_free_joint": 7,
+      "total_compared_values": 28,
+      "procedure": "np.array_equal on copied manipulated-object qpos immediately before and after controller.advance(), before env.step().",
+      "excluded_initialization": "create_full_env applies seed randomization before episode control and audit.",
+      "limitation": "Detects net qpos changes during advance; does not prove absence of a write followed by restoration. The historical check does not include the drawer hinge/slide."
+    }
+  },
+  "nominal_scene_audit": {
+    "constructor": "src/mise/full_task.py:create_full_env",
+    "object_xy_jitter_m": {
+      "plate": 0.006,
+      "mug": 0.006,
+      "spoon": 0.003,
+      "fork": 0.003
+    },
+    "mass_scale_range": [
+      0.97,
+      1.03
+    ],
+    "friction_scale_range": [
+      0.95,
+      1.05
+    ],
+    "rng": "numpy.random.default_rng(environment_seed)",
+    "settling_physics_steps": 300,
+    "control_hz": 30,
+    "physics_hz": 500,
+    "physics_step_seconds": 0.002,
+    "integrator": "implicitfast",
+    "policy_camera": "top",
+    "render_rgb_size": [
+      256,
+      256
+    ],
+    "top_camera_position_m": [
+      0,
+      0,
+      1.75
+    ],
+    "top_camera_fovy_degrees": 58,
+    "model_input_size": [
+      128,
+      128
+    ],
+    "inference_input_distinction": "Runtime uses raw RGB; Phase3A/B offline records use quality90 JPEGs. Keep raw RGB runtime observation semantics explicit.",
+    "initial_offscreen_buffer_size": [
+      256,
+      256
+    ],
+    "high_resolution_visualization_caveat": "Use an isolated visualization renderer/model if larger buffers are needed; avoid changing the live policy/control scene.",
+    "physical_evaluator_episode_timeout_s": 180,
+    "controller_step_budget_from_existing_research": 7500
+  },
+  "actions_performed": {
+    "model_inference": false,
+    "simulator_execution": false,
+    "source_data_modification": false,
+    "prior_artifact_modification": false
+  }
+}
