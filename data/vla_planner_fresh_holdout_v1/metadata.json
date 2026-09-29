@@ -1,0 +1,40 @@
+{
+  "schema_version": "mise.vla-planner.v1",
+  "source_dataset": "data/full_task_vla_fresh_holdout_v1",
+  "image_count": 3360,
+  "record_count": 10080,
+  "stride": 10,
+  "classes": {
+    "0": "WAIT_OR_BLOCKED",
+    "1": "drawer_and_mug_parallel",
+    "2": "plate_center",
+    "3": "retrieve_spoon",
+    "4": "spoon_handoff",
+    "5": "spoon_right",
+    "6": "fork_left"
+  },
+  "split_counts": {
+    "train": 0,
+    "validation": 0,
+    "test": 10080
+  },
+  "kind_counts": {
+    "full_task": 3360,
+    "matching_skill": 3360,
+    "blocked_skill": 3360
+  },
+  "class_counts": {
+    "0": 3360,
+    "1": 1008,
+    "2": 912,
+    "3": 1344,
+    "4": 768,
+    "5": 1296,
+    "6": 1392
+  },
+  "design": {
+    "vision_required": "Full-task language is held constant while visual task progress changes the target.",
+    "language_required": "Identical scene images are paired with matching and incompatible commands.",
+    "privileged_state_used": false
+  }
+}
