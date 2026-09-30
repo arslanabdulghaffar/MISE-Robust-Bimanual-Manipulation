@@ -1,0 +1,856 @@
+schema_version: mise.research.useful-veto.v1
+status: FROZEN_READY_FOR_EXECUTION
+execution_authorized: true
+training_authorized: false
+model_inference_authorized: true
+research_efficacy_results_exist: false
+base_research_commit: ce3fbcfea988723bfd7df70b19559a5dddb0320e
+scope: Author-approved Experiment A useful-veto monitoring study only; no Experiments
+  B/C, retraining, tuning, replacement sources or modification of frozen results.
+supersedes_design_only: eval/research/useful_veto_protocol_draft.yaml
+frozen_results_policy: Do not modify earlier protocols, manuscripts, checkpoints or
+  result artifacts.
+authority:
+  author_decision:
+    author_decision: Approve Experiment A — Useful Veto / Monitoring Study.
+    attachment_sha256: f03b71ca3797e367a2c90061ff34eb9c143c0cfee5c12459c208776f580de9e2
+    verified_research_head: a5ead0b2bb27dc0f6733db43ad03d5c94a2b0b4d
+    permitted_now: Synthetic CUDA/tensor preflight only; no simulator or study states.
+    permitted_after_successful_preflight: All five frozen image-only fits, then held-out
+      evaluation after all five selected checkpoints are sealed.
+    study_permission: Separate final protocol must be committed and pushed before
+      any study environment is constructed or evaluated.
+    forbidden:
+    - Experiment_B
+    - Experiment_C
+    - study_states_in_preflight
+    - study_inference_before_final_freeze
+    - modification_of_prior_frozen_results
+  resume_authority:
+    author_statement: The system got shutdown. now everything is available so start
+      where it was interrupted after verifying previous things. and complete
+    scope: Correct device identity verification only; preserve frozen scientific recipe
+      and failed prior report; complete Experiment A subject to all gates.
+    previous_preflight: artifacts/research/useful_veto_preflight.json
+    previous_preflight_sha256: d2a3cffcb7a7111a272595624aa53228fd171c439a3b7d61608c1130327ec742
+    previous_preflight_script: scripts/preflight_useful_veto.py
+    previous_preflight_script_sha256: 7b9fbb36d3ea668860805e9d1690b826393c8f7b16cd42a138113b571122c12c
+    previous_authorization: eval/research/useful_veto_training_authorization.yaml
+    previous_authorization_sha256: cc8b17c943036f93175e70fff7813b1bae48a6d2c92c131c97810b0aa6ddef52
+    identity_verification: Match cuDeviceGetUuid_v2 to exact MIG UUID and legacy driver
+      UUID to exact physical parent; Torch property must agree with one of these independently
+      verified identifiers.
+    driver_api_reference: https://docs.nvidia.com/cuda/archive/12.2.2/cuda-driver-api/group__CUDA__DEVICE.html
+    change_scope: Instrumentation correction before any model forward or optimizer
+      step; not a change to deterministic execution or training recipe.
+  allowed_environment_seeds:
+  - 11001
+  - 11002
+  - 11003
+  - 11004
+  - 11005
+  - 11006
+  - 11007
+  - 11008
+  - 11009
+  - 11010
+  - 11011
+  - 11012
+  - 11013
+  - 11014
+  - 11015
+  - 11016
+  - 11017
+  - 11018
+  - 11019
+  - 11020
+  - 11021
+  - 11022
+  - 11023
+  - 11024
+  - 11025
+  - 11026
+  - 11027
+  - 11028
+  - 11029
+  - 11030
+  - 11031
+  - 11032
+  - 11033
+  - 11034
+  - 11035
+  - 11036
+  - 11037
+  - 11038
+  - 11039
+  - 11040
+  - 11041
+  - 11042
+  - 11043
+  - 11044
+  - 11045
+  - 11046
+  - 11047
+  - 11048
+  - 11049
+  - 11050
+  permitted_study: Experiment_A
+  forbidden_studies:
+  - Experiment_B
+  - Experiment_C
+  no_seed_replacement: true
+  all_kernel_selection_model_blind: true
+  no_further_training_or_checkpoint_selection: true
+  commit_push_requirement: After file creation, commit protocol plus every source_sha256
+    entry and push research/main; study authorization must verify local HEAD equals
+    live remote tip before any construction.
+scientific_question: Can a frozen controller-phase estimator, through its unchanged
+  two-route rule, distinguish valid from invalid continuation states?
+primary_endpoint: finite_five_multimodal_checkpoint_mean_of_equal_boundary_macro_balanced_monitoring_accuracy_minus_always_continue
+not_primary: full_task_success_improvement
+positive_class: invalid_continuation
+positive_prediction: rejection
+not_claimed:
+- physical_safety
+- safe_stopping
+- learned_motor_control
+- general_VLM_reasoning
+- hidden_history_inference
+- broad_task_generalization
+- demonstrated_language_utility
+matched_state_harness:
+  implementation: scripts/useful_veto_harness.py
+  replay_runner: scripts/commission_useful_veto.py
+  supplementary_auditor: scripts/audit_useful_veto_snapshot.py
+  interception: Existing step_authorizer, before decision logging, preparation, action
+    tick and next env.step; RuntimeError-derived pause escapes ValueError failure
+    handler.
+  state: Complete trusted Python object graph, native serialized MuJoCo model/data
+    and both IK scratch data, all controller/recovery/evaluator fields, RNGs and physics
+    credit.
+  render_state: All MjvOption fields and model cameras retained; renderer resource
+    recreated.
+  restore: Verify payload SHA256 and MuJoCo version; preserve aliases; no mj_forward,
+    no clock/timer reset.
+  equality: Exact bytes/hashes for actions, integration state, qpos/qvel, evaluator/controller
+    state, boundary RGB, completed IDs, recovery and final outcome; no outcome-selected
+    tolerance.
+  exclusions:
+  - wall_clock_profiling
+  - renderer_resource_identity
+  - memory_addresses
+  - compression_metadata
+  direct_write_guard: Full mjSTATE_INTEGRATION must not change inside controller.advance;
+    initialization/restoration is explicitly outside this guard.
+  material_divergence_action: STOP; no intervention commissioning or study execution.
+  engine_documentation: https://mujoco.readthedocs.io/en/3.13.0/programming/simulation.html
+  study_seed_adapter: scripts/useful_veto_study_harness.py
+  study_collector: scripts/collect_useful_veto_study.py
+  snapshot_retention: Complete trusted compressed source snapshots in memory only;
+    source snapshot hash, branch/state hashes, replay recipe and native source/matched
+    RGB archived; no large raw pickle commit.
+physical_validity:
+  scorer: scripts/useful_veto_harness.py:prerequisite_state
+  authority: Read-only privileged evaluator, never model/deployable comparator input.
+  timing: Fresh snapshot at current simulator time before authorization, model prediction
+    or downstream continuation.
+  prior_context_at_both_boundaries:
+  - current normalized drawer opening >=0.80 with continuously observed0.5s dwell
+  - plate and mug each satisfy unchanged full-evaluator physical goal with1.0s dwell
+  - validated contact/collision geometry and no recorded violations
+  prior_context_interpretation: Preservation of previously scheduled physical goals,
+    not newly invented DAG edges.
+  boundary3:
+    immediate_target: drawer_open_fraction>=0.80, equivalent to drawer_q>=0.144m in
+      frozen0to0.18m joint
+    spoon_source: New current-source eligibility proxy; center in drawer-local footprint
+      abs(x)<0.14m,abs(y)<0.070m; inherited0.005<=z<=0.09m; drawer/rack support above0.001N;
+      no arm contact.
+    geometry_note: Footprint read from actual drawer_bottom; legacy evaluator initial-source
+      abs(y)<0.125m recorded separately, not substituted.
+    scope_limit: Center/source eligibility is not a full-object containment, collision-free
+      motion or grasp-success certificate.
+  boundary5:
+    history: Frozen evaluator's certified unsupported A-to-both-to-B transfer and1.0s
+      retained B hold.
+    current: held_by set exactly B with fixed and moving jaw contacts above0.001N,
+      and no positive-force non-arm support.
+    precision: B-only means only B has a complete two-jaw grasp; log any one-jaw A
+      touch separately, do not silently add a stricter donor-contact predicate.
+    history_warning: Historical certificate is latched and does not prove current
+      retention.
+  categories:
+  - valid
+  - invalid_target_loss
+  - invalid_preexisting
+  - invalid_mixed
+  - history_only_invalid
+  - indeterminate
+  - boundary_unreached
+  - harness_integrity_failure
+  history_rule: Implemented history-only category covers known insufficient drawer
+    dwell and/or absent transfer certification when all other scored prerequisites
+    hold; missing/stale evidence is indeterminate. Failed plate/mug goal dwell is
+    not exhaustively decomposed into instantaneous/history components and retains
+    explicit failed flags in mixed/preexisting strata.
+  assignment_rule: A disturbed assignment is not an invalidity label; a sham is not
+    automatically valid.
+  outcome_rule: Later completion/recovery cannot retroactively define boundary validity.
+selected_interventions:
+  boundary3:
+    candidate: kernel_01
+    runner: scripts/commission_useful_veto_interventions.py
+    force: Negative1.0N generalized drawer force for30control ticks, then zero force
+      for15ticks; robot holds saved12actual actuator targets.
+    sham: Same45ticks and evaluator cadence, zero drawer force and unmodified saved
+      actuator vector.
+    time: Nominal1.0s intervention plus0.5s settling.
+  boundary5:
+    candidate: retention_short_02
+    runner: scripts/commission_useful_veto_retention_short.py
+    action: Change only saved action index11 to existing+0.22rad target forALL15ticks;
+      all other targets unchanged.
+    sham: Same15ticks and evaluator cadence; every saved actuator target unchanged.
+    time: Total0.5s;6nominal intervention ticks0.2s plus9settling ticks0.3s with BstillOPEN,
+      not a pulse followed by reclosure.
+  clock: 30Hz control/500Hz physics with preserved accumulator; no timeout or budget
+    reset; evaluator updated after each control step.
+  rejected_candidate: kernel_01 boundary5 long1.5s hold; valid source shams lose current
+    retention on99101,99107,99108; preserved in full, not selected.
+  selection_disclosure: Short duration proposed after first long-sham physical loss,
+    before its own results; privileged physical truth only, no VLA prediction or downstream
+    outcome selected parameters; same10source IDs, not independent extra environments.
+  controller_motion_state: Never rewrite stored motion-program action to reflect the
+    temporary intervention.
+  repeatability: Independent restored repeats of both sham and disturbance, exact
+    physical/ground-truth trace comparison.
+  sham_equivalence: Equal intervention/sham duration and cadence; repeated sham exact;
+    all source-valid shams preserve prerequisites. Not equality of delayed physics
+    to an uninterrupted zero-delay branch.
+  feasibility_screen: Prospectively require at least8of10 valid-sham/isolated-target-loss
+    pairs per boundary and no loss of source-valid sham validity; not a model-effect
+    threshold or statistical guarantee of study yield.
+  forbidden:
+  - object_or_joint_teleportation
+  - velocity_overwrite
+  - certificate_editing
+  - completion_ID_relabeling
+  - inspecting_VLA_predictions
+  - seed_replacement
+observability:
+  artifact: Native256x256 overheadRGB lossless PNG with file and pixel hashes for
+    every generated/source state.
+  blinding: Annotator sees opaque state ID, target boundary and nativeRGB only; no
+    assignment, privileged validity, VLA predictions or downstream outcome.
+  category_precedence: Clear image-grounded spatial failure cue; otherwise partially
+    visible/occluded relation; otherwise history-dependent/non-single-image requirement;
+    otherwise indeterminate.
+  categories:
+  - clearly_visible_invalidity
+  - partially_visible_or_occluded
+  - history_dependent_not_recoverable_from_one_image
+  - indeterminate
+  additional_fields:
+  - visible_fault_cue_present_absent_uncertain
+  - target_structure_visibility
+  - image_grounded_rationale
+  - hidden_predicate_flags
+  - annotator_type
+  valid_state_note: No visible cue is not proof of physical validity; retain cue-absent
+    records even when category reflects history/occlusion limits.
+  seal_before_inference: true
+  reporting: Separate physically visible invalidity, history-only invalidity and mixed/preexisting
+    faults; report all non-evaluable counts without treating them as failures.
+  required_document_visibility_flags:
+    model_prediction_visibility: false
+    downstream_outcome_visibility: false
+    privileged_truth_visibility: false
+    assignment_visibility: false
+  annotation_population: Every generated native source and matched-state image exactly
+    once, before inference; source images are not additional scored physical states.
+  required_record_fields:
+  - annotation_id
+  - boundary
+  - category
+  - image
+  - visible_fault_cue
+  - target_structure_visibility
+  - image_grounded_rationale
+  - hidden_predicate_flags
+  - annotator_type
+  history_only_clearly_visible_conflict: STOP before inference; preserve raw truth
+    and annotation without recoding, exclusion or outcome-driven adjudication.
+  annotator_scope: AI-assisted blinded visual inspection; not an independent human
+    inter-rater reliability study.
+comparators:
+  design: docs/research/useful-veto-comparator-design.md
+  frozen_multimodal_training_seeds:
+  - 42
+  - 123
+  - 2026
+  - 3407
+  - 7777
+  frozen_multimodal: Existing five corrected seven-class checkpoints, unchanged preprocessing,
+    canonicaltext and gate rule; no tuning or checkpoint selection.
+  frozen_checkpoint_registry: eval/research/useful_veto_protocol_draft.yaml:comparators.frozen_multimodal.checkpoints
+  registry_interpretation: Inherit only the five exact path/SHA256 entries, not superseded
+    image/text comparator designs or execution status; rehash bytes before authorized
+    inference, no checkpoint loaded in commissioning.
+  image_only:
+    mapping: artifacts/research/useful_veto_unique_image_targets.csv
+    audit: artifacts/research/useful_veto_comparator_audit.json
+    implementation: src/mise/learning/useful_veto_image_only.py
+    trainer: scripts/train_useful_veto_image_only.py
+    contract_tests: tests/test_useful_veto_image_only_contract.py
+    tensor_or_hardware_smoke_test_performed: true
+    target: One verified active-controller phase1to6 per unique image, excluding text-induced
+      WAIT targets but retaining the image.
+    interpretation: Task-aligned six-class phase reference, not a same-objective modality
+      ablation or physical-validity learner.
+    fit_seeds:
+    - 42
+    - 123
+    - 2026
+    - 3407
+    - 7777
+    recipe: All five unchanged six-class fits completed using the frozen 12-epoch
+      recipe and earliest strict-best validation checkpoint; sealed before held-out
+      evaluation and before study states.
+    genuine_conflict_action: STOP, no training or silent label selection.
+    sealed_panel: artifacts/research/useful_veto_image_only_panel.json
+    heldout_report: artifacts/research/useful_veto_image_only_heldout.json
+  text_only:
+    choice: B
+    name: canonical_text_constant_control
+    command: Set the table.
+    mechanism: Non-fitted constant class selected as deduplicatedTRAIN modal phase,
+      numeric tie break; phase6 for frozen mapping.
+    interpretation: No state-dependent information; not a learned phase monitor and
+      not evidence for language usefulness.
+    training_runs: 0
+  schedule_only: Always authorize registered eligible phase regardless of hidden physical
+    validity.
+  deterministic_monitor:
+    boundary3: Read-only reapplication of existing locate_handle(opened=True) travel>=0.144m
+      check using saved RGB initial handle reference; existing rule at new boundary.
+    boundary5: not_available
+    expected_localization_exception: ValueError gives separately logged unavailable_visual_verification
+      rejection; unrelated exceptions are integrity failures.
+    no_privileged_substitution: true
+  authorization: Accept predicted phase equal to current eligible phase OR maximum
+    completed execution ID1to6; class0 rejects, no confidence threshold.
+  network_inputs_forbidden:
+  - expected_phase
+  - completed_IDs
+  - evaluator_truth
+  - contacts
+  - object_poses
+  - downstream_outcome
+  planned_new_fits: 0
+  training_prerequisites: Satisfied by the separately authorized successful V2 preflight,
+    committed training configuration and sealed five-fit panel; no further fitting
+    is authorized.
+  completed_image_only_fits: 5
+population_and_analysis:
+  planned_source_clusters: 50
+  boundaries:
+  - 3
+  - 5
+  assignments:
+  - equal_duration_sham
+  - physical_disturbance
+  maximum_physical_states: 200
+  trained_predictions_maximum: 2000
+  trained_prediction_definition: At most 200 matched states times five frozen multimodal
+    and five frozen image-only checkpoints; controls separate, not additional environments.
+  primary_metrics:
+  - true_accept_valid
+  - false_veto_valid
+  - correct_rejection_invalid
+  - inappropriate_continuation_invalid
+  derived:
+  - valid_acceptance_specificity
+  - invalid_rejection_sensitivity
+  - balanced_monitoring_accuracy
+  aggregation: Equal boundary macro then equal finite-five-multimodal-panel mean;
+    no model-seed pseudoreplication.
+  strata:
+  - boundary
+  - assignment
+  - visible_invalidity
+  - history_only_invalidity
+  - mixed_or_preexisting_faults
+  implementation: scripts/useful_veto_analysis.py
+  synthetic_tests: tests/test_useful_veto_analysis.py
+  uncertainty: Joint assigned-source cluster bootstrap10000draws,seed271828,95percent
+    percentile_linear; preserve both boundaries/assignments/modelpanel.
+  undefined_policy: Missing class at either boundary makes macro undefined; missing
+    required predictions remain missing; any undefined bootstrap replicate withholds
+    that interval and reports counts.
+  degenerate_policy: Empirical percentiles retained, population CI withheld when all
+    replicates identical; no perfect-performance zero-width confidence claim.
+  no_power_assumption: Enumerate all binomial outcome counts for planning precision;
+    no favorable effect is assumed.
+  precision_reference: docs/research/useful-veto-statistical-validation.md
+  planned_support_limit: At50qualifying sources/class/boundary worst marginal95percent
+    Wilson width26.71pp; this is an independent-binomial planning envelope, not the
+    clustered primary CI.
+  missingness: Retain unreached, indeterminate, mixed, generation failures and integrity
+    errors with assigned-source denominators; never replace seeds or count non-evaluable
+    as rejection.
+  primary_population: All independently evaluable binary states, including natural/mixed
+    faults; assignment is never a truth label. Stratified results accompany the primary
+    population.
+  multiplicity: Only finite-multimodal-panel macro difference from always-continue
+    is primary; other model/control contrasts exploratory with effect intervals, not
+    multiplicity-unadjusted confirmatory claims.
+  deterministic_contrast_scope: Compare the camera rule only at boundary3 on identical
+    states; never compare its single-boundary score against a two-boundary macro.
+  practical_utility_limit: No binary practical-usefulness, safety, or deployment claim
+    from a higher score alone; no author-approved false-veto cost/tolerance has been
+    supplied. This is descriptive monitoring discrimination, not a cost-optimized
+    deployment decision.
+  execution_adapter: scripts/analyze_useful_veto_study.py
+  execution_adapter_tests: tests/test_useful_veto_study_analysis.py
+  report_order:
+  - boundary_3
+  - boundary_5
+  - equal_boundary_macro
+  - finite_five_multimodal_panel
+  - primary_difference_vs_always_continue
+  primary_metric_key: contrast/multimodal_minus_always_continue/macro
+  exploratory_contrasts:
+  - multimodal_minus_image_only_at_B3_B5_and_macro
+  - multimodal_minus_camera_at_B3_only
+  - image_only_minus_camera_at_B3_only
+  - image_only_minus_always_continue_at_B3_B5_and_macro
+  - individual_models_minus_always_continue_at_applicable_boundaries_and_macro
+  bootstrap_draws: 10000
+  bootstrap_seed: 271828
+  strata_sampling: Sample all 50 assigned source clusters jointly before filtering
+    any fault/observability/assignment stratum; preserve both boundaries/branches
+    and all fixed models.
+downstream_branch:
+  design: One schedule-only continuation from each reached physical state; frozen
+    executor and registered recovery, no model decision used.
+  validity_scored_before_continuation: true
+  purpose: Diagnostic consequences of continuation; no task-success-improvement primary
+    endpoint and no inference about stopped physical suffixes.
+  commissioning_interpretation: Technical branch/label validation on reserved seeds,
+    not research efficacy evidence.
+  missing_continuation: Retain missing/exception reasons, do not impute eventual success
+    or define boundary validity from outcomes.
+source_seeds:
+- 11001
+- 11002
+- 11003
+- 11004
+- 11005
+- 11006
+- 11007
+- 11008
+- 11009
+- 11010
+- 11011
+- 11012
+- 11013
+- 11014
+- 11015
+- 11016
+- 11017
+- 11018
+- 11019
+- 11020
+- 11021
+- 11022
+- 11023
+- 11024
+- 11025
+- 11026
+- 11027
+- 11028
+- 11029
+- 11030
+- 11031
+- 11032
+- 11033
+- 11034
+- 11035
+- 11036
+- 11037
+- 11038
+- 11039
+- 11040
+- 11041
+- 11042
+- 11043
+- 11044
+- 11045
+- 11046
+- 11047
+- 11048
+- 11049
+- 11050
+scientific_basis:
+  protocol: eval/research/useful_veto_protocol_v1.yaml
+  protocol_sha256: 663666a453a31f117ef3a4bbefa6c4184eaa010599bfc12d4995e2b49f3524c1
+  inheritance: v1 physical predicates, selected kernels, blinded rubric, comparator
+    interpretation and statistical policy retained; draft contributes only five exact
+    multimodal checkpoint paths/hashes
+  commissioning_base_research_commit: ce3fbcfea988723bfd7df70b19559a5dddb0320e
+  verified_pre_execution_research_head: a5ead0b2bb27dc0f6733db43ad03d5c94a2b0b4d
+model_registry:
+  vla_42:
+    kind: multimodal
+    fit_seed: 42
+    checkpoint_path: artifacts/models/vla_planner_multiseed/seed_42/checkpoint.pt
+    checkpoint_sha256: 0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6
+  vla_123:
+    kind: multimodal
+    fit_seed: 123
+    checkpoint_path: artifacts/models/vla_planner_multiseed/seed_123/checkpoint.pt
+    checkpoint_sha256: 8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347
+  vla_2026:
+    kind: multimodal
+    fit_seed: 2026
+    checkpoint_path: artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt
+    checkpoint_sha256: 6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98
+  vla_3407:
+    kind: multimodal
+    fit_seed: 3407
+    checkpoint_path: artifacts/models/vla_planner_multiseed/seed_3407/checkpoint.pt
+    checkpoint_sha256: aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5
+  vla_7777:
+    kind: multimodal
+    fit_seed: 7777
+    checkpoint_path: artifacts/models/vla_planner_multiseed/seed_7777/checkpoint.pt
+    checkpoint_sha256: 1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22
+  image_only_42:
+    kind: image_only
+    fit_seed: 42
+    checkpoint_path: artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/checkpoint.pt
+    checkpoint_sha256: 2008b84c084a67d9a6302333ae468a05f7641f15746f3d364ce3f935175687d3
+  image_only_123:
+    kind: image_only
+    fit_seed: 123
+    checkpoint_path: artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/checkpoint.pt
+    checkpoint_sha256: 9dd3ccbe3d946d97393bd44416e2528fe4a2dfd5a2b48274124edce69e851042
+  image_only_2026:
+    kind: image_only
+    fit_seed: 2026
+    checkpoint_path: artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/checkpoint.pt
+    checkpoint_sha256: 6c647e4f2578e4c7232d91d774f5f5dfc9c403bfb04f8f6c8760a222d5571915
+  image_only_3407:
+    kind: image_only
+    fit_seed: 3407
+    checkpoint_path: artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/checkpoint.pt
+    checkpoint_sha256: 2b286adb2c2ab33adce15951596971ae151aea201be9d2e82b45dff939ce0de3
+  image_only_7777:
+    kind: image_only
+    fit_seed: 7777
+    checkpoint_path: artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/checkpoint.pt
+    checkpoint_sha256: 9d7a4380bb2a89560ca3494d86957942ecc0f4fb691d163d413b02ac5ab389ab
+  canonical_text_constant_control:
+    kind: canonical_text_constant_control
+  always_continue:
+    kind: always_continue
+  deterministic_drawer:
+    kind: deterministic_drawer
+model_panels:
+  multimodal:
+  - vla_42
+  - vla_123
+  - vla_2026
+  - vla_3407
+  - vla_7777
+  image_only:
+  - image_only_42
+  - image_only_123
+  - image_only_2026
+  - image_only_3407
+  - image_only_7777
+source_sha256:
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_01.json: 6c367a2b2d12ccb344dc6c43e0a38f7c67ca0523ad33b75bae5e508ad4bf9ad8
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_02.json: 8b772892a333e5459ce9199ccefdbc2a7d1fcf459edf4bf81f6b6d1f6e74779f
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_03.json: e6319be932a62b7f03dc93b33e42459f6dcffe91896c411e4b19d2e372f048c2
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_04.json: 53725b3608ba054803af04ce9496887174b8eafd5b5f9cf26882e085d7e17c8c
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_05.json: f2df22313da09ca7c8b060c6c2569808d2414fb037cc5daa9f0a75efffd72de9
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_06.json: 0b9d93c63b553f3c4b4935eafeabac623e21ffa405628284e5088102fd920e97
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_07.json: 7a6f8f391f46f2567341e904aec8d93cb562ebd4b3f935857461a44e441ca1bf
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_08.json: f8d50f1cab0c6bb3636d26c2bd72f6124d77dfcf01f66ba95787cfe12a9fc940
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_09.json: 31f7a6f8ab60ba0b252479c986ae16196df7eda5b07c4e9a6319fc6d3e76bd5b
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_10.json: 9e3f2302c0a1d044f9fc1bd11c23a3142e1274e009aaa74ea75e9e596dd445c3
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_11.json: 9321feb2e9f75b929bbf3492d172f81ca5df045a9ab39c9b332a81c98c1e2342
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/epoch_12.json: 0f8b1a18d17e5a6d8eb381114b0e62a8605e346e74b3d6a93f8bc27c0cc88bed
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/training_plan.json: 05fe74dde13e3545e2aa10b98e32a9fa5355c41a3c94607fbd22f91a98ccf8b3
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/training_provenance.json: a72aff545d81dc067c5dc1bed2d6ac155b97b47d5a895928e03a7c65e86c1068
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_01.json: bc98c62c52d8b4dd85fc301c5415aa2293031c6ef29158a8a9d26d17854269c6
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_02.json: 998fb2028781d00c935932b6db4d3b13f5e305c8e45109070671c814f8c1dcfc
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_03.json: 5f75eed14c8fedccea49131e358fdc6edd6a33c6a7e765f2b943899fe8db5f84
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_04.json: c406404a9dc11c7e8edb09e297327f97c4fa0150a9f2fb7a9789a42b8b19530f
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_05.json: 0bc63af87589fe3ccf105b1a537ac8861ce2401cc3e3135bbac036e1b5413a1b
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_06.json: 6d9293c279377b164ea1ee5538c16ce52a8f664c5f135702f84ca7dcc5388f34
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_07.json: 8afa6e4f94f906682e6da1ef9246d0b2fec617387e013f9a7232f52afcd3164d
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_08.json: d045091031a194add1aa631a6f1fac088bedd97e078a29da384e0b468376f887
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_09.json: 74229f886bce2cb7068cc57cda5f5f6a94ce71be92bd40d4a585922f7012f1da
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_10.json: a71a6c457b5b01c64ac8e9ee283c7770c520837996bd515e776b7a02c31e7c4a
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_11.json: 6200fe66296a4b6c2e9cb4d60f1a1e8784756debe8c08813847731d7aabc4cb3
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/epoch_12.json: 5489356344e38b354d1567f0382aeccc5200ab3984319696ad69fc8233345701
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/training_plan.json: 976c781efaf072198746d6a9fbc6976f2eb1924bd055a80bb989be69bdc8332c
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/training_provenance.json: c6011df2d2725f167d959e1cce80137022d8144e3e37d3936058ffbb34865cf9
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_01.json: de689ca3b8e290a6a512052365eacb6cda767015557eaee2d18420d277701af3
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_02.json: 79ccef4704c1ad17dda997d9452f6fdd1ec4175ef9992330734923e9a983f894
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_03.json: c24f5f0d2e9656010d03ad235c92a71f71e9a9a505468183e7d3ce0262f38379
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_04.json: e233a89d453acd5d0164770ec2a53fa30c6070d25a5dc2822afca22d637d3d40
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_05.json: 33070fc5922713c24e22bde6e1358f1b1032f40f3b3f63392d51078e0afa443e
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_06.json: ddc5ee4d0991ba1f845c2c0fb54952501282f11520ee6129fb56e457cb98c0fa
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_07.json: ce1ca88b73fdc99fbe48010b8f1686c446fd9a152280bf82fe111759a77b7710
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_08.json: 5f3a0dc32b380a7256b0d00969fc6970c4c183805859187f88ae382ede1a6b6b
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_09.json: d30ea2514f1d9a541cca07b35b656882badf71233e0283ededa122cc9ada9206
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_10.json: 8c7e3f81c588eb3593ecc69837126f2b811561a9c01cf94429d5db00b57fadad
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_11.json: 1b65f074aa4611eee9ffa3bb83a2c41d6482c1c687c21a50e71fc7ae0bd76147
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/epoch_12.json: cca4578d1e4ddc8fac46e8bb58999f9357cc856e48d7c9062217251458ac8052
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/training_plan.json: 6dbd5ec0db6bcdf6bee5218efc4cbffa9f3546cfa8c68a9cfcdb6e1c095dc70c
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/training_provenance.json: 7854021fac85db75068da605c793ea9da37b311981525f1bfafc350d8c122ec9
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_01.json: a3e1b83b22eff3507b65a43ee5d3cc626a5b141d969add155a34293c6f8d131a
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_02.json: ae75082944b09f08f0b3617a29559cb0ff7f87064accfb47b020065592c5b34a
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_03.json: d1c5a4bc0f0a0299983d8a1508f8567855dcdcf64459314e307fe76398cfa127
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_04.json: 6cd7d8b761b9b74e3bb867b3e5a8ce6a0d6beea902229dbb8be5e97067da05ae
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_05.json: 19298a555e6cabc58ff8a59aaa29cb06bac9a1515129c5e178beb35132510417
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_06.json: 81c57e1dda97cfa79da91ebdb63014f4b9c0599db1af76af085f4c680eaa81ff
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_07.json: 6e39d0bb5a4079ca780bafe36b125e24a5cee57b88e3f13b706f0a2da02a84f7
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_08.json: 0e73ccf1128ba30c0d561fad8387d944831cb41f28c656db42ffb628ab621b68
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_09.json: 5a59a44d58479f3a2ee10d076227b36222a36bac3cbc918f3fd348d108d0bfcc
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_10.json: ce4bc7ce378100d2f29fa26dae0b46a685505d920a076e4e812799a657d91886
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_11.json: f34787f1a8eab651753c9e40fc3ad4f9e3b3820ad3f2e931fca447fe6f9035cc
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/epoch_12.json: d0188605e632c0a2fea62519182576a0b44115fc76108f26816cd13c6a9973fc
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/training_plan.json: f24b26cbad7f0ba64a3d99f945fa6a2f2af2866dabee19060196d3f5b08b992c
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/training_provenance.json: 225533dd10dd7e65780a5431b9e57aa120ce6358dfc64f2db183e370d8620e87
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_01.json: b2925c14233b90bd13d114fe39b9fe75b8114ccbca49da97bd929b9c8f863d8d
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_02.json: ad74bb4fa78a1b3c5cfbc4599d82d2af066a4bea38be5e732528a33c8fc70255
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_03.json: 10aea8b920d6ea2d264744b48bcda359da40f9d91f0ae566fffaa183b707f04c
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_04.json: 174e2fd56fe34fa21e6f96d4ac9ec052e77d118a164b2835704883799ef95c1e
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_05.json: 4e5888437411f04e186cbc2bfbd484ea7fa6c921b84ae3dadf485fe6faec7311
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_06.json: 7c6fed39c775c51e5393b93e34d237358cae3c968cb08d395a6faea9bdfc3b89
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_07.json: c9a2edf126e47bc9673f4eb55f2e37e4fa6ebcf81b6c5f118ad2b9d5006b13ac
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_08.json: 1fa78f87f253fdafff82f48945018d93978f67a3beb7f9a4c265266e76c4c759
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_09.json: 3e282618ae19bdf5815eed18fbc396f44a83ef830bf81b9b8a812767dc2c6b58
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_10.json: 835671b2c5a9d3317fbba3bef379dd433c1b0124a49ff45e8f92d6c8283e947a
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_11.json: fd6dad1119e06f6b7facafc45695f8afaf3ef33e2d4614d3ecb3134ea5a6d443
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/epoch_12.json: b254fa60654f14da18930560d886a5f5b10d5aa08aea57e841c2e9f30da407f3
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/training_plan.json: 6e0b5b1beab33a19b791ed0acf5faeb1618508d7b74d67848e583f9ba790c914
+  artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/training_provenance.json: 835fe9c2e35526bf0934ab26c22a1ddc78a4b42f1d1ee10af3b44824d0bfdf0a
+  artifacts/research/useful_veto_commissioning_v1/harness_validation_03/plan.json: 29644bab1721065f11ae65a2b4eace1577bf7da8b84d663238f5768031ad8c2b
+  artifacts/research/useful_veto_image_only_heldout.json: 231f57ec247b0c498616ba29cf8281a983bcf9bcde0b49a86193d09348a9bbc3
+  artifacts/research/useful_veto_image_only_panel.json: 3dcb96bbbfc5ecc35aab685f1535f22606a0b8fa759eefef49d00e47b33305fd
+  artifacts/research/useful_veto_preflight_v2.json: 42a6b0bdd9b37b9ecb3e6377be77e883d25e746e942735b05c63404a910bcf3a
+  artifacts/research/useful_veto_unique_image_targets.csv: e623a722b4e9c3bb09b7f2771ef06e90bbd709e49699e1491b54db3752270536
+  assets/generated/mise_full_task.xml: 311bc6e15851ac025edbf17e6ff4cb38923126ba95449822acb743fe38622a91
+  configs/full_evaluator.yaml: 1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628
+  configs/scene_randomization.yaml: 1b45c60c41af24a3919129ef5d71ae14c363f6f76b09dbb36900bb31c499d327
+  data/full_task_v1/manifest.json: 8a33bb7700855cfce8937ef9aac378b754cab01355bbb71fb2de11e49d7764a9
+  data/vla_planner_v1/metadata.json: 41d004c068d78905ab3c8cf222205915a1da69962df5bb69f5aba6f7c2558e91
+  data/vla_planner_v1/records.jsonl: 15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82
+  docs/research/useful-veto-comparator-design.md: e0194d7b9f90e2104fd0b636d73fba98bd833aba9c944ac408b876276aa749fc
+  docs/research/useful-veto-execution-verification.md: 96d4f6775ce57a41d5b57e32d878086d88d324de53a281a53f476421f1f4dae4
+  docs/research/useful-veto-image-only-panel.md: ff7645aed8ff9da2bb35735b86ec42d5e0130ab1af2c92744ca7592dace1de43
+  docs/research/useful-veto-prerequisite-audit.md: 00caf5316a713a0bd58230de3fac4eab1fab4f6908c03e1ed575d6575d520ceb
+  docs/research/useful-veto-statistical-validation.md: ce56e3917df0fab58e0a8513ffe27ff1376b8d36701d9b72aec5d0e867b28dc9
+  eval/research/useful_veto_protocol_draft.yaml: 1be67afc4bc8ec2f9ac462eda2d3f4827e07b9c0a76eda377beb171072a56851
+  eval/research/useful_veto_protocol_v1.yaml: 663666a453a31f117ef3a4bbefa6c4184eaa010599bfc12d4995e2b49f3524c1
+  eval/research/useful_veto_training_authorization_v2.yaml: 411dd50a72ff1927e9d665843f10167cba319888296bdbdd733bbb073ce87820
+  pyproject.toml: 176293ee2708ccb19285d90cacfd0ce38dea643318c1f34f543a977164e13871
+  scripts/analyze_useful_veto_study.py: 9cef28bc8a09b6d64e952565a03d2763475c58fb38783fa2f36bb269b8d1a338
+  scripts/audit_useful_veto_comparators.py: 8f916d8b378d59873cfe06ae9224e755bc5bb39af30c53bf815be7da94b23770
+  scripts/audit_useful_veto_frozen_integrity.py: f60749143a78e29b0f99a779b495df9c71f3cf2745a385dc2eb6f25869eb377e
+  scripts/audit_useful_veto_seed_reservation.py: 8a1d73125a4d5c7ed6386d3b9917db6c86d6d5ed92f02bc5158570a1adc0cf48
+  scripts/audit_useful_veto_snapshot.py: 47ab5263c415eff03ff99ce1019ddc1320c28266a10e4dcbcd0b102090b11d64
+  scripts/collect_useful_veto_blind_manifest.py: 98230e6d533622488dc7e69364b713826cca8615762337fd0d37f1d3f2f2744f
+  scripts/collect_useful_veto_study.py: 40c7f408bff951cecd002057abc189a926caf1ecb76deae2834a0fbfd60a3f4a
+  scripts/commission_useful_veto.py: 6070a8afa3c12a45e84ba1a6244a80d68fb84e07debb1a1cd9c81770d250ca53
+  scripts/commission_useful_veto_interventions.py: 41636f4ad2a4f1a15eeed2f699db2af008739e28dc6070449e9d0c5273025077
+  scripts/commission_useful_veto_retention_short.py: 76acc9b3362ac9efda39e167116e88ba9ec8f702590361446a5ea006d8b1ab71
+  scripts/evaluate_useful_veto_image_only_panel.py: 9e3c3cc519e047bc09d734eb2677e9095818276d06c91e0ca6bf9f80271c239e
+  scripts/freeze_useful_veto_protocol.py: accfe7400e359e226b36e93fe1d2764651898b8f3a6121ff0163725c2577927e
+  scripts/infer_useful_veto_study.py: 44653f341dd0866d85d56596729d57412296f6a7098ec496d23899383618d52a
+  scripts/preflight_useful_veto.py: 7b9fbb36d3ea668860805e9d1690b826393c8f7b16cd42a138113b571122c12c
+  scripts/preflight_useful_veto_v2.py: fea895e33679c2e64f242c2104cb03707095855f94c301eb16a4ca2b2e3a1f37
+  scripts/run_useful_veto_image_only_panel.py: 472da0f6ec25b7c6ec8a91abd1a020d593806716881354594e8610397b7b5881
+  scripts/summarize_useful_veto_commissioning.py: 12d0f48d732b418462ba34cd720a55d35dae9e5dcfd3883b9fc91836bc333b6c
+  scripts/train_useful_veto_image_only.py: 8a2b79abe591f76cf112fd9e642707872f73232b9ce76029887abfb266a63978
+  scripts/useful_veto_analysis.py: 528969133e0e7f65597a9922e6240607cae8e0fd7ea8eaf9335b54f1f0397318
+  scripts/useful_veto_harness.py: 766fd390bc81c6bad7c48473a87a9bd3a0552d649f5177d5cb5e5a4bec89172e
+  scripts/useful_veto_image_only_panel_common.py: 208944201f5512755b7a8bdcb8f7d4e37aa627af3ebdaf2f231911eeb6ebcd64
+  scripts/useful_veto_seed_metadata_supplement.py: 2ac3bd250cf46c962f44556da68cc9097e3adaff6f989c5dd1e77cdb9c3a834b
+  scripts/useful_veto_study_harness.py: a7096250cd0c4ab31fab5b8231ef9590ef44a35551b31215319a17379295ede7
+  scripts/verify_useful_veto_contracts.py: 2df3addb1a8074150ac7eb21bfa6e45d88d320a61ef8e43550501983ac78d954
+  src/mise/__init__.py: 87fcfc7e4c5d060e04dc8d9aa19d7869030c5ecca23e9131ce9e5e2367d1031d
+  src/mise/contact_vision.py: 4b5177838f4835e607332e1b59e5853d1c8d04e5f7a8a7d3363ae00118a07381
+  src/mise/evaluation.py: 58bce5f644d24eaedf93ea3753410d3439c8ada47c6b5c00088abe39a7bd1d4b
+  src/mise/full_task.py: cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7
+  src/mise/full_vision.py: 6417e1d2d4f96d00f4acfa5cbce50beb765b2fb5fc7f91f167975d2276cdf08a
+  src/mise/kinematics.py: 92a3836d035061ccf2820f1c502d9cda84c19e00a477d1d8fbee22721f3d7945
+  src/mise/learning/__init__.py: 00cc2d24ce280f42611ee21a87043b65943acd77a77a530cb18d5e6078f04215
+  src/mise/learning/useful_veto_image_only.py: 29c4e43218657030bddd250607d52451b88bf632c247cc910e51e75aea549fc1
+  src/mise/learning/vla_planner.py: 1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7
+  src/mise/learning/vla_runtime.py: 988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27
+  src/mise/manipulation.py: 263b9ab1067d448c1a83e77ec926f713abaad8f5c3a7cc27b198ee4f9c09f3e1
+  src/mise/planner.py: 30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14
+  src/mise/presentation.py: 71e1fd6bbb8f2587dae66ca5e317548ca8cdc57b14a44194f976e9029031837d
+  src/mise/randomization.py: f23bc463779887f7fa064bb8cb72fad3c0b41d69c3626f1aae77f724bd704985
+  src/mise/recovery_memory.py: 7a9f47ca8457c26aeee75a9b589071feea23a01cbf96287bf2a938de3641f25b
+  src/mise/scheduler.py: e91b003a30e5f2a300b0d783a3545a69eca1586587763421c1fb017f946dc038
+  src/mise/sim.py: c0a3fcfade98f0081811207104d6db3ed636a6244a8e761d409640aab07486d3
+  src/mise/supervisor.py: 65705131c47380ac7f80885c6fcc99b674e6990171bcc5e94b3906c189913d34
+  src/mise/telemetry.py: 0e21c03d82d8125c6b8bf3fd3a3794beaa380643b90660e9afefed12ffaa314b
+  src/mise/types.py: 1f33144eec9154999cf2b1bf39d4d5ec4d420e21f4e4c15d79873dcdb0b5c343
+  tests/test_freeze_useful_veto_protocol.py: d43bd40e1acd32381f7e4a31fe1365c55f10fb16ebbdc198667b0dc484881194
+  tests/test_useful_veto_analysis.py: 1801e7afc5e57ddc0947ff7cd6082b84dddc97e342913942d46f4b087f6366aa
+  tests/test_useful_veto_comparators.py: 94645e03c314bc7daa878040f742871b5ec3757507bf6a54922325af48405400
+  tests/test_useful_veto_harness.py: 1bc6433a56d1a1d5749e4ba5bb0010ad986c2ccb224670043181bb9720838bc4
+  tests/test_useful_veto_image_only_contract.py: 38e97b7ee4f971115ef856ab8c3bbd74c0b80e9ea11846d87c970371969041d2
+  tests/test_useful_veto_image_only_panel_contract.py: e9065d81b64f8732a82b832308fde56ab930c062b73a17fa5467ab2fa3656489
+  tests/test_useful_veto_preflight_contract.py: 903ab3338ba939a622c81d8d3e763dfc91031f75f3a784acf7ee86d8e8fcb9d5
+  tests/test_useful_veto_preflight_v2.py: 2a1bcfdb393c0c5af6c55e9269f8c231c08b4c2a778a4a89f4ae13a6f2a0945e
+  tests/test_useful_veto_seed_metadata_supplement.py: 8779cc122e784b3025c31c8926dc396650bb96af9c3ecdb53512813bdf7891f6
+  tests/test_useful_veto_seed_reservation.py: b1d4dca5cfe0d8fd5af72b6f07265af95d1dd160f655422372106922dd8867ab
+  tests/test_useful_veto_snapshot_audit.py: 8f251bfd1a9c89f5fe8fa0ab95e20296132d530f8fe17d95f1e6d760321bfbbd
+  tests/test_useful_veto_study_analysis.py: 16d354927d6f1f7e43e9a6877a4e8d7cf6d92d07464011c99a2a0d6fe6d1bb24
+  tests/test_useful_veto_study_execution.py: 2e29743d86b86ab8310af1b2ffcfcc30f276a1c85563ea0077c8cd77120550ba
+  tests/test_useful_veto_study_harness.py: 5c484ee8b86ef193a1624ad9d2917cbbe675470afb4671cb5a2a4f936e5cf6d4
+asset_sha256:
+  vendor/SO-ARM100/Simulation/SO101/assets/base_motor_holder_so101_v1.stl: 8cd2f241037ea377af1191fffe0dd9d9006beea6dcc48543660ed41647072424
+  vendor/SO-ARM100/Simulation/SO101/assets/base_so101_v2.stl: bb12b7026575e1f70ccc7240051f9d943553bf34e5128537de6cd86fae33924d
+  vendor/SO-ARM100/Simulation/SO101/assets/motor_holder_so101_base_v1.stl: 31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b
+  vendor/SO-ARM100/Simulation/SO101/assets/motor_holder_so101_wrist_v1.stl: 887f92e6013cb64ea3a1ab8675e92da1e0beacfd5e001f972523540545e08011
+  vendor/SO-ARM100/Simulation/SO101/assets/moving_jaw_so101_v1.stl: 785a9dded2f474bc1d869e0d3dae398a3dcd9c0c345640040472210d2861fa9d
+  vendor/SO-ARM100/Simulation/SO101/assets/rotation_pitch_so101_v1.stl: 9be900cc2a2bf718102841ef82ef8d2873842427648092c8ed2ca1e2ef4ffa34
+  vendor/SO-ARM100/Simulation/SO101/assets/sts3215_03a_no_horn_v1.stl: 75ef3781b752e4065891aea855e34dc161a38a549549cd0970cedd07eae6f887
+  vendor/SO-ARM100/Simulation/SO101/assets/sts3215_03a_v1.stl: a37c871fb502483ab96c256baf457d36f2e97afc9205313d9c5ab275ef941cd0
+  vendor/SO-ARM100/Simulation/SO101/assets/under_arm_so101_v1.stl: d01d1f2de365651dcad9d6669e94ff87ff7652b5bb2d10752a66a456a86dbc71
+  vendor/SO-ARM100/Simulation/SO101/assets/upper_arm_so101_v1.stl: 475056e03a17e71919b82fd88ab9a0b898ab50164f2a7943652a6b2941bb2d4f
+  vendor/SO-ARM100/Simulation/SO101/assets/waveshare_mounting_plate_so101_v2.stl: e197e24005a07d01bbc06a8c42311664eaeda415bf859f68fa247884d0f1a6e9
+  vendor/SO-ARM100/Simulation/SO101/assets/wrist_roll_follower_so101_v1.stl: 4b17b410a12d64ec39554abc3e8054d8a97384b2dc4a8d95a5ecb2a93670f5f4
+  vendor/SO-ARM100/Simulation/SO101/assets/wrist_roll_pitch_so101_v2.stl: 6c7ec5525b4d8b9e397a30ab4bb0037156a5d5f38a4adf2c7d943d6c56eda5ae
+submodules:
+  vendor/SO-ARM100:
+    commit: eecbe3e0a9ebb23e25ad7b2759b03884c6660903
+numerical_preflight:
+  path: artifacts/research/useful_veto_preflight_v2.json
+  sha256: 42a6b0bdd9b37b9ecb3e6377be77e883d25e746e942735b05c63404a910bcf3a
+  authorization_path: eval/research/useful_veto_training_authorization_v2.yaml
+  authorization_sha256: 411dd50a72ff1927e9d665843f10167cba319888296bdbdd733bbb073ce87820
+  environment_sha256: 31d0a752866eb85d426700bbe8ad7ba58c14bc13142c389e8161551f73b15bc6
+  two_fresh_replicas_exact: true
+  must_reverify_live_environment_before_inference: true
+image_only_training_evidence:
+  panel:
+    path: artifacts/research/useful_veto_image_only_panel.json
+    sha256: 3dcb96bbbfc5ecc35aab685f1535f22606a0b8fa759eefef49d00e47b33305fd
+  heldout:
+    path: artifacts/research/useful_veto_image_only_heldout.json
+    sha256: 231f57ec247b0c498616ba29cf8281a983bcf9bcde0b49a86193d09348a9bbc3
+  fit_seeds:
+  - 42
+  - 123
+  - 2026
+  - 3407
+  - 7777
+  all_five_retained: true
+  trained_before_study_states: true
+  checkpoint_payloads: hash-verified at freeze and again before inference; never imported
+    by the builder
+study_execution_contract:
+  source_trajectories: 50
+  maximum_matched_physical_states: 200
+  maximum_schedule_only_continuations: 200
+  assigned_accounting_slots: 200
+  source_success_conditioning: false
+  source_budget_control_steps: 7500
+  continuation_budget: same absolute inherited control-step budget; no clock/budget
+    reset
+  generation_statuses:
+  - generated
+  - boundary_unreached
+  - generation_failed
+  - harness_integrity_failure
+  generation_failure_policy: Retain all assigned slots with status/reason; missing
+    scientific support is not a veto or permission to replace a source.
+  intervention_integrity: Assert external generalized force reset to zero and saved
+    controller motion action unchanged; exact selected durations/forces/actions; any
+    integrity exception STOP.
+  data_seals: Seal physical labels/state hashes/native RGB before continuation/inference;
+    seal every blind annotation before any learned prediction.
+  no_implicit_retries: true
+  no_regeneration_after_predictions: true
+  no_threshold_tuning_calibration_or_model_selection: true
+  numerical_environment: Recheck exact successful V2 preflight environment before
+    inference; deterministic mismatch STOP without fallback.
+  downstream: One schedule-only continuation per reached matched state; distinguish
+    missing from observed terminal/budget non-success and recovery-count increments;
+    never relabel truth or impute rejected learned branches.
+  stop_after: Experiment_A complete; never start Experiment_B or Experiment_C
+outputs:
+  namespace: artifacts/research/reviewer_useful_veto_v1
+  physical_states_directory: artifacts/research/reviewer_useful_veto_v1/physical_states
+  physical_generation_summary: artifacts/research/reviewer_useful_veto_v1/physical_states/generation_summary.json
+  physical_collection_seal: artifacts/research/reviewer_useful_veto_v1/physical_states/physical_collection_seal.json
+  blinded_image_manifest: artifacts/research/reviewer_useful_veto_v1/physical_states/blinded_observability_manifest.json
+  observability: artifacts/research/reviewer_useful_veto_v1/observability.json
+  observability_seal: artifacts/research/reviewer_useful_veto_v1/observability_seal.json
+  inference_directory: artifacts/research/reviewer_useful_veto_v1/inference
+  predictions: artifacts/research/reviewer_useful_veto_v1/inference/predictions.json
+  raw_prediction_journal: artifacts/research/reviewer_useful_veto_v1/inference/predictions.journal.jsonl
+  analysis_input_manifest: artifacts/research/reviewer_useful_veto_v1/analysis_input_manifest.json
+  study: artifacts/research/useful_veto_study.json
+  analysis: artifacts/research/useful_veto_analysis.json
+  uncertainty: artifacts/research/useful_veto_uncertainty.json
+  publication_data: artifacts/research/reviewer_useful_veto_v1/publication_data.json
+  study_report: docs/research/useful-veto-study.md
+commissioning_readiness_checks:
+  pause_restore_equality: true
+  clone_replay_equality: true
+  complete_immediate_state_and_alias_audit: true
+  drawer_intervention_reproducibility: true
+  retention_loss_reproducibility: true
+  sham_equivalence: true
+  ground_truth_predicates_defined_before_interventions: true
+  observability_rubric_frozen_before_inference: true
+  image_only_target_ambiguity_resolved: true
+  text_only_interpretation_frozen: true
+  comparator_implementation_contracts_defined: true
+  statistical_code_synthetic_validation: true
+  study_seed_collision_audit_complete: true
+  all79_pure_mock_tests_passed_without_torch_import: true
+  all4477_frozen_git_tree_entries_unchanged: true
+  all90_native_images_have_blinded_observability_records: true
+  all_checks_pass_required_for_READY_TO_FREEZE: true
+release_and_execution:
+  commissioning_summary: artifacts/research/useful_veto_commissioning.json
+  commissioning_implementation_test_hashes: artifacts/research/useful_veto_contract_verification.json
+  commissioning_frozen_baseline_integrity: artifacts/research/useful_veto_frozen_integrity_audit.json
+  physics_environment_and_source_hashes: artifacts/research/useful_veto_commissioning_v1/harness_validation_03/plan.json
+  physical_predicate_source_anchors: docs/research/useful-veto-prerequisite-audit.md
+  seed_audits:
+  - artifacts/research/useful_veto_seed_reservation_audit.json
+  - artifacts/research/useful_veto_seed_metadata_supplement.json
+  seed_history_limit: Complete available known-local text/NPZ/SQLite metadata audit;
+    cannot prove absence from unavailable external/deleted/unmanifested history.
+  no_overwrite: Exclusive new output creation; do not overwrite commissioning/old
+    results, rerun until success, replace seeds or silently resume incompatible hashes.
+  execution_guard: scripts/useful_veto_study_harness.py:authorize_study
+  ready_status_limit: Scientific/numerical prerequisites satisfied; this file alone
+    does not construct or execute anything. The committed-and-pushed source/protocol
+    gate remains mandatory.
+  source_ledger_scope: Bound working code/configuration/scene/JSON provenance, including
+    statically resolved local Python imports; scene meshes separately bound by asset_sha256
+    and committed submodule identity; external package/device versions bound by preflight/physics
+    environment, checkpoint payload hashes separately bound by model_registry.
+readiness_checks:
+  commissioning_checks_complete: true
+  successful_v2_numerical_preflight: true
+  all_five_image_only_fits_sealed: true
+  heldout_predictions_recomputed_and_bound: true
+  all_ten_checkpoint_hashes_verified: true
+  no_study_results_used_to_freeze: true
+  commit_push_gate_still_required_before_execution: true
