@@ -1,0 +1,166 @@
+schema_version: mise.useful-veto.operational-recovery.v1
+version: 1
+status: AUTHORIZED_OPERATIONAL_COMMISSIONING_ONLY
+mode: commissioning
+operational_only: true
+scientific_protocol_amendment: false
+source_seeds:
+- 99101
+- 99102
+- 99103
+- 99104
+- 99105
+- 99106
+- 99107
+- 99108
+- 99109
+- 99110
+no_replay: true
+no_retuning: true
+no_models: true
+no_study_inference: true
+study_execution_authorized: false
+output_namespace: artifacts/research/reviewer_useful_veto_recovery_v1
+original_protocol:
+  path: eval/research/useful_veto_protocol_final.yaml
+  sha256: 71573f574c54c526e21cabd07b7dcb5b522a4edc90f9a4ea9a256903cf86022f
+original_execution_commit: a1910bfa86894a0deb7884d61ebeaa920b513834
+preserved_head: 8a9e12c2826af4550b002166123cf1f7d06c205f
+author_approval:
+  path: artifacts/research/reviewer_useful_veto_recovery_v1/operations/author_approval.json
+  sha256: cd1d23e8f525b86b40488373792b5bc3bba754e60e14b927d3fc8c37433924cc
+preservation_manifest:
+  path: artifacts/research/reviewer_useful_veto_recovery_v1/operations/preservation_manifest.json
+  sha256: 6052b3c2948d8c46590ca35489e6c67367d79882bee95cd95911b88dcfa09fc4
+preserved_evidence_sha256:
+  artifacts/research/reviewer_useful_veto_recovery_v1/operations/author_approval.json: cd1d23e8f525b86b40488373792b5bc3bba754e60e14b927d3fc8c37433924cc
+  artifacts/research/reviewer_useful_veto_recovery_v1/operations/preservation_manifest.json: 6052b3c2948d8c46590ca35489e6c67367d79882bee95cd95911b88dcfa09fc4
+  artifacts/research/reviewer_useful_veto_v1/operations/termination_observation_001.json: 782f9923aa6ed2b29b46e464f74944378834963a9245efdbf8ff25ae217108e6
+  artifacts/research/reviewer_useful_veto_v1/operations/interruption_integrity_audit_001.json: fbac45e2cea20e28288e5def6022c1cbbb596ab5f9e8019cf66cf03eb77c4fd1
+implementation_sha256:
+  scripts/useful_veto_recovery_common.py: 535ade550ae8d43c0818618c12056e39d4142542c316de13ddd9e8183d8e90e7
+  scripts/run_useful_veto_recovery_source.py: c67c02282f6664bf7469c7f21f7f0a8279d69a4d568bf422a6c55126b724e5f3
+  scripts/useful_veto_recovery_worker.py: 7940a9f69e476aeda2216f81abc60149102716c3eb9fea1024e8a0a33c589c81
+  scripts/verify_useful_veto_recovery_commissioning.py: bbfd78e26a7829a2ea0f021ad7c380210c13b2abe8373e9f115bc3112df39888
+  tests/test_useful_veto_recovery_orchestration.py: cb1b99de34579874f5b9fc687a73f6d05f8540e6b5d4d5e03948b5ef66ba6bf8
+  tests/test_useful_veto_recovery_worker.py: 228c535da3ea745cbd5aabf47f718873810209cfa218aa2f96934344e7bc508c
+  tests/test_useful_veto_recovery_commissioning.py: 56d2e834008182c45a7e337f7f9ed71f7374e7274148a60a03bfc4f036a6597c
+memory_bounds:
+  parent_rss_delta_bytes: 33554432
+  container_anon_delta_bytes: 536870912
+  container_current_delta_bytes: 1073741824
+  minimum_container_headroom_bytes: 8589934592
+  cohort_anon_delta_bytes: 536870912
+worker_lifecycle: Exactly one fresh executable process per source, parent claim before
+  launch; child exit and full validation before parent completion; new parent invocation
+  for the next source. No native objects inherited.
+commissioning_design:
+  each_reserved_seed_once: true
+  source_boundaries:
+  - 3
+  - 5
+  branches:
+  - equal_duration_sham
+  - physical_disturbance
+  matched_branch_total: 40
+  B3_reference: artifacts/research/useful_veto_commissioning_v1/kernel_01
+  B5_reference: artifacts/research/useful_veto_commissioning_v1/retention_short_02
+  exact_generation_state_and_replay_signatures: true
+  no_op_reference: artifacts/research/useful_veto_commissioning_v1/harness_validation_03/reference.json
+  no_op_source: 99101
+  new_extra_replay_branches: 0
+  verify_after_each_worker_before_next: true
+  on_any_failed_verification: STOP before any further commissioning or study source;
+    preserve evidence; do not retry
+durable_checkpoints:
+  retained: complete compressed source snapshots before branches, local durable workspace
+    plus committed hash/size metadata
+  payload_git_archival: false
+  replay_authorized: false
+  purpose: diagnosis and provenance only
+population_preservation:
+  assigned_study_sources: 50
+  assigned_study_slots: 200
+  old_observed_states: 93
+  old_continuations: 93
+  old_native_RGB: 140
+  old_blinded_annotations: 140
+  completed_sources:
+  - 11001
+  - 11002
+  - 11003
+  - 11004
+  - 11005
+  - 11006
+  - 11007
+  - 11008
+  - 11009
+  - 11010
+  - 11011
+  - 11012
+  - 11013
+  - 11014
+  - 11015
+  - 11016
+  - 11017
+  - 11018
+  - 11019
+  - 11020
+  - 11021
+  - 11022
+  - 11023
+  interrupted_seed: 11024
+  technical_missing_slots:
+  - - 11024
+    - 3
+    - physical_disturbance
+  - - 11024
+    - 5
+    - equal_duration_sham
+  - - 11024
+    - 5
+    - physical_disturbance
+  technical_missing_status: TECHNICAL_MISSING_INTERRUPTION
+  future_untouched_study_sources:
+  - 11025
+  - 11026
+  - 11027
+  - 11028
+  - 11029
+  - 11030
+  - 11031
+  - 11032
+  - 11033
+  - 11034
+  - 11035
+  - 11036
+  - 11037
+  - 11038
+  - 11039
+  - 11040
+  - 11041
+  - 11042
+  - 11043
+  - 11044
+  - 11045
+  - 11046
+  - 11047
+  - 11048
+  - 11049
+  - 11050
+  maximum_observed_study_states: 197
+unchanged_science:
+- source randomization
+- target boundaries
+- intervention kernels and matched durations
+- physical predicates and evaluator thresholds
+- blinded visibility rubric
+- canonical command
+- VLA and image-only checkpoints
+- authorization rule
+- absolute continuation budget
+- statistical estimand and strict missing-record gate
+- assigned-source bootstrap design
+original_termination_cause: unknown; no OOM or execution-time-limit inference
+next_gate: Commissioning must pass; final study amendment and verification committed/pushed
+  before 11025.

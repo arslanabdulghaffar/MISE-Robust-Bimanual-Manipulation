@@ -1,0 +1,350 @@
+{
+  "schema_version": "mise.useful-veto.operational-recovery.v1",
+  "version": 1,
+  "mode": "study",
+  "status": "COMMISSIONED_READY_FOR_NO_RERUN_STUDY",
+  "statement": "This is an OPERATIONAL amendment prompted by infrastructure interruption, not a scientific-protocol amendment.",
+  "operational_only": true,
+  "scientific_protocol_amendment": false,
+  "no_replay": true,
+  "no_retuning": true,
+  "source_seeds": [
+    11025,
+    11026,
+    11027,
+    11028,
+    11029,
+    11030,
+    11031,
+    11032,
+    11033,
+    11034,
+    11035,
+    11036,
+    11037,
+    11038,
+    11039,
+    11040,
+    11041,
+    11042,
+    11043,
+    11044,
+    11045,
+    11046,
+    11047,
+    11048,
+    11049,
+    11050
+  ],
+  "output_namespace": "artifacts/research/reviewer_useful_veto_recovery_v1",
+  "original_protocol": {
+    "path": "eval/research/useful_veto_protocol_final.yaml",
+    "sha256": "71573f574c54c526e21cabd07b7dcb5b522a4edc90f9a4ea9a256903cf86022f"
+  },
+  "original_execution_commit": "a1910bfa86894a0deb7884d61ebeaa920b513834",
+  "preserved_head": "8a9e12c2826af4550b002166123cf1f7d06c205f",
+  "author_approval": {
+    "path": "artifacts/research/reviewer_useful_veto_recovery_v1/operations/author_approval.json",
+    "sha256": "cd1d23e8f525b86b40488373792b5bc3bba754e60e14b927d3fc8c37433924cc"
+  },
+  "interruption_record": {
+    "path": "artifacts/research/reviewer_useful_veto_v1/operations/termination_observation_001.json",
+    "sha256": "782f9923aa6ed2b29b46e464f74944378834963a9245efdbf8ff25ae217108e6"
+  },
+  "interruption_integrity_audit": {
+    "path": "artifacts/research/reviewer_useful_veto_v1/operations/interruption_integrity_audit_001.json",
+    "sha256": "fbac45e2cea20e28288e5def6022c1cbbb596ab5f9e8019cf66cf03eb77c4fd1"
+  },
+  "original_termination_cause": "Unknown; exit 143 does not establish OOM or an execution-time-limit cause.",
+  "preservation_manifest": {
+    "path": "artifacts/research/reviewer_useful_veto_recovery_v1/operations/preservation_manifest.json",
+    "sha256": "6052b3c2948d8c46590ca35489e6c67367d79882bee95cd95911b88dcfa09fc4"
+  },
+  "commissioning_verification": {
+    "path": "artifacts/research/reviewer_useful_veto_recovery_v1/operations/commissioning_verification.json",
+    "sha256": "f560f9a214ef86d7306c9f2d8403de29c4b58c041ac98db646873d1273715c6e"
+  },
+  "commissioning_policy": {
+    "path": "eval/research/useful_veto_recovery_commissioning_v1.yaml",
+    "sha256": "c961ae58bee7e140eaf752910872a312e962800504c833872aa9e3a06ba81b39"
+  },
+  "pre_execution_tests": {
+    "path": "artifacts/research/reviewer_useful_veto_recovery_v1/operations/pre_execution_tests.json",
+    "sha256": "e3b494bc6b003289384610c4b8e0f75fb7c1e3db770e506ed86134764bc22363"
+  },
+  "preserved_evidence_sha256": {
+    "artifacts/research/reviewer_useful_veto_recovery_v1/operations/author_approval.json": "cd1d23e8f525b86b40488373792b5bc3bba754e60e14b927d3fc8c37433924cc",
+    "artifacts/research/reviewer_useful_veto_recovery_v1/operations/preservation_manifest.json": "6052b3c2948d8c46590ca35489e6c67367d79882bee95cd95911b88dcfa09fc4",
+    "artifacts/research/reviewer_useful_veto_recovery_v1/operations/commissioning_verification.json": "f560f9a214ef86d7306c9f2d8403de29c4b58c041ac98db646873d1273715c6e",
+    "artifacts/research/reviewer_useful_veto_recovery_v1/operations/pre_execution_tests.json": "e3b494bc6b003289384610c4b8e0f75fb7c1e3db770e506ed86134764bc22363",
+    "eval/research/useful_veto_recovery_commissioning_v1.yaml": "c961ae58bee7e140eaf752910872a312e962800504c833872aa9e3a06ba81b39",
+    "docs/research/useful-veto-operational-recovery-v1.md": "68476a3aa29be9e4a20880f9fb5aab88efec26f49cf9ace24b7a5f4781c6b5f6",
+    "artifacts/research/reviewer_useful_veto_v1/operations/termination_observation_001.json": "782f9923aa6ed2b29b46e464f74944378834963a9245efdbf8ff25ae217108e6",
+    "artifacts/research/reviewer_useful_veto_v1/operations/interruption_integrity_audit_001.json": "fbac45e2cea20e28288e5def6022c1cbbb596ab5f9e8019cf66cf03eb77c4fd1"
+  },
+  "implementation_sha256": {
+    "scripts/analyze_useful_veto_recovery.py": "eb97cc885456e8f77d9fa13544ec822e73c97452ad40c04c148cab55f391fbf3",
+    "scripts/archive_useful_veto_recovery_commissioning.py": "fb708f48980c397c0e7b205b64a74c3957e9ab1c8e2c478a54058398b1ee7223",
+    "scripts/finish_useful_veto_recovery_analysis.py": "c04286b99927f09515fe9b755b8fd1ae1816bcb22707a3576252f63fd119e2ff",
+    "scripts/infer_useful_veto_recovered_study.py": "ebfcdfe270e55245c054f77dfcc10ac3a24daf5690c56a5756490b5dc5337a41",
+    "scripts/prepare_useful_veto_recovery_blind_batch.py": "83cdf3d0aaf15b24dba8d9445602b5ae9a1cfb9edca66b7b4084a3171db64cf4",
+    "scripts/reconcile_useful_veto_recovery.py": "d346939ef7df7dfa1650aad7310e5096466180d48f49219524c00ac63078d72e",
+    "scripts/run_useful_veto_recovery_source.py": "c67c02282f6664bf7469c7f21f7f0a8279d69a4d568bf422a6c55126b724e5f3",
+    "scripts/useful_veto_recovery_accounting.py": "95135a8bf878a76094a5e6fbdc8f12f13e3384409b973130e256e8300219b88b",
+    "scripts/useful_veto_recovery_common.py": "535ade550ae8d43c0818618c12056e39d4142542c316de13ddd9e8183d8e90e7",
+    "scripts/useful_veto_recovery_worker.py": "7940a9f69e476aeda2216f81abc60149102716c3eb9fea1024e8a0a33c589c81",
+    "scripts/verify_useful_veto_recovery_commissioning.py": "bbfd78e26a7829a2ea0f021ad7c380210c13b2abe8373e9f115bc3112df39888",
+    "tests/test_analyze_useful_veto_recovery.py": "0f7de78e8a41c38f4bbe503bff1f36a2f5d0ade0efa6065e49a049ade6db24fb",
+    "tests/test_finish_useful_veto_recovery_analysis.py": "3de7be86cc1ceae4a027649966c83138bdec241097cac29a707888e2c66aa52c",
+    "tests/test_infer_useful_veto_recovered_study.py": "8ddbd3b4b3d3b5f36c60bdf602b7fd47d1bb8db5831252d1e3fd32bdc9be8eb2",
+    "tests/test_prepare_useful_veto_recovery_blind_batch.py": "6f00cfa9754353366dee1b6e9b49041d11f162905bf15a6cb00cf908c3467bb3",
+    "tests/test_reconcile_useful_veto_recovery.py": "dc64cdff7736347c06637190c1b22953d683f9a631da479a82babe1d92357799",
+    "tests/test_useful_veto_recovery_accounting.py": "2b608978fbaaa3c7285dcd446c10fff9fbdd081a3ebe4e5259d493387eed52f1",
+    "tests/test_useful_veto_recovery_commissioning.py": "56d2e834008182c45a7e337f7f9ed71f7374e7274148a60a03bfc4f036a6597c",
+    "tests/test_useful_veto_recovery_orchestration.py": "cb1b99de34579874f5b9fc687a73f6d05f8540e6b5d4d5e03948b5ef66ba6bf8",
+    "tests/test_useful_veto_recovery_worker.py": "228c535da3ea745cbd5aabf47f718873810209cfa218aa2f96934344e7bc508c"
+  },
+  "commissioning_result": {
+    "sources": 10,
+    "matched_branches": 40,
+    "passed": true,
+    "scientific_parity": "Exact archived kernel signatures, state fields, source/branch native pixels and no-op source behavior passed.",
+    "model_inference_calls": 0,
+    "cohort_anonymous_memory_before_bytes": 2550460416,
+    "cohort_anonymous_memory_after_bytes": 2535395328,
+    "cohort_anonymous_memory_delta_bytes": -15065088,
+    "all_workers_exit_code": 0
+  },
+  "population_preservation": {
+    "assigned_source_ids": [
+      11001,
+      11002,
+      11003,
+      11004,
+      11005,
+      11006,
+      11007,
+      11008,
+      11009,
+      11010,
+      11011,
+      11012,
+      11013,
+      11014,
+      11015,
+      11016,
+      11017,
+      11018,
+      11019,
+      11020,
+      11021,
+      11022,
+      11023,
+      11024,
+      11025,
+      11026,
+      11027,
+      11028,
+      11029,
+      11030,
+      11031,
+      11032,
+      11033,
+      11034,
+      11035,
+      11036,
+      11037,
+      11038,
+      11039,
+      11040,
+      11041,
+      11042,
+      11043,
+      11044,
+      11045,
+      11046,
+      11047,
+      11048,
+      11049,
+      11050
+    ],
+    "assigned_state_slots": 200,
+    "original_namespace": "artifacts/research/reviewer_useful_veto_v1",
+    "original_completed_sources": [
+      11001,
+      11002,
+      11003,
+      11004,
+      11005,
+      11006,
+      11007,
+      11008,
+      11009,
+      11010,
+      11011,
+      11012,
+      11013,
+      11014,
+      11015,
+      11016,
+      11017,
+      11018,
+      11019,
+      11020,
+      11021,
+      11022,
+      11023
+    ],
+    "interrupted_source": 11024,
+    "old_saved_states": 93,
+    "old_continuations": 93,
+    "old_native_RGB": 140,
+    "old_blinded_annotations": 140,
+    "old_namespace_file_count": 371,
+    "technical_missing_status": "TECHNICAL_MISSING_INTERRUPTION",
+    "technical_missing_slots": [
+      [
+        11024,
+        3,
+        "physical_disturbance"
+      ],
+      [
+        11024,
+        5,
+        "equal_duration_sham"
+      ],
+      [
+        11024,
+        5,
+        "physical_disturbance"
+      ]
+    ],
+    "maximum_observed_state_count": 197,
+    "denominator_not_redefined": true,
+    "missingness_not_physical_truth": true
+  },
+  "worker_lifecycle": {
+    "source_workers": "One fresh executable child per source; one fresh parent invocation per source.",
+    "native_objects_inherited": false,
+    "parent_claim_before_launch": true,
+    "completion_only_after_worker_exit_and_full_validation": true,
+    "atomic_exclusive_publication": "fsync temporary payload; exclusive same-filesystem hard-link publication; fsync directory; no replacement.",
+    "telemetry": [
+      "worker PID",
+      "starting RSS",
+      "peak RSS",
+      "ending RSS",
+      "container before and after",
+      "parent RSS before and after",
+      "worker exit code",
+      "elapsed seconds"
+    ],
+    "single_interruption": "Preserve surviving records, explicitly classify genuinely absent slots as technical missingness; no replay.",
+    "repeated_or_integrity_failure": "STOP"
+  },
+  "memory_bounds": {
+    "parent_rss_delta_bytes": 33554432,
+    "container_anon_delta_bytes": 536870912,
+    "container_current_delta_bytes": 1073741824,
+    "minimum_container_headroom_bytes": 8589934592,
+    "cohort_anon_delta_bytes": 536870912
+  },
+  "durable_checkpoints": {
+    "complete_source_snapshot_before_branches": true,
+    "retention": "Compressed complete snapshots retained in durable local workspace; exact SHA-256/size and provenance metadata committed.",
+    "payload_git_archival": false,
+    "replay_authorized": false,
+    "purpose": "Diagnostic provenance only; not an input to reported monitoring metrics.",
+    "limitation": "Git alone does not replicate diagnostic snapshot payloads. Snapshot bytes remain validated locally against committed metadata."
+  },
+  "unchanged_science": [
+    "All original source randomization and assigned IDs",
+    "Boundaries 3 and 5",
+    "Selected intervention kernels, durations and equal-duration shams",
+    "Physical predicates, thresholds, evaluator and continuation policy",
+    "Native image observations and frozen visibility rubric",
+    "Canonical command Set the table.",
+    "Five frozen multimodal checkpoints and five sealed image-only checkpoints",
+    "Thirteen comparators including canonical text constant, always continue and deterministic drawer",
+    "Frozen progress authorization semantics; no confidence cutoff or retry",
+    "Absolute 7500-control-step budget",
+    "Original statistical estimand, missing-record gate, 50-source design and bootstrap configuration"
+  ],
+  "annotation_policy": {
+    "before_inference": true,
+    "old_140_unchanged": true,
+    "presentation": "Byte-identical native PNG mirrors at flat opaque paths; public manifests contain only opaque ID, boundary and image metadata.",
+    "withheld": [
+      "intervention assignment",
+      "privileged truth",
+      "model prediction",
+      "downstream outcome",
+      "source identity and original per-source path"
+    ],
+    "private_mapping": "Private mirror-to-original mapping retained and hashed; never sent to annotators.",
+    "annotation_type": "AI-assisted blinded visual review, not independent human ratings.",
+    "reconciliation": "New annotation judgment bytes unchanged; combined copies project image metadata to original paths and retain presented_image plus explicit mapping provenance. Old judgments require no projection.",
+    "not_additional_observations": true
+  },
+  "reconciliation": {
+    "all_source_ids": 50,
+    "all_assigned_slots": 200,
+    "keep_execution_lineages_separate": true,
+    "single_uninterrupted_execution": false,
+    "script": "scripts/reconcile_useful_veto_recovery.py",
+    "required_fields": [
+      "source status",
+      "slot status",
+      "image hashes",
+      "physical truth hashes",
+      "continuation hashes",
+      "annotation status",
+      "technical missingness reason",
+      "original/resumed provenance"
+    ],
+    "separate_categories": [
+      "technical missingness",
+      "boundary unreached",
+      "physical indeterminacy",
+      "harness or worker failure"
+    ],
+    "saved_state_missing_continuation": "Observed physical state retained; continuation missingness separate.",
+    "no_imputation": true
+  },
+  "statistical_missingness": {
+    "technical_rows_retained_in_full_dataset": true,
+    "technical_rows_not_fabricated_as_physical_records": true,
+    "all_50_ids_retained_in_design": true,
+    "strict_frozen_gate": "Three original absent physical records require withholding primary aggregate estimates, contrasts and bootstrap uncertainty; descriptive observed per-boundary counts/rates remain available.",
+    "alternative_estimand": false,
+    "missing_at_random_assumption": false,
+    "bootstrap_retuned": false
+  },
+  "inference_gate": {
+    "physical_collection_complete": true,
+    "reconciled_200_slots": true,
+    "all_native_RGB_truth_continuation_and_annotation_hashes_verified": true,
+    "predictions_zero_at_seal": true,
+    "physical_and_observability_seals_committed_and_pushed_before_inference": true,
+    "private_remote_equal_HEAD": true,
+    "no_unexpected_scientific_deviation": true,
+    "allowed_after_gate": "Previously authorized Experiment A only, using the frozen ten checkpoints and three controls.",
+    "no_experiments_B_or_C": true
+  },
+  "git_milestones": {
+    "before_first_resumed_source": "Amend useful-veto collection for no-rerun operational recovery",
+    "before_inference": "Complete and seal recovered useful-veto physical collection",
+    "remote": "research",
+    "branch": "refs/heads/main"
+  },
+  "stop_conditions": [
+    "Any commissioning validation failure",
+    "Frozen scientific or prospective implementation hash change",
+    "Previously untouched seed has historical study output",
+    "Output overwrite or corrupted source state",
+    "Integrity failure",
+    "Repeated systemic worker interruptions",
+    "Assigned-source accounting cannot be preserved",
+    "Unexpected scientific deviation before inference"
+  ]
+}
