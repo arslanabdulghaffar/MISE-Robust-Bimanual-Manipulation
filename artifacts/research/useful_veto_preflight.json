@@ -1,0 +1,130 @@
+{
+  "author_attachment_sha256": "f03b71ca3797e367a2c90061ff34eb9c143c0cfee5c12459c208776f580de9e2",
+  "authorization_path": "/root/project/mise/eval/research/useful_veto_training_authorization.yaml",
+  "authorization_sha256": "cc8b17c943036f93175e70fff7813b1bae48a6d2c92c131c97810b0aa6ddef52",
+  "comparator_training_runs": 0,
+  "dataset_images_used": 0,
+  "execution_authorized": false,
+  "failure": {
+    "action": "STOP; no retry or recipe fallback",
+    "message": "Synthetic worker 0 failed; no further replica or fitting is permitted",
+    "stage": "fresh_process_replica_0",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/project/mise/scripts/preflight_useful_veto.py\", line 416, in coordinate\n    raise RuntimeError(f\"Synthetic worker {replica} failed; no further replica or fitting is permitted\")\nRuntimeError: Synthetic worker 0 failed; no further replica or fitting is permitted\n",
+    "type": "RuntimeError"
+  },
+  "fixture": {
+    "batch_sizes": [
+      128,
+      106
+    ],
+    "count": 234,
+    "formula": "R=(x+3*y+17*i)%256;G=(5*x+y+31*i)%256;B=((x//8)^(y//8)^i)%256",
+    "kind": "synthetic_native_RGB_only_no_dataset_or_study_images",
+    "native_dimensions": [
+      256,
+      256,
+      3
+    ],
+    "not_a_scientific_fit": true,
+    "optimizer_steps": 2,
+    "scheduler_steps_after_synthetic_fixture_epoch": 1,
+    "seed": 2026,
+    "target_index": "i modulo 6; these are synthetic classes, not physical annotations",
+    "workers": 2
+  },
+  "kind": "synthetic_hardware_fixture_not_research_results",
+  "limitations": [
+    "Two small deterministic synthetic replicas are not a proof of all-run reproducibility.",
+    "No phase accuracy, physical monitoring efficacy, held-out metric, or study result is estimated.",
+    "Checkpoint archive byte hashes need not repeat; tensor, buffer, optimizer and output equality must repeat."
+  ],
+  "passed": false,
+  "preflight_optimizer_steps_per_replica": 2,
+  "pretrained_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "replicas": [
+    {
+      "authorization_sha256": "cc8b17c943036f93175e70fff7813b1bae48a6d2c92c131c97810b0aa6ddef52",
+      "checks": {
+        "torch_import": true
+      },
+      "environment_partial": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "cuda_available": true,
+        "cuda_runtime": "13.0",
+        "device": "cuda",
+        "device_name": "NVIDIA H100 NVL MIG 3g.47gb",
+        "device_uuid": "01baa3fc-2973-7d33-eb8f-4bb492f7b429",
+        "numpy": "2.4.4",
+        "nvidia_smi_device_listing": "GPU 0: NVIDIA H100 NVL (UUID: GPU-01baa3fc-2973-7d33-eb8f-4bb492f7b429)\n  MIG 3g.47gb     Device  0: (UUID: MIG-c36bea24-9bd6-505a-b3de-1473335efc34)\n",
+        "nvidia_smi_driver_listing": "GPU-01baa3fc-2973-7d33-eb8f-4bb492f7b429, 595.71.05\n",
+        "python": "3.12.3",
+        "torch": "2.14.0+cu130",
+        "torchvision": "0.29.0+cu130",
+        "total_memory_bytes": 49794777088
+      },
+      "failure": {
+        "action": "STOP; no retry or recipe fallback",
+        "message": "Selected CUDA UUID is not the authorized MIG instance: 01baa3fc-2973-7d33-eb8f-4bb492f7b429",
+        "stage": "cuda_and_bound_H100_MIG_identity",
+        "traceback": "Traceback (most recent call last):\n  File \"/root/project/mise/scripts/preflight_useful_veto.py\", line 241, in worker\n    verify_device_identity(document, name=properties.name, device_uuid=uuid, listing=listing, capability=capability)\n  File \"/root/project/mise/scripts/preflight_useful_veto.py\", line 121, in verify_device_identity\n    raise RuntimeError(f\"Selected CUDA UUID is not the authorized MIG instance: {device_uuid}\")\nRuntimeError: Selected CUDA UUID is not the authorized MIG instance: 01baa3fc-2973-7d33-eb8f-4bb492f7b429\n",
+        "type": "RuntimeError"
+      },
+      "fixture": {
+        "batch_sizes": [
+          128,
+          106
+        ],
+        "count": 234,
+        "formula": "R=(x+3*y+17*i)%256;G=(5*x+y+31*i)%256;B=((x//8)^(y//8)^i)%256",
+        "kind": "synthetic_native_RGB_only_no_dataset_or_study_images",
+        "native_dimensions": [
+          256,
+          256,
+          3
+        ],
+        "not_a_scientific_fit": true,
+        "optimizer_steps": 2,
+        "scheduler_steps_after_synthetic_fixture_epoch": 1,
+        "seed": 2026,
+        "target_index": "i modulo 6; these are synthetic classes, not physical annotations",
+        "workers": 2
+      },
+      "kind": "synthetic_hardware_fixture_not_research_results",
+      "passed": false,
+      "replica": 0,
+      "schema_version": "mise.useful-veto.synthetic-cuda-preflight.v1",
+      "source_sha256": {
+        "docs/research/useful-veto-comparator-design.md": "e0194d7b9f90e2104fd0b636d73fba98bd833aba9c944ac408b876276aa749fc",
+        "eval/research/useful_veto_protocol_v1.yaml": "663666a453a31f117ef3a4bbefa6c4184eaa010599bfc12d4995e2b49f3524c1",
+        "scripts/preflight_useful_veto.py": "7b9fbb36d3ea668860805e9d1690b826393c8f7b16cd42a138113b571122c12c",
+        "scripts/train_useful_veto_image_only.py": "8a2b79abe591f76cf112fd9e642707872f73232b9ce76029887abfb266a63978",
+        "src/mise/learning/useful_veto_image_only.py": "29c4e43218657030bddd250607d52451b88bf632c247cc910e51e75aea549fc1"
+      },
+      "wall_seconds": 4.131557496264577
+    }
+  ],
+  "schema_version": "mise.useful-veto.synthetic-cuda-preflight.v1",
+  "simulator_runs": 0,
+  "source_sha256": {
+    "docs/research/useful-veto-comparator-design.md": "e0194d7b9f90e2104fd0b636d73fba98bd833aba9c944ac408b876276aa749fc",
+    "eval/research/useful_veto_protocol_v1.yaml": "663666a453a31f117ef3a4bbefa6c4184eaa010599bfc12d4995e2b49f3524c1",
+    "scripts/preflight_useful_veto.py": "7b9fbb36d3ea668860805e9d1690b826393c8f7b16cd42a138113b571122c12c",
+    "scripts/train_useful_veto_image_only.py": "8a2b79abe591f76cf112fd9e642707872f73232b9ce76029887abfb266a63978",
+    "src/mise/learning/useful_veto_image_only.py": "29c4e43218657030bddd250607d52451b88bf632c247cc910e51e75aea549fc1"
+  },
+  "status": "failed",
+  "study_states_used": 0,
+  "verified_research_head": "a5ead0b2bb27dc0f6733db43ad03d5c94a2b0b4d",
+  "wall_seconds": 4.8824476189911366,
+  "worker_processes": [
+    {
+      "replica": 0,
+      "returncode": 1,
+      "stderr_tail": "",
+      "stdout_tail": ""
+    }
+  ]
+}

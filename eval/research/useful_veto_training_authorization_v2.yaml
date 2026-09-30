@@ -1,0 +1,57 @@
+schema_version: mise.research.useful-veto.v1
+status: AUTHOR_AUTHORIZED_RESUMED_PREFLIGHT_PENDING
+execution_authorized: false
+training_authorized: true
+model_inference_authorized: true
+preflight_authorized: true
+preflight_fixture_scope: synthetic_only
+expected_device_name_contains: H100
+expected_physical_gpu_uuid: GPU-01baa3fc-2973-7d33-eb8f-4bb492f7b429
+expected_mig_uuid: MIG-c36bea24-9bd6-505a-b3de-1473335efc34
+
+authority:
+  author_decision: Approve Experiment A — Useful Veto / Monitoring Study.
+  attachment_sha256: f03b71ca3797e367a2c90061ff34eb9c143c0cfee5c12459c208776f580de9e2
+  verified_research_head: a5ead0b2bb27dc0f6733db43ad03d5c94a2b0b4d
+  permitted_now: Synthetic CUDA/tensor preflight only; no simulator or study states.
+  permitted_after_successful_preflight: All five frozen image-only fits, then held-out evaluation after all five selected checkpoints are sealed.
+  study_permission: Separate final protocol must be committed and pushed before any study environment is constructed or evaluated.
+  forbidden: [Experiment_B, Experiment_C, study_states_in_preflight, study_inference_before_final_freeze, modification_of_prior_frozen_results]
+
+scientific_basis:
+  protocol: eval/research/useful_veto_protocol_v1.yaml
+  protocol_sha256: 663666a453a31f117ef3a4bbefa6c4184eaa010599bfc12d4995e2b49f3524c1
+  comparator_design: docs/research/useful-veto-comparator-design.md
+  comparator_design_sha256: e0194d7b9f90e2104fd0b636d73fba98bd833aba9c944ac408b876276aa749fc
+  model: src/mise/learning/useful_veto_image_only.py
+  model_sha256: 29c4e43218657030bddd250607d52451b88bf632c247cc910e51e75aea549fc1
+  trainer: scripts/train_useful_veto_image_only.py
+  trainer_sha256: 8a2b79abe591f76cf112fd9e642707872f73232b9ce76029887abfb266a63978
+  pretrained_weights: /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+  pretrained_sha256: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+  fit_seeds: [42, 123, 2026, 3407, 7777]
+  frozen_files_unchanged: true
+
+gates:
+  preflight_report: artifacts/research/useful_veto_preflight_v2.json
+  failure_action: STOP and report; do not change determinism, precision, architecture, optimizer, protocol, or training recipe.
+  fitting_requires_successful_report: true
+  fitting_requires_committed_preflight_environment_and_configuration: true
+  held_out_requires_all_five_selected_checkpoints_sealed: true
+  no_test_or_study_selection: true
+  no_downloads: true
+  exclusive_new_outputs: true
+  no_overwrite_or_silent_retry: true
+
+resume_authority:
+  author_statement: "The system got shutdown. now everything is available so start where it was interrupted after verifying previous things. and complete"
+  scope: Correct device identity verification only; preserve frozen scientific recipe and failed prior report; complete Experiment A subject to all gates.
+  previous_preflight: artifacts/research/useful_veto_preflight.json
+  previous_preflight_sha256: d2a3cffcb7a7111a272595624aa53228fd171c439a3b7d61608c1130327ec742
+  previous_preflight_script: scripts/preflight_useful_veto.py
+  previous_preflight_script_sha256: 7b9fbb36d3ea668860805e9d1690b826393c8f7b16cd42a138113b571122c12c
+  previous_authorization: eval/research/useful_veto_training_authorization.yaml
+  previous_authorization_sha256: cc8b17c943036f93175e70fff7813b1bae48a6d2c92c131c97810b0aa6ddef52
+  identity_verification: Match cuDeviceGetUuid_v2 to exact MIG UUID and legacy driver UUID to exact physical parent; Torch property must agree with one of these independently verified identifiers.
+  driver_api_reference: https://docs.nvidia.com/cuda/archive/12.2.2/cuda-driver-api/group__CUDA__DEVICE.html
+  change_scope: Instrumentation correction before any model forward or optimizer step; not a change to deterministic execution or training recipe.
