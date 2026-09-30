@@ -1,0 +1,92 @@
+{
+  "cuda": "13.0",
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": true,
+  "deterministic_algorithms": true,
+  "device": "cuda",
+  "fit_seed": 42,
+  "gpu": "NVIDIA H100 NVL MIG 3g.47gb",
+  "local_training_HEAD": "3ec4bc49f0715bd913b4b96f89703e918294e865",
+  "mapping_sha256": "e623a722b4e9c3bb09b7f2771ef06e90bbd709e49699e1491b54db3752270536",
+  "metadata_sha256_provenance_only": "41d004c068d78905ab3c8cf222205915a1da69962df5bb69f5aba6f7c2558e91",
+  "no_test_images_loaded_or_evaluated": true,
+  "numpy": "2.4.4",
+  "pretrained_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "protocol_path": "/root/project/mise/eval/research/useful_veto_training_authorization_v2.yaml",
+  "protocol_sha256": "411dd50a72ff1927e9d665843f10167cba319888296bdbdd733bbb073ce87820",
+  "python": "3.12.3",
+  "recipe": {
+    "T_max": 12,
+    "all_weights_trainable": true,
+    "batch_size": 128,
+    "batches_per_epoch": 22,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "class_weights": "inverse_train_counts_normalized_to_mean_one",
+    "cublas_workspace_config": ":4096:8",
+    "drop_last": false,
+    "epochs": 12,
+    "epsilon": 1e-08,
+    "eta_min": 0.0,
+    "fused": true,
+    "gradient_accumulation": false,
+    "gradient_clip_norm": 1.0,
+    "gradient_scaler": false,
+    "learning_rate": 0.0002,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "no_test_selection": true,
+    "optimizer": "AdamW",
+    "pin_memory": true,
+    "preprocessing": "RGB_PIL_bilinear128_float32_div255_ImageNet_mean_std_no_augmentation",
+    "scheduler": "CosineAnnealingLR",
+    "selection": "maximum_validation_macro_recall_strict_greater_earliest_tie",
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "total_optimizer_updates": 264,
+    "train_class_counts": [
+      440,
+      380,
+      560,
+      300,
+      534,
+      580
+    ],
+    "train_shuffle": true,
+    "training_autocast": "CUDA_bfloat16",
+    "validation_autocast": false,
+    "validation_class_counts": [
+      110,
+      95,
+      140,
+      75,
+      142,
+      145
+    ],
+    "validation_shuffle": false,
+    "weight_decay": 0.0001,
+    "workers": 2
+  },
+  "records_sha256": "15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82",
+  "source_manifest_sha256": "8a33bb7700855cfce8937ef9aac378b754cab01355bbb71fb2de11e49d7764a9",
+  "source_sha256": {
+    "docs/research/useful-veto-comparator-design.md": "e0194d7b9f90e2104fd0b636d73fba98bd833aba9c944ac408b876276aa749fc",
+    "scripts/train_useful_veto_image_only.py": "8a2b79abe591f76cf112fd9e642707872f73232b9ce76029887abfb266a63978",
+    "src/mise/learning/useful_veto_image_only.py": "29c4e43218657030bddd250607d52451b88bf632c247cc910e51e75aea549fc1"
+  },
+  "torch": "2.14.0+cu130",
+  "torchvision": "0.29.0+cu130",
+  "train_generator_seed": 42,
+  "train_images": 2794,
+  "validation_generator_seed": 43,
+  "validation_images": 707,
+  "worker_seed_rule": "torch.initial_seed modulo2**32 to NumPy and Python"
+}

@@ -1,0 +1,480 @@
+{
+  "all_five_retained_no_best_seed_selection": true,
+  "binding": {
+    "authorization_path": "eval/research/useful_veto_training_authorization_v2.yaml",
+    "authorization_sha256": "411dd50a72ff1927e9d665843f10167cba319888296bdbdd733bbb073ce87820",
+    "environment_sha256": "31d0a752866eb85d426700bbe8ad7ba58c14bc13142c389e8161551f73b15bc6",
+    "fit_seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "preflight_path": "artifacts/research/useful_veto_preflight_v2.json",
+    "preflight_sha256": "42a6b0bdd9b37b9ecb3e6377be77e883d25e746e942735b05c63404a910bcf3a",
+    "recipe": {
+      "T_max": 12,
+      "all_weights_trainable": true,
+      "batch_size": 128,
+      "batches_per_epoch": 22,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "class_weights": "inverse_train_counts_normalized_to_mean_one",
+      "cublas_workspace_config": ":4096:8",
+      "drop_last": false,
+      "epochs": 12,
+      "epsilon": 1e-08,
+      "eta_min": 0.0,
+      "fused": true,
+      "gradient_accumulation": false,
+      "gradient_clip_norm": 1.0,
+      "gradient_scaler": false,
+      "learning_rate": 0.0002,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "no_test_selection": true,
+      "optimizer": "AdamW",
+      "pin_memory": true,
+      "preprocessing": "RGB_PIL_bilinear128_float32_div255_ImageNet_mean_std_no_augmentation",
+      "scheduler": "CosineAnnealingLR",
+      "selection": "maximum_validation_macro_recall_strict_greater_earliest_tie",
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "total_optimizer_updates": 264,
+      "train_class_counts": [
+        440,
+        380,
+        560,
+        300,
+        534,
+        580
+      ],
+      "train_shuffle": true,
+      "training_autocast": "CUDA_bfloat16",
+      "validation_autocast": false,
+      "validation_class_counts": [
+        110,
+        95,
+        140,
+        75,
+        142,
+        145
+      ],
+      "validation_shuffle": false,
+      "weight_decay": 0.0001,
+      "workers": 2
+    },
+    "source_sha256": {
+      "artifacts/research/useful_veto_preflight_v2.json": "42a6b0bdd9b37b9ecb3e6377be77e883d25e746e942735b05c63404a910bcf3a",
+      "artifacts/research/useful_veto_unique_image_targets.csv": "e623a722b4e9c3bb09b7f2771ef06e90bbd709e49699e1491b54db3752270536",
+      "data/full_task_v1/manifest.json": "8a33bb7700855cfce8937ef9aac378b754cab01355bbb71fb2de11e49d7764a9",
+      "data/vla_planner_v1/metadata.json": "41d004c068d78905ab3c8cf222205915a1da69962df5bb69f5aba6f7c2558e91",
+      "data/vla_planner_v1/records.jsonl": "15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82",
+      "docs/research/useful-veto-comparator-design.md": "e0194d7b9f90e2104fd0b636d73fba98bd833aba9c944ac408b876276aa749fc",
+      "eval/research/useful_veto_protocol_v1.yaml": "663666a453a31f117ef3a4bbefa6c4184eaa010599bfc12d4995e2b49f3524c1",
+      "eval/research/useful_veto_training_authorization_v2.yaml": "411dd50a72ff1927e9d665843f10167cba319888296bdbdd733bbb073ce87820",
+      "scripts/evaluate_useful_veto_image_only_panel.py": "9e3c3cc519e047bc09d734eb2677e9095818276d06c91e0ca6bf9f80271c239e",
+      "scripts/preflight_useful_veto_v2.py": "fea895e33679c2e64f242c2104cb03707095855f94c301eb16a4ca2b2e3a1f37",
+      "scripts/run_useful_veto_image_only_panel.py": "472da0f6ec25b7c6ec8a91abd1a020d593806716881354594e8610397b7b5881",
+      "scripts/train_useful_veto_image_only.py": "8a2b79abe591f76cf112fd9e642707872f73232b9ce76029887abfb266a63978",
+      "scripts/useful_veto_image_only_panel_common.py": "208944201f5512755b7a8bdcb8f7d4e37aa627af3ebdaf2f231911eeb6ebcd64",
+      "src/mise/learning/useful_veto_image_only.py": "29c4e43218657030bddd250607d52451b88bf632c247cc910e51e75aea549fc1",
+      "tests/test_useful_veto_image_only_panel_contract.py": "e9065d81b64f8732a82b832308fde56ab930c062b73a17fa5467ab2fa3656489"
+    }
+  },
+  "checkpoints": [
+    {
+      "best_epoch": 2,
+      "parameter_count": 11376198,
+      "path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/checkpoint.pt",
+      "seed": 42,
+      "sha256": "2008b84c084a67d9a6302333ae468a05f7641f15746f3d364ce3f935175687d3",
+      "training_local_HEAD": "3ec4bc49f0715bd913b4b96f89703e918294e865",
+      "training_provenance_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/training_provenance.json",
+      "training_provenance_sha256": "225533dd10dd7e65780a5431b9e57aa120ce6358dfc64f2db183e370d8620e87",
+      "training_wall_seconds": 138.39968371763825,
+      "validation": {
+        "accuracy": 1.0,
+        "confusion_rows_true_columns_predicted_phases_1to6": [
+          [
+            110,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            95,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            140,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            75,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            142,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            145
+          ]
+        ],
+        "macro_recall": 1.0,
+        "per_class_recall": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0
+        },
+        "total": 707
+      }
+    },
+    {
+      "best_epoch": 4,
+      "parameter_count": 11376198,
+      "path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/checkpoint.pt",
+      "seed": 123,
+      "sha256": "9dd3ccbe3d946d97393bd44416e2528fe4a2dfd5a2b48274124edce69e851042",
+      "training_local_HEAD": "3ec4bc49f0715bd913b4b96f89703e918294e865",
+      "training_provenance_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/training_provenance.json",
+      "training_provenance_sha256": "a72aff545d81dc067c5dc1bed2d6ac155b97b47d5a895928e03a7c65e86c1068",
+      "training_wall_seconds": 53.798767562024295,
+      "validation": {
+        "accuracy": 1.0,
+        "confusion_rows_true_columns_predicted_phases_1to6": [
+          [
+            110,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            95,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            140,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            75,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            142,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            145
+          ]
+        ],
+        "macro_recall": 1.0,
+        "per_class_recall": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0
+        },
+        "total": 707
+      }
+    },
+    {
+      "best_epoch": 2,
+      "parameter_count": 11376198,
+      "path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/checkpoint.pt",
+      "seed": 2026,
+      "sha256": "6c647e4f2578e4c7232d91d774f5f5dfc9c403bfb04f8f6c8760a222d5571915",
+      "training_local_HEAD": "3ec4bc49f0715bd913b4b96f89703e918294e865",
+      "training_provenance_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/training_provenance.json",
+      "training_provenance_sha256": "c6011df2d2725f167d959e1cce80137022d8144e3e37d3936058ffbb34865cf9",
+      "training_wall_seconds": 61.3304342366755,
+      "validation": {
+        "accuracy": 1.0,
+        "confusion_rows_true_columns_predicted_phases_1to6": [
+          [
+            110,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            95,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            140,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            75,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            142,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            145
+          ]
+        ],
+        "macro_recall": 1.0,
+        "per_class_recall": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0
+        },
+        "total": 707
+      }
+    },
+    {
+      "best_epoch": 2,
+      "parameter_count": 11376198,
+      "path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/checkpoint.pt",
+      "seed": 3407,
+      "sha256": "2b286adb2c2ab33adce15951596971ae151aea201be9d2e82b45dff939ce0de3",
+      "training_local_HEAD": "3ec4bc49f0715bd913b4b96f89703e918294e865",
+      "training_provenance_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/training_provenance.json",
+      "training_provenance_sha256": "7854021fac85db75068da605c793ea9da37b311981525f1bfafc350d8c122ec9",
+      "training_wall_seconds": 54.2083934629336,
+      "validation": {
+        "accuracy": 1.0,
+        "confusion_rows_true_columns_predicted_phases_1to6": [
+          [
+            110,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            95,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            140,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            75,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            142,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            145
+          ]
+        ],
+        "macro_recall": 1.0,
+        "per_class_recall": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0
+        },
+        "total": 707
+      }
+    },
+    {
+      "best_epoch": 2,
+      "parameter_count": 11376198,
+      "path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/checkpoint.pt",
+      "seed": 7777,
+      "sha256": "9d7a4380bb2a89560ca3494d86957942ecc0f4fb691d163d413b02ac5ab389ab",
+      "training_local_HEAD": "3ec4bc49f0715bd913b4b96f89703e918294e865",
+      "training_provenance_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/training_provenance.json",
+      "training_provenance_sha256": "835fe9c2e35526bf0934ab26c22a1ddc78a4b42f1d1ee10af3b44824d0bfdf0a",
+      "training_wall_seconds": 55.76702372543514,
+      "validation": {
+        "accuracy": 1.0,
+        "confusion_rows_true_columns_predicted_phases_1to6": [
+          [
+            110,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            95,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            140,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            75,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            142,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            145
+          ]
+        ],
+        "macro_recall": 1.0,
+        "per_class_recall": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0,
+          "5": 1.0,
+          "6": 1.0
+        },
+        "total": 707
+      }
+    }
+  ],
+  "fit_seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    7777
+  ],
+  "held_out_evaluation_performed_by_launcher": false,
+  "launcher_HEAD": "3ec4bc49f0715bd913b4b96f89703e918294e865",
+  "launcher_wall_seconds_this_invocation": 402.63639813661575,
+  "schema_version": "mise.useful-veto.image-only-panel.v1",
+  "sealed_before_held_out_inference": true,
+  "status": "complete",
+  "training_timing_scope": "Per-fit frozen trainer loop/checkpoint timing excludes import, input hashing and model initialization."
+}
