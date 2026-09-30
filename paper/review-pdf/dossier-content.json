@@ -1,0 +1,3105 @@
+{
+  "schema": "mise.author-review.dossier-content.v1",
+  "title": "MISE: A Simulation Study of Constrained Vision–Language Progress Gating for Bimanual Manipulation",
+  "subtitle": "Detailed Author-Review Research Dossier",
+  "version": "v1",
+  "manuscript_version": "v0.4",
+  "base_sha": "e4a7a13647c6d987419fcd3c794bcbcaa633c91b",
+  "generated_date": "2026-09-30",
+  "purpose": "Internal author review and paper improvement only; not journal submission.",
+  "pages": [
+    {
+      "id": "p01",
+      "type": "cover",
+      "title": "MISE: A Simulation Study of Constrained Vision–Language Progress Gating for Bimanual Manipulation",
+      "module": "01 · Cover",
+      "source_refs": [
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "title",
+            "Abstract"
+          ]
+        }
+      ],
+      "subtitle": "Detailed Author-Review Research Dossier",
+      "metadata": [
+        "Manuscript v0.4 · Repository milestone e4a7a13",
+        "SIMULATION STUDY · Internal review, not journal submission",
+        "Generated 30 September 2026",
+        "Frozen evidence only · No new experiments"
+      ],
+      "caption": "Author names, affiliations, funding and declarations remain unverified and are intentionally not supplied."
+    },
+    {
+      "id": "p02",
+      "type": "cards",
+      "title": "A guided route through the complete research story",
+      "module": "Navigation",
+      "source_refs": [
+        {
+          "path": "paper/author-review-inventory-v0.4.md",
+          "fields": [
+            "figure/table disposition",
+            "next-phase review modules"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "section headings"
+          ]
+        }
+      ],
+      "columns": 3,
+      "lead": "45 landscape pages · 29 requested modules · Review the evidence, then approve or challenge the paper claims.",
+      "cards": [
+        {
+          "title": "01–10 · System and execution",
+          "body": "01 Cover · 1\n02 Paper in one page · 3\n03 Architecture / scoring · 4–5\n04 DAG / registered schedule · 6–7\n05 Complete task grid · 8\n06 Enlarged walkthroughs · 9–12\n07 Learned model · 13\n08 Authorization semantics · 14\n09 Recovery architecture · 15\n10 Recovery evidence · 16–17",
+          "role": "neutral"
+        },
+        {
+          "title": "11–20 · Evidence and boundaries",
+          "body": "11 Robustness landscape · 18\n12 Visibility diagnostic · 19\n13 Handoff mechanism · 20\n14 Readiness / interventions · 21–23\n15 Dataset / split audit · 24\n16 Five-seed reproducibility · 25\n17 Fresh holdout / diagnostics · 26–27\n18 Offline OOD · 28–31\n19 Clean closed loop · 32\n20 Gate decisions · 33",
+          "role": "neutral"
+        },
+        {
+          "title": "21–29 · Interpretation and paper",
+          "body": "21 Contrast boundary · 34–35\nRuntime context · 36\n22 ACT development baseline · 37\n23 Intel / OpenVINO · 38\n24 Negative evidence · 39\n25 Claims / non-claims · 40\n26 Reviewer risks · 41\n27 Journal asset map · 42\n28 Manuscript structure · 43\n29 Author checklist · 44\nSource guide / open questions · 45",
+          "role": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "type": "executive",
+      "title": "The paper in one page",
+      "module": "02 · Executive summary",
+      "source_refs": [
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§1 hypothesis and contributions",
+            "§7 limitations"
+          ]
+        }
+      ],
+      "columns": 3,
+      "lead": "Problem → learned progress authorization + validated DAG → deterministic execution → online checks / bounded recovery → independent physical evaluation",
+      "cards": [
+        {
+          "title": "Central hypothesis",
+          "body": "Within a fixed bimanual manipulation task, a learned vision–language progress gate can be compatible with nominal constrained deterministic execution, but high offline classification accuracy is insufficient to establish reliable physical completion: the tested strong-contrast shift at the gate can block otherwise executable transitions, while independent physical verification can reject symbolic completion.",
+          "role": "learned"
+        },
+        {
+          "title": "1 · An explicitly constrained hybrid execution architecture.",
+          "body": "Explicitly separate learned authorization, validated DAG, deterministic control, online verification, bounded recovery and independent physical evaluation.",
+          "role": "deterministic"
+        },
+        {
+          "title": "2 · A traceable evaluation separating learning, authorization, and physical completion.",
+          "body": "Distinguish classifier predictions, accepted transitions and independently scored physical completion. Shared clean outcomes are not a learned-gate benefit.",
+          "role": "verification"
+        },
+        {
+          "title": "3 · A controlled analysis of a gate-induced visual failure boundary.",
+          "body": "Change only the gate input in a predeclared one-checkpoint contrast study; preserve controller perception and matched execution prefixes.",
+          "role": "failure"
+        },
+        {
+          "title": "4 · An archived analysis of the benefits and limits of bounded recovery.",
+          "body": "Archive task-specific corrective benefits, candidate restrictions and negative handoff-intervention evidence, including provenance limitations.",
+          "role": "recovery"
+        },
+        {
+          "title": "What MISE is NOT",
+          "body": "Not end-to-end learned control.\nNot general-purpose VLA planning.\nNot learned low-level motor execution.\nNot real-robot validation.",
+          "role": "failure"
+        }
+      ],
+      "caption": "The hypothesis is retrospective organizing language, not a newly preregistered global study. Contribution body explanations are summarized; frozen manuscript §1 remains the authority."
+    },
+    {
+      "id": "p04",
+      "type": "diagram",
+      "title": "System architecture: authority is deliberately separated",
+      "module": "03 · Review schematic",
+      "source_refs": [
+        {
+          "path": "paper/drawio-specifications-v0.2.md",
+          "fields": [
+            "Figure 1: boxes and exact arrows"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§3.1–3.7"
+          ]
+        }
+      ],
+      "kicker": "Review schematic — final manuscript version to be recreated in draw.io",
+      "nodes": [
+        {
+          "id": "u",
+          "label": "Instruction",
+          "body": "Bounded command text",
+          "role": "neutral",
+          "x": 0.01,
+          "y": 0.02,
+          "w": 0.18,
+          "h": 0.14,
+          "font_size": 18
+        },
+        {
+          "id": "rgb",
+          "label": "RGB observation",
+          "body": "No privileged contact input",
+          "role": "neutral",
+          "x": 0.28,
+          "y": 0.02,
+          "w": 0.24,
+          "h": 0.14,
+          "font_size": 18
+        },
+        {
+          "id": "j",
+          "label": "Robot joints / history",
+          "body": "Calibrated geometry",
+          "role": "neutral",
+          "x": 0.69,
+          "y": 0.02,
+          "w": 0.25,
+          "h": 0.14,
+          "font_size": 18
+        },
+        {
+          "id": "dag",
+          "label": "CONSTRAINED SYMBOLIC",
+          "body": "Rule-based parser → validated DAG\nRegistered order, eligible phase",
+          "role": "deterministic",
+          "x": 0.01,
+          "y": 0.24,
+          "w": 0.25,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "vla",
+          "label": "LEARNED",
+          "body": "Task-specific RGB/text\nphase classifier",
+          "role": "learned",
+          "x": 0.34,
+          "y": 0.23,
+          "w": 0.25,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "gate",
+          "label": "Authorization rule",
+          "body": "Prediction + eligible phase\n+ completed IDs",
+          "role": "deterministic",
+          "x": 0.34,
+          "y": 0.51,
+          "w": 0.25,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "motor",
+          "label": "DETERMINISTIC PHYSICAL",
+          "body": "Camera-guided skills\nJoint / gripper commands",
+          "role": "deterministic",
+          "x": 0.7,
+          "y": 0.49,
+          "w": 0.28,
+          "h": 0.19,
+          "font_size": 18
+        },
+        {
+          "id": "check",
+          "label": "Online endpoint checks",
+          "body": "Images + command history;\nnot a handoff certificate",
+          "role": "verification",
+          "x": 0.7,
+          "y": 0.76,
+          "w": 0.28,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "recover",
+          "label": "Bounded recovery",
+          "body": "Registered corrections\nRe-verify; otherwise stop",
+          "role": "recovery",
+          "x": 0.34,
+          "y": 0.78,
+          "w": 0.25,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "stop",
+          "label": "FAIL CLOSED",
+          "body": "Reject further authorization",
+          "role": "failure",
+          "x": 0.01,
+          "y": 0.55,
+          "w": 0.24,
+          "h": 0.13,
+          "font_size": 18
+        }
+      ],
+      "edges": [
+        {
+          "from": "u",
+          "to": "dag",
+          "from_port": "bottom",
+          "to_port": "top"
+        },
+        {
+        "from": "u",
+        "to": "vla",
+        "from_port": "right",
+        "to_port": "left",
+        "via": [
+          [
+            0.235,
+            0.09
+          ],
+          [
+            0.235,
+            0.195
+          ],
+          [
+            0.305,
+            0.195
+          ],
+          [
+            0.305,
+            0.315
+            ]
+          ]
+        },
+        {
+          "from": "rgb",
+          "to": "vla",
+          "from_port": "bottom",
+          "to_port": "top"
+        },
+        {
+          "from": "dag",
+          "to": "gate",
+          "from_port": "right",
+          "to_port": "left",
+          "via": [
+            [
+              0.3,
+              0.33
+            ],
+            [
+              0.3,
+              0.59
+            ]
+          ]
+        },
+        {
+          "from": "vla",
+          "to": "gate",
+          "from_port": "bottom",
+          "to_port": "top",
+          "role": "learned"
+        },
+        {
+          "from": "gate",
+          "to": "motor",
+          "from_port": "right",
+          "to_port": "left",
+          "label": "accept"
+        },
+        {
+          "from": "gate",
+          "to": "stop",
+          "from_port": "left",
+          "to_port": "right",
+          "label": "reject",
+          "role": "failure"
+        },
+        {
+          "from": "j",
+          "to": "motor",
+          "from_port": "bottom",
+          "to_port": "top"
+        },
+        {
+          "from": "rgb",
+          "to": "motor",
+          "from_port": "right",
+          "to_port": "top",
+          "via": [
+            [
+              0.64,
+              0.07
+            ],
+            [
+              0.64,
+              0.44
+            ],
+            [
+              0.84,
+              0.44
+            ]
+          ]
+        },
+        {
+          "from": "motor",
+          "to": "check",
+          "from_port": "bottom",
+          "to_port": "top"
+        },
+        {
+          "from": "check",
+          "to": "recover",
+          "from_port": "left",
+          "to_port": "right",
+          "label": "recoverable",
+          "role": "recovery"
+        },
+        {
+          "from": "recover",
+          "to": "motor",
+          "from_port": "top",
+          "to_port": "left",
+          "via": [
+            [
+              0.465,
+              0.72
+            ],
+            [
+              0.65,
+              0.72
+            ],
+            [
+              0.65,
+              0.59
+            ]
+          ],
+          "role": "recovery"
+        }
+      ],
+      "legend": "Blue = learned · Grey = deterministic / symbolic · Indigo = verification · Green = recovery · Orange = rejection",
+      "caption": "Runtime schematic; successful endpoint checks update completed IDs. Independent privileged scoring is intentionally separated on the next page. The gate does not construct the DAG or motor trajectories; recovery does not request extra learned decisions."
+    },
+    {
+      "id": "p05",
+      "type": "diagram",
+      "title": "Three different meanings of “done”",
+      "module": "03 · Verification and physical scoring",
+      "source_refs": [
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§3.5",
+            "§3.7",
+            "§5.7"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "symbol",
+          "label": "1 · Symbolic completion",
+          "body": "Registered step has finished its commanded trajectory.",
+          "role": "deterministic",
+          "x": 0.015,
+          "y": 0.03,
+          "w": 0.29,
+          "h": 0.2,
+          "font_size": 18
+        },
+        {
+          "id": "online",
+          "label": "2 · Online check",
+          "body": "Camera-derived endpoint checks; pick/handoff records are not physical-transfer certificates.",
+          "role": "verification",
+          "x": 0.355,
+          "y": 0.03,
+          "w": 0.29,
+          "h": 0.2,
+          "font_size": 18
+        },
+        {
+          "id": "physical",
+          "label": "3 · Independent physical score",
+          "body": "Privileged poses, velocities and contacts, read-only in the simulator.",
+          "role": "verification",
+          "x": 0.695,
+          "y": 0.03,
+          "w": 0.29,
+          "h": 0.2,
+          "font_size": 18
+        },
+        {
+          "id": "place",
+          "label": "Placement predicates",
+          "body": "Goal tolerance + support + release + stability. Utensil physical tolerance is stricter than the online check.",
+          "role": "verification",
+          "x": 0.015,
+          "y": 0.39,
+          "w": 0.29,
+          "h": 0.26,
+          "font_size": 18
+        },
+        {
+          "id": "handoff",
+          "label": "History-dependent transfer",
+          "body": "A-only grasp → both-arm grasp → B-only retention for 1 s. Final spoon position is insufficient.",
+          "role": "verification",
+          "x": 0.355,
+          "y": 0.39,
+          "w": 0.29,
+          "h": 0.26,
+          "font_size": 18
+        },
+        {
+          "id": "integrity",
+          "label": "Integrity and failure records",
+          "body": "Forbidden object-write audit; collision / timeout / object-loss records. Not a universal safety proof.",
+          "role": "verification",
+          "x": 0.695,
+          "y": 0.39,
+          "w": 0.29,
+          "h": 0.26,
+          "font_size": 18
+        },
+        {
+          "id": "endpoint",
+          "label": "Reported episode success",
+          "body": "Controller done AND physical predicates satisfied AND no failure / integrity exception",
+          "role": "verification",
+          "x": 0.18,
+          "y": 0.79,
+          "w": 0.64,
+          "h": 0.14,
+          "font_size": 18
+        }
+      ],
+      "edges": [
+        {
+          "from": "physical",
+          "to": "place",
+          "style": "dashed",
+          "from_port": "bottom",
+          "to_port": "top",
+          "via": [
+            [
+              0.84,
+              0.3
+            ],
+            [
+              0.16,
+              0.3
+            ]
+          ]
+        },
+        {
+          "from": "physical",
+          "to": "handoff",
+          "style": "dashed",
+          "from_port": "bottom",
+          "to_port": "top",
+          "via": [
+            [
+              0.84,
+              0.34
+            ],
+            [
+              0.5,
+              0.34
+            ]
+          ]
+        },
+        {
+          "from": "place",
+          "to": "endpoint",
+          "from_port": "bottom",
+          "to_port": "top",
+          "style": "dashed"
+        },
+        {
+          "from": "handoff",
+          "to": "endpoint",
+          "from_port": "bottom",
+          "to_port": "top",
+          "style": "dashed"
+        },
+        {
+          "from": "integrity",
+          "to": "endpoint",
+          "from_port": "bottom",
+          "to_port": "top",
+          "style": "dashed"
+        }
+      ],
+      "caption": "Scoring is logically independent, not a separate security sandbox. No evaluator-to-controller feedback is used. The three clean failures completed symbolic steps and final placement checks but lacked handoff certification."
+    },
+    {
+      "id": "p06",
+      "type": "diagram",
+      "title": "Seven task nodes—but only four prerequisite edges",
+      "module": "04 · Validated goal-only DAG",
+      "source_refs": [
+        {
+          "path": "paper/drawio-specifications-v0.2.md",
+          "fields": [
+            "Figure 2: exact nodes and four prerequisite edges"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§3.2"
+          ]
+        }
+      ],
+      "kicker": "Review schematic — final manuscript version to be recreated in draw.io",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "1 · Drawer",
+          "body": "Arm A",
+          "role": "deterministic",
+          "x": 0.02,
+          "y": 0.28,
+          "w": 0.16,
+          "h": 0.16,
+          "font_size": 18
+        },
+        {
+          "id": "n3",
+          "label": "3 · Spoon retrieval",
+          "body": "Arm A",
+          "role": "deterministic",
+          "x": 0.28,
+          "y": 0.28,
+          "w": 0.18,
+          "h": 0.16,
+          "font_size": 18
+        },
+        {
+          "id": "n4",
+          "label": "4 · Handoff A → B",
+          "body": "Both arms reserved",
+          "role": "deterministic",
+          "x": 0.55,
+          "y": 0.28,
+          "w": 0.18,
+          "h": 0.16,
+          "font_size": 18
+        },
+        {
+          "id": "n5",
+          "label": "5 · Spoon placement",
+          "body": "Arm B; table right",
+          "role": "deterministic",
+          "x": 0.82,
+          "y": 0.28,
+          "w": 0.17,
+          "h": 0.16,
+          "font_size": 18
+        },
+        {
+          "id": "n6",
+          "label": "6 · Fork placement",
+          "body": "Arm A; table left",
+          "role": "deterministic",
+          "x": 0.28,
+          "y": 0.67,
+          "w": 0.18,
+          "h": 0.16,
+          "font_size": 18
+        },
+        {
+          "id": "n2",
+          "label": "2 · Plate",
+          "body": "Arm A; independent node",
+          "role": "deterministic",
+          "x": 0.57,
+          "y": 0.02,
+          "w": 0.24,
+          "h": 0.15,
+          "font_size": 18
+        },
+        {
+          "id": "n7",
+          "label": "7 · Mug",
+          "body": "Arm B; independent node",
+          "role": "deterministic",
+          "x": 0.02,
+          "y": 0.67,
+          "w": 0.18,
+          "h": 0.16,
+          "font_size": 18
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n3",
+          "from_port": "right",
+          "to_port": "left"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "from_port": "right",
+          "to_port": "left"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "from_port": "right",
+          "to_port": "left"
+        },
+        {
+          "from": "n1",
+          "to": "n6",
+          "from_port": "bottom",
+          "to_port": "left",
+          "via": [
+            [
+              0.1,
+              0.57
+            ],
+            [
+              0.24,
+              0.57
+            ],
+            [
+              0.24,
+              0.75
+            ]
+          ]
+        }
+      ],
+      "legend": "Solid arrows = prerequisites ONLY: 1→3, 3→4, 4→5, 1→6. Nodes 1 and 7 form the registered initial parallel group.",
+      "caption": "Plate and mug nodes have no prerequisite edge in this goal-only graph. Their placement in the specialized execution schedule is shown next; schedule order must not be redrawn as extra DAG edges. This does not claim arbitrary collision-free parallelism."
+    },
+    {
+      "id": "p07",
+      "type": "table",
+      "title": "Six execution phases organize seven symbolic nodes",
+      "module": "04 · Registered schedule",
+      "source_refs": [
+        {
+          "path": "paper/drawio-specifications-v0.2.md",
+          "fields": [
+            "Figure 2: implemented schedule"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_50_episodes/seed_9001_vla_2026.json",
+          "fields": [
+            "result.decisions",
+            "result.completed_steps"
+          ]
+        }
+      ],
+      "headers": [
+        "Preparation phase",
+        "Arm A",
+        "Arm B",
+        "Clean prediction / acceptance"
+      ],
+      "column_widths": [
+        0.14,
+        0.28,
+        0.28,
+        0.3
+      ],
+      "rows": [
+        [
+          "1",
+          "Drawer node 1",
+          "Mug node 7 (parallel)",
+          "1 / eligible"
+        ],
+        [
+          "2",
+          "Plate node 2",
+          "Registered hold / idle",
+          "1 / completed progress"
+        ],
+        [
+          "3",
+          "Spoon retrieval node 3",
+          "Registered hold / idle",
+          "2 / completed progress"
+        ],
+        [
+          "4",
+          "Donor part of handoff node 4",
+          "Receiver part of handoff node 4",
+          "3 / completed progress"
+        ],
+        [
+          "5",
+          "Registered hold / idle",
+          "Spoon placement node 5",
+          "5 / eligible"
+        ],
+        [
+          "6",
+          "Fork placement node 6",
+          "Deterministic parking",
+          "5 / completed progress"
+        ]
+      ],
+      "note": "Registered order: (1 ∥ 7), 2, 3, 4, 5, 6. Six gate calls; no separate call for mug node 7. Table rows are not measured durations. Completed-progress lookup excludes node 7.",
+      "model_seed": 2026,
+      "environment_seed": 9001
+    },
+    {
+      "id": "p08",
+      "type": "figure",
+      "title": "The entire task without a demonstration video",
+      "module": "05 · Complete eight-frame grid",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-g-task-montage.provenance.json",
+          "fields": [
+            "caption",
+            "extracted_plot_data.frames"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/manifest.json",
+          "fields": [
+            "frames[0:8]"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-g-task-montage.png",
+      "minimum_width_mm": 180,
+      "model_seed": 2026,
+      "environment_seed": 9001,
+      "aside": [
+        {
+          "title": "Read boundary labels literally",
+          "body": "Panels b–g are BEFORE the named phase. The terminal frame is independently successful.",
+          "role": "verification"
+        },
+        {
+          "title": "Initial ≡ phase 1",
+          "body": "Same pixels, simulator state and t = 0.6 s. The dashed connector denotes authorization—not motion.",
+          "role": "failure"
+        },
+        {
+          "title": "One preselected episode",
+          "body": "Fixed snapshots, not continuous video. These frames cannot certify contact retention or estimate a population success rate.",
+          "role": "neutral"
+        }
+      ],
+      "caption": "All eight saved 768×768 views from preregistered Phase-4 seed 9001/model 2026 are shown unchanged. The gate authorizes progress; deterministic skills execute motion; independent evaluation establishes final success. The initial and phase-1 frames are identical."
+    },
+    {
+      "id": "p09",
+      "type": "pair",
+      "title": "Drawer and mug: the initial parallel group",
+      "module": "06 · Enlarged video-replacement spread",
+      "source_refs": [
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/manifest.json",
+          "fields": [
+            "frames[0]",
+            "frames[2]"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_50_episodes/seed_9001_vla_2026.json",
+          "fields": [
+            "result.completed_steps",
+            "result.independent_full_task_success"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/00_initial_overhead768.png",
+          "label": "Initial / before phase 1 · 0.6 s",
+          "callouts": [
+            {
+              "label": "Arm A",
+              "x": 0.4,
+              "y": 0.31
+            },
+            {
+              "label": "Arm B",
+              "x": 0.96,
+              "y": 0.5
+            }
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/02_plate_start_after_drawer_mug_overhead768.png",
+          "label": "After drawer + mug / before plate · 21.5 s"
+        }
+      ],
+      "transition": "Steps 1 ∥ 7 executed",
+      "explanation": "The drawer opens while arm B relocates the mug to its upper-right region. Arm A is cyan; arm B is purple. The duplicated phase-1 start frame is intentionally omitted from this enlarged pair.",
+      "model_seed": 2026,
+      "environment_seed": 9001,
+      "caption": "Saved boundary views from one preregistered episode—not video. Arrow = recorded interval, not motion path; success is independently scored."
+    },
+    {
+      "id": "p10",
+      "type": "pair",
+      "title": "Plate placement creates the next retrieval boundary",
+      "module": "06 · Enlarged video-replacement spread",
+      "source_refs": [
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/manifest.json",
+          "fields": [
+            "frames[2]",
+            "frames[3]"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_50_episodes/seed_9001_vla_2026.json",
+          "fields": [
+            "result.completed_steps",
+            "result.independent_full_task_success"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/02_plate_start_after_drawer_mug_overhead768.png",
+          "label": "Before plate placement · 21.5 s",
+          "callouts": [
+            {
+              "label": "Arm A",
+              "x": 0.4,
+              "y": 0.31
+            },
+            {
+              "label": "Arm B",
+              "x": 0.96,
+              "y": 0.5
+            }
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/03_retrieval_start_after_plate_overhead768.png",
+          "label": "After plate / before spoon retrieval ·\n40.5 s"
+        }
+      ],
+      "transition": "Step 2 executed",
+      "explanation": "The plate moves to the table-center region. The right image is the start of spoon retrieval, not evidence that retrieval is already complete.",
+      "model_seed": 2026,
+      "environment_seed": 9001,
+      "caption": "Saved boundary views from one preregistered episode—not video. Arrow = recorded interval, not motion path; success is independently scored."
+    },
+    {
+      "id": "p11",
+      "type": "pair",
+      "title": "Handoff: distinguish commanded transfer from certification",
+      "module": "06 · Enlarged video-replacement spread",
+      "source_refs": [
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/manifest.json",
+          "fields": [
+            "frames[4]",
+            "frames[5]"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_50_episodes/seed_9001_vla_2026.json",
+          "fields": [
+            "result.completed_steps",
+            "result.independent_full_task_success"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/04_handoff_start_after_retrieval_overhead768.png",
+          "label": "Before handoff / retrieval finished · 68.5 s",
+          "callouts": [
+            {
+              "label": "Arm A",
+              "x": 0.4,
+              "y": 0.31
+            },
+            {
+              "label": "Arm B",
+              "x": 0.96,
+              "y": 0.5
+            }
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/05_spoon_placement_start_after_handoff_overhead768.png",
+          "label": "After handoff / before spoon placement · 84.0 s"
+        }
+      ],
+      "transition": "Step 4 executed",
+      "explanation": "Between the earlier plate view and this pair, spoon retrieval (step 3) completed. Here the registered A→B handoff executes. The snapshots themselves do not certify the required contact history.",
+      "model_seed": 2026,
+      "environment_seed": 9001,
+      "caption": "Saved boundary views from one preregistered episode—not video. Arrow = recorded interval, not motion path; success is independently scored."
+    },
+    {
+      "id": "p12",
+      "type": "pair",
+      "title": "Fork placement and the independently scored terminal state",
+      "module": "06 · Enlarged video-replacement spread",
+      "source_refs": [
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/manifest.json",
+          "fields": [
+            "frames[6]",
+            "frames[7]"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_50_episodes/seed_9001_vla_2026.json",
+          "fields": [
+            "result.completed_steps",
+            "result.independent_full_task_success"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/06_fork_start_after_spoon_placement_overhead768.png",
+          "label": "After spoon placement / before fork · 109.0 s",
+          "callouts": [
+            {
+              "label": "Arm A",
+              "x": 0.4,
+              "y": 0.28
+            },
+            {
+              "label": "Arm B",
+              "x": 0.9,
+              "y": 0.29
+            }
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/07_terminal_overhead768.png",
+          "label": "Terminal scene · 138.0 s"
+        }
+      ],
+      "transition": "Step 6 executed; B parked",
+      "explanation": "Between the preceding spread and this pair, spoon placement completed with bounded recovery. The final interval places the fork left of the plate and parks arm B. The saved evaluator reports success.",
+      "model_seed": 2026,
+      "environment_seed": 9001,
+      "caption": "Saved boundary views from one preregistered episode—not video. Arrow = recorded interval, not motion path; success is independently scored."
+    },
+    {
+      "id": "p13",
+      "type": "diagram",
+      "title": "Inside the learned component: ~11.4 million parameters",
+      "module": "07 · Task-specific model architecture",
+      "source_refs": [
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§3.3",
+            "§4.2"
+          ]
+        },
+        {
+          "path": "src/mise/learning/vla_planner.py",
+          "fields": [
+            "VLAPlanner",
+            "VLAPlannerConfig"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_five_seed_reproducibility.json",
+          "fields": [
+            "per_seed[*].training_provenance.parameter_count"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "rgb",
+          "label": "RGB image",
+          "body": "Native 256×256 → resize 128\nImageNet normalization",
+          "role": "neutral",
+          "x": 0.01,
+          "y": 0.05,
+          "w": 0.22,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "res",
+          "label": "ResNet-18",
+          "body": "512 pooled features\n→ 256-d projection",
+          "role": "learned",
+          "x": 0.32,
+          "y": 0.05,
+          "w": 0.25,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "txt",
+          "label": "Command text",
+          "body": "Lowercase / tokenize\nFixed vocabulary; ≤24 tokens",
+          "role": "neutral",
+          "x": 0.01,
+          "y": 0.43,
+          "w": 0.22,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "emb",
+          "label": "Learned token embeddings",
+          "body": "96-d masked mean pooling\n→ 96-d projection",
+          "role": "learned",
+          "x": 0.32,
+          "y": 0.43,
+          "w": 0.25,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "fusion",
+          "label": "Fusion MLP",
+          "body": "Concatenate 352-d\n→ 256-d hidden → 7 logits",
+          "role": "learned",
+          "x": 0.67,
+          "y": 0.23,
+          "w": 0.29,
+          "h": 0.22,
+          "font_size": 18
+        },
+        {
+          "id": "classes",
+          "label": "Seven output classes",
+          "body": "0 WAIT/BLOCKED · 1 drawer+mug · 2 plate · 3 retrieval\n4 handoff · 5 spoon placement · 6 fork placement",
+          "role": "learned",
+          "x": 0.12,
+          "y": 0.79,
+          "w": 0.77,
+          "h": 0.14,
+          "font_size": 18
+        }
+      ],
+      "edges": [
+        {
+          "from": "rgb",
+          "to": "res"
+        },
+        {
+          "from": "txt",
+          "to": "emb"
+        },
+        {
+          "from": "res",
+          "to": "fusion",
+          "from_port": "right",
+          "to_port": "top",
+          "via": [
+            [
+              0.62,
+              0.14
+            ],
+            [
+              0.815,
+              0.14
+            ]
+          ]
+        },
+        {
+        "from": "emb",
+        "to": "fusion",
+        "from_port": "right",
+        "to_port": "left",
+          "via": [
+            [
+              0.62,
+              0.52
+            ],
+            [
+            0.62,
+            0.34
+            ]
+          ]
+        },
+        {
+          "from": "fusion",
+          "to": "classes",
+          "from_port": "bottom",
+          "to_port": "top",
+          "via": [
+            [
+              0.815,
+              0.67
+            ],
+            [
+              0.505,
+              0.67
+            ]
+          ]
+        }
+      ],
+      "legend": "11,415,623 parameters · Task-specific progress / skill gate · No joint, temporal-history or DAG input",
+      "caption": "This network estimates a controller phase; it is not a general-purpose VLM or action-generating policy. Mean pooling limits word-order representation. No separate output class is assigned to mug node 7."
+    },
+    {
+      "id": "p14",
+      "type": "diagram",
+      "title": "A correct authorization need not predict the next skill",
+      "module": "08 · Authorization semantics",
+      "source_refs": [
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§3.4",
+            "§5.7"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_50_analysis.json",
+          "fields": [
+            "variants"
+          ]
+        },
+        {
+          "path": "eval/research/vla_closed_loop_50_protocol.yaml",
+          "fields": [
+            "authorization"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "p",
+          "label": "Predicted phase p",
+          "body": "Compare with eligible phase e\nand c = max(completed IDs 1…6)",
+          "role": "learned",
+          "x": 0.02,
+          "y": 0.03,
+          "w": 0.43,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "case1",
+          "label": "p = e",
+          "body": "Authorize the registered eligible phase",
+          "role": "deterministic",
+          "x": 0.03,
+          "y": 0.36,
+          "w": 0.27,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "case2",
+          "label": "c exists and p = c",
+          "body": "DAG / executor supplies legal successor;\nauthorize that registered phase",
+          "role": "deterministic",
+          "x": 0.36,
+          "y": 0.36,
+          "w": 0.29,
+          "h": 0.19,
+          "font_size": 18
+        },
+        {
+          "id": "case3",
+          "label": "Otherwise, including WAIT 0",
+          "body": "Fail closed: stop further authorization\nNo retry-until-change loop",
+          "role": "failure",
+          "x": 0.71,
+          "y": 0.36,
+          "w": 0.28,
+          "h": 0.19,
+          "font_size": 18
+        },
+        {
+          "id": "trace",
+          "label": "Observed clean sequence",
+          "body": "Expected: 1   2   3   4   5   6\nPredicted: 1   1   2   3   5   5\nRoute: eligible · completed · completed · completed · eligible · completed",
+          "role": "verification",
+          "x": 0.05,
+          "y": 0.73,
+          "w": 0.9,
+          "h": 0.21,
+          "font_size": 18
+        }
+      ],
+      "edges": [
+        {
+          "from": "p",
+          "to": "case1",
+          "from_port": "bottom",
+          "to_port": "top"
+        },
+        {
+          "from": "p",
+          "to": "case2",
+          "from_port": "bottom",
+          "to_port": "top",
+          "via": [
+            [
+              0.505,
+              0.25
+            ]
+          ]
+        },
+        {
+          "from": "p",
+          "to": "case3",
+          "from_port": "right",
+          "to_port": "top",
+          "via": [
+            [
+              0.85,
+              0.12
+            ]
+          ]
+        }
+      ],
+      "caption": "Node 7 is excluded from completed-progress lookup. Confidence is logged, not thresholded. All five clean checkpoints use the same pattern; no arbitrary motor action or learned task-graph generation follows from acceptance."
+    },
+    {
+      "id": "p15",
+      "type": "diagram",
+      "title": "Recovery is bounded—and its motions are deterministic",
+      "module": "09 · Recovery architecture",
+      "source_refs": [
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§3.6"
+          ]
+        },
+        {
+          "path": "src/mise/supervisor.py",
+          "fields": [
+            "candidate admission",
+            "ranking",
+            "attempt and time budgets"
+          ]
+        },
+        {
+          "path": "src/mise/full_task.py",
+          "fields": [
+            "default recovery registry"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "fail",
+          "label": "Online placement check fails",
+          "body": "Recoverable spoon/fork endpoint",
+          "role": "verification",
+          "x": 0.015,
+          "y": 0.03,
+          "w": 0.27,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "sup",
+          "label": "Recovery supervisor",
+          "body": "Filter registered, untried candidates;\narm / feasibility / budget checks",
+          "role": "recovery",
+          "x": 0.37,
+          "y": 0.03,
+          "w": 0.28,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "cand",
+          "label": "Finite candidate registry",
+          "body": "Direct / cautious spoon correction\nOriented fork correction",
+          "role": "recovery",
+          "x": 0.72,
+          "y": 0.03,
+          "w": 0.27,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "motion",
+          "label": "Validated registered correction",
+          "body": "Camera-parameterized predefined motion\nNo learned motor recovery",
+          "role": "deterministic",
+          "x": 0.55,
+          "y": 0.37,
+          "w": 0.42,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "verify",
+          "label": "Re-verification",
+          "body": "Pass → continue registered execution\nFail → remaining candidate or stop",
+          "role": "verification",
+          "x": 0.03,
+          "y": 0.37,
+          "w": 0.4,
+          "h": 0.18,
+          "font_size": 18
+        },
+        {
+          "id": "none",
+          "label": "NONE",
+          "body": "Terminate at recovery-required failure",
+          "role": "deterministic",
+          "x": 0.015,
+          "y": 0.76,
+          "w": 0.29,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "blind",
+          "label": "BLIND RETRY",
+          "body": "Bounded repeat of tested motion",
+          "role": "deterministic",
+          "x": 0.355,
+          "y": 0.76,
+          "w": 0.29,
+          "h": 0.17,
+          "font_size": 18
+        },
+        {
+          "id": "adaptive",
+          "label": "ADAPTIVE",
+          "body": "Select and parameterize an admissible\nregistered correction",
+          "role": "recovery",
+          "x": 0.695,
+          "y": 0.76,
+          "w": 0.29,
+          "h": 0.17,
+          "font_size": 18
+        }
+      ],
+      "edges": [
+        {
+          "from": "fail",
+          "to": "sup"
+        },
+        {
+          "from": "sup",
+          "to": "cand"
+        },
+        {
+          "from": "cand",
+          "to": "motion",
+          "from_port": "bottom",
+          "to_port": "top"
+        },
+        {
+          "from": "motion",
+          "to": "verify",
+          "from_port": "left",
+          "to_port": "right"
+        },
+        {
+          "from": "verify",
+          "to": "sup",
+          "from_port": "top",
+          "to_port": "bottom",
+          "via": [
+            [
+              0.23,
+              0.28
+            ],
+            [
+              0.51,
+              0.28
+            ]
+          ],
+          "style": "dashed",
+          "role": "recovery"
+        }
+      ],
+      "caption": "The supervisor ranks admitted candidates using declared (duration + cost) / success estimate; this is a heuristic, not learned or proven optimal. At most two attempts per step and a 180-s episode budget apply. Gate rejection is not repaired by this mechanism."
+    },
+    {
+      "id": "p16",
+      "type": "figure",
+      "title": "Registered correction helped in the historical matched block",
+      "module": "10 · Main recovery evidence",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-a-recovery.provenance.json",
+          "fields": [
+            "sources",
+            "caption"
+          ]
+        },
+        {
+          "path": "paper/tables/v0.4/table-2-recovery-main.json",
+          "fields": [
+            "numerical_data"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-a-recovery.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "15 → 96 successes / 100",
+          "body": "None and blind retry each: 15/100.\nAdaptive: 96/100.\nMatched +81 percentage points; 81 gains, 0 losses.",
+          "role": "recovery"
+        },
+        {
+          "title": "Exploratory paired evidence",
+          "body": "Exact McNemar p ≈ 8.27×10⁻²⁵.\nWilson intervals are marginal rate intervals—not a paired-effect interval.",
+          "role": "verification"
+        },
+        {
+          "title": "Separate scene block at right",
+          "body": "The severity study uses seeds 3001–3100, not the recovery block 2001–2100. Do not pool or equate their nominal rates.",
+          "role": "failure"
+        }
+      ],
+      "caption": "Frozen Figure A: 100 matched nominal seeds support a task- and revision-specific recovery benefit. The right panel provides the separate perturbation context. Historical chronology is retrospective; this is not learned recovery or a newly confirmed universal effect.",
+      "environment_seeds": "2001–2100; separate 3001–3100 block"
+    },
+    {
+      "id": "p17",
+      "type": "table",
+      "title": "The registry matters; adaptive superiority is not universal",
+      "module": "10 · Candidate ablation",
+      "source_refs": [
+        {
+          "path": "paper/tables/v0.4/table-s2-recovery.json",
+          "fields": [
+            "numerical_data"
+          ]
+        },
+        {
+          "path": "artifacts/research/recovery_candidate_ablation_100.json",
+          "fields": [
+            "variants"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.1"
+          ]
+        }
+      ],
+      "headers": [
+        "Restricted registry",
+        "Success / 100",
+        "Wilson 95% interval",
+        "Adaptive minus reference",
+        "Exact paired p"
+      ],
+      "column_widths": [
+        0.22,
+        0.13,
+        0.23,
+        0.25,
+        0.17
+      ],
+      "rows": [
+        [
+          "Direct only",
+          "86/100",
+          "77.863–91.474%",
+          "+10 pp; 10 gains, 0 losses",
+          "0.001953125"
+        ],
+        [
+          "Cautious only",
+          "93/100",
+          "86.250–96.568%",
+          "+3 pp; 3 gains, 0 losses",
+          "0.25"
+        ],
+        [
+          "Default adaptive",
+          "96/100",
+          "90.163–98.434%",
+          "Reference endpoint",
+          "—"
+        ]
+      ],
+      "note": "Same 100 seeds 2001–2100. Restrictions replace the WHOLE registry, also removing the fork correction. These raw tests are exploratory; p = 0.25 does not establish either superiority or equivalence. The comparison does not isolate the ranking heuristic."
+    },
+    {
+      "id": "p18",
+      "type": "figure",
+      "title": "Robustness is a measured boundary—not a universal property",
+      "module": "11 · Physical perturbation landscape",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-a-s1-recovery-detail.provenance.json",
+          "fields": [
+            "extracted_plot_data"
+          ]
+        },
+        {
+          "path": "paper/tables/v0.4/table-s3-robustness.json",
+          "fields": [
+            "numerical_data"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-a-s1-recovery-detail.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "Severity 1× → 4×",
+          "body": "91/100 → 62/100 → 31/100 → 12/100.\nThe same 100 seeds are reused; not 400 independent environments.",
+          "role": "failure"
+        },
+        {
+          "title": "Failure composition",
+          "body": "Exclusive categories account for each failed RGB episode once. At 4×: 41 visibility stops and 35 unreachable-grasp stops dominate.",
+          "role": "verification"
+        },
+        {
+          "title": "What changed?",
+          "body": "Position, mass and friction envelopes expand together. The top registry panel is historical context, not a separate robustness treatment.",
+          "role": "neutral"
+        }
+      ],
+      "caption": "Full failure composition remains visible. Counts are environment episodes; combined fork/handoff failures are not double-counted. Severe degradation limits claims of robust manipulation and cannot identify the isolated effect of each physical parameter."
+    },
+    {
+      "id": "p19",
+      "type": "table",
+      "title": "Bypassing visibility stops did not rescue the task",
+      "module": "12 · Visibility-only privileged diagnostic",
+      "source_refs": [
+        {
+          "path": "artifacts/research/perception_visibility_ceiling_100.json",
+          "fields": [
+            "variants[*].episodes_using_oracle_fallback",
+            "variants[*].oracle_fallback_calls",
+            "variants[*].results"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.2"
+          ]
+        }
+      ],
+      "headers": [
+        "Severity",
+        "Normal RGB success",
+        "Fallback success",
+        "Episodes using fallback",
+        "Fallback calls"
+      ],
+      "column_widths": [
+        0.14,
+        0.23,
+        0.23,
+        0.24,
+        0.16
+      ],
+      "rows": [
+        [
+          "1×",
+          "91/100",
+          "91/100",
+          "0/100",
+          "0"
+        ],
+        [
+          "2×",
+          "62/100",
+          "62/100",
+          "4/100",
+          "4"
+        ],
+        [
+          "3×",
+          "31/100",
+          "31/100",
+          "26/100",
+          "37"
+        ],
+        [
+          "4×",
+          "12/100",
+          "12/100",
+          "41/100",
+          "60"
+        ]
+      ],
+      "note": "The per-seed binary outcomes—not only totals—were unchanged. This replaces only insufficient-visibility utensil detections with simulator geometry. It is NOT a general perception oracle, a deployable controller, or evidence that perception is irrelevant; downstream manipulation/recovery limits remain."
+    },
+    {
+      "id": "p20",
+      "type": "figure",
+      "title": "Handoff failures concentrate after donor release",
+      "module": "13 · Selected handoff diagnosis",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-b1-handoff-readiness.provenance.json",
+          "fields": [
+            "extracted_plot_data",
+            "sources"
+          ]
+        },
+        {
+          "path": "artifacts/research/handoff_trace.json",
+          "fields": [
+            "results[*].classification",
+            "results[*].seed",
+            "results[*].severity",
+            "results[*].visited_handoff_phases"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.3"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-b1-handoff-readiness.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "Selected failure cases",
+          "body": "39: B never retained after A release.\n8: retention observed, not certified.\n3: dual grasp never established.",
+          "role": "failure"
+        },
+        {
+          "title": "47/50 reached both-hold",
+          "body": "94% is conditional on these 50 diagnosed failures from 28 unique seeds—not a population handoff rate.",
+          "role": "verification"
+        },
+        {
+          "title": "Do not infer later mechanisms",
+          "body": "These historical segment traces do not establish the contact-dynamics cause of Phase-4/5 endpoint-only failures.",
+          "role": "neutral"
+        }
+      ],
+      "caption": "Selected 50 seed–severity failures are descriptive mechanism evidence. Receiver retention after donor release—not merely approach—is the dominant diagnosed bottleneck. The right panel shows the separate readiness feature; log scale and conditional reached populations are explicit."
+    },
+    {
+      "id": "p21",
+      "type": "table",
+      "title": "A frozen readiness signal predicts imperfectly",
+      "module": "14 · Signal confirmation",
+      "source_refs": [
+        {
+          "path": "artifacts/research/handoff_readiness_confirm_summary.json",
+          "fields": [
+            "tp",
+            "fp",
+            "tn",
+            "fn",
+            "sensitivity",
+            "specificity",
+            "sensitivity_wilson95",
+            "specificity_wilson95"
+          ]
+        },
+        {
+          "path": "eval/research/handoff_readiness_threshold.yaml",
+          "fields": [
+            "threshold"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.3"
+          ]
+        },
+        {
+          "path": "docs/research/paper-statistical-audit.md",
+          "fields": [
+            "readiness development and confirmation"
+          ]
+        }
+      ],
+      "headers": [
+        "Confirmation quantity",
+        "Saved count / estimate",
+        "Wilson 95% interval",
+        "Interpretation"
+      ],
+      "column_widths": [
+        0.23,
+        0.22,
+        0.23,
+        0.32
+      ],
+      "rows": [
+        [
+          "Reached receiver-grasp window",
+          "93/100",
+          "—",
+          "7 unreached remain full-task failures"
+        ],
+        [
+          "Confusion counts",
+          "TP 56 · FP 0\nTN 27 · FN 10",
+          "—",
+          "Conditional on reached episodes"
+        ],
+        [
+          "Sensitivity",
+          "56/66 = 84.848%",
+          "74.307–91.556%",
+          "10 certified cases predicted not secure"
+        ],
+        [
+          "Specificity",
+          "27/27 = 100%",
+          "87.544–100%",
+          "Point estimate, not population certainty"
+        ]
+      ],
+      "note": "Feature: population SD (ddof=0) of the last 10 actual B-gripper joint samples during receiver grasp, in radians. Secure at or below 0.003489705660270892. Development used 94 reached / 100 attempted. Requested development AUC ≈0.8446 has no located frozen provenance and is not reported as a result."
+    },
+    {
+      "id": "p22",
+      "type": "table",
+      "title": "A useful diagnostic does not imply a useful intervention",
+      "module": "14 · Development interventions",
+      "source_refs": [
+        {
+          "path": "artifacts/research/handoff_gate_dev_20.json",
+          "fields": [
+            "variants"
+          ]
+        },
+        {
+          "path": "artifacts/research/handoff_stability_dwell_dev_20_analysis.json",
+          "fields": [
+            "paired_vs_baseline"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.3"
+          ]
+        }
+      ],
+      "headers": [
+        "Development policy",
+        "Certified handoff / 20",
+        "Full task / 20",
+        "Interpretation"
+      ],
+      "column_widths": [
+        0.28,
+        0.2,
+        0.2,
+        0.32
+      ],
+      "rows": [
+        [
+          "Baseline",
+          "14/20",
+          "14/20",
+          "Common 20 matched development scenes"
+        ],
+        [
+          "Always regrasp",
+          "0/20",
+          "0/20",
+          "Destructive negative result"
+        ],
+        [
+          "Readiness-gated regrasp",
+          "12/20",
+          "12/20",
+          "No rescued baseline failures"
+        ],
+        [
+          "Always / gated 1-s dwell",
+          "17/20 each",
+          "17/20 each",
+          "Promising point estimate; exact p = 0.25"
+        ]
+      ],
+      "note": "Regrasp and dwell are separate research interventions, not the learned VLA gate or a modification of later frozen production studies. Development motivated confirmation; it did not establish efficacy."
+    },
+    {
+      "id": "p23",
+      "type": "figure",
+      "title": "Dwell confirmation failed its primary efficacy criterion",
+      "module": "14 · Fresh intervention confirmation",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-b2-dwell-confirmation.provenance.json",
+          "fields": [
+            "sources",
+            "caption"
+          ]
+        },
+        {
+          "path": "artifacts/research/handoff_dwell_confirm_100_analysis.json",
+          "fields": [
+            "primary_comparison",
+            "primary_inferential_result",
+            "paired_comparisons.baseline_vs_gated_dwell"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-b2-dwell-confirmation.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "Primary: certified handoff",
+          "body": "Baseline 68/93 → gated 73/93.\n7 rescues, 2 losses.\nExact McNemar p = 0.1796875.",
+          "role": "failure"
+        },
+        {
+          "title": "Keep endpoints separate",
+          "body": "Full-task success: baseline 63/100, always 70/100, gated 68/100.\nDo not replace the unsuccessful primary endpoint with a secondary one.",
+          "role": "verification"
+        },
+        {
+          "title": "33 versus 93 holds",
+          "body": "Fewer inserted holds does not establish equal efficacy or faster completed tasks.",
+          "role": "neutral"
+        }
+      ],
+      "caption": "The same 93 reached handoffs support the primary comparison; all 100 environments remain in full-task scoring. The positive handoff point estimate did not meet the frozen confirmation criterion. Readiness classification and intervention efficacy are distinct questions.",
+      "environment_seeds": "7001–7100"
+    },
+    {
+      "id": "p24",
+      "type": "table",
+      "title": "Dataset isolation was audited—and the objective was corrected",
+      "module": "15 · Original VLA dataset and split audit",
+      "source_refs": [
+        {
+          "path": "artifacts/research/vla_split_audit.json",
+          "fields": [
+            "splits",
+            "overlap",
+            "train_only_class_counts"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§4.2"
+          ]
+        },
+        {
+          "path": "docs/research/vla-reproducibility-audit.md",
+          "fields": [
+            "split audit",
+            "class-weight contamination"
+          ]
+        }
+      ],
+      "headers": [
+        "Split",
+        "Represented trajectories",
+        "Unique images",
+        "Image–command records"
+      ],
+      "column_widths": [
+        0.2,
+        0.3,
+        0.24,
+        0.26
+      ],
+      "rows": [
+        [
+          "Train",
+          "20",
+          "2,794",
+          "8,382"
+        ],
+        [
+          "Validation",
+          "5",
+          "707",
+          "2,121"
+        ],
+        [
+          "Test",
+          "4 (one planned source failed)",
+          "555",
+          "1,665"
+        ],
+        [
+          "Cross-split exact overlaps",
+          "Trajectory: 0",
+          "Path: 0 · SHA-256: 0",
+          "Image/command: 0"
+        ]
+      ],
+      "note": "Three command records share each image; adjacent frames share a trajectory. Failed source 62001 has no classifier examples. The historical trainer used global class counts including validation/test labels; corrected five-seed training uses train-only weights. This correction does not make the previously inspected test set pristine."
+    },
+    {
+      "id": "p25",
+      "type": "table",
+      "title": "Five fits reproduce the narrow, previously inspected test",
+      "module": "16 · Five-seed VLA reproducibility",
+      "source_refs": [
+        {
+          "path": "artifacts/research/vla_five_seed_reproducibility.json",
+          "fields": [
+            "per_seed[*].training_provenance.best_validation_macro_recall",
+            "per_seed[*].test",
+            "per_seed[*].causal"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.4"
+          ]
+        }
+      ],
+      "headers": [
+        "Model seed",
+        "Validation macro recall",
+        "Fixed-test accuracy",
+        "Image-swap original-label agreement",
+        "Matching / blocked / paired"
+      ],
+      "column_widths": [
+        0.12,
+        0.22,
+        0.18,
+        0.27,
+        0.21
+      ],
+      "rows": [
+        [
+          "42",
+          "100%",
+          "100%",
+          "0%",
+          "100% / 100% / 100%"
+        ],
+        [
+          "123",
+          "100%",
+          "100%",
+          "0%",
+          "100% / 100% / 100%"
+        ],
+        [
+          "2026",
+          "100%",
+          "100%",
+          "0%",
+          "100% / 100% / 100%"
+        ],
+        [
+          "3407",
+          "100%",
+          "100%",
+          "0%",
+          "100% / 100% / 100%"
+        ],
+        [
+          "7777",
+          "100%",
+          "100%",
+          "0%",
+          "100% / 100% / 100%"
+        ]
+      ],
+      "note": "Only FOUR represented test trajectories: 555 images / 1,665 dependent records, reused by all five models. Different-phase images retain ORIGINAL target labels; zero agreement is not replacement-phase accuracy. This shows fitting stability and bounded input sensitivity, not broad task generalization.",
+      "model_seeds": [
+        42,
+        123,
+        2026,
+        3407,
+        7777
+      ]
+    },
+    {
+      "id": "p26",
+      "type": "figure",
+      "title": "Fresh same-task trajectories: high accuracy, not perfection",
+      "module": "17 · Fresh holdout",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-c-vla-generalization.provenance.json",
+          "fields": [
+            "extracted_plot_data",
+            "sources"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_fresh_holdout_five_seed.json",
+          "fields": [
+            "model_seed_variation",
+            "source_outcomes"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_fresh_holdout_audit.json",
+          "fields": [
+            "overlap_with_original_all_splits",
+            "exact_overlap_free"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-c-vla-generalization.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "25 attempted → 24 represented",
+          "body": "Seed 8024 failed physical source verification and was not replaced.\n3,360 images / 10,080 records per model.\nZero exact overlap with original data.",
+          "role": "verification"
+        },
+        {
+          "title": "97.333% ± 0.013 pp",
+          "body": "Mean accuracy ± sample SD across five fitted models—not a trajectory confidence interval.",
+          "role": "learned"
+        },
+        {
+          "title": "No perfectly classified trajectory",
+          "body": "0/24 per checkpoint. High record accuracy is not physical task success. All represented sources are success-conditioned.",
+          "role": "failure"
+        }
+      ],
+      "caption": "The heatmap exposes five models across 24 represented source trajectories. Its narrow 96.8–98.0% color range is explicit; model points and trajectory averages are not independent environment replications. This holdout stays within the same nominal task distribution.",
+      "model_seeds": [
+        42,
+        123,
+        2026,
+        3407,
+        7777
+      ],
+      "environment_seeds": "8001–8025; 8024 failed source"
+    },
+    {
+      "id": "p27",
+      "type": "figure",
+      "title": "Input sensitivity is not general-purpose reasoning",
+      "module": "17 · Bounded modality diagnostics",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-c-s1-modality-detail.provenance.json",
+          "fields": [
+            "caption",
+            "sources"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_fresh_holdout_five_seed.json",
+          "fields": [
+            "per_model_seed[*].causal"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-c-s1-modality-detail.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "Image swap keeps the old target",
+          "body": "Original-label agreement falls from 96.411% to 3.244% (model means).\nThe replacement image has a different phase; its true phase is NOT the scoring target.",
+          "role": "learned"
+        },
+        {
+          "title": "Command switch is bounded",
+          "body": "Matching text targets the source phase; incompatible text targets WAIT. Paired success requires both predictions correct on the same image.",
+          "role": "verification"
+        },
+        {
+          "title": "Inference boundary",
+          "body": "Templated commands and mean-pooled tokens do not establish broad language understanding or motor competence.",
+          "role": "failure"
+        }
+      ],
+      "caption": "The same fresh, success-conditioned trajectories support these dependent record-level diagnostics. Macro metrics, original-label image-swap agreement, and phase/WAIT command targets are separate quantities. No extra robot episode or causal language-planning result is implied."
+    },
+    {
+      "id": "p28",
+      "type": "figure",
+      "title": "Offline visual shifts expose large model differences",
+      "module": "18 · Offline OOD: visual severity",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-d1-visual-severity.provenance.json",
+          "fields": [
+            "sources"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_ood_five_seed.json",
+          "fields": [
+            "conditions"
+          ]
+        },
+        {
+          "path": "eval/research/vla_ood_protocol.yaml",
+          "fields": [
+            "visual"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-d1-visual-severity.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "Strong contrast is worst tested",
+          "body": "Mean 60.306% accuracy; model SD 12.502 pp.\nA 37.028 pp mean loss from clean.\nModel range 48.641–80.377%.",
+          "role": "failure"
+        },
+        {
+          "title": "All six visual families retained",
+          "body": "Brightness, contrast, blur, noise, JPEG and occlusion, each at three fixed levels. Actual parameter units are shown.",
+          "role": "verification"
+        },
+        {
+          "title": "Offline ≠ closed loop",
+          "body": "Same 24 trajectories and five models. Transforms act before resize 128; these are classifier results, not physical success rates.",
+          "role": "neutral"
+        }
+      ],
+      "caption": "Each colored curve is one frozen fit, black is their mean, and dashed is the reused clean mean. Accuracy axes are restricted to 38–101%; connecting lines do not imply a fitted continuous response or general corruption robustness."
+    },
+    {
+      "id": "p29",
+      "type": "figure",
+      "title": "Language shifts and combined corruption remain bounded tests",
+      "module": "18 · Offline OOD: language and combination",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-d2-language-combined.provenance.json",
+          "fields": [
+            "sources",
+            "caption"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_ood_five_seed.json",
+          "fields": [
+            "conditions[*].condition.family",
+            "conditions"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-d2-language-combined.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "Fixed paraphrase sets",
+          "body": "Mean accuracy: set 1 97.071%, set 2 91.329%, set 3 87.855%.\nThe sets are categorical—not a continuous language scale.",
+          "role": "learned"
+        },
+        {
+          "title": "Combined input shift",
+          "body": "Strong brightness + language set 2: 78.992% mean accuracy.\nDo not promote a descriptive residual into an interaction test.",
+          "role": "failure"
+        },
+        {
+          "title": "Dependence retained",
+          "body": "The same examples recur across conditions and model fits. No frame-based significance test is used.",
+          "role": "verification"
+        }
+      ],
+      "caption": "Panel a identifies individual training seeds. Panel b shows clean-minus-condition accuracy loss in percentage points; fine lines retain model variability. These templated instructions do not establish open-ended language or new-task performance."
+    },
+    {
+      "id": "p30",
+      "type": "figure",
+      "title": "Aggregate accuracy hides phase-specific weaknesses",
+      "module": "18 · Offline OOD: class-level loss",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-d3-class-loss.provenance.json",
+          "fields": [
+            "extracted_plot_data"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_ood_five_seed.json",
+          "fields": [
+            "figure_data.panel_e_class_degradation",
+            "conditions"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-d3-class-loss.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "Strong-contrast recall",
+          "body": "Retrieval 8.899%\nHandoff 21.510%\nSpoon placement 18.086%\nWAIT 91.595%\n(five-model means)",
+          "role": "failure"
+        },
+        {
+          "title": "Read the signed scale",
+          "body": "Orange = lost recall; blue = improved recall. Range −5 to +90 pp is asymmetric; equal color saturation does not mean equal magnitude.",
+          "role": "verification"
+        },
+        {
+          "title": "No invented paired errors",
+          "body": "Clean per-record predictions were not saved. Individual corrupted errors cannot be labeled newly induced.",
+          "role": "neutral"
+        }
+      ],
+      "caption": "All 24 non-clean conditions are retained, split into two readable blocks. Class supports differ; values are five-model mean recall losses, not new independent samples. The color range includes small improvements without clipping them."
+    },
+    {
+      "id": "p31",
+      "type": "figure",
+      "title": "The contrast weakness is visible across source trajectories",
+      "module": "18 · Offline OOD: trajectory-level loss",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-d4-trajectory-loss.provenance.json",
+          "fields": [
+            "extracted_plot_data"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_ood_five_seed.json",
+          "fields": [
+            "figure_data.panel_d_trajectory_accuracy_heatmap"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-d4-trajectory-loss.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "24 represented trajectories",
+          "body": "Each cell averages five models; 576 cells are not 576 independent trials. All 24 trajectory means fell below 90% under strong contrast.",
+          "role": "failure"
+        },
+        {
+          "title": "Failed source is explicit",
+          "body": "8024 is not a missing heatmap measurement: it produced no classifier examples after source failure.",
+          "role": "verification"
+        },
+        {
+          "title": "Scale and scope",
+          "body": "Signed −1 to +40 pp range includes slight improvements. Rows reuse the same successful nominal trajectories.",
+          "role": "neutral"
+        }
+      ],
+      "caption": "This is complete same-task offline shift coverage over the represented source set—not broad object or scene transfer. The model 2026 offline strong score 80.377% is distinct from the five-model mean and cannot be converted into closed-loop reliability."
+    },
+    {
+      "id": "p32",
+      "type": "figure",
+      "title": "Every clean variant succeeds on the same 47 environments",
+      "module": "19 · Matched clean closed loop",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-e-s1-seed-outcomes.provenance.json",
+          "fields": [
+            "sources",
+            "caption"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_50_analysis.json",
+          "fields": [
+            "variants",
+            "paired_comparisons"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-e-s1-seed-outcomes.png",
+      "minimum_width_mm": 180,
+      "aside": [
+        {
+          "title": "Seven variants,50 matched seeds",
+          "body": "Ungated, structural control, VLA 42/123/2026/3407/7777: each 47/50.\n350/350 planned episodes retained.",
+          "role": "verification"
+        },
+        {
+          "title": "Same three physical failures",
+          "body": "9004,9007,9043. All symbolic steps and final placement checks completed; handoff certification was absent.",
+          "role": "failure"
+        },
+        {
+          "title": "Compatibility—not benefit",
+          "body": "Zero learned-gate rejections and identical binary outcomes do not establish a success gain, necessity, equivalence or noninferiority.",
+          "role": "learned"
+        }
+      ],
+      "caption": "The matrix retains all 50 environment rows across seven variants. The artifact label oracle means an expected-phase structural callback, not privileged physical intelligence. Models share the same environments; 350 episodes are not 350 independent environment draws.",
+      "model_seeds": [
+        42,
+        123,
+        2026,
+        3407,
+        7777
+      ],
+      "environment_seeds": "9001–9050"
+    },
+    {
+      "id": "p33",
+      "type": "figure",
+      "title": "Four of six clean boundaries rely on completed progress",
+      "module": "20 · Clean gate decisions",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-e-clean-closed-loop.provenance.json",
+          "fields": [
+            "extracted_plot_data"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_50_analysis.json",
+          "fields": [
+            "variants",
+            "paired_comparisons"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-e-clean-closed-loop.png",
+      "minimum_width_mm": 90,
+      "aside": [
+        {
+          "title": "300 calls per checkpoint",
+          "body": "100 eligible-phase acceptances\n200 completed-progress acceptances\n0 rejected calls",
+          "role": "learned"
+        },
+        {
+          "title": "DAG / executor supplies successor",
+          "body": "Expected 1–6; predictions 1,1,2,3,5,5.\nAn accepted prediction is not necessarily exact next-skill classification.",
+          "role": "deterministic"
+        },
+        {
+          "title": "No clean outcome advantage",
+          "body": "Every learned-versus-control paired table: 47 joint successes,3 joint failures,0 discordance.\nNo equivalence claim.",
+          "role": "verification"
+        }
+      ],
+      "caption": "One shared contingency table summarizes the ten learned-model/control comparisons, not ten independent environment populations. The clean route is identical for all five models; four of six calls use completed-progress recognition rather than next-phase prediction."
+    },
+    {
+      "id": "p34",
+      "type": "figure",
+      "title": "Strong contrast triggers a lagging phase estimate",
+      "module": "21 · Targeted gate-input intervention",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-f-contrast-boundary.provenance.json",
+          "fields": [
+            "sources",
+            "caption"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/manifest.json",
+          "fields": [
+            "frames[3].decision"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-f-contrast-boundary.png",
+      "minimum_width_mm": 180,
+      "model_seed": 2026,
+      "environment_seed": 9101,
+      "aside": [
+        {
+          "title": "Exact seed 9101 gate inputs",
+          "body": "Clean and moderate predict 3: accept latest completed phase.\nStrong predicts 2: reject outside legal set {3,4}.",
+          "role": "failure"
+        },
+        {
+          "title": "No temporal reversal",
+          "body": "Strong predictions 1,1,2,2 never decrease. The estimate lags completed phase 3 at expected phase 4.",
+          "role": "learned"
+        },
+        {
+          "title": "Only the gate input changes",
+          "body": "Raw RGB / controller observations and common execution prefixes match. These native 256px inputs are not enhanced for display.",
+          "role": "verification"
+        }
+      ],
+      "caption": "One preregistered seed 9101 example from 30 matched environments using model 2026 only. Clean/moderate succeed for this episode; strong stops before handoff execution. The full study—not these three images—establishes the endpoint rates on the next page."
+    },
+    {
+      "id": "p35",
+      "type": "table",
+      "title": "Thirty stops—but twenty-nine additional task failures",
+      "module": "21 · Matched contrast outcomes",
+      "source_refs": [
+        {
+          "path": "paper/tables/v0.4/table-s5-closed-loop.json",
+          "fields": [
+            "numerical_data"
+          ]
+        },
+        {
+          "path": "artifacts/research/vla_closed_loop_contrast_analysis.json",
+          "fields": [
+            "variants",
+            "paired_comparisons"
+          ]
+        }
+      ],
+      "headers": [
+        "Variant",
+        "Physical success",
+        "Wilson 95% interval",
+        "Episode rejection",
+        "Model scope"
+      ],
+      "column_widths": [
+        0.27,
+        0.17,
+        0.23,
+        0.18,
+        0.15
+      ],
+      "rows": [
+        [
+          "Ungated",
+          "29/30",
+          "83.330–99.409%",
+          "Not applicable",
+          "No gate"
+        ],
+        [
+          "Clean VLA",
+          "29/30",
+          "83.330–99.409%",
+          "0/30",
+          "2026"
+        ],
+        [
+          "Moderate contrast×0.5",
+          "29/30",
+          "83.330–99.409%",
+          "0/30",
+          "2026"
+        ],
+        [
+          "Strong contrast×0.25",
+          "0/30",
+          "0–11.351%",
+          "30/30",
+          "2026"
+        ]
+      ],
+      "note": "Clean→strong: 29 losses,0 gains; Δ −96.667 pp; exact McNemar p=3.7252903×10⁻⁹, two-test Holm p=7.4505806×10⁻⁹. Seed 9111 already failed physically under clean/moderate/ungated. All 30 strong rejections precede phase 4; later phases are unreached, not successful. No five-model closed-loop OOD or equivalence claim.",
+      "model_seed": 2026,
+      "environment_seeds": "9101–9130"
+    },
+    {
+      "id": "p36",
+      "type": "figure",
+      "title": "Runtime evidence retains the first-call outlier",
+      "module": "Runtime context · Secondary implementation evidence",
+      "source_refs": [
+        {
+          "path": "paper/figures/v0.4/figure-e-s2-gate-latency.provenance.json",
+          "fields": [
+            "sources",
+            "caption"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.9"
+          ]
+        }
+      ],
+      "image": "paper/figures/v0.4/figure-e-s2-gate-latency.png",
+      "minimum_width_mm": 90,
+      "aside": [
+        {
+          "title": "All 300 calls per model retained",
+          "body": "Mean of per-model latency means: 5.734±0.584 ms (model sample SD).\nFirst call 345.993 ms remains included.",
+          "role": "verification"
+        },
+        {
+          "title": "What is timed?",
+          "body": "Synchronized prediction plus preprocessing.\nExcludes rendering and model loading.\nLogarithmic horizontal axis.",
+          "role": "deterministic"
+        },
+        {
+          "title": "What is not established?",
+          "body": "End-to-end robot latency, task throughput, randomized hardware comparison or a safety deadline.\nEarlier stopping is not faster task completion.",
+          "role": "failure"
+        }
+      ],
+      "caption": "Five model runs share 50 environment seeds; 1,500 calls are not 1,500 independent robot trials. Fixed run order and first-call overhead limit timing comparisons. Legacy prepared-input Intel timing is shown separately because it measures a different model and scope."
+    },
+    {
+      "id": "p37",
+      "type": "table",
+      "title": "Low offline ACT error did not yield full-task completion",
+      "module": "22 · Ancillary learned-policy development",
+      "source_refs": [
+        {
+          "path": "artifacts/research/paper_evidence_archive_manifest.json",
+          "fields": [
+            "files",
+            "group_claims",
+            "limitations"
+          ]
+        },
+        {
+          "path": "artifacts/eval/full_task_smoke_63000.json",
+          "fields": [
+            "full_task_success",
+            "controller_done",
+            "physics_evidence",
+            "controller_evidence",
+            "total_actions"
+          ]
+        },
+        {
+          "path": "artifacts/eval/full_task_v2_smoke_63000.json",
+          "fields": [
+            "full_task_success",
+            "controller_done",
+            "physics_evidence",
+            "controller_evidence",
+            "total_actions"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.4",
+            "§7.6"
+          ]
+        },
+        {
+          "path": "artifacts/models/full_task_act_v1/training_metrics.jsonl",
+          "fields": [
+            "validation.action_mae_rad",
+            "validation.observations",
+            "step"
+          ]
+        },
+        {
+          "path": "artifacts/models/full_task_act_v2/training_metrics.jsonl",
+          "fields": [
+            "validation.action_mae_rad",
+            "validation.observations",
+            "step"
+          ]
+        }
+      ],
+      "headers": [
+        "Development candidate",
+        "Minimum validation action MAE",
+        "Smoke environment",
+        "Closed-loop outcome"
+      ],
+      "column_widths": [
+        0.23,
+        0.31,
+        0.2,
+        0.26
+      ],
+      "rows": [
+        [
+          "ACT v1",
+          "0.010068130 rad\nStep 8000; 7,050 observations",
+          "Seed 63000",
+          "0/1 success despite controller done"
+        ],
+        [
+          "ACT v2",
+          "0.009804491 rad\nStep 7250; 7,050 observations",
+          "Same seed 63000",
+          "0/1 success despite controller done"
+        ]
+      ],
+      "note": "Both lacked required drawer interaction, utensil retrieval and handoff certification. Evaluated checkpoint bytes are not bound by the smoke logs; training minima are not proof of the evaluated model. This is NOT a strong contemporary comparator. A separate historical mug-only learned policy achieved 10/10; do not confuse that task with full-table control.",
+      "environment_seed": 63000
+    },
+    {
+      "id": "p38",
+      "type": "table",
+      "title": "Intel/OpenVINO: deployment evidence, not core efficacy proof",
+      "module": "23 · Historical component benchmark",
+      "source_refs": [
+        {
+          "path": "docs/evidence/intel/intel_vla_openvino_benchmark.json",
+          "fields": [
+            "results[*]"
+          ]
+        },
+        {
+          "path": "paper/tables/v0.4/table-s6-intel.json",
+          "fields": [
+            "numerical_data"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5.9",
+            "§7.6"
+          ]
+        }
+      ],
+      "headers": [
+        "Device / precision hint",
+        "p50 (ms)",
+        "p95 (ms)",
+        "Measurement"
+      ],
+      "column_widths": [
+        0.35,
+        0.17,
+        0.17,
+        0.31
+      ],
+      "rows": [
+        [
+          "CPU · FP32",
+          "7.354",
+          "11.468",
+          "Core Ultra 7 155H"
+        ],
+        [
+          "Integrated GPU · FP16",
+          "0.964",
+          "1.314",
+          "Intel Arc iGPU"
+        ],
+        [
+          "NPU · FP16",
+          "2.079",
+          "2.901",
+          "Intel AI Boost"
+        ]
+      ],
+      "note": "Historical, contaminated legacy classifier on one Windows machine: 30 warmups + 300 prepared-input calls/device. Accuracy: 50/50 deterministic samples/device—not all 1,665 records or corrected holdout evidence. Precision hints do not establish operator-level precision. Timings exclude acquisition, preprocessing and compilation; no real-robot, end-to-end latency or throughput claim."
+    },
+    {
+      "id": "p39",
+      "type": "cards",
+      "title": "Negative results are part of the contribution",
+      "module": "24 · What failed and why it matters",
+      "source_refs": [
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§5",
+            "§6",
+            "§7"
+          ]
+        },
+        {
+          "path": "artifacts/research/fork_recovery_dev_10.json",
+          "fields": [
+            "variants"
+          ]
+        },
+        {
+          "path": "artifacts/research/handoff_gate_dev_20.json",
+          "fields": [
+            "variants"
+          ]
+        }
+      ],
+      "columns": 3,
+      "cards": [
+        {
+          "title": "ACT full-task control",
+          "body": "Two development candidates each failed the same smoke environment. Low offline action error did not establish physical completion.",
+          "role": "failure"
+        },
+        {
+          "title": "Fork orientation / timeout variants",
+          "body": "All four development variants retained 3/10 success at 3× and 1/10 at 4× on the same 10 seeds. No demonstrated repair.",
+          "role": "failure"
+        },
+        {
+          "title": "Visibility fallback",
+          "body": "Binary per-seed outcomes stayed unchanged despite increasing fallback use. The diagnostic did not remove downstream limitations.",
+          "role": "failure"
+        },
+        {
+          "title": "Regrasp intervention",
+          "body": "Always regrasp: 0/20 versus baseline 14/20. Gated regrasp: 12/20; no rescued baseline failures.",
+          "role": "failure"
+        },
+        {
+          "title": "Dwell confirmation",
+          "body": "Gated 73/93 versus baseline 68/93, with 7 rescues and 2 losses. Primary p=0.1796875: criterion not met.",
+          "role": "failure"
+        },
+        {
+          "title": "Strong gate-input contrast",
+          "body": "Model 2026 stopped 30/30 episodes at expected phase 4 after predicting 2. This created 29 additional failures—not safer completion.",
+          "role": "failure"
+        }
+      ],
+      "caption": "These are distinct studies with different units, revisions and inferential status. They are not pooled into a single failure rate or used to claim that all learned policies or all possible recovery methods fail."
+    },
+    {
+      "id": "p40",
+      "type": "cards",
+      "title": "Claims must stay inside the evidence boundary",
+      "module": "25 · Supported versus not supported",
+      "source_refs": [
+        {
+          "path": "docs/research/paper-claim-ledger.md",
+          "fields": [
+            "SUPPORTED",
+            "SUPPORTED WITH QUALIFICATION",
+            "NOT SUPPORTED"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§7",
+            "Editorial claim boundaries"
+          ]
+        }
+      ],
+      "columns": 2,
+      "cards": [
+        {
+          "title": "SUPPORTED—with stated scope",
+          "role": "verification",
+          "bullets": [
+            "Task-specific learned progress gating.",
+            "Deterministic camera-guided manipulation.",
+            "Bounded adaptive selection of predefined recovery.",
+            "High, imperfect fresh same-task classifier performance.",
+            "Clean matched compatibility, not added success.",
+            "Controlled one-checkpoint gate-only contrast failure.",
+            "Independent scoring can reject symbolic completion."
+          ]
+        },
+        {
+          "title": "NOT SUPPORTED",
+          "role": "failure",
+          "bullets": [
+            "End-to-end learned manipulation or learned low-level control.",
+            "General-purpose VLM planning or learned DAG generation.",
+            "Broad task / object / language generalization.",
+            "Real-world robustness or real-robot validation.",
+            "Learned recovery or a proven handoff cure.",
+            "Clean success-rate improvement caused by the VLA gate.",
+            "Equivalence, noninferiority or formal safety."
+          ]
+        }
+      ],
+      "caption": "The contribution is an audited integration and empirical separation of classification, authorization and physical completion—not a priority claim that no previous system combined these ingredients."
+    },
+    {
+      "id": "p41",
+      "type": "table",
+      "title": "The strongest reviewer objections remain visible",
+      "module": "26 · Reviewer risks",
+      "source_refs": [
+        {
+          "path": "docs/research/paper-reviewer-risk-audit.md",
+          "fields": [
+            "ranked risks"
+          ]
+        },
+        {
+          "path": "docs/research/paper-positioning.md",
+          "fields": [
+            "archive receipt",
+            "scope"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§7"
+          ]
+        }
+      ],
+      "headers": [
+        "Risk",
+        "Evidence that mitigates it",
+        "What remains unresolved"
+      ],
+      "column_widths": [
+        0.25,
+        0.38,
+        0.37
+      ],
+      "rows": [
+        [
+          "One principal simulated task",
+          "Matched seeds, frozen outputs, independent predicates",
+          "No multi-task breadth or external validity"
+        ],
+        [
+          "Deterministic low-level controller",
+          "Authority boundaries and implementation are explicit",
+          "Not a learned motor-policy contribution"
+        ],
+        [
+          "No clean gate-success gain",
+          "Ungated and structural controls; all five models tested",
+          "No demonstrated necessity or superiority"
+        ],
+        [
+          "No real robot",
+          "Simulation-only framing; hardware timing quarantined",
+          "No sim-to-real validation"
+        ],
+        [
+          "Narrow object / scene / language diversity",
+          "Fresh same-task data, split audit, fixed OOD suite",
+          "Success conditioning and bounded coverage persist"
+        ],
+        [
+          "Weak learned-policy comparator",
+          "ACT failures and missing weight binding disclosed",
+          "No adequately evaluated modern policy comparison"
+        ]
+      ],
+      "note": "Archiving repaired numerical-file availability, not missing historical weight binding or every raw trajectory. Better presentation does not close these scientific gaps; broader claims would need separately authorized research, which this phase does not perform."
+    },
+    {
+      "id": "p42",
+      "type": "cards",
+      "title": "The journal package has a deliberate main/supplement split",
+      "module": "27 · Final journal figure and table map",
+      "source_refs": [
+        {
+          "path": "paper/author-review-inventory-v0.4.md",
+          "fields": [
+            "figure disposition",
+            "table disposition",
+            "manual draw.io figures"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "Final figure placements",
+            "Main-paper tables"
+          ]
+        }
+      ],
+      "columns": 3,
+      "cards": [
+        {
+          "title": "Main-paper figures",
+          "body": "Figure 1 · architecture (manual)\nFigure 2 · DAG / schedule (manual)\nA · recovery and perturbation context\nC · fixed/fresh classifier structure\nE · clean matching and gate routes\nF · contrast failure boundary\nG · complete eight-frame task grid",
+          "role": "verification"
+        },
+        {
+          "title": "Ten supplementary plates",
+          "body": "A-S1 · registry / failures\nB1 / B2 · handoff / intervention\nC-S1 · metric / modality detail\nD1–D4 · complete offline OOD\nE-S1 · complete seed outcomes\nE-S2 · all-call timing",
+          "role": "neutral"
+        },
+        {
+          "title": "Tables and extended walkthroughs",
+          "body": "Main tables: 2,4,5.\nExpanded tables: S1–S6.\n\nThe four enlarged G-related spreads in this dossier are review aids, not four newly approved journal supplements.\n\nNative review schematics are NOT final draw.io artwork.",
+          "role": "failure"
+        }
+      ],
+      "caption": "Stable cross-version identifiers remain. Final publisher numbering and journal dimensions are intentionally deferred; authors decide retention and placement after reviewing the scientific story."
+    },
+    {
+      "id": "p43",
+      "type": "table",
+      "title": "Manuscript map: evidence supports an argument, not a catalogue",
+      "module": "28 · Paper structure",
+      "source_refs": [
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "§1–8",
+            "References"
+          ]
+        },
+        {
+          "path": "paper/author-review-inventory-v0.4.md",
+          "fields": [
+            "manuscript content and frozen claims"
+          ]
+        }
+      ],
+      "headers": [
+        "Manuscript section",
+        "Role in the argument",
+        "Principal support"
+      ],
+      "column_widths": [
+        0.24,
+        0.42,
+        0.34
+      ],
+      "rows": [
+        [
+          "Abstract / Introduction",
+          "Bounded hypothesis and four contributions",
+          "47/50 clean; 29/30→0/30 contrast; frozen claim ledger"
+        ],
+        [
+          "Related Work",
+          "Compare learned authority and evaluation scope",
+          "Verified 24-reference bibliography; no unmatched rankings"
+        ],
+        [
+          "Method",
+          "Separate gate, DAG, deterministic motor path, checks and recovery",
+          "Manual Figures 1–2; G; component table / S1"
+        ],
+        [
+          "Experimental Setup",
+          "Define protocols, units, split correction and score",
+          "Table 4 / S4; protocol and evidence notes"
+        ],
+        [
+          "Results",
+          "Recovery; physical boundaries; learning; closed-loop contrast",
+          "A, C, E, F; Tables 2, 4, 5; complete B/D supplements"
+        ],
+        [
+          "Discussion",
+          "Explain compatibility, vulnerabilities and outcome separation",
+          "Negative results; matched controls; physical certification"
+        ],
+        [
+          "Limitations",
+          "Make missing evidence and narrow scope explicit",
+          "S1–S6; reviewer-risk map"
+        ],
+        [
+          "Conclusion",
+          "Return to classification ≠ authorization ≠ physical completion",
+          "No claim beyond frozen evidence"
+        ]
+      ],
+      "note": "This dossier is intentionally more explanatory than the journal manuscript. No publisher template, submission package, new experiment or revised central contribution is created here."
+    },
+    {
+      "id": "p44",
+      "type": "cards",
+      "title": "Author review: approvals are not inferred",
+      "module": "29 · Review checklist",
+      "source_refs": [
+        {
+          "path": "paper/author-review-inventory-v0.4.md",
+          "fields": [
+            "author-supplied information still unresolved"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "Declarations"
+          ]
+        }
+      ],
+      "columns": 3,
+      "cards": [
+        {
+          "title": "Scientific framing",
+          "role": "verification",
+          "bullets": [
+            "☐ Title approved",
+            "☐ Contributions approved",
+            "☐ Claims approved",
+            "☐ Negative results represented fairly",
+            "☐ Limitations sufficiently explicit",
+            "☐ Abstract approved"
+          ]
+        },
+        {
+          "title": "Architecture and assets",
+          "role": "deterministic",
+          "bullets": [
+            "☐ Architecture approved",
+            "☐ DAG approved",
+            "☐ Full-task frame grid approved",
+            "☐ Main figures approved",
+            "☐ Supplementary figures approved",
+            "☐ Main tables approved"
+          ]
+        },
+        {
+          "title": "Authorship and submission",
+          "role": "neutral",
+          "bullets": [
+            "☐ Target journal selected",
+            "☐ Author metadata complete",
+            "☐ Funding / acknowledgments complete",
+            "☐ Code / data statement complete",
+            "☐ Final manuscript formatting complete"
+          ]
+        }
+      ],
+      "caption": "All boxes intentionally remain unchecked. Review schematic approval is separate from final manual draw.io recreation and publisher-format proofing. No author identity, funding, conflict absence, release promise or ethics approval is invented."
+    },
+    {
+      "id": "p45",
+      "type": "cards",
+      "title": "Source guide and decisions still requiring authors",
+      "module": "Review handoff · No automatic next phase",
+      "source_refs": [
+        {
+          "path": "paper/author-review-inventory-v0.4.md",
+          "fields": [
+            "author-supplied information still unresolved",
+            "reference and caption audit"
+          ]
+        },
+        {
+          "path": "paper/mise-manuscript-v0.4.md",
+          "fields": [
+            "Declarations"
+          ]
+        },
+        {
+          "path": "paper/reference-audit-v0.4.md",
+          "fields": [
+            "publication status qualifications"
+          ]
+        },
+        {
+          "path": "docs/research/paper-recovery-evidence-audit.md",
+          "fields": [
+            "readiness feature and frozen confirmation"
+          ]
+        }
+      ],
+      "columns": 3,
+      "cards": [
+        {
+          "title": "Trace every page",
+          "body": "Editable deck + dossier-content.json\nprovenance.json: page/visual sources, seeds, transformations and hashes\nFrozen figure/table manifests\nManuscript v0.4 and claim ledger\n\nFigures, captions and saved frames remain linked to exact evidence.",
+          "role": "verification"
+        },
+        {
+          "title": "One unresolved requested number",
+          "body": "The development readiness AUC≈0.8446 was not located in the frozen evidence search. It was not recalculated or presented as a verified result.\n\nPlease supply its original committed provenance, or approve omission.",
+          "role": "failure"
+        },
+        {
+          "title": "Remaining author decisions",
+          "body": "Confirm nine metadata/declaration categories.\nApprove review diagrams and manual recreation.\nReview title/contributions and main/supplement balance.\nChoose a journal before final formatting.\nRetain documented preprint-status/pagination qualifications.",
+          "role": "neutral"
+        }
+      ],
+      "caption": "This is an internal author-review dossier, not a submission or public-release package. All experimental files remain frozen. The next action is author feedback—not automatic journal-template conversion or new research."
+    }
+  ]
+}

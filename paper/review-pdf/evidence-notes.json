@@ -1,0 +1,1799 @@
+{
+  "schema": "mise.review-dossier.evidence-notes.v1",
+  "frozen_research_head": "e4a7a13647c6d987419fcd3c794bcbcaa633c91b",
+  "date_utc": "2026-09-30",
+  "purpose": "Bounded fact verification for the author-review dossier, not new experimental analysis",
+  "integrity": {
+    "new_experiments": false,
+    "model_imports": false,
+    "checkpoint_loads": false,
+    "inference": false,
+    "simulation": false,
+    "new_auc_computation": false,
+    "old_generators_executed": false,
+    "frozen_files_modified": false,
+    "source_byte_verification": "All34 listed source files match git show at frozen head byte-for-byte"
+  },
+  "source_inventory": [
+    {
+      "path": "src/mise/learning/vla_planner.py",
+      "sha256": "1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7",
+      "bytes": 5151,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "src/mise/learning/vla_runtime.py",
+      "sha256": "988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27",
+      "bytes": 3475,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "scripts/train_vla_planner.py",
+      "sha256": "94747d39efe1edc4678eb6d7f3ce0b3531bd60e33754d391426719b8c15de4fa",
+      "bytes": 18378,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/vla_split_audit.json",
+      "sha256": "7fc03abdfc602e67f8736132b166f65454908be10b8781b1fb2ac61d3457aae0",
+      "bytes": 17937,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/vla_five_seed_reproducibility.json",
+      "sha256": "0f58fa511a851980c6f38e9a713f05a4d53b3232d6d36769614abd05e9124ec2",
+      "bytes": 84106,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/vla_fresh_holdout_audit.json",
+      "sha256": "1f57f811db79899a26bff25c519fda0335f24d228b778ad62df4833757c473b4",
+      "bytes": 802536,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "eval/research/handoff_readiness_threshold.yaml",
+      "sha256": "b7a4b2fb1dfbf5e99111513360a2032650285f12809e9d2098d2f4d93bc65e50",
+      "bytes": 911,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "scripts/research_handoff_proprioception.py",
+      "sha256": "9571b2c5b865d494563e0ebf24d54b37b84358a90aee3e05afe1c1d9614bdd3b",
+      "bytes": 7996,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/handoff_readiness_confirm_summary.json",
+      "sha256": "554b66762a720511e43eb3d7254097251cf59079a1868c2e428c57f86dd34623",
+      "bytes": 961,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/handoff_gate_dev_20.json",
+      "sha256": "c5a61f646a7ea9eb1c8e9e76c117a180fac1ba30f29cf3cc9068990f9734e84c",
+      "bytes": 65814,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/fork_recovery_dev_10.json",
+      "sha256": "6f032bfc6e5e6417b0f166190a46e707031ac8837752a5d6f75502dfd78e2d57",
+      "bytes": 52017,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "scripts/research_fork_dual_orientation.py",
+      "sha256": "80dacc8912036a31876284be21b93d485ab95044b509ff379ac8381ea43fd0c8",
+      "bytes": 15325,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/handoff_stability_dwell_dev_20_analysis.json",
+      "sha256": "924baf06297fab5a6ee7d47cd71c73d2e4d3a90efcf1ffd9939397cf89195f77",
+      "bytes": 4044,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/handoff_dwell_confirm_100_analysis.json",
+      "sha256": "f83c30795efb307891c9765e9b6c1790f4fbe89eb7681c231a68bb51b3eed8bc",
+      "bytes": 147607,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/models/full_task_act_v1/training_metrics.jsonl",
+      "sha256": "7c147becc75f265f606adb99ef67f872aa91375a70306a41a9020aa1b426b401",
+      "bytes": 12381,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/models/full_task_act_v2/training_metrics.jsonl",
+      "sha256": "6e654e3b4a414c9052398d1ce5ec4ee46498970c3fb34ac5ed73a0b31d54ee51",
+      "bytes": 12381,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/eval/full_task_smoke_63000.json",
+      "sha256": "150bf590f241052a6f49397724013a32476e2819365d559e6d3397713d6a428c",
+      "bytes": 4126,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/eval/full_task_v2_smoke_63000.json",
+      "sha256": "9ca38cb2136943b2a82d5e300ad040da48b7627b1d273d90713dd1af15373e9e",
+      "bytes": 4125,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "docs/research/paper-evidence-archive.md",
+      "sha256": "401853d795dd4b1ac7a389216fe2078a6fbb89d208dd651c16dc7c9511d558d1",
+      "bytes": 12882,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "docs/evidence/learned-act-context-validation.json",
+      "sha256": "f415f3b754a79613211046712a62d85b4ada069e5a33b9c90b9c75a28f0a8e29",
+      "bytes": 1573,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "docs/evidence/intel/intel_vla_openvino_benchmark.json",
+      "sha256": "a71f3b2f4d70e3693ddd090aa7c740622f6c8f6d5c37c515117b11d2627b838c",
+      "bytes": 2481,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "scripts/benchmark_vla_intel.py",
+      "sha256": "c2fba0d7bc135ed070df341d650684c8bd3cb2d6842a08fe0f7711f3e961fef8",
+      "bytes": 11825,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/models/vla_planner_v1/openvino/model_manifest.json",
+      "sha256": "085bcd8310aea534760e45bff105cc7016d9425dc4ec0d52ca528bb473c8a374",
+      "bytes": 9394,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/handoff_trace.json",
+      "sha256": "c8307f859eff3aedc5e1345d89bc1e3c8dd6b9d9cf750daee2127d1a85bdd3aa",
+      "bytes": 568460,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/perception_visibility_ceiling_100.json",
+      "sha256": "94fd22a66a70a16c2bb0a9c8395b8625a07a1118584ee65f627b69c16b86b7e3",
+      "bytes": 253535,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/robustness_severity_100.json",
+      "sha256": "98b42fa296adca61a05b9520fcf56835c4add068304f4d9bf7aea5726d7ee396",
+      "bytes": 445073,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_analysis.json",
+      "sha256": "7ccb8f4c2eaa2a4eb739c834db28efbd254f7b1fea06cb30586adf1147e3e038",
+      "bytes": 437360,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "docs/research/paper-recovery-evidence-audit.md",
+      "sha256": "ccec5b38ebe8f0a84d8dcb14c92a1fbf76c4a319ed86d207f0e3f34c070232ea",
+      "bytes": 32468,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "docs/research/paper-vla-evidence-audit.md",
+      "sha256": "4a53c01efaff27e6d5a370780f98c7d749f132b9648ea6f1a661815770648bae",
+      "bytes": 35404,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "paper/drawio-specifications-v0.2.md",
+      "sha256": "75b7f6f51f134b1d9b41c8af65c15f496c1134233306b66882cab2d90d21c7b0",
+      "bytes": 13146,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "src/mise/planner.py",
+      "sha256": "30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14",
+      "bytes": 15588,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "artifacts/research/handoff_proprioception_dev_2x.json",
+      "sha256": "e35fcba26443b54b6693de44ff08987c3af32ec23873c7aa358b5b445cb1d449",
+      "bytes": 10094111,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "docs/research/paper-claim-ledger.md",
+      "sha256": "3df2b85cf404b84ba9008b7b5fe4bd91bf4407eee81ccd725a7fc8d63f483c1f",
+      "bytes": 9812,
+      "matches_frozen_git": true
+    },
+    {
+      "path": "docs/research/paper-statistical-audit.md",
+      "sha256": "f08d886b0c5ac0aaae865319b827417fd23d1f8b2a7fb68aa4fdc75f54152991",
+      "bytes": 14621,
+      "matches_frozen_git": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "title": "Task-specific VLA architecture",
+      "status": "verified",
+      "values": {
+        "parameter_count": 11415623,
+        "image_shape_rgb": [
+          128,
+          128,
+          3
+        ],
+        "resnet18_output_features": 512,
+        "visual_projection_features": 256,
+        "text_embedding_features": 96,
+        "text_projection_features": 96,
+        "fusion_input_features": 352,
+        "fusion_hidden_features": 256,
+        "output_classes": 7,
+        "max_tokens": 24,
+        "vocabulary_tokens": 53,
+        "canonical_command_templates": 23,
+        "visual_projection": "Linear512→256, GELU, LayerNorm256",
+        "text_encoder": "Embedding53×96; padding-masked mean; Linear96→96, GELU, LayerNorm96",
+        "fusion": "Linear352→256, GELU, Dropout0.1, LayerNorm256, Linear256→7",
+        "backbone_initialization": "ResNet18_Weights.IMAGENET1K_V1",
+        "classes": [
+          "WAIT_OR_BLOCKED",
+          "drawer+mug",
+          "plate",
+          "spoon retrieval",
+          "handoff",
+          "spoon placement",
+          "fork placement"
+        ]
+      },
+      "sources": [
+        {
+          "path": "src/mise/learning/vla_planner.py",
+          "sha256": "1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7",
+          "selectors": [
+            "COMMANDS",
+            "VOCAB",
+            "MAX_TOKENS",
+            "VLAPlannerConfig",
+            "VLAPlanner.__init__",
+            "VLAPlanner.encode_text",
+            "VLAPlanner.forward"
+          ],
+          "units": "tensor dimensions; parameter count",
+          "transformation": "Source inspection only; AST literal extraction and tokenizer-equivalent word-set counting establish 53 vocabulary tokens without importing model code"
+        },
+        {
+          "path": "artifacts/research/vla_five_seed_reproducibility.json",
+          "sha256": "0f58fa511a851980c6f38e9a713f05a4d53b3232d6d36769614abd05e9124ec2",
+          "selectors": [
+            "per_seed[*].training_provenance.parameter_count"
+          ],
+          "units": "parameters",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "src/mise/learning/vla_runtime.py",
+          "sha256": "988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27",
+          "selectors": [
+            "RGB_MEAN",
+            "RGB_STD",
+            "TorchVLAPlanner._image",
+            "TorchVLAPlanner.predict"
+          ],
+          "units": "RGB preprocessing",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Parameter count is copied from all five frozen training-provenance records, not obtained by loading checkpoints.",
+        "Masked mean pooling discards token order; no general-purpose VLM, learned DAG generation, or learned motor control.",
+        "Seven symbolic task nodes are not seven non-WAIT classes: node7 is grouped with drawer phase1."
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "Original classifier population",
+      "status": "verified",
+      "values": {
+        "test": {
+          "planned_trajectory_count": 5,
+          "represented_trajectory_count": 4,
+          "example_count": 1665,
+          "unique_image_paths": 555,
+          "unique_image_sha256": 555,
+          "represented_seed_ids": [
+            62000,
+            62002,
+            62003,
+            62004
+          ],
+          "command_variants_per_image_histogram": {
+            "3": 555
+          }
+        },
+        "train": {
+          "planned_trajectory_count": 20,
+          "represented_trajectory_count": 20,
+          "example_count": 8382,
+          "unique_image_paths": 2794,
+          "unique_image_sha256": 2794,
+          "represented_seed_ids": [
+            60000,
+            60001,
+            60002,
+            60003,
+            60004,
+            60005,
+            60006,
+            60007,
+            60008,
+            60009,
+            60010,
+            60011,
+            60012,
+            60013,
+            60014,
+            60015,
+            60016,
+            60017,
+            60018,
+            60019
+          ],
+          "command_variants_per_image_histogram": {
+            "3": 2794
+          }
+        },
+        "validation": {
+          "planned_trajectory_count": 5,
+          "represented_trajectory_count": 5,
+          "example_count": 2121,
+          "unique_image_paths": 707,
+          "unique_image_sha256": 707,
+          "represented_seed_ids": [
+            61000,
+            61001,
+            61002,
+            61003,
+            61004
+          ],
+          "command_variants_per_image_histogram": {
+            "3": 707
+          }
+        }
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/vla_split_audit.json",
+          "sha256": "7fc03abdfc602e67f8736132b166f65454908be10b8781b1fb2ac61d3457aae0",
+          "selectors": [
+            "splits.{train,validation,test}.{planned_trajectory_count,represented_trajectory_count,example_count,unique_image_paths,unique_image_sha256,represented_seed_ids,command_variants_per_image_histogram}"
+          ],
+          "units": "source trajectories; images; frame-command examples",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Test has four represented trajectories, not five; failed source62001 has no classifier records.",
+        "Three examples share each image; adjacent images share trajectories.",
+        "Original test was already inspected."
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "Original exact cross-split overlap checks",
+      "status": "verified",
+      "values": {
+        "exact_image_paths": {
+          "train_vs_test": [],
+          "train_vs_validation": [],
+          "validation_vs_test": []
+        },
+        "exact_image_sha256": {
+          "train_vs_test": [],
+          "train_vs_validation": [],
+          "validation_vs_test": []
+        },
+        "image_path_command_pairs": {
+          "train_vs_test": [],
+          "train_vs_validation": [],
+          "validation_vs_test": []
+        },
+        "image_sha256_command_pairs": {
+          "train_vs_test": [],
+          "train_vs_validation": [],
+          "validation_vs_test": []
+        },
+        "seed_ids": {
+          "train_vs_test": [],
+          "train_vs_validation": [],
+          "validation_vs_test": []
+        },
+        "trajectory_ids": {
+          "train_vs_test": [],
+          "train_vs_validation": [],
+          "validation_vs_test": []
+        }
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/vla_split_audit.json",
+          "sha256": "7fc03abdfc602e67f8736132b166f65454908be10b8781b1fb2ac61d3457aae0",
+          "selectors": [
+            "overlap.{exact_image_paths,exact_image_sha256,image_path_command_pairs,image_sha256_command_pairs,seed_ids,trajectory_ids}"
+          ],
+          "units": "cross-split overlapping identities",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "All three split-pair intersections are empty in each category.",
+        "Zero exact identities does not exclude visually similar or near-duplicate scenes."
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "Train-only correction",
+      "status": "verified",
+      "values": {
+        "train_only_class_counts": {
+          "0": 2794,
+          "1": 880,
+          "2": 760,
+          "3": 1120,
+          "4": 600,
+          "5": 1068,
+          "6": 1160
+        },
+        "metadata_global_class_counts": {
+          "0": 4056,
+          "1": 1276,
+          "2": 1102,
+          "3": 1624,
+          "4": 870,
+          "5": 1558,
+          "6": 1682
+        },
+        "corrected_objective": "Class counts taken from train_dataset.records only",
+        "historical_limitation": "Legacy prototype used metadata global class counts, including validation and test labels"
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/vla_split_audit.json",
+          "sha256": "7fc03abdfc602e67f8736132b166f65454908be10b8781b1fb2ac61d3457aae0",
+          "selectors": [
+            "train_only_class_counts",
+            "metadata_global_class_counts",
+            "integrity_flags",
+            "limitations"
+          ],
+          "units": "frame-command records per class",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "scripts/train_vla_planner.py",
+          "sha256": "94747d39efe1edc4678eb6d7f3ce0b3531bd60e33754d391426719b8c15de4fa",
+          "selectors": [
+            "main: class_counts = Counter(int(row['label']) for row in train_dataset.records)",
+            "main: count_vector",
+            "training provenance train_only_class_counts"
+          ],
+          "units": "training-objective class counts",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "docs/research/paper-vla-evidence-audit.md",
+          "sha256": "4a53c01efaff27e6d5a370780f98c7d749f132b9648ea6f1a661815770648bae",
+          "selectors": [
+            "Section2: I — split integrity and historical contamination"
+          ],
+          "units": "provenance boundary",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Correction does not rehabilitate the contaminated legacy checkpoint or make the previously inspected split pristine."
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "Five-seed training reproducibility and diagnostics",
+      "status": "verified",
+      "values": [
+        {
+          "seed": 42,
+          "parameter_count": 11415623,
+          "best_epoch": 2,
+          "best_validation_macro_recall": 1,
+          "final_epoch_validation_macro_recall": 1,
+          "test": {
+            "examples": 1665,
+            "accuracy": 1,
+            "macro_recall": 1,
+            "macro_f1": 1
+          },
+          "visual": {
+            "causal_drop": 1,
+            "different_phase_image_accuracy": 0,
+            "normal_full_task_accuracy": 1,
+            "samples": 555
+          },
+          "language": {
+            "blocked_command_accuracy": 1,
+            "matching_command_accuracy": 1,
+            "paired_command_switch_accuracy": 1,
+            "same_image_pairs": 555
+          },
+          "checkpoint_sha256": "0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6"
+        },
+        {
+          "seed": 123,
+          "parameter_count": 11415623,
+          "best_epoch": 3,
+          "best_validation_macro_recall": 1,
+          "final_epoch_validation_macro_recall": 1,
+          "test": {
+            "examples": 1665,
+            "accuracy": 1,
+            "macro_recall": 1,
+            "macro_f1": 1
+          },
+          "visual": {
+            "causal_drop": 1,
+            "different_phase_image_accuracy": 0,
+            "normal_full_task_accuracy": 1,
+            "samples": 555
+          },
+          "language": {
+            "blocked_command_accuracy": 1,
+            "matching_command_accuracy": 1,
+            "paired_command_switch_accuracy": 1,
+            "same_image_pairs": 555
+          },
+          "checkpoint_sha256": "8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347"
+        },
+        {
+          "seed": 2026,
+          "parameter_count": 11415623,
+          "best_epoch": 2,
+          "best_validation_macro_recall": 1,
+          "final_epoch_validation_macro_recall": 1,
+          "test": {
+            "examples": 1665,
+            "accuracy": 1,
+            "macro_recall": 1,
+            "macro_f1": 1
+          },
+          "visual": {
+            "causal_drop": 1,
+            "different_phase_image_accuracy": 0,
+            "normal_full_task_accuracy": 1,
+            "samples": 555
+          },
+          "language": {
+            "blocked_command_accuracy": 1,
+            "matching_command_accuracy": 1,
+            "paired_command_switch_accuracy": 1,
+            "same_image_pairs": 555
+          },
+          "checkpoint_sha256": "6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98"
+        },
+        {
+          "seed": 3407,
+          "parameter_count": 11415623,
+          "best_epoch": 2,
+          "best_validation_macro_recall": 1,
+          "final_epoch_validation_macro_recall": 1,
+          "test": {
+            "examples": 1665,
+            "accuracy": 1,
+            "macro_recall": 1,
+            "macro_f1": 1
+          },
+          "visual": {
+            "causal_drop": 1,
+            "different_phase_image_accuracy": 0,
+            "normal_full_task_accuracy": 1,
+            "samples": 555
+          },
+          "language": {
+            "blocked_command_accuracy": 1,
+            "matching_command_accuracy": 1,
+            "paired_command_switch_accuracy": 1,
+            "same_image_pairs": 555
+          },
+          "checkpoint_sha256": "aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5"
+        },
+        {
+          "seed": 7777,
+          "parameter_count": 11415623,
+          "best_epoch": 2,
+          "best_validation_macro_recall": 1,
+          "final_epoch_validation_macro_recall": 1,
+          "test": {
+            "examples": 1665,
+            "accuracy": 1,
+            "macro_recall": 1,
+            "macro_f1": 1
+          },
+          "visual": {
+            "causal_drop": 1,
+            "different_phase_image_accuracy": 0,
+            "normal_full_task_accuracy": 1,
+            "samples": 555
+          },
+          "language": {
+            "blocked_command_accuracy": 1,
+            "matching_command_accuracy": 1,
+            "paired_command_switch_accuracy": 1,
+            "same_image_pairs": 555
+          },
+          "checkpoint_sha256": "1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22"
+        }
+      ],
+      "sources": [
+        {
+          "path": "artifacts/research/vla_five_seed_reproducibility.json",
+          "sha256": "0f58fa511a851980c6f38e9a713f05a4d53b3232d6d36769614abd05e9124ec2",
+          "selectors": [
+            "model_seeds",
+            "per_seed[*].training_provenance.{best_epoch,best_validation_macro_recall,final_epoch_validation_macro_recall,parameter_count}",
+            "per_seed[*].test.frame_command_metrics",
+            "per_seed[*].causal.{visual_test,language_test}"
+          ],
+          "units": "fractions; epochs; examples; training seeds",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Validation selection is not an independent test; all models share the same four test trajectories.",
+        "Different-phase-image value0 is agreement against the ORIGINAL image's controller-phase target; it is not replacement-phase accuracy.",
+        "Matching instruction targets source phase, incompatible instruction targets WAIT0; paired success requires both.",
+        "Model-seed stability is not broad generalization."
+      ]
+    },
+    {
+      "id": "F06",
+      "title": "Fresh same-task collection and exact overlap",
+      "status": "verified",
+      "values": {
+        "planned_trajectories": 25,
+        "represented_holdout_trajectories": 24,
+        "successful_source_trajectories": 24,
+        "failed_source_trajectories": 1,
+        "fresh_examples": 10080,
+        "fresh_unique_image_paths": 3360,
+        "fresh_unique_image_sha256": 3360,
+        "fresh_command_variants_per_image_histogram": {
+          "3": 3360
+        },
+        "overlap_with_original_all_splits": {
+          "exact_image_path_sha256": [],
+          "exact_image_paths": [],
+          "exact_image_sha256": [],
+          "image_sha256_command_pairs": [],
+          "trajectory_seed_ids": []
+        },
+        "exact_overlap_free": true
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/vla_fresh_holdout_audit.json",
+          "sha256": "1f57f811db79899a26bff25c519fda0335f24d228b778ad62df4833757c473b4",
+          "selectors": [
+            "planned_trajectories",
+            "represented_holdout_trajectories",
+            "successful_source_trajectories",
+            "failed_source_trajectories",
+            "fresh_examples",
+            "fresh_unique_image_paths",
+            "fresh_unique_image_sha256",
+            "fresh_command_variants_per_image_histogram",
+            "overlap_with_original_all_splits",
+            "exact_overlap_free"
+          ],
+          "units": "source trajectories; images; frame-command examples",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Failed source8024 is not replaced and yields no classifier records.",
+        "Success-conditioned same nominal task distribution; not unseen-task/object-family evaluation."
+      ]
+    },
+    {
+      "id": "F07",
+      "title": "Readiness development threshold",
+      "status": "verified",
+      "values": {
+        "feature": "receiver_grasp.end_actual_std",
+        "window_samples": 10,
+        "standard_deviation_ddof": 0,
+        "feature_units": "radians",
+        "threshold": 0.003489705660270892,
+        "decision_rule": "secure if feature ≤ threshold",
+        "environment_seeds": [
+          3001,
+          3100
+        ],
+        "severity": 2,
+        "attempted": 100,
+        "reached_handoff": 94,
+        "certified_handoffs": 70,
+        "failed_handoffs": 24,
+        "tp": 58,
+        "fp": 0,
+        "tn": 24,
+        "fn": 12,
+        "sensitivity": 0.8285714285714286,
+        "specificity": 1,
+        "balanced_accuracy": 0.9142857142857144,
+        "selection_method": "maximize balanced accuracy on development data"
+      },
+      "sources": [
+        {
+          "path": "eval/research/handoff_readiness_threshold.yaml",
+          "sha256": "b7a4b2fb1dfbf5e99111513360a2032650285f12809e9d2098d2f4d93bc65e50",
+          "selectors": [
+            "feature",
+            "window_frames",
+            "threshold",
+            "decision_rule",
+            "development"
+          ],
+          "units": "radians; environment episodes; metric fractions",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "scripts/research_handoff_proprioception.py",
+          "sha256": "9571b2c5b865d494563e0ebf24d54b37b84358a90aee3e05afe1c1d9614bdd3b",
+          "selectors": [
+            "phase_features: final min(10,len(rows)) receiver-grasp actual_B_gripper samples; np.std(actual)"
+          ],
+          "units": "radians; ddof0",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Development threshold is selected on this population; not held-out performance.",
+        "Robot proprioception is runtime input; privileged contacts/eventual certification are offline labels.",
+        "Window samples are not independent trials."
+      ]
+    },
+    {
+      "id": "F08",
+      "title": "Frozen readiness confirmation and saved Wilson intervals",
+      "status": "verified",
+      "values": {
+        "schema_version": "mise.research.handoff-readiness-confirmatory.v1",
+        "threshold": 0.003489705660270892,
+        "feature": "receiver_grasp.end_actual_std",
+        "window_frames": 10,
+        "episodes_total": 100,
+        "episodes_reaching_handoff": 93,
+        "tp": 56,
+        "fp": 0,
+        "tn": 27,
+        "fn": 10,
+        "sensitivity": 0.8484848484848485,
+        "sensitivity_wilson95": [
+          0.7430709513021234,
+          0.9155636301732872
+        ],
+        "specificity": 1,
+        "specificity_wilson95": [
+          0.8754449702581328,
+          0.9999999999999998
+        ],
+        "balanced_accuracy": 0.9242424242424243,
+        "false_secure_seeds": [],
+        "false_insecure_seeds": [
+          5003,
+          5030,
+          5050,
+          5054,
+          5057,
+          5062,
+          5067,
+          5071,
+          5082,
+          5098
+        ],
+        "criteria": {
+          "specificity_at_least": 0.9,
+          "sensitivity_at_least": 0.6,
+          "specificity_pass": true,
+          "sensitivity_pass": true
+        },
+        "interpretation_limit": "Performance is conditional on episodes that reached the receiver-grasp phase."
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/handoff_readiness_confirm_summary.json",
+          "sha256": "554b66762a720511e43eb3d7254097251cf59079a1868c2e428c57f86dd34623",
+          "selectors": [
+            "episodes_total",
+            "episodes_reaching_handoff",
+            "tp",
+            "fp",
+            "tn",
+            "fn",
+            "sensitivity",
+            "sensitivity_wilson95",
+            "specificity",
+            "specificity_wilson95",
+            "balanced_accuracy",
+            "criteria"
+          ],
+          "units": "episodes; metric fractions; Wilson95 endpoints",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Conditional population is93 reached out of100 attempted.",
+        "Sensitivity denominator66; specificity denominator27.",
+        "100% specificity is a point estimate; its95% lower limit87.544497% is below90%.",
+        "The legacy raw collector's development_only flag is stale; frozen threshold protocol and separate confirmation summary define the study role."
+      ]
+    },
+    {
+      "id": "F09",
+      "title": "Requested development AUC lacks located frozen provenance",
+      "status": "unverified_requested_value",
+      "values": {
+        "requested_approximate_auc": 0.8446,
+        "verified_auc": null,
+        "action": "Do not publish as a verified metric; show author-review caveat and request its historical source.",
+        "search": {
+          "frozen_git_revision": "e4a7a13647c6d987419fcd3c794bcbcaa633c91b",
+          "git_command": "git grep -n -i -E '\\bauc\\b|0\\.8446' e4a7a13 -- '*.json' '*.md' '*.yaml' '*.py' '*.txt'",
+          "search_scope": "All tracked files at frozen revision matching listed text extensions",
+          "result": "No readiness AUC or0.8446 provenance located. Two incidental matches in vla_ood_five_seed.json are macro_f1=0.8446818592886588, not readiness AUC.",
+          "additional_worktree_scope": "Read-only rg over docs/scripts/eval/paper text and research artifacts; explicit raw/threshold/summary/collector inspection",
+          "explicit_readiness_paths": [
+            "artifacts/research/handoff_proprioception_dev_2x.json",
+            "artifacts/research/handoff_readiness_confirm_summary.json",
+            "eval/research/handoff_readiness_threshold.yaml",
+            "scripts/research_handoff_proprioception.py",
+            "docs/research/paper-recovery-evidence-audit.md"
+          ]
+        },
+        "no_auc_recomputation_performed": true
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/handoff_proprioception_dev_2x.json",
+          "sha256": "e35fcba26443b54b6693de44ff08987c3af32ec23873c7aa358b5b445cb1d449",
+          "selectors": [
+            "results[].phase_features.receiver_grasp.end_actual_std",
+            "results[].handoff_complete"
+          ],
+          "units": "raw episode feature and label; no saved AUC field",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "eval/research/handoff_readiness_threshold.yaml",
+          "sha256": "b7a4b2fb1dfbf5e99111513360a2032650285f12809e9d2098d2f4d93bc65e50",
+          "selectors": [
+            "development"
+          ],
+          "units": "saved development metrics; no AUC field",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "artifacts/research/handoff_readiness_confirm_summary.json",
+          "sha256": "554b66762a720511e43eb3d7254097251cf59079a1868c2e428c57f86dd34623",
+          "selectors": [
+            "$"
+          ],
+          "units": "saved confirmation metrics; no AUC field",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "docs/research/paper-recovery-evidence-audit.md",
+          "sha256": "ccec5b38ebe8f0a84d8dcb14c92a1fbf76c4a319ed86d207f0e3f34c070232ea",
+          "selectors": [
+            "SectionG"
+          ],
+          "units": "historical readiness interpretation",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Absence from this bounded retained-source search is not proof no historical external calculation ever existed.",
+        "Do not substitute balanced accuracy for AUC or derive a new AUC to fill the gap."
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "Destructive regrasp development",
+      "status": "verified",
+      "values": {
+        "seeds": [
+          6001,
+          6002,
+          6003,
+          6004,
+          6005,
+          6006,
+          6007,
+          6008,
+          6009,
+          6010,
+          6011,
+          6012,
+          6013,
+          6014,
+          6015,
+          6016,
+          6017,
+          6018,
+          6019,
+          6020
+        ],
+        "severity": 2,
+        "variants": {
+          "always_regrasp": {
+            "episodes": 20,
+            "reached_handoff": 20,
+            "certified_handoffs": 0,
+            "full_task_successes": 0,
+            "regrasp_episodes": 20,
+            "gate_stop_episodes": 0
+          },
+          "baseline": {
+            "episodes": 20,
+            "reached_handoff": 20,
+            "certified_handoffs": 14,
+            "full_task_successes": 14,
+            "regrasp_episodes": 0,
+            "gate_stop_episodes": 0
+          },
+          "gated_regrasp": {
+            "episodes": 20,
+            "reached_handoff": 20,
+            "certified_handoffs": 12,
+            "full_task_successes": 12,
+            "regrasp_episodes": 8,
+            "gate_stop_episodes": 8
+          }
+        }
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/handoff_gate_dev_20.json",
+          "sha256": "c5a61f646a7ea9eb1c8e9e76c117a180fac1ba30f29cf3cc9068990f9734e84c",
+          "selectors": [
+            "seeds",
+            "severity",
+            "variants.{baseline,always_regrasp,gated_regrasp}.{episodes,reached_handoff,certified_handoffs,full_task_successes,regrasp_episodes,gate_stop_episodes}"
+          ],
+          "units": "20 matched environment seeds; episodes",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "docs/research/paper-recovery-evidence-audit.md",
+          "sha256": "ccec5b38ebe8f0a84d8dcb14c92a1fbf76c4a319ed86d207f0e3f34c070232ea",
+          "selectors": [
+            "SectionG: regrasp negative result and matched tuples"
+          ],
+          "units": "historical exploratory interpretation",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Baseline14/20, always0/20, gated12/20; all20 reach handoff.",
+        "The always and gated interventions are distinct: gated regrasp has8 interventions and8 gate stops.",
+        "No baseline failures were rescued; this is development evidence, not a general theorem that every regrasp is destructive.",
+        "Seed IDs6001–6002 occurred in earlier different-protocol studies; do not call globally unused."
+      ]
+    },
+    {
+      "id": "F11",
+      "title": "Fork orientation/budget development no improvement",
+      "status": "verified",
+      "values": {
+        "seeds": [
+          4001,
+          4002,
+          4003,
+          4004,
+          4005,
+          4006,
+          4007,
+          4008,
+          4009,
+          4010
+        ],
+        "severities": [
+          3,
+          4
+        ],
+        "variants": {
+          "alternate_55": {
+            "3.0x": {
+              "successes": 3,
+              "total": 10,
+              "success_rate": 0.3
+            },
+            "4.0x": {
+              "successes": 1,
+              "total": 10,
+              "success_rate": 0.1
+            }
+          },
+          "current_55": {
+            "3.0x": {
+              "successes": 3,
+              "total": 10,
+              "success_rate": 0.3
+            },
+            "4.0x": {
+              "successes": 1,
+              "total": 10,
+              "success_rate": 0.1
+            }
+          },
+          "current_75": {
+            "3.0x": {
+              "successes": 3,
+              "total": 10,
+              "success_rate": 0.3
+            },
+            "4.0x": {
+              "successes": 1,
+              "total": 10,
+              "success_rate": 0.1
+            }
+          },
+          "dual_75": {
+            "3.0x": {
+              "successes": 3,
+              "total": 10,
+              "success_rate": 0.3
+            },
+            "4.0x": {
+              "successes": 1,
+              "total": 10,
+              "success_rate": 0.1
+            }
+          }
+        },
+        "all_variant_per_seed_success_outcomes_identical": true
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/fork_recovery_dev_10.json",
+          "sha256": "6f032bfc6e5e6417b0f166190a46e707031ac8837752a5d6f75502dfd78e2d57",
+          "selectors": [
+            "seeds",
+            "severities",
+            "variants.{current_55,current_75,alternate_55,dual_75}['3.0x'|'4.0x'].{successes,total,success_rate,results[].seed,results[].success}"
+          ],
+          "units": "10 matched base seeds repeated over2 severities×4 variants",
+          "transformation": "Copied saved counts and compared existing per-seed success maps only"
+        },
+        {
+          "path": "scripts/research_fork_dual_orientation.py",
+          "sha256": "80dacc8912036a31876284be21b93d485ab95044b509ff379ac8381ea43fd0c8",
+          "selectors": [
+            "VARIANTS"
+          ],
+          "units": "registered current/experimental alternate orientation and55/75-second budgets",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "docs/research/paper-recovery-evidence-audit.md",
+          "sha256": "ccec5b38ebe8f0a84d8dcb14c92a1fbf76c4a319ed86d207f0e3f34c070232ea",
+          "selectors": [
+            "SectionE"
+          ],
+          "units": "interpretation",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "80 condition episodes are not80 independent environment draws.",
+        "All four variants3/10 at3× and1/10 at4×, with identical per-seed binary success.",
+        "No demonstrated improvement is not equivalence; alternate action is developmental, not a newly validated production candidate."
+      ]
+    },
+    {
+      "id": "F12",
+      "title": "Full-task ACT offline fit versus smoke failure",
+      "status": "verified",
+      "values": {
+        "v1": {
+          "saved_validation_rows": 32,
+          "minimum_validation_step": 8000,
+          "minimum_validation": {
+            "action_mae_rad": 0.010068129997836954,
+            "arm_A_mae_rad": 0.009853255017349676,
+            "arm_B_mae_rad": 0.010283004940251144,
+            "first_action_mae_rad": 0.008788238735627339,
+            "observations": 7050
+          },
+          "smoke": {
+            "seed": 63000,
+            "controller_done": true,
+            "controller_failure": null,
+            "full_task_success": false,
+            "phase": 6,
+            "total_actions": 4131,
+            "simulation_seconds": 139.29999999993703
+          }
+        },
+        "v2": {
+          "saved_validation_rows": 32,
+          "minimum_validation_step": 7250,
+          "minimum_validation": {
+            "action_mae_rad": 0.009804490870970305,
+            "arm_A_mae_rad": 0.01040837502205314,
+            "arm_B_mae_rad": 0.00920060667201339,
+            "first_action_mae_rad": 0.008490605719264235,
+            "observations": 7050
+          },
+          "smoke": {
+            "seed": 63000,
+            "controller_done": true,
+            "controller_failure": null,
+            "full_task_success": false,
+            "phase": 6,
+            "total_actions": 4131,
+            "simulation_seconds": 139.29999999993703
+          }
+        }
+      },
+      "sources": [
+        {
+          "path": "artifacts/models/full_task_act_v1/training_metrics.jsonl",
+          "sha256": "7c147becc75f265f606adb99ef67f872aa91375a70306a41a9020aa1b426b401",
+          "selectors": [
+            "min(validation.action_mae_rad) over32 saved validation rows; step8000"
+          ],
+          "units": "joint-target MAE radians;7050 validation observations",
+          "transformation": "Select minimum from existing saved rows; no new model evaluation"
+        },
+        {
+          "path": "artifacts/models/full_task_act_v2/training_metrics.jsonl",
+          "sha256": "6e654e3b4a414c9052398d1ce5ec4ee46498970c3fb34ac5ed73a0b31d54ee51",
+          "selectors": [
+            "min(validation.action_mae_rad) over32 saved validation rows; step7250"
+          ],
+          "units": "joint-target MAE radians;7050 validation observations",
+          "transformation": "Select minimum from existing saved rows; no new model evaluation"
+        },
+        {
+          "path": "artifacts/eval/full_task_smoke_63000.json",
+          "sha256": "150bf590f241052a6f49397724013a32476e2819365d559e6d3397713d6a428c",
+          "selectors": [
+            "seed",
+            "controller_done",
+            "controller_failure",
+            "full_task_success",
+            "total_actions",
+            "simulation_seconds"
+          ],
+          "units": "one environment smoke",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "artifacts/eval/full_task_v2_smoke_63000.json",
+          "sha256": "9ca38cb2136943b2a82d5e300ad040da48b7627b1d273d90713dd1af15373e9e",
+          "selectors": [
+            "seed",
+            "controller_done",
+            "controller_failure",
+            "full_task_success",
+            "total_actions",
+            "simulation_seconds"
+          ],
+          "units": "same one environment smoke",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "docs/research/paper-evidence-archive.md",
+          "sha256": "401853d795dd4b1ac7a389216fe2078a6fbb89d208dd651c16dc7c9511d558d1",
+          "selectors": [
+            "Full-task ACT: offline fit does not establish execution"
+          ],
+          "units": "checkpoint-linkage qualification",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "docs/evidence/learned-act-context-validation.json",
+          "sha256": "f415f3b754a79613211046712a62d85b4ada069e5a33b9c90b9c75a28f0a8e29",
+          "selectors": [
+            "scope",
+            "successes",
+            "total",
+            "held_out_seeds",
+            "limitations"
+          ],
+          "units": "separate nominal mug-only policy10/10",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "The minimum validation errors are not held-out task-success estimates and are not bound to the exact weights evaluated in the saved smokes.",
+        "Both candidates fail one shared seed63000; not two independent environments or a competitive contemporary baseline.",
+        "Do not describe all learned motor policies as failures: separate nominal mug-only action-context study achieved10/10."
+      ]
+    },
+    {
+      "id": "F13",
+      "title": "Historical Intel/OpenVINO component execution",
+      "status": "verified",
+      "values": {
+        "platform": "Windows-11-10.0.26200-SP0",
+        "openvino_version": "2026.0.0-20965-c6d6a13a886-releases/2026/0",
+        "test_records_available": 1665,
+        "model_xml_sha256": "55b43178fa262e15733c971456bae3d7a618fbd183bbbd7534e862783fd9eb9d",
+        "model_bin_sha256": "1d6604bf740cf72d88aa7598b1f1ebd578253ba9d8bbff35984d8c98d41618b2",
+        "results": [
+          {
+            "device_requested": "CPU",
+            "full_device_name": "Intel(R) Core(TM) Ultra 7 155H",
+            "compile_seconds": 0.2606923000421375,
+            "execution_devices": [
+              "CPU"
+            ],
+            "inference_precision_hint": "<Type: 'float32'>",
+            "performance_hint": "LATENCY",
+            "held_out_samples": 50,
+            "held_out_accuracy": 1,
+            "warmup_iterations": 30,
+            "benchmark_iterations": 300,
+            "latency_mean_ms": 8.037793004574874,
+            "latency_p50_ms": 7.354000001214445,
+            "latency_p95_ms": 11.468480119947344,
+            "latency_min_ms": 6.444399943575263
+          },
+          {
+            "device_requested": "GPU",
+            "full_device_name": "Intel(R) Arc(TM) Graphics (iGPU)",
+            "compile_seconds": 8.45694709988311,
+            "execution_devices": [
+              "GPU.0"
+            ],
+            "inference_precision_hint": "<Type: 'float16'>",
+            "performance_hint": "PerformanceMode.LATENCY",
+            "held_out_samples": 50,
+            "held_out_accuracy": 1,
+            "warmup_iterations": 30,
+            "benchmark_iterations": 300,
+            "latency_mean_ms": 1.006630330812186,
+            "latency_p50_ms": 0.9636500617489219,
+            "latency_p95_ms": 1.3142701005563142,
+            "latency_min_ms": 0.860600033774972
+          },
+          {
+            "device_requested": "NPU",
+            "full_device_name": "Intel(R) AI Boost",
+            "compile_seconds": 1.1432798001915216,
+            "execution_devices": "NPU",
+            "inference_precision_hint": "<Type: 'float16'>",
+            "performance_hint": "PerformanceMode.LATENCY",
+            "held_out_samples": 50,
+            "held_out_accuracy": 1,
+            "warmup_iterations": 30,
+            "benchmark_iterations": 300,
+            "latency_mean_ms": 2.103379664476961,
+            "latency_p50_ms": 2.078499994240701,
+            "latency_p95_ms": 2.9005248332396154,
+            "latency_min_ms": 1.3774000108242035
+          }
+        ],
+        "legacy_checkpoint_sha256": "d0666bf0a1c1ab147e42e0e02504fd03556e80fe0aa29f428e132e9febe41fa9",
+        "sample_rule": "np.linspace(0,len(test_records)-1,min(50,len(test_records)),dtype=int)",
+        "timed_input": "prepared[0]",
+        "export_parity_samples": 30,
+        "export_max_absolute_logit_error": 0.00000286102294921875
+      },
+      "sources": [
+        {
+          "path": "docs/evidence/intel/intel_vla_openvino_benchmark.json",
+          "sha256": "a71f3b2f4d70e3693ddd090aa7c740622f6c8f6d5c37c515117b11d2627b838c",
+          "selectors": [
+            "platform",
+            "openvino_version",
+            "test_records",
+            "model_xml_sha256",
+            "model_bin_sha256",
+            "results[].{device_requested,full_device_name,execution_devices,inference_precision_hint,held_out_samples,held_out_accuracy,warmup_iterations,benchmark_iterations,latency_mean_ms,latency_p50_ms,latency_p95_ms}"
+          ],
+          "units": "milliseconds; deterministic benchmark records; repeated calls",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "scripts/benchmark_vla_intel.py",
+          "sha256": "c2fba0d7bc135ed070df341d650684c8bd3cb2d6842a08fe0f7711f3e961fef8",
+          "selectors": [
+            "MODEL_XML",
+            "benchmark_device: np.linspace50 record selection",
+            "benchmark_device: benchmark_input = prepared[0]",
+            "warmup=30;iterations=300"
+          ],
+          "units": "batch1 compiled-model calls excluding image acquisition/preprocessing/model compilation",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "artifacts/models/vla_planner_v1/openvino/model_manifest.json",
+          "sha256": "085bcd8310aea534760e45bff105cc7016d9425dc4ec0d52ca528bb473c8a374",
+          "selectors": [
+            "source_checkpoint_sha256",
+            "held_out_samples",
+            "prediction_parity",
+            "max_absolute_logit_error",
+            "files_sha256"
+          ],
+          "units": "legacy IR/checkpoint identity;30-sample local export parity",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "docs/research/paper-vla-evidence-audit.md",
+          "sha256": "4a53c01efaff27e6d5a370780f98c7d749f132b9648ea6f1a661815770648bae",
+          "selectors": [
+            "Section8 TopicO"
+          ],
+          "units": "legacy contamination boundary",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "100% applies to50 deterministic benchmark samples/device, not all1665 test records.",
+        "Legacy globally weighted prototype, not corrected five checkpoints and not uncontaminated generalization evidence.",
+        "FP32/FP16 are reported precision hints, not proof that every operator executes at that precision.",
+        "30 warmups then300 timed calls of the same first prepared input; no end-to-end robot latency or real-robot validation.",
+        "50 records across3 devices are not150 independent task trajectories; timing repeated calls are not independent deployment units."
+      ]
+    },
+    {
+      "id": "F14",
+      "title": "Selected handoff failure mechanism",
+      "status": "verified",
+      "values": {
+        "selected_cases": 50,
+        "unique_seed_count": 28,
+        "classification_counts": {
+          "B_never_retained_after_A_release": 39,
+          "B_retention_seen_but_not_certified": 8,
+          "B_never_established_dual_grasp": 3
+        },
+        "both_hold_cases": 47
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/handoff_trace.json",
+          "sha256": "c8307f859eff3aedc5e1345d89bc1e3c8dd6b9d9cf750daee2127d1a85bdd3aa",
+          "selectors": [
+            "results[].{seed,severity,classification,visited_handoff_phases}"
+          ],
+          "units": "selected seed×severity cases",
+          "transformation": "Descriptive count of existing categorical records;47/50 contain both_hold"
+        }
+      ],
+      "pitfalls": [
+        "94%=47/50 selected failure cases reached both_hold; it is not the overall handoff success rate.",
+        "50 cases contain28 unique seeds.",
+        "Do not transfer historical receiver-retention mechanism to later endpoint-only failures without equivalent traces."
+      ]
+    },
+    {
+      "id": "F15",
+      "title": "Dwell development versus failed confirmation",
+      "status": "verified",
+      "values": {
+        "development": {
+          "variants": {
+            "always_dwell": {
+              "episodes": 20,
+              "reached_handoff": 20,
+              "certified_handoffs": 17,
+              "full_task_successes": 17,
+              "dwell_interventions": 20
+            },
+            "baseline": {
+              "episodes": 20,
+              "reached_handoff": 20,
+              "certified_handoffs": 14,
+              "full_task_successes": 14,
+              "dwell_interventions": 0
+            },
+            "gated_dwell": {
+              "episodes": 20,
+              "reached_handoff": 20,
+              "certified_handoffs": 17,
+              "full_task_successes": 17,
+              "dwell_interventions": 8
+            }
+          },
+          "gated_vs_baseline_p": 0.25,
+          "absolute_handoff_fraction_difference": 0.15,
+          "rescued_seeds": [
+            6004,
+            6006,
+            6020
+          ],
+          "lost_seeds": []
+        },
+        "confirmation": {
+          "variants": {
+            "always_dwell": {
+              "episodes": 100,
+              "reached_handoff": 93,
+              "certified_handoffs": 72,
+              "full_task_successes": 70,
+              "dwell_interventions": 93
+            },
+            "baseline": {
+              "episodes": 100,
+              "reached_handoff": 93,
+              "certified_handoffs": 68,
+              "full_task_successes": 63,
+              "dwell_interventions": 0
+            },
+            "gated_dwell": {
+              "episodes": 100,
+              "reached_handoff": 93,
+              "certified_handoffs": 73,
+              "full_task_successes": 68,
+              "dwell_interventions": 33
+            }
+          },
+          "primary_comparison": "baseline_vs_gated_dwell",
+          "primary_inferential_result": {
+            "effect_percentage_points": 5.376344086021505,
+            "exact_two_sided_mcnemar_p": 0.1796875,
+            "pre_registered_significance_pass": false,
+            "reach_mismatch_requires_qualification": false
+          },
+          "primary_handoff": {
+            "n": 93,
+            "both_success": 66,
+            "baseline_only": 2,
+            "gated_only": 7,
+            "both_fail": 18,
+            "baseline_wilson95": [
+              0.6332377843443057,
+              0.8107869187491933
+            ],
+            "gated_wilson95": [
+              0.6910364820218566,
+              0.8562497799305953
+            ]
+          },
+          "secondary_full_task": {
+            "n": 100,
+            "baseline_successes": 63,
+            "gated_successes": 68,
+            "p": 0.125
+          }
+        }
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/handoff_stability_dwell_dev_20_analysis.json",
+          "sha256": "924baf06297fab5a6ee7d47cd71c73d2e4d3a90efcf1ffd9939397cf89195f77",
+          "selectors": [
+            "variants",
+            "paired_vs_baseline.gated_dwell"
+          ],
+          "units": "20 development environments;handoff episodes;one-second holds",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "artifacts/research/handoff_dwell_confirm_100_analysis.json",
+          "sha256": "f83c30795efb307891c9765e9b6c1790f4fbe89eb7681c231a68bb51b3eed8bc",
+          "selectors": [
+            "variants",
+            "primary_comparison",
+            "primary_inferential_result",
+            "paired_comparisons.baseline_vs_gated_dwell.{handoff,full_task_all_100}"
+          ],
+          "units": "93 reached/100 attempted confirmation environments;exact matched p",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Development14→17/20 is positive point estimate with p=.25, not proven efficacy.",
+        "Confirmation primary68→73/93,p=.1796875 failed the frozen criterion;7rescues and2losses.",
+        "Full-task denominator100 gives63→68 successes, a distinct secondary endpoint.",
+        "Fewer inserted holds does not establish equivalent efficacy or faster completed tasks."
+      ]
+    },
+    {
+      "id": "F16",
+      "title": "Visibility-only diagnostic did not rescue full task",
+      "status": "verified",
+      "values": {
+        "by_severity": {
+          "1.0x": {
+            "total": 100,
+            "successes": 91,
+            "success_rate": 0.91,
+            "episodes_using_oracle_fallback": 0,
+            "oracle_fallback_calls": 0
+          },
+          "2.0x": {
+            "total": 100,
+            "successes": 62,
+            "success_rate": 0.62,
+            "episodes_using_oracle_fallback": 4,
+            "oracle_fallback_calls": 4
+          },
+          "3.0x": {
+            "total": 100,
+            "successes": 31,
+            "success_rate": 0.31,
+            "episodes_using_oracle_fallback": 26,
+            "oracle_fallback_calls": 37
+          },
+          "4.0x": {
+            "total": 100,
+            "successes": 12,
+            "success_rate": 0.12,
+            "episodes_using_oracle_fallback": 41,
+            "oracle_fallback_calls": 60
+          }
+        },
+        "per_seed_success_outcomes_match_normal_rgb": true
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/perception_visibility_ceiling_100.json",
+          "sha256": "94fd22a66a70a16c2bb0a9c8395b8625a07a1118584ee65f627b69c16b86b7e3",
+          "selectors": [
+            "variants[level].{total,successes,episodes_using_oracle_fallback,oracle_fallback_calls,results[].seed,results[].success}"
+          ],
+          "units": "100 base environments repeated over4 severities",
+          "transformation": "Copy saved counts; compare existing per-seed success maps"
+        },
+        {
+          "path": "artifacts/research/robustness_severity_100.json",
+          "sha256": "98b42fa296adca61a05b9520fcf56835c4add068304f4d9bf7aea5726d7ee396",
+          "selectors": [
+            "variants[level].results[].{seed,success}"
+          ],
+          "units": "matched normal-RGB comparison",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Privileged substitution only after visibility failure, not a general perception oracle or proven global ceiling.",
+        "Same91/62/31/12 successes do not prove perception never matters.",
+        "Downstream physical/recovery limits remain."
+      ]
+    },
+    {
+      "id": "F17",
+      "title": "One-checkpoint strong-contrast negative result",
+      "status": "verified",
+      "values": {
+        "model_training_seed": 2026,
+        "independent_environment_seeds": 30,
+        "variants": {
+          "ungated": {
+            "episodes": 30,
+            "full_task_successes": 29,
+            "gate_rejection_episodes": 0
+          },
+          "vla_clean": {
+            "episodes": 30,
+            "full_task_successes": 29,
+            "gate_rejection_episodes": 0
+          },
+          "vla_moderate": {
+            "episodes": 30,
+            "full_task_successes": 29,
+            "gate_rejection_episodes": 0
+          },
+          "vla_strong": {
+            "episodes": 30,
+            "full_task_successes": 0,
+            "gate_rejection_episodes": 30
+          }
+        },
+        "paired_strong_vs_clean": {
+          "Holm_adjusted_p_across_two_primary_comparisons": 7.450580596923828e-9,
+          "clean_successes": 29,
+          "clean_variant": "vla_clean",
+          "corrupted_successes": 0,
+          "corrupted_variant": "vla_strong",
+          "discordant_pairs": 29,
+          "effect_percentage_points_corrupted_minus_clean": -96.66666666666667,
+          "exact_two_sided_mcnemar_p": 3.725290298461914e-9,
+          "matched_environment_seeds": 30,
+          "transition_counts": {
+            "both_fail": 1,
+            "both_succeed": 0,
+            "clean_only_succeeds": 29,
+            "corrupted_only_succeeds": 0
+          },
+          "transition_seeds": {
+            "both_fail": [
+              9111
+            ],
+            "both_succeed": [],
+            "clean_only_succeeds": [
+              9101,
+              9102,
+              9103,
+              9104,
+              9105,
+              9106,
+              9107,
+              9108,
+              9109,
+              9110,
+              9112,
+              9113,
+              9114,
+              9115,
+              9116,
+              9117,
+              9118,
+              9119,
+              9120,
+              9121,
+              9122,
+              9123,
+              9124,
+              9125,
+              9126,
+              9127,
+              9128,
+              9129,
+              9130
+            ],
+            "corrupted_only_succeeds": []
+          }
+        }
+      },
+      "sources": [
+        {
+          "path": "artifacts/research/vla_closed_loop_contrast_analysis.json",
+          "sha256": "7ccb8f4c2eaa2a4eb739c834db28efbd254f7b1fea06cb30586adf1147e3e038",
+          "selectors": [
+            "model_training_seed",
+            "independent_environment_seeds",
+            "variants[*].{episodes,full_task_successes,gate_rejection_episodes}",
+            "paired_comparisons.vla_strong_vs_vla_clean"
+          ],
+          "units": "30 matched environments;one checkpoint;episode success/rejection",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "docs/research/paper-vla-evidence-audit.md",
+          "sha256": "4a53c01efaff27e6d5a370780f98c7d749f132b9648ea6f1a661815770648bae",
+          "selectors": [
+            "Section7 targeted contrast: uniformphase4stops and counts"
+          ],
+          "units": "interpretation",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "30gate stops but29additional failures; clean already fails9111.",
+        "Predicted2/eligible4/latestcompleted3 means lagging progress, not a temporal decrease; observed sequence1,1,2,2.",
+        "Before handoff execution, not physical failure of an attempted handoff.",
+        "Do not generalize to all five models or corrupt controller perception."
+      ]
+    },
+    {
+      "id": "F18",
+      "title": "DAG prerequisites versus implemented schedule",
+      "status": "verified",
+      "values": {
+        "symbolic_nodes": 7,
+        "execution_phases": 6,
+        "node7": "mug placement by armB",
+        "prerequisite_edges": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "independent_nodes": [
+          2,
+          7
+        ],
+        "registered_schedule": "(1∥7),2,3,4,5,6",
+        "clean_predictions": [
+          1,
+          1,
+          2,
+          3,
+          5,
+          5
+        ]
+      },
+      "sources": [
+        {
+          "path": "paper/drawio-specifications-v0.2.md",
+          "sha256": "75b7f6f51f134b1d9b41c8af65c15f496c1134233306b66882cab2d90d21c7b0",
+          "selectors": [
+            "Figure2 panel(a) exact nodes and edges",
+            "Figure2 panel(b) implemented schedule",
+            "Figure2 panel(c) authorization inset"
+          ],
+          "units": "symbolic task nodes;execution phases",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        },
+        {
+          "path": "src/mise/planner.py",
+          "sha256": "30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14",
+          "selectors": [
+            "RuleBasedPlanner registered table-setting plan construction"
+          ],
+          "units": "task graph",
+          "transformation": "Read-only extraction; no new experiment or inferential analysis"
+        }
+      ],
+      "pitfalls": [
+        "Do not convert the registered controller order into extra DAG prerequisite edges.",
+        "Learned VLA estimates progress; it does not construct the DAG.",
+        "Online endpoint checks can trigger recovery; privileged independent evaluator scores without sending its poses/contact state into normal control."
+      ]
+    }
+  ],
+  "negative_results_page": [
+    {
+      "result": "ACT full-task closed-loop failure",
+      "fact_id": "F12",
+      "required_qualification": "Two candidates, same one smoke environment; validation MAE not task success; no evaluated-weight binding"
+    },
+    {
+      "result": "Fork orientation/timeout no improvement",
+      "fact_id": "F11",
+      "required_qualification": "Same10base seeds across4variants×2severities; no equivalence"
+    },
+    {
+      "result": "Visibility fallback no end-to-end rescue",
+      "fact_id": "F16",
+      "required_qualification": "Visibility-only privileged diagnostic, not a universal perception oracle"
+    },
+    {
+      "result": "Regrasp intervention destructive",
+      "fact_id": "F10",
+      "required_qualification": "20developmentseeds;baseline14,always0,gated12; no rescued baseline failures"
+    },
+    {
+      "result": "Dwell confirmation failed primary criterion",
+      "fact_id": "F15",
+      "required_qualification": "Handoff68/93→73/93,p=.1796875; full-task63/100→68/100 is separate"
+    },
+    {
+      "result": "Strong contrast gate failure",
+      "fact_id": "F17",
+      "required_qualification": "Onecheckpoint30matchedseeds;30stops29additionalfailures;prehandoffauthorization"
+    }
+  ],
+  "author_questions": [
+    {
+      "fact_id": "F09",
+      "question": "Can the historical source for the requested development AUC≈0.8446 be supplied? It is not located in the retained frozen records; no new AUC was computed."
+    }
+  ]
+}

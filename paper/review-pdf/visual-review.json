@@ -1,0 +1,611 @@
+{
+  "schema": "mise.review-dossier.visual-review.v1",
+  "frozen_research_head": "e4a7a13647c6d987419fcd3c794bcbcaa633c91b",
+  "reviewer_kind": "assistant visual inspection; not human approval",
+  "pdf": {
+    "path": "paper/review-pdf/mise-author-review-v1.pdf",
+    "sha256": "0d3f58afd06f0fbcfe991c2d4f820e2242d2d15aa4f7efada6c86d3a3afe2f49",
+    "bytes": 3086014
+  },
+  "page_count": 45,
+  "rendering": {
+    "engine": "PyMuPDF",
+    "dpi": 108,
+    "dimensions_pixels": [
+      1728,
+      972
+    ],
+    "temporary_paths_excluded": true
+  },
+  "initial_review_pdf_sha256": "e391e8d0550ce79adbd7b2ca62f8709f39dd6e9f7e807e36e2d1058e14a8b266",
+  "changed_pages_reinspected": [
+    4,
+    10,
+    13,
+    14,
+    36,
+    39,
+    43
+  ],
+  "unchanged_render_pages": 38,
+  "review_scope": [
+    "Every actual exported PDF page was visually inspected.",
+    "Clipping, text overlap, missing figures, obvious stretching, tiny labels, broken fonts, scientific interpretation and native diagram routing.",
+    "Automated original-image and source-hash checks are separately recorded in dossier-audit.json."
+  ],
+  "resolved_findings": [
+    {
+      "page": 4,
+      "issue": "Instruction-to-classifier connector hidden by RGB node.",
+      "resolution": "Routed visibly through clear gutter; graph edges unchanged."
+    },
+    {
+      "page": 10,
+      "issue": "Time unit s orphaned on separate line.",
+      "resolution": "Explicit break before 40.5 s."
+    },
+    {
+      "page": 13,
+      "issue": "Classifier text input and class-output connector shared a visible segment.",
+      "resolution": "Text branch now enters separate left port; output remains bottom route."
+    },
+    {
+      "page": 14,
+      "issue": "Completed-phase case needed explicit existing-completion guard.",
+      "resolution": "Native case label now states c exists and p = c."
+    },
+    {
+      "pages": [
+        36,
+        39,
+        43
+      ],
+      "issue": "Joined-word spacing in newly composed explanatory text.",
+      "resolution": "Spaces corrected; unchanged source figures and numerical values retained."
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "render_png_sha256": "b06a230027cbaee4d1d9d8bffccecede2b7950cd36db46d75d6e7f88ec57f6e1",
+      "initial_render_png_sha256": "b06a230027cbaee4d1d9d8bffccecede2b7950cd36db46d75d6e7f88ec57f6e1",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Title, review status, source milestone and date fit clearly; no author identity is invented."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 2,
+      "render_png_sha256": "144cec5fa7c095ee0fb65c0968e775227090c191d5c05770ceb16cae101be070",
+      "initial_render_png_sha256": "144cec5fa7c095ee0fb65c0968e775227090c191d5c05770ceb16cae101be070",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "All 29 requested modules and 45-page navigation entries are readable and unobscured."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 3,
+      "render_png_sha256": "1eac1ff0fa1df52d025f058bdc7baee7264c56416906076b49663559957c95e3",
+      "initial_render_png_sha256": "1eac1ff0fa1df52d025f058bdc7baee7264c56416906076b49663559957c95e3",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Central hypothesis, four scoped contribution summaries and non-claims are readable; source-of-authority caption is clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 4,
+      "render_png_sha256": "903ecde9c39912cd26c57503ae0f56ec0dd8ad87c8abd6eaad34116106ce9654",
+      "initial_render_png_sha256": "3d53d873500e5107722d409234f6efc8e52ecb3056a3f15d40d6acde281d7d70",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Direct reinspection of final exported-page render.",
+      "findings": [
+        "Native instruction-to-classifier route is fully visible after rerouting; learned, deterministic, verification and recovery authority remain distinct."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 5,
+      "render_png_sha256": "f5730b0efdccfa67c2ab166c1d71f44f3c2e4465e81fa0c91867475e770195ee",
+      "initial_render_png_sha256": "f5730b0efdccfa67c2ab166c1d71f44f3c2e4465e81fa0c91867475e770195ee",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Symbolic completion, online checks and independent physical certification are visually distinct; no evaluator-to-controller feedback is implied."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 6,
+      "render_png_sha256": "676e732ed42841eb8d4546b00f0bba04fc9c1d0fe3b508f363b3bcddc3e5e8ff",
+      "initial_render_png_sha256": "676e732ed42841eb8d4546b00f0bba04fc9c1d0fe3b508f363b3bcddc3e5e8ff",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Exactly four prerequisite arrows are visible; plate and mug independence and the separate schedule caveat are clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 7,
+      "render_png_sha256": "75f54f620c11a241e4357690ac8c1a87204017929d4c4fa618d0e7af3480ef50",
+      "initial_render_png_sha256": "75f54f620c11a241e4357690ac8c1a87204017929d4c4fa618d0e7af3480ef50",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "All six preparation rows, seven symbolic nodes and clean prediction/acceptance routes fit the native table."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 8,
+      "render_png_sha256": "b9fb60baa11210e055a4f4998116ae7049777f8ae0f454bfc1ae10a4ee9ac298",
+      "initial_render_png_sha256": "b9fb60baa11210e055a4f4998116ae7049777f8ae0f454bfc1ae10a4ee9ac298",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Complete eight-frame saved grid is visible; initial/phase-1 duplicate, seed identity, boundary semantics and terminal scoring caveats are legible."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 9,
+      "render_png_sha256": "52c1f72a6fae6980d7830937bee85ccae7bf8e6d573dbecb0578aff584363b41",
+      "initial_render_png_sha256": "52c1f72a6fae6980d7830937bee85ccae7bf8e6d573dbecb0578aff584363b41",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Enlarged initial and drawer/mug images are unchanged and unstretched; arm callouts, times and interval arrow are clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 10,
+      "render_png_sha256": "f4534959abe4292a5d16441cb74a8c2db3ad675fa750ce41290398ebdb8995c9",
+      "initial_render_png_sha256": "cc42f1677efd66780577b5163a4aff78001a7755d1ad02aefe29af89b383139c",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Direct reinspection of final exported-page render.",
+      "findings": [
+        "Both saved plate-stage images and callouts are clear; explicit line break now keeps 40.5 s together."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 11,
+      "render_png_sha256": "da02ba52943ae1a5d71153213ef70f90d9ea448b91fc43726db0e93d18736f15",
+      "initial_render_png_sha256": "da02ba52943ae1a5d71153213ef70f90d9ea448b91fc43726db0e93d18736f15",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Handoff pair is clear; captions distinguish commanded execution from contact-history certification."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 12,
+      "render_png_sha256": "dc3e2fe6d4debf64866a9de1a69e015a6d79b117d88ccdc8c1cdcc877135394c",
+      "initial_render_png_sha256": "dc3e2fe6d4debf64866a9de1a69e015a6d79b117d88ccdc8c1cdcc877135394c",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Fork/terminal pair is clear; retained spoon-recovery context and independent terminal success caveat fit."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 13,
+      "render_png_sha256": "db30d80475f56513216238a53a1ccb25ec9a2aaad5e30388c6167110cb6d124c",
+      "initial_render_png_sha256": "6099dfdf3c051b8ed18d7e62c5160eff1500ff92a42419435b86fd04a39d28fe",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Direct reinspection of final exported-page render.",
+      "findings": [
+        "Model diagram input routes and output route are now distinct; dimensions, seven classes and parameter count are readable."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 14,
+      "render_png_sha256": "8a576250aebf769150643cf921c00aa8340e98745131a99dbc1db4d3aef260e8",
+      "initial_render_png_sha256": "b84c2bd3f84e22e2b7da065db0baeb47bb718439aee6ece758a2c5cf26028f14",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Direct reinspection of final exported-page render.",
+      "findings": [
+        "Eligible-phase and completed-phase cases are distinct; c-exists guard, WAIT rejection and observed clean sequence are legible."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 15,
+      "render_png_sha256": "d4156e45610b278d8f982f1c807a0f1582c1b899a2adab1b9e3b03c0033e585d",
+      "initial_render_png_sha256": "d4156e45610b278d8f982f1c807a0f1582c1b899a2adab1b9e3b03c0033e585d",
+      "reviewer": "/root/verify_state",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Bounded deterministic recovery loop, finite registry, comparator definitions and two-attempt/180-second caveat fit."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 16,
+      "render_png_sha256": "1d872813fdfd7cf0bf5d20e1a37003fb7e2640e39ec6c225cd6e072d9d268ae0",
+      "initial_render_png_sha256": "1d872813fdfd7cf0bf5d20e1a37003fb7e2640e39ec6c225cd6e072d9d268ae0",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Recovery plots, cards and paired labels are legible; separate historical seed blocks remain clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 17,
+      "render_png_sha256": "8c36a3a3025711f1332dd75d06057f4292ab65f1f063721917d94a79ae0dd714",
+      "initial_render_png_sha256": "8c36a3a3025711f1332dd75d06057f4292ab65f1f063721917d94a79ae0dd714",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Registry table and Wilson/exact-p-value footnote are legible."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 18,
+      "render_png_sha256": "9f0ff5bdee082f6e32398333b712de8f9da9c588bec89b261603c809a3152d46",
+      "initial_render_png_sha256": "9f0ff5bdee082f6e32398333b712de8f9da9c588bec89b261603c809a3152d46",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Severity heatmap counts and diagonal labels are readable; exclusive joint-failure taxonomy is clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 19,
+      "render_png_sha256": "8c7398c092bbe150b7b4ee50d29e39716f9a86a7f814bdfbc257545b120b4a12",
+      "initial_render_png_sha256": "8c7398c092bbe150b7b4ee50d29e39716f9a86a7f814bdfbc257545b120b4a12",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Visibility table counts and diagnostic-only caveat are readable."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 20,
+      "render_png_sha256": "98ec8730c9e0241afd014229ee8d29e13b6ed9022ff2458ccad0f8f96e2678a6",
+      "initial_render_png_sha256": "98ec8730c9e0241afd014229ee8d29e13b6ed9022ff2458ccad0f8f96e2678a6",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Handoff taxonomy and log-readiness plot are readable; selected 50 cases and 28 unique seeds are explicit."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 21,
+      "render_png_sha256": "1f1ee311abad0b8f2752c6a405bd1f23cfc722a2741429177e08b549641b42c8",
+      "initial_render_png_sha256": "1f1ee311abad0b8f2752c6a405bd1f23cfc722a2741429177e08b549641b42c8",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Conditional 93/100 readiness table, intervals and threshold fit; unsupported AUC provenance caveat is visible."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 22,
+      "render_png_sha256": "ab92b965d919c324df392c1d76ab80eff3bc039026ef6233b5817c16c688aa3d",
+      "initial_render_png_sha256": "ab92b965d919c324df392c1d76ab80eff3bc039026ef6233b5817c16c688aa3d",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Development intervention rows, 20-episode denominators and p = 0.25 fit without overlap."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 23,
+      "render_png_sha256": "c15519512c7ad3f19e60829584769c084ae488ae6eca37eb6772907b3879a18b",
+      "initial_render_png_sha256": "c15519512c7ad3f19e60829584769c084ae488ae6eca37eb6772907b3879a18b",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Readiness/dwell panels are legible; primary 68 to 73 of 93 and full-task denominator 100 stay distinct; p = 0.1796875 is visible."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 24,
+      "render_png_sha256": "bc6a73bf28a1a4c69837a652a2f8ce3ab14235c111db58e908e8a1cd44e1724d",
+      "initial_render_png_sha256": "bc6a73bf28a1a4c69837a652a2f8ce3ab14235c111db58e908e8a1cd44e1724d",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Split/overlap table and train-only correction caveat are readable."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 25,
+      "render_png_sha256": "433d62bc7712d5d7ba1da0f28af2db7f54dfeb3b508f74e0ccc1bda585502a91",
+      "initial_render_png_sha256": "433d62bc7712d5d7ba1da0f28af2db7f54dfeb3b508f74e0ccc1bda585502a91",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "All five seed rows and long headers fit; original-target image-swap and dependent-record footnote are explicit."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 26,
+      "render_png_sha256": "07bba8a70ac3ceb4b2f2bec820bf0e497cc1fda50baad3e07ee28651ff95e750",
+      "initial_render_png_sha256": "07bba8a70ac3ceb4b2f2bec820bf0e497cc1fda50baad3e07ee28651ff95e750",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Heatmap seed labels and narrow scale are readable; exact-overlap, 24-trajectory and model-SD caveats remain clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 27,
+      "render_png_sha256": "53375f3a00ad603a88bd887e0c5ca6a65166652d899d7f5458ed3605ce09cb00",
+      "initial_render_png_sha256": "53375f3a00ad603a88bd887e0c5ca6a65166652d899d7f5458ed3605ce09cb00",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Modality diagnostic panels and original-image target/WAIT caveats are readable."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 28,
+      "render_png_sha256": "0040601080b5ef2f682ba6a3cee537a213f3d31ce4a587052dcca177b1f23942",
+      "initial_render_png_sha256": "0040601080b5ef2f682ba6a3cee537a213f3d31ce4a587052dcca177b1f23942",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "All six visual OOD panels preserve readable axes, legends, parameter units and restricted accuracy scale."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 29,
+      "render_png_sha256": "31eb7eb7970b66e98692273c58ad4728aeb82dcfda1374cca3656affdb5f5e5c",
+      "initial_render_png_sha256": "31eb7eb7970b66e98692273c58ad4728aeb82dcfda1374cca3656affdb5f5e5c",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Language plot has complete seed legend; combined-loss plot/legend and dependence caveat are readable."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 30,
+      "render_png_sha256": "a91d9596e89da1325de12db7c05faa5b623cecb14463526851d2a3112600ff16",
+      "initial_render_png_sha256": "a91d9596e89da1325de12db7c05faa5b623cecb14463526851d2a3112600ff16",
+      "reviewer": "/root/ood_evaluator",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "All 24 class-loss conditions are readable in two blocks; signed asymmetric scale and absent saved-clean-predictions caveat are visible."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 31,
+      "render_png_sha256": "3ef40c1ec18501101854276744f376d6cd4fe9a9788b222205c33adf3367157c",
+      "initial_render_png_sha256": "3ef40c1ec18501101854276744f376d6cd4fe9a9788b222205c33adf3367157c",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Complete 24-trajectory heatmap and signed scale are readable."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 32,
+      "render_png_sha256": "f11e62248cdfdc3afd44f79b54afb6100a8e040515801995f78f9fc13ef2a7b6",
+      "initial_render_png_sha256": "f11e62248cdfdc3afd44f79b54afb6100a8e040515801995f78f9fc13ef2a7b6",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "All 50 seed rows and the three shared failures are visible."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 33,
+      "render_png_sha256": "543483b6d19f56fe20f621f217d7be03a7e7e73d13e6db5ffcdccaadfa55804f",
+      "initial_render_png_sha256": "543483b6d19f56fe20f621f217d7be03a7e7e73d13e6db5ffcdccaadfa55804f",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Complete paired outcome matrix and authorization routes are readable."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 34,
+      "render_png_sha256": "bacaf341a106f0d4b8a561762dd31015d89dc2bcdc11fdd5b2d03668e763a355",
+      "initial_render_png_sha256": "bacaf341a106f0d4b8a561762dd31015d89dc2bcdc11fdd5b2d03668e763a355",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Saved native contrast triplet and lagging-decision trace are clear; no temporal-reversal claim is implied."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 35,
+      "render_png_sha256": "52829cd8c6fe5a24e585c4f48b784552066ad694393acf16b036a1bed3a923d5",
+      "initial_render_png_sha256": "52829cd8c6fe5a24e585c4f48b784552066ad694393acf16b036a1bed3a923d5",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Denominators, Wilson intervals and 29 additional failures are readable and distinguished from 30 stops."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 36,
+      "render_png_sha256": "e732f770223c154e67cff57d5e03a7c70489dd0bdc9093c144bfcb6aab3ed243",
+      "initial_render_png_sha256": "6883dfa1a007f220cb63432d88a39fbcab7add85c0bcb8e8daf9d25db73eb73c",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Direct reinspection of final exported-page render.",
+      "findings": [
+        "All-call latency CDF, logarithmic axis and outlier context are clear; joined-word spacing was corrected and re-inspected."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 37,
+      "render_png_sha256": "174b5009cdeb53c447734f870e3cc0f6ff7d68c467abb8e246e9e0709e06ffb9",
+      "initial_render_png_sha256": "174b5009cdeb53c447734f870e3cc0f6ff7d68c467abb8e246e9e0709e06ffb9",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "ACT same-environment-seed failures and checkpoint-to-smoke identity limitation are clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 38,
+      "render_png_sha256": "dfc4c4fb34d73599d0c90dfe06a9f925c2dcdc55a85828ac3fbee2056b0e69d2",
+      "initial_render_png_sha256": "dfc4c4fb34d73599d0c90dfe06a9f925c2dcdc55a85828ac3fbee2056b0e69d2",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Legacy Intel/OpenVINO workload scope, latency values and restricted parity population remain clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 39,
+      "render_png_sha256": "c84f543bcc16f4f2a5d6419b6096412905d2eafca27342f7f98f655dce8b68d2",
+      "initial_render_png_sha256": "a5b365f4cdfec1b3e339563d0d04c752c5e0009b98515609c11bef8ff0616c5c",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Direct reinspection of final exported-page render.",
+      "findings": [
+        "All six negative-result cards are complete; joined-word spacing was corrected and re-inspected."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 40,
+      "render_png_sha256": "c4679c3c8e375793aa4005b1c45a5af795c4131ab4c0abd6d252f8e6bfa554a7",
+      "initial_render_png_sha256": "c4679c3c8e375793aa4005b1c45a5af795c4131ab4c0abd6d252f8e6bfa554a7",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Supported and unsupported claim categories are clearly separated."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 41,
+      "render_png_sha256": "b3f5f30c000a970e3d57e738fdfb66fcd29fb2864c22943474ea025cf54ffbd1",
+      "initial_render_png_sha256": "b3f5f30c000a970e3d57e738fdfb66fcd29fb2864c22943474ea025cf54ffbd1",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "All six reviewer-risk rows are readable."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 42,
+      "render_png_sha256": "c94bf6369493abdb8c7ff74fe34faa1a8ae9d6869f559dd0394dc0f7148f94c6",
+      "initial_render_png_sha256": "c94bf6369493abdb8c7ff74fe34faa1a8ae9d6869f559dd0394dc0f7148f94c6",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Main-paper versus supplement asset mapping is clear."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 43,
+      "render_png_sha256": "8426d081cb033e5e132bcfbb355b601abba19f2149641186ef5118cf4c9eadf8",
+      "initial_render_png_sha256": "91c652c853587e364053f697380c1f777a69e6b2532b4d6e200185a200781ee2",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Direct reinspection of final exported-page render.",
+      "findings": [
+        "All manuscript-section entries fit; joined-word spacing was corrected and re-inspected."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 44,
+      "render_png_sha256": "f3a3a7ae0c7e556b32a871e42ba18ecd4055c183f7a3186ac02c6e3478641622",
+      "initial_render_png_sha256": "f3a3a7ae0c7e556b32a871e42ba18ecd4055c183f7a3186ac02c6e3478641622",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Seventeen unchecked author-review boxes are visible; approval is not implied."
+      ],
+      "unresolved_issues": []
+    },
+    {
+      "page": 45,
+      "render_png_sha256": "858c38750ab4952ef0ebcd69f4b95b51fe9fc977f4addb451b72835f7df4ed21",
+      "initial_render_png_sha256": "858c38750ab4952ef0ebcd69f4b95b51fe9fc977f4addb451b72835f7df4ed21",
+      "reviewer": "/root",
+      "status": "passed",
+      "review_method": "Initial exported-page render inspected individually; final render PNG is byte-identical.",
+      "findings": [
+        "Source, unverified-AUC and metadata questions are visible and complete."
+      ],
+      "unresolved_issues": []
+    }
+  ],
+  "unresolved_issues": [],
+  "approval_limit": "This is assistant visual inspection, not human author, institutional, scientific, ethics, or journal approval. Final manual draw.io diagrams and author decisions remain outstanding."
+}
