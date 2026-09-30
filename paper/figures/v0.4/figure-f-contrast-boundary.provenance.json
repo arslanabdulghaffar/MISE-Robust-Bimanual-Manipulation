@@ -1,0 +1,301 @@
+{
+  "asset": "figure-f-contrast-boundary",
+  "caption": "Figure F. Saved native 256\u00d7256 gate inputs at the common pre-handoff phase-4 boundary of preregistered seed 9101, model 2026, from the 30-environment contrast study. No image is cropped or enhanced. The clean and moderate (factor 0.5) inputs predict phase 3 and are accepted as latest-completed progress; the strong (0.25) input predicts 2, outside legal set {3,4}, and fails closed. The raw RGB source is identical across these matched boundaries; corruption affects only the learned gate input, not the controller camera. This particular clean/moderate episode succeeds and its strong counterpart is rejected. The strong prediction sequence 1,1,2,2 is a stale/lagging estimate, not a temporal decrease. Across the full population, clean and moderate succeed in 29/30 and strong in 0/30: 30 gate stops correspond to 29 additional failures because one clean episode already failed physically. Paired tests are in Table 5; this one preregistered qualitative example is not the population denominator.",
+  "disposition": "main",
+  "extracted_plot_data": {
+    "common_raw_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+    "phase4_decisions": [
+      {
+        "acceptance_reason": "completed_phase_progress",
+        "accepted": true,
+        "active_step": {
+          "arm": "both",
+          "id": 4,
+          "object": "spoon",
+          "skill": "handoff",
+          "target": "held_by_B"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9967057108879089,
+        "control_step_index": 2037,
+        "controller_prefix": {
+          "count": 6,
+          "trace_sha256": "e8579837b72ee406a207057d43eb34bdda49515d34100f7e06e67e6db4df7bb5"
+        },
+        "decision_index": 3,
+        "execution_prefix": {
+          "action_sha256": "18985f4cb3809aba23700a72764b28272af28f27b737f8025e7ee676f7504d1c",
+          "control_steps": 2037,
+          "physics_qpos_sha256": "29293f16466e748d7b5119bc1d39f9e6957391a468ca1c0864d5f2c68ec10d03"
+        },
+        "expected_phase": 4,
+        "image_transform": {
+          "disjoint_arrays": true,
+          "factor": null,
+          "gate_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+          "raw_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+          "raw_unchanged": true,
+          "severity": "clean",
+          "transform_wall_ms": 0.9440155699849129
+        },
+        "inference_latency_ms": 5.280354060232639,
+        "latest_completed_phase": 3,
+        "predicted_phase": 3,
+        "raw_unchanged_after_inference": true,
+        "rejection_reason": null,
+        "simulation_seconds": 68.50000000002176
+      },
+      {
+        "acceptance_reason": "completed_phase_progress",
+        "accepted": true,
+        "active_step": {
+          "arm": "both",
+          "id": 4,
+          "object": "spoon",
+          "skill": "handoff",
+          "target": "held_by_B"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9957142472267151,
+        "control_step_index": 2037,
+        "controller_prefix": {
+          "count": 6,
+          "trace_sha256": "e8579837b72ee406a207057d43eb34bdda49515d34100f7e06e67e6db4df7bb5"
+        },
+        "decision_index": 3,
+        "execution_prefix": {
+          "action_sha256": "18985f4cb3809aba23700a72764b28272af28f27b737f8025e7ee676f7504d1c",
+          "control_steps": 2037,
+          "physics_qpos_sha256": "29293f16466e748d7b5119bc1d39f9e6957391a468ca1c0864d5f2c68ec10d03"
+        },
+        "expected_phase": 4,
+        "image_transform": {
+          "disjoint_arrays": true,
+          "factor": 0.5,
+          "gate_rgb_sha256": "f6597f13a2d312a30e1e02f8a23615364dcfb130610429fc1a8627ec327ddf19",
+          "raw_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+          "raw_unchanged": true,
+          "severity": "moderate",
+          "transform_wall_ms": 2.504759468138218
+        },
+        "inference_latency_ms": 4.456343129277229,
+        "latest_completed_phase": 3,
+        "predicted_phase": 3,
+        "raw_unchanged_after_inference": true,
+        "rejection_reason": null,
+        "simulation_seconds": 68.50000000002176
+      },
+      {
+        "acceptance_reason": null,
+        "accepted": false,
+        "active_step": {
+          "arm": "both",
+          "id": 4,
+          "object": "spoon",
+          "skill": "handoff",
+          "target": "held_by_B"
+        },
+        "command": "Set the table.",
+        "confidence": 0.5401047468185425,
+        "control_step_index": 2037,
+        "controller_prefix": {
+          "count": 6,
+          "trace_sha256": "e8579837b72ee406a207057d43eb34bdda49515d34100f7e06e67e6db4df7bb5"
+        },
+        "decision_index": 3,
+        "execution_prefix": {
+          "action_sha256": "18985f4cb3809aba23700a72764b28272af28f27b737f8025e7ee676f7504d1c",
+          "control_steps": 2037,
+          "physics_qpos_sha256": "29293f16466e748d7b5119bc1d39f9e6957391a468ca1c0864d5f2c68ec10d03"
+        },
+        "expected_phase": 4,
+        "image_transform": {
+          "disjoint_arrays": true,
+          "factor": 0.25,
+          "gate_rgb_sha256": "ec857a176aed0cd9f0337110ff256b24f15c86c3e78ab2ba532aa035836b4918",
+          "raw_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+          "raw_unchanged": true,
+          "severity": "strong",
+          "transform_wall_ms": 1.90832931548357
+        },
+        "inference_latency_ms": 6.029590032994747,
+        "latest_completed_phase": 3,
+        "predicted_phase": 2,
+        "raw_unchanged_after_inference": true,
+        "rejection_reason": "illegal_phase",
+        "simulation_seconds": 68.50000000002176
+      }
+    ],
+    "strong_phase_predictions": [
+      1,
+      1,
+      2,
+      2
+    ]
+  },
+  "family": "F",
+  "frozen_research_head": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "generator": {
+    "path": "paper/scripts/build_figures_v04.py",
+    "sha256": "c78e4ded47525a18a5d22033d833b5209ed29f341d437d8f72b67eb7ee8c9f59"
+  },
+  "layout": {
+    "all_text_at_least_8pt": true,
+    "approved_placement_widths_mm": [
+      180
+    ],
+    "canvas_height_mm": 116.99999989166666,
+    "canvas_width_mm": 179.99999983333333,
+    "counterfactual_at_90mm_minimum_pt": 4.000000003703704,
+    "intended_width_mm": 180,
+    "maximum_effective_font_pt": 9.000000008333334,
+    "measurement_method": "Recursive SVG transform matrices; norm of transformed font-height vector, then viewBox-to-physical-width scaling. No tight bounding-box export.",
+    "median_effective_font_pt": 8.000000007407408,
+    "minimum_effective_font_pt": 8.000000007407408,
+    "minimum_font_text_examples": [
+      "Predicted 3  |  legal {3, 4}",
+      "ACCEPT: completed phase",
+      "Predicted 3  |  legal {3, 4}",
+      "ACCEPT: completed phase",
+      "Predicted 2  |  legal {3, 4}",
+      "REJECT: illegal phase",
+      "eligible 1",
+      "predicted 1",
+      "eligible 2",
+      "predicted 1",
+      "eligible 3",
+      "predicted 2",
+      "eligible 4",
+      "predicted 2"
+    ],
+    "svg_height_pt": 331.653543,
+    "svg_width_pt": 510.23622,
+    "text_elements": 19
+  },
+  "limits": [
+    "One checkpoint, one contrast family, 30 matched environments; no general VLA failure rate."
+  ],
+  "new_experiments": false,
+  "old_generators_executed": false,
+  "outputs": {
+    "paper/figures/v0.4/figure-f-contrast-boundary.png": "878f09a740c94b7a9eba52ad49858d2c776baa79cb492cd3ad979bff723890d3",
+    "paper/figures/v0.4/figure-f-contrast-boundary.svg": "18a6403656017c71c209f06361f2d51fc9bdccf74730511ecdcc82bad52ab3a5"
+  },
+  "panels": {
+    "images": "seed_9101/<variant>/manifest.frames[index=3].gate_path",
+    "rule": "frames[index=3].decision.{predicted_phase,expected_phase,latest_completed_phase,accepted,rejection_reason}",
+    "sequence": "seed_9101_vla_strong.result.decisions[*]"
+  },
+  "schema": "mise.publication.figure-provenance.v0.4",
+  "scientific_image_operations": "None: saved arrays displayed in full, without enhancement, cropping, or recoloring. Display scaling only.",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "python": "3.12.3"
+  },
+  "sources": [
+    {
+      "fields": [
+        "variants[*].results[*].{seed,success,gate_rejection}"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast.json",
+      "sample_units": "30 matched environment seeds, one checkpoint",
+      "sha256": "9240a7f029523c0cd5132fad6afd5bc44e186eb46b9517cfb9f8bdfc51e0a1d0",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "frames[index=3]"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/manifest.json",
+      "sample_units": "one preregistered seed 9101 phase-4 boundary",
+      "sha256": "57d22a38b5109716453c4391d61e3542ed7485e06e1f2d12a29a43b24c14d3d4",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_03_phase_4_gate.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "dffe4dbfbe38b1c28d43ac8501e2f0fd2af4eeab96a8a34d07180f3dc8a3a14e",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "result.decisions",
+        "result.success",
+        "result.gate_rejection"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9101_vla_clean.json",
+      "sample_units": "one matched episode from the 30-seed contrast study",
+      "sha256": "2517908de07220a601d1542d24fa7526723df805cadd301ecd295b6f9f9ea786",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "frames[index=3]"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/manifest.json",
+      "sample_units": "one preregistered seed 9101 phase-4 boundary",
+      "sha256": "accd7a1559efa56d868649076523ffc1ba2f2c457fcf052495cb2e7bb92107e5",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_03_phase_4_gate.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "31b0f372f8aa41a443d57bfc8c509cef91d90fb4bb4aaa2351fac713d14f90de",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "result.decisions",
+        "result.success",
+        "result.gate_rejection"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9101_vla_moderate.json",
+      "sample_units": "one matched episode from the 30-seed contrast study",
+      "sha256": "7f0fa2e26aeb33e604ab23ac0f9084d4bf83a12f64656bf6e0bf15da16609207",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "frames[index=3]"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/manifest.json",
+      "sample_units": "one preregistered seed 9101 phase-4 boundary",
+      "sha256": "c6c224bd337d8cff2ce58d46884af3c536e7a8a6a44a8f7f1520dd436df2a2fe",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_03_phase_4_gate.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "8c463e664ee584d2da962464b0e91e91dd530afc2057cc1ba9990dfde79495c3",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "result.decisions",
+        "result.success",
+        "result.gate_rejection"
+      ],
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9101_vla_strong.json",
+      "sample_units": "one matched episode from the 30-seed contrast study",
+      "sha256": "3fb0592b9423361cff911ea3302669e3c76daa91b66015f102f09a499214c9ee",
+      "transformations": []
+    }
+  ],
+  "statistics": "Descriptive extraction of frozen values; saved Wilson intervals where indicated. No new inferential tests."
+}

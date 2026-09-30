@@ -1,0 +1,100 @@
+{
+  "asset": "figure-e-clean-closed-loop",
+  "caption": "Figure E. Clean closed-loop comparison on 50 matched environment seeds (9001\u20139050). (a) The displayed 2\u00d72 table is common to each of the ten learned-model versus control comparisons: 47 joint successes, 3 joint physical failures, and no discordance. Controls are ungated and the structural expected-phase gate (artifact label oracle, not a privileged-perception or physical oracle); five learned checkpoints share this same environment block. The 50 environments are not 250 or 350 independent trials, and zero discordance does not establish equivalence. (b) Every learned model followed the same six-boundary authorization pattern: E accepts the eligible phase and C accepts the latest completed phase; each model recorded 100 E and 200 C decisions with no gate rejection. Detailed paired tests are in Table 5; full seed-level and latency detail are supplementary. Low-level control and independent task verification remained unchanged.",
+  "disposition": "main",
+  "extracted_plot_data": {
+    "authorization_pattern": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "paired_success_matrix": [
+      [
+        47,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  "family": "E",
+  "frozen_research_head": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "generator": {
+    "path": "paper/scripts/build_figures_v04.py",
+    "sha256": "c78e4ded47525a18a5d22033d833b5209ed29f341d437d8f72b67eb7ee8c9f59"
+  },
+  "layout": {
+    "all_text_at_least_8pt": true,
+    "approved_placement_widths_mm": [
+      90
+    ],
+    "canvas_height_mm": 129.9999999972222,
+    "canvas_width_mm": 89.99999991666667,
+    "counterfactual_at_90mm_minimum_pt": 8.000000007407408,
+    "intended_width_mm": 90,
+    "maximum_effective_font_pt": 9.000000008333334,
+    "measurement_method": "Recursive SVG transform matrices; norm of transformed font-height vector, then viewBox-to-physical-width scaling. No tight bounding-box export.",
+    "median_effective_font_pt": 8.000000007407408,
+    "minimum_effective_font_pt": 8.000000007407408,
+    "minimum_font_text_examples": [
+      "Success",
+      "Failure",
+      "Success",
+      "Failure",
+      "47",
+      "0",
+      "0",
+      "3",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "E: eligible phase    C: latest completed"
+    ],
+    "svg_height_pt": 368.503937,
+    "svg_width_pt": 255.11811,
+    "text_elements": 26
+  },
+  "limits": [
+    "No equivalence or noninferiority inference.",
+    "Shared environment seeds across models."
+  ],
+  "new_experiments": false,
+  "old_generators_executed": false,
+  "outputs": {
+    "paper/figures/v0.4/figure-e-clean-closed-loop.png": "66ef932973076eafd6b8c6e56e6fd32ad1d99a613b9b170362874b83e887f736",
+    "paper/figures/v0.4/figure-e-clean-closed-loop.svg": "929bc78e15ee574081c21e5e9438c8f0dbe60f8ebc04eafcd7c6e6f11f0f3bd9"
+  },
+  "panels": {
+    "a": "extracted_plot_data.seed_by_variant_success, paired with ungated/oracle",
+    "b": "extracted_plot_data.phase_route_matrix_0eligible_1completed"
+  },
+  "schema": "mise.publication.figure-provenance.v0.4",
+  "scientific_image_operations": "None: saved arrays displayed in full, without enhancement, cropping, or recoloring. Display scaling only.",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "python": "3.12.3"
+  },
+  "sources": [
+    {
+      "fields": [
+        "extracted_plot_data"
+      ],
+      "path": "paper/figures/v0.2/figure-e-clean-closed-loop.provenance.json",
+      "sample_units": "50 matched environment seeds \u00d7 seven variants; five separately trained models",
+      "sha256": "fcb79cbb17af14b348c3a1ed40c84a8771ec9f76feeaef438c1c1eaf03d7bf6e",
+      "transformations": [
+        "paired cells counted directly from saved seed-by-variant outcome matrix"
+      ]
+    }
+  ],
+  "statistics": "Descriptive extraction of frozen values; saved Wilson intervals where indicated. No new inferential tests."
+}

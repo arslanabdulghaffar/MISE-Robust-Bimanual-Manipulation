@@ -1,0 +1,96 @@
+{
+  "asset": "figure-c-s1-modality-detail",
+  "caption": "Supplementary Figure C-S1. (a,b) Five linked training-seed values on the inspected fixed and fresh populations (restricted macro-metric vertical axes). (c) Fresh full-task-command image-swap diagnostic: scoring retains the original example label after replacement by a different-phase image, so the reduced score is original-label agreement, not accuracy against the replacement image's phase. (d) Matching commands target the source phase, incompatible blocked commands target WAIT, and paired-switch success requires both outputs correct for the same image. These checks are bounded to the recorded templated command/image populations. Model points are horizontally separated for visibility only. These diagnostics do not establish general language grounding, out-of-template planning, or open-ended causal understanding. Five training seeds share their evaluation examples. Three commands per image and frames within a trajectory are dependent; model sample SD is descriptive, not a confidence interval. No frame/model pooling is used for inferential uncertainty.",
+  "disposition": "supplement",
+  "family": "C",
+  "frozen_research_head": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "generator": {
+    "path": "paper/scripts/build_figures_v04.py",
+    "sha256": "c78e4ded47525a18a5d22033d833b5209ed29f341d437d8f72b67eb7ee8c9f59"
+  },
+  "layout": {
+    "all_text_at_least_8pt": true,
+    "approved_placement_widths_mm": [
+      180
+    ],
+    "canvas_height_mm": 155.00000009166666,
+    "canvas_width_mm": 179.99999983333333,
+    "counterfactual_at_90mm_minimum_pt": 4.000000003703704,
+    "intended_width_mm": 180,
+    "maximum_effective_font_pt": 9.000000008333334,
+    "measurement_method": "Recursive SVG transform matrices; norm of transformed font-height vector, then viewBox-to-physical-width scaling. No tight bounding-box export.",
+    "median_effective_font_pt": 8.000000007407408,
+    "minimum_effective_font_pt": 8.000000007407408,
+    "minimum_font_text_examples": [
+      "Inspected fixed",
+      "4 trajectories",
+      "Fresh holdout",
+      "24 trajectories",
+      "94",
+      "95",
+      "96",
+      "97",
+      "98",
+      "99",
+      "100",
+      "Inspected fixed",
+      "4 trajectories",
+      "Fresh holdout",
+      "24 trajectories",
+      "94"
+    ],
+    "svg_height_pt": 439.370079,
+    "svg_width_pt": 510.23622,
+    "text_elements": 54
+  },
+  "limits": [
+    "Five training seeds share their evaluation examples. Three commands per image and frames within a trajectory are dependent; model sample SD is descriptive, not a confidence interval. No frame/model pooling is used for inferential uncertainty.",
+    "Swap scores retain original labels."
+  ],
+  "new_experiments": false,
+  "old_generators_executed": false,
+  "outputs": {
+    "paper/figures/v0.4/figure-c-s1-modality-detail.png": "f6184d84cba94ac9d75c65502be75b9630d4b1ecdf886054342cf78612e7900f",
+    "paper/figures/v0.4/figure-c-s1-modality-detail.svg": "a9e958714a4d1ff5065e19488e6d13ec409f01ef209a25483f11f9b92a03095b"
+  },
+  "panels": {
+    "a,b": "per_model_seed / per_seed frame_command_metrics.{macro_recall,macro_f1}",
+    "c": "fresh.per_model_seed[*].causal.visual_test",
+    "d": "fresh.per_model_seed[*].causal.language_test"
+  },
+  "schema": "mise.publication.figure-provenance.v0.4",
+  "scientific_image_operations": "None: saved arrays displayed in full, without enhancement, cropping, or recoloring. Display scaling only.",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "python": "3.12.3"
+  },
+  "sources": [
+    {
+      "fields": [
+        "per_seed[*].{test,causal}",
+        "independent_represented_test_trajectories",
+        "test_split_previously_inspected"
+      ],
+      "path": "artifacts/research/vla_five_seed_reproducibility.json",
+      "sample_units": "five trained models; four previously inspected test trajectories",
+      "sha256": "0f58fa511a851980c6f38e9a713f05a4d53b3232d6d36769614abd05e9124ec2",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "figure_data.panel_a_accuracy_heatmap",
+        "per_model_seed[*].{frame_command_metrics,causal}",
+        "trajectory_variation",
+        "source_outcomes"
+      ],
+      "path": "artifacts/research/vla_fresh_holdout_five_seed.json",
+      "sample_units": "five models and 24 represented fresh trajectories; 10080 frame-command examples",
+      "sha256": "7a4468e79ea95bf549c1041713585123802e907581b4b70b6414ac0329e6cdb3",
+      "transformations": [
+        "proportions multiplied by 100; trajectory means average five models, not five independent environment samples"
+      ]
+    }
+  ],
+  "statistics": "Descriptive extraction of frozen values; saved Wilson intervals where indicated. No new inferential tests."
+}

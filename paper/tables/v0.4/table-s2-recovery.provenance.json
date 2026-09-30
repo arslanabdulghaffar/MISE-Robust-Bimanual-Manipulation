@@ -1,0 +1,142 @@
+{
+  "asset": "table-s2-recovery",
+  "base_commit": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "caption": "Matched full-task recovery evidence on 100 environment seeds (2001–2100), comparing each reference condition with the adaptive registry. Gains/losses count adaptive-only/reference-only successes; Δ is adaptive minus reference in percentage points. Exact two-sided McNemar p values are historical exploratory tests, without a prospectively frozen multiplicity family. Marginal rate intervals use Wilson 95%; all conditions reuse the same environments. This expands main Table 2 without creating new observations.",
+  "generator": {
+    "path": "paper/scripts/build_tables_v04.py",
+    "sha256": "4492f4c34c581bec8402b26a026d5e34fe8e5726e8e3d82e2cd36fa268e0dbab"
+  },
+  "layout": {
+    "body_font_pt_minimum_target": 9,
+    "font_policy": "Wrap text or paginate blocks; never shrink text to force fit.",
+    "maximum_columns": 4,
+    "recommended_width_mm": 180,
+    "status": "Reflowed Markdown; final PDF/typeset fit remains unmeasured in this no-PDF phase."
+  },
+  "limitations": [
+    "Markdown has no intrinsic typeset dimensions; placement recommendations require author-review PDF proofing.",
+    "No prospective statistical status is created by this publication-only reconstruction."
+  ],
+  "new_experiments": false,
+  "outputs": [
+    {
+      "bytes": 2795,
+      "path": "paper/tables/v0.4/table-s2-recovery.md",
+      "sha256": "5607566c2490a1d0a8d762233c122bb0b2a11b82c9a0782f546109f334936370"
+    },
+    {
+      "bytes": 63686,
+      "path": "paper/tables/v0.4/table-s2-recovery.json",
+      "sha256": "aa632005eec5c19797da914ff9cf59154db3043d7bafd6bb1217298ebdbc74a8"
+    }
+  ],
+  "schema": "mise.publication.table-provenance.v0.4",
+  "sources": [
+    {
+      "bytes": 1372610,
+      "fields": [
+        "variants.{none,blind_retry,adaptive}.results[*].{seed,success,recovery_attempts,direct_object_write}",
+        "variants.*.{successes,total,wilson95}"
+      ],
+      "path": "artifacts/research/recovery_comparison_100.json",
+      "sample_units": "100 matched scene episodes per arm",
+      "sha256": "0e66ff688f8c448e05e7c2b0c160b70584382a6f11411fb470d186e3e6137630",
+      "transformations": [
+        "Sum successes and attempts; join seed for paired transition counts and exact tests."
+      ]
+    },
+    {
+      "bytes": 85478,
+      "fields": [
+        "variants.{direct_only,cautious_only}.results[*].{seed,success,recovery_attempts,direct_object_write}",
+        "variants.*.{successes,total,wilson95}"
+      ],
+      "path": "artifacts/research/recovery_candidate_ablation_100.json",
+      "sample_units": "Same 100 scene seeds; entire candidate-registry ablation",
+      "sha256": "40c3dffcaa857b3997aa24761f69fd5a8aa4c1c53eac5cdca71c224d74085b8a",
+      "transformations": [
+        "Restrict registry, not a randomized comparison of isolated motions; recompute rates and paired transitions."
+      ]
+    },
+    {
+      "bytes": 56845,
+      "fields": [
+        "entire frozen numerical record"
+      ],
+      "path": "paper/tables/v0.2/table-2-recovery.json",
+      "sample_units": "original units retained",
+      "sha256": "5108aa4b754253d7bb48f356ba2f8f5e096a8bb08a527e2e2e0399f1f1ff912e",
+      "transformations": []
+    },
+    {
+      "bytes": 3809,
+      "fields": [
+        "sources",
+        "statistics",
+        "caption",
+        "limitations"
+      ],
+      "path": "paper/tables/v0.2/table-2-recovery.provenance.json",
+      "sample_units": "provenance chain",
+      "sha256": "b58c9c7e88a97bd9e85f7905fb899c53d38920db2a840fac0473bf56918c411a",
+      "transformations": []
+    },
+    {
+      "bytes": 145777,
+      "fields": [
+        "Draft tables: Table 2",
+        "Results",
+        "Discussion",
+        "Limitations"
+      ],
+      "path": "paper/mise-manuscript-v0.3.md",
+      "sample_units": "corrected interpretation",
+      "sha256": "72204ac4541814a0ce632de3d12b2bf6966309cd9049d1599c41cd0c3cc835a5",
+      "transformations": []
+    },
+    {
+      "bytes": 14624,
+      "fields": [
+        "Six-table review",
+        "Must fix"
+      ],
+      "path": "paper/manual-review-findings-v0.3.md",
+      "sample_units": "layout and target-label corrections",
+      "sha256": "a77ce2edd57dee2732db0c83cb0fab63b9b62b6b82b8e095a6bde2dcce2e4bda",
+      "transformations": []
+    },
+    {
+      "bytes": 14621,
+      "fields": [
+        "Units, dependence and denominators",
+        "Interval and matched-test conventions"
+      ],
+      "path": "docs/research/paper-statistical-audit.md",
+      "sample_units": "statistical interpretation",
+      "sha256": "f08d886b0c5ac0aaae865319b827417fd23d1f8b2a7fb68aa4fdc75f54152991",
+      "transformations": []
+    },
+    {
+      "bytes": 9812,
+      "fields": [
+        "SUPPORTED",
+        "SUPPORTED WITH QUALIFICATION",
+        "NOT SUPPORTED"
+      ],
+      "path": "docs/research/paper-claim-ledger.md",
+      "sample_units": "claim boundaries",
+      "sha256": "3df2b85cf404b84ba9008b7b5fe4bd91bf4407eee81ccd725a7fc8d63f483c1f",
+      "transformations": []
+    }
+  ],
+  "statistics": "Frozen Wilson 95% marginal intervals; exact two-sided matched McNemar; study-specific multiplicity only. Model SD is sample SD, not CI.",
+  "title": "Supplementary Table S2. Complete recovery and registry comparisons",
+  "transformations": [
+    "Verify input Git blobs and prior SHA-256; retain original full-precision data.",
+    "Reflow prose and table blocks; compact selected main rows without pooling observations.",
+    "Recheck saved recovery pairing, Wilson intervals, model means/SD, and matched p values.",
+    "Historical exploratory matched evidence; archived records do not establish preregistration.",
+    "Direct-only/cautious-only restrict the whole registry, including removal of default fork correction; not isolated ranking ablations."
+  ],
+  "version": "0.4"
+}

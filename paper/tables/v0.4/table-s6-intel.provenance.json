@@ -1,0 +1,170 @@
+{
+  "asset": "table-s6-intel",
+  "base_commit": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "caption": "Prepared-input classifier inference on one recorded Windows machine using CPU, integrated GPU, and NPU. Each device has 30 warmup calls and 300 timed calls; means/quantiles are descriptive milliseconds, not independent deployment trials. This is a legacy-model component-deployment record, not current-model accuracy or real-robot validation.",
+  "generator": {
+    "path": "paper/scripts/build_tables_v04.py",
+    "sha256": "4492f4c34c581bec8402b26a026d5e34fe8e5726e8e3d82e2cd36fa268e0dbab"
+  },
+  "layout": {
+    "body_font_pt_minimum_target": 9,
+    "font_policy": "Wrap text or paginate blocks; never shrink text to force fit.",
+    "maximum_columns": 4,
+    "recommended_width_mm": 180,
+    "status": "Reflowed Markdown; final PDF/typeset fit remains unmeasured in this no-PDF phase."
+  },
+  "limitations": [
+    "Markdown has no intrinsic typeset dimensions; placement recommendations require author-review PDF proofing.",
+    "No prospective statistical status is created by this publication-only reconstruction."
+  ],
+  "new_experiments": false,
+  "outputs": [
+    {
+      "bytes": 1979,
+      "path": "paper/tables/v0.4/table-s6-intel.md",
+      "sha256": "6c85cc78401e4006ddfc7847e75c4a20eab817bfa528f36b210301b9e0e8b897"
+    },
+    {
+      "bytes": 3379,
+      "path": "paper/tables/v0.4/table-s6-intel.json",
+      "sha256": "58b26185684bc20831ba8ed0c8f68e4f6c8f45d5d3ded41806a6bb2e0b6376e3"
+    }
+  ],
+  "schema": "mise.publication.table-provenance.v0.4",
+  "sources": [
+    {
+      "bytes": 2481,
+      "fields": [
+        "platform",
+        "openvino_version",
+        "model_xml_sha256",
+        "model_bin_sha256",
+        "results[*].device_requested",
+        "results[*].full_device_name",
+        "results[*].execution_devices",
+        "results[*].inference_precision_hint",
+        "results[*].performance_hint",
+        "results[*].compile_seconds",
+        "results[*].warmup_iterations",
+        "results[*].benchmark_iterations",
+        "results[*].latency_mean_ms",
+        "results[*].latency_p50_ms",
+        "results[*].latency_p95_ms"
+      ],
+      "path": "docs/evidence/intel/intel_vla_openvino_benchmark.json",
+      "sample_units": "repeated component call; one historical model/machine",
+      "sha256": "a71f3b2f4d70e3693ddd090aa7c740622f6c8f6d5c37c515117b11d2627b838c",
+      "transformations": []
+    },
+    {
+      "bytes": 9394,
+      "fields": [
+        "source_checkpoint_sha256",
+        "files_sha256"
+      ],
+      "path": "artifacts/models/vla_planner_v1/openvino/model_manifest.json",
+      "sample_units": "legacy export identity only",
+      "sha256": "085bcd8310aea534760e45bff105cc7016d9425dc4ec0d52ca528bb473c8a374",
+      "transformations": []
+    },
+    {
+      "bytes": 11825,
+      "fields": [
+        "prepared first-record inputs; infer warmup and timing loop"
+      ],
+      "path": "scripts/benchmark_vla_intel.py",
+      "sample_units": "measurement scope",
+      "sha256": "c2fba0d7bc135ed070df341d650684c8bd3cb2d6842a08fe0f7711f3e961fef8",
+      "transformations": []
+    },
+    {
+      "bytes": 9419,
+      "fields": [
+        "global class-count contamination and corrected-model distinction"
+      ],
+      "path": "docs/research/vla-reproducibility-audit.md",
+      "sample_units": "historical accuracy limitation",
+      "sha256": "43301d1b0b64d4de4e3218da57791d0e9af9bd1343a75313412e96e4879f2704",
+      "transformations": []
+    },
+    {
+      "bytes": 2102,
+      "fields": [
+        "entire frozen numerical record"
+      ],
+      "path": "paper/tables/v0.2/table-6-intel.json",
+      "sample_units": "original units retained",
+      "sha256": "99ba50ae5ea2eb1af21a70562a2fc89588154f1c491a8dc10649d4c56c6875db",
+      "transformations": []
+    },
+    {
+      "bytes": 3706,
+      "fields": [
+        "sources",
+        "statistics",
+        "caption",
+        "limitations"
+      ],
+      "path": "paper/tables/v0.2/table-6-intel.provenance.json",
+      "sample_units": "provenance chain",
+      "sha256": "75a9b0b0431edeb18fcc9ebb4d5f399d7e8accf830492b1917835ac7de950c2a",
+      "transformations": []
+    },
+    {
+      "bytes": 145777,
+      "fields": [
+        "Draft tables: Table 6",
+        "Results",
+        "Discussion",
+        "Limitations"
+      ],
+      "path": "paper/mise-manuscript-v0.3.md",
+      "sample_units": "corrected interpretation",
+      "sha256": "72204ac4541814a0ce632de3d12b2bf6966309cd9049d1599c41cd0c3cc835a5",
+      "transformations": []
+    },
+    {
+      "bytes": 14624,
+      "fields": [
+        "Six-table review",
+        "Must fix"
+      ],
+      "path": "paper/manual-review-findings-v0.3.md",
+      "sample_units": "layout and target-label corrections",
+      "sha256": "a77ce2edd57dee2732db0c83cb0fab63b9b62b6b82b8e095a6bde2dcce2e4bda",
+      "transformations": []
+    },
+    {
+      "bytes": 14621,
+      "fields": [
+        "Units, dependence and denominators",
+        "Interval and matched-test conventions"
+      ],
+      "path": "docs/research/paper-statistical-audit.md",
+      "sample_units": "statistical interpretation",
+      "sha256": "f08d886b0c5ac0aaae865319b827417fd23d1f8b2a7fb68aa4fdc75f54152991",
+      "transformations": []
+    },
+    {
+      "bytes": 9812,
+      "fields": [
+        "SUPPORTED",
+        "SUPPORTED WITH QUALIFICATION",
+        "NOT SUPPORTED"
+      ],
+      "path": "docs/research/paper-claim-ledger.md",
+      "sample_units": "claim boundaries",
+      "sha256": "3df2b85cf404b84ba9008b7b5fe4bd91bf4407eee81ccd725a7fc8d63f483c1f",
+      "transformations": []
+    }
+  ],
+  "statistics": "Frozen Wilson 95% marginal intervals; exact two-sided matched McNemar; study-specific multiplicity only. Model SD is sample SD, not CI.",
+  "title": "Supplementary Table S6. Historical Intel component timing",
+  "transformations": [
+    "Verify input Git blobs and prior SHA-256; retain original full-precision data.",
+    "Reflow prose and table blocks; compact selected main rows without pooling observations.",
+    "Recheck saved recovery pairing, Wilson intervals, model means/SD, and matched p values.",
+    "Legacy contaminated-objective model only; no corrected-model accuracy or robot throughput claim."
+  ],
+  "version": "0.4"
+}

@@ -1,0 +1,209 @@
+{
+  "asset": "table-s4-vla",
+  "base_commit": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "caption": "Corrected task-specific progress classification in two test populations. Metrics are percentages reported as mean ± sample SD across five frozen training seeds (42, 123, 2026, 3407, 7777); SD is in percentage points, not a confidence interval. The same models share each population, and each image contributes three dependent command examples. These are classifier scores, not physical task success. The following split blocks preserve all per-model metrics and bounded interventions, with original-label agreement explicitly distinguished from replacement-label correctness.",
+  "generator": {
+    "path": "paper/scripts/build_tables_v04.py",
+    "sha256": "4492f4c34c581bec8402b26a026d5e34fe8e5726e8e3d82e2cd36fa268e0dbab"
+  },
+  "layout": {
+    "body_font_pt_minimum_target": 9,
+    "font_policy": "Wrap text or paginate blocks; never shrink text to force fit.",
+    "maximum_columns": 4,
+    "recommended_width_mm": 180,
+    "status": "Reflowed Markdown; final PDF/typeset fit remains unmeasured in this no-PDF phase."
+  },
+  "limitations": [
+    "Markdown has no intrinsic typeset dimensions; placement recommendations require author-review PDF proofing.",
+    "No prospective statistical status is created by this publication-only reconstruction."
+  ],
+  "new_experiments": false,
+  "outputs": [
+    {
+      "bytes": 5027,
+      "path": "paper/tables/v0.4/table-s4-vla.md",
+      "sha256": "e5c99f4e9e3e3879db1a7a19dd45bde56f7c4fd1d7cb4d2d2632a02229acc07f"
+    },
+    {
+      "bytes": 20429,
+      "path": "paper/tables/v0.4/table-s4-vla.json",
+      "sha256": "9a760b98115a2dd51da8f143894a44891fccfb48ab73f8ee55e1f28439447217"
+    }
+  ],
+  "schema": "mise.publication.table-provenance.v0.4",
+  "sources": [
+    {
+      "bytes": 84106,
+      "fields": [
+        "per_seed[].{seed,checkpoint_sha256,test.frame_command_metrics,causal}",
+        "across_model_seed",
+        "test_split_previously_inspected",
+        "independent_represented_test_trajectories",
+        "frame_command_test_examples"
+      ],
+      "path": "artifacts/research/vla_five_seed_reproducibility.json",
+      "sample_units": "5 model seeds on the same 4 represented source trajectories; 555 images and 1665 dependent frame-command examples",
+      "sha256": "0f58fa511a851980c6f38e9a713f05a4d53b3232d6d36769614abd05e9124ec2",
+      "transformations": [
+        "fraction × 100 for percentages; sample SD × 100 gives pp"
+      ]
+    },
+    {
+      "bytes": 401652,
+      "fields": [
+        "per_model_seed[].{training_seed,checkpoint_sha256,frame_command_metrics,per_trajectory,causal}",
+        "model_seed_variation",
+        "trajectory_variation",
+        "figure_data.panel_a_accuracy_heatmap",
+        "source_outcomes",
+        "planned_source_trajectories",
+        "represented_holdout_trajectories",
+        "fresh_unique_images",
+        "fresh_frame_command_examples"
+      ],
+      "path": "artifacts/research/vla_fresh_holdout_five_seed.json",
+      "sample_units": "5 model seeds on the same 24 represented fresh trajectories; 3360 images and 10080 dependent frame-command examples",
+      "sha256": "7a4468e79ea95bf549c1041713585123802e907581b4b70b6414ac0329e6cdb3",
+      "transformations": [
+        "fraction × 100; trajectories kept separate from training seeds"
+      ]
+    },
+    {
+      "bytes": 17937,
+      "fields": [
+        "splits.test",
+        "overlap",
+        "integrity_flags",
+        "limitations"
+      ],
+      "path": "artifacts/research/vla_split_audit.json",
+      "sample_units": "planned/represented source trajectories and exact image identities",
+      "sha256": "7fc03abdfc602e67f8736132b166f65454908be10b8781b1fb2ac61d3457aae0",
+      "transformations": []
+    },
+    {
+      "bytes": 802536,
+      "fields": [
+        "exact_overlap_free",
+        "overlap_with_original_all_splits",
+        "represented_seed_ids",
+        "source_outcomes"
+      ],
+      "path": "artifacts/research/vla_fresh_holdout_audit.json",
+      "sample_units": "fresh sources compared with all original splits",
+      "sha256": "1f57f811db79899a26bff25c519fda0335f24d228b778ad62df4833757c473b4",
+      "transformations": []
+    },
+    {
+      "bytes": 5128,
+      "fields": [
+        "entire frozen protocol"
+      ],
+      "path": "eval/research/vla_reproducibility_five_seed_protocol.yaml",
+      "sample_units": "corrected objective, five training seeds, inspected split",
+      "sha256": "a4c6655eb315140a820a422489b3ade17583b8b66fc146a43fa57b6200e03a3f",
+      "transformations": []
+    },
+    {
+      "bytes": 5247,
+      "fields": [
+        "entire frozen protocol"
+      ],
+      "path": "eval/research/vla_fresh_holdout_protocol.yaml",
+      "sample_units": "fresh trajectory collection and frozen evaluation",
+      "sha256": "772f111fbd5c69808f60468abee2201a75a3fddf2f13c9524c11a04b84130974",
+      "transformations": []
+    },
+    {
+      "bytes": 9419,
+      "fields": [
+        "contamination diagnosis and corrected training procedure"
+      ],
+      "path": "docs/research/vla-reproducibility-audit.md",
+      "sample_units": "historical provenance; no legacy checkpoint metrics included",
+      "sha256": "43301d1b0b64d4de4e3218da57791d0e9af9bd1343a75313412e96e4879f2704",
+      "transformations": []
+    },
+    {
+      "bytes": 17676,
+      "fields": [
+        "entire frozen numerical record"
+      ],
+      "path": "paper/tables/v0.2/table-4-vla.json",
+      "sample_units": "original units retained",
+      "sha256": "4656245738dfc45d07a70270969298c2aaa07eb758461bb95f721f6f089fca6d",
+      "transformations": []
+    },
+    {
+      "bytes": 7369,
+      "fields": [
+        "sources",
+        "statistics",
+        "caption",
+        "limitations"
+      ],
+      "path": "paper/tables/v0.2/table-4-vla.provenance.json",
+      "sample_units": "provenance chain",
+      "sha256": "2a4b0e0308b6d9527bc877e8dd1d594ace504a58323d3194ad0bd93a15b566fa",
+      "transformations": []
+    },
+    {
+      "bytes": 145777,
+      "fields": [
+        "Draft tables: Table 4",
+        "Results",
+        "Discussion",
+        "Limitations"
+      ],
+      "path": "paper/mise-manuscript-v0.3.md",
+      "sample_units": "corrected interpretation",
+      "sha256": "72204ac4541814a0ce632de3d12b2bf6966309cd9049d1599c41cd0c3cc835a5",
+      "transformations": []
+    },
+    {
+      "bytes": 14624,
+      "fields": [
+        "Six-table review",
+        "Must fix"
+      ],
+      "path": "paper/manual-review-findings-v0.3.md",
+      "sample_units": "layout and target-label corrections",
+      "sha256": "a77ce2edd57dee2732db0c83cb0fab63b9b62b6b82b8e095a6bde2dcce2e4bda",
+      "transformations": []
+    },
+    {
+      "bytes": 14621,
+      "fields": [
+        "Units, dependence and denominators",
+        "Interval and matched-test conventions"
+      ],
+      "path": "docs/research/paper-statistical-audit.md",
+      "sample_units": "statistical interpretation",
+      "sha256": "f08d886b0c5ac0aaae865319b827417fd23d1f8b2a7fb68aa4fdc75f54152991",
+      "transformations": []
+    },
+    {
+      "bytes": 9812,
+      "fields": [
+        "SUPPORTED",
+        "SUPPORTED WITH QUALIFICATION",
+        "NOT SUPPORTED"
+      ],
+      "path": "docs/research/paper-claim-ledger.md",
+      "sample_units": "claim boundaries",
+      "sha256": "3df2b85cf404b84ba9008b7b5fe4bd91bf4407eee81ccd725a7fc8d63f483c1f",
+      "transformations": []
+    }
+  ],
+  "statistics": "Frozen Wilson 95% marginal intervals; exact two-sided matched McNemar; study-specific multiplicity only. Model SD is sample SD, not CI.",
+  "title": "Supplementary Table S4. Complete classifier and intervention records",
+  "transformations": [
+    "Verify input Git blobs and prior SHA-256; retain original full-precision data.",
+    "Reflow prose and table blocks; compact selected main rows without pooling observations.",
+    "Recheck saved recovery pairing, Wilson intervals, model means/SD, and matched p values.",
+    "Different-phase-image values retain the original image's phase target; not accuracy against replacement-image labels.",
+    "Matching command target is recorded source-controller phase; incompatible command target is WAIT 0.",
+    "Success-conditioned fresh 24/25 trajectory population and model-versus-trajectory SD remain explicit."
+  ],
+  "version": "0.4"
+}

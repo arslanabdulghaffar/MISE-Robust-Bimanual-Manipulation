@@ -1,0 +1,168 @@
+{
+  "base_commit": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "caption": "Matched full-task recovery evidence on 100 environment seeds (2001–2100), comparing each reference condition with the adaptive registry. Gains/losses count adaptive-only/reference-only successes; Δ is adaptive minus reference in percentage points. Exact two-sided McNemar p values are historical exploratory tests, without a prospectively frozen multiplicity family.",
+  "disposition": "main",
+  "interpretation_corrections": [
+    "Historical exploratory matched evidence; archived records do not establish preregistration.",
+    "Direct-only/cautious-only restrict the whole registry, including removal of default fork correction; not isolated ranking ablations."
+  ],
+  "layout": {
+    "body_font_pt_minimum_target": 9,
+    "font_policy": "Wrap text or paginate blocks; never shrink text to force fit.",
+    "maximum_columns": 5,
+    "recommended_width_mm": 180,
+    "status": "Reflowed Markdown; final PDF/typeset fit remains unmeasured in this no-PDF phase."
+  },
+  "numerical_data": {
+    "comparisons": [
+      {
+        "candidate": "adaptive",
+        "candidate_minus_reference_pp": 81.0,
+        "exact_two_sided_mcnemar_p": 8.271806125530277e-25,
+        "matched_environments": 100,
+        "reference": "none",
+        "transition_counts": [
+          15,
+          0,
+          81,
+          4
+        ],
+        "transition_counts_order": [
+          "both",
+          "reference_only",
+          "candidate_only",
+          "neither"
+        ]
+      },
+      {
+        "candidate": "adaptive",
+        "candidate_minus_reference_pp": 81.0,
+        "exact_two_sided_mcnemar_p": 8.271806125530277e-25,
+        "matched_environments": 100,
+        "reference": "blind_retry",
+        "transition_counts": [
+          15,
+          0,
+          81,
+          4
+        ],
+        "transition_counts_order": [
+          "both",
+          "reference_only",
+          "candidate_only",
+          "neither"
+        ]
+      },
+      {
+        "candidate": "adaptive",
+        "candidate_minus_reference_pp": 10.0,
+        "exact_two_sided_mcnemar_p": 0.001953125,
+        "matched_environments": 100,
+        "reference": "direct_only",
+        "transition_counts": [
+          86,
+          0,
+          10,
+          4
+        ],
+        "transition_counts_order": [
+          "both",
+          "reference_only",
+          "candidate_only",
+          "neither"
+        ]
+      },
+      {
+        "candidate": "adaptive",
+        "candidate_minus_reference_pp": 3.0,
+        "exact_two_sided_mcnemar_p": 0.25,
+        "matched_environments": 100,
+        "reference": "cautious_only",
+        "transition_counts": [
+          93,
+          0,
+          3,
+          4
+        ],
+        "transition_counts_order": [
+          "both",
+          "reference_only",
+          "candidate_only",
+          "neither"
+        ]
+      }
+    ],
+    "marginal_variants": [
+      {
+        "label": "No recovery",
+        "n": 100,
+        "rate": 0.15,
+        "recovery_attempts": 0,
+        "source": "artifacts/research/recovery_comparison_100.json",
+        "successes": 15,
+        "variant": "none",
+        "wilson95": [
+          0.0930598528365663,
+          0.23283559590832364
+        ]
+      },
+      {
+        "label": "Blind retry",
+        "n": 100,
+        "rate": 0.15,
+        "recovery_attempts": 84,
+        "source": "artifacts/research/recovery_comparison_100.json",
+        "successes": 15,
+        "variant": "blind_retry",
+        "wilson95": [
+          0.0930598528365663,
+          0.23283559590832364
+        ]
+      },
+      {
+        "label": "Direct-only registry",
+        "n": 100,
+        "rate": 0.86,
+        "recovery_attempts": 84,
+        "source": "artifacts/research/recovery_candidate_ablation_100.json",
+        "successes": 86,
+        "variant": "direct_only",
+        "wilson95": [
+          0.7786281178903616,
+          0.9147365634006086
+        ]
+      },
+      {
+        "label": "Cautious-only registry",
+        "n": 100,
+        "rate": 0.93,
+        "recovery_attempts": 84,
+        "source": "artifacts/research/recovery_candidate_ablation_100.json",
+        "successes": 93,
+        "variant": "cautious_only",
+        "wilson95": [
+          0.8625048526092651,
+          0.9656807389327273
+        ]
+      },
+      {
+        "label": "Adaptive registry",
+        "n": 100,
+        "rate": 0.96,
+        "recovery_attempts": 94,
+        "source": "artifacts/research/recovery_comparison_100.json",
+        "successes": 96,
+        "variant": "adaptive",
+        "wilson95": [
+          0.9016292856411208,
+          0.9843366960084523
+        ]
+      }
+    ]
+  },
+  "original_table_number": 2,
+  "precision": "Full original precision retained; rounding is display-only.",
+  "schema": "mise.publication.table.v0.4",
+  "title": "Table 2. Paired recovery effects",
+  "version": "0.4"
+}

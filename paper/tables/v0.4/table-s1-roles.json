@@ -1,0 +1,104 @@
+{
+  "base_commit": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "caption": "Information and authority boundaries in the frozen simulated system. The learned classifier estimates phase; deterministic authorization and registered camera-guided motor skills execute the task. Privileged physical state is reserved for independent evaluation/audit, not policy feedback. Readiness/dwell is a separate research intervention, not part of the frozen VLA controller. No statistical population is implied by these definitions.",
+  "disposition": "supplementary",
+  "interpretation_corrections": [
+    "Research-only readiness/dwell remains separate from production VLA and controller."
+  ],
+  "layout": {
+    "body_font_pt_minimum_target": 9,
+    "font_policy": "Wrap text or paginate blocks; never shrink text to force fit.",
+    "maximum_columns": 2,
+    "recommended_width_mm": 180,
+    "status": "Reflowed Markdown; final PDF/typeset fit remains unmeasured in this no-PDF phase."
+  },
+  "numerical_data": {
+    "headers": [
+      "Component",
+      "Type",
+      "Runtime inputs",
+      "Authority",
+      "Privileged-state access",
+      "Boundary"
+    ],
+    "rows": [
+      [
+        "Parser + DAG validator",
+        "Deterministic",
+        "Bounded command; registered signatures",
+        "Construct/check graph and supported order",
+        "No dynamic privileged input",
+        "Not a learned/general planner"
+      ],
+      [
+        "Progress classifier",
+        "Learned",
+        "Overhead RGB + fixed-vocabulary text",
+        "Seven logits; predicted phase 0–6; confidence",
+        "None",
+        "No motor output; no DAG input"
+      ],
+      [
+        "Authorization rule",
+        "Deterministic",
+        "Prediction; eligible phase; completed IDs",
+        "Accept eligible/completed-progress or stop",
+        "None",
+        "WAIT 0 is not a waiting loop"
+      ],
+      [
+        "Camera-guided skills",
+        "Deterministic",
+        "Calibrated detections; robot joints/kinematics/history",
+        "Registered joint targets and gripper commands",
+        "No dynamic object/contact truth",
+        "Not learned or continuous visual servoing"
+      ],
+      [
+        "Online verification",
+        "Deterministic",
+        "Endpoint RGB and command history",
+        "Image checks; pick/handoff command records",
+        "None",
+        "Commanded transfer is not physical certification"
+      ],
+      [
+        "Adaptive recovery",
+        "Deterministic",
+        "Current detections; registry metadata; budgets",
+        "Select/parameterize finite correction or stop",
+        "None",
+        "No learned recovery; flags are declared metadata"
+      ],
+      [
+        "Physical evaluator",
+        "Evaluation only",
+        "Privileged poses, velocities, contacts",
+        "Scene-specific physical predicates and violations",
+        "Yes, read-only scoring",
+        "No feedback; not formal/hardware safety"
+      ],
+      [
+        "Direct-write audit",
+        "Research integrity",
+        "Four object free-joint qpos blocks around advance",
+        "Report detected net direct writes",
+        "Yes, read-only audit",
+        "Not all mutations; excludes initialization and drawer"
+      ],
+      [
+        "Readiness / dwell intervention",
+        "Research-only deterministic",
+        "Final 10 measured receiver-gripper joint samples",
+        "Frozen SD rule; optional fixed 1-s hold",
+        "Only offline evaluator labels",
+        "Separate from VLA gate and production controller"
+      ]
+    ]
+  },
+  "original_table_number": 1,
+  "precision": "Full original precision retained; rounding is display-only.",
+  "schema": "mise.publication.table.v0.4",
+  "title": "Supplementary Table S1. Expanded component responsibilities",
+  "version": "0.4"
+}

@@ -1,0 +1,136 @@
+{
+  "asset": "figure-a-s1-recovery-detail",
+  "caption": "Supplementary Figure A-S1. (a) Saved marginal success and 95% Wilson intervals for direct-only, cautious-only, and adaptive recovery on the same 100 nominal seeds. (b) Every failed normal-RGB episode is assigned once to the frozen exclusive taxonomy at each severity; a combined fork-placement/handoff category is retained, not split or double-counted. Rows each contain 100 trials including successes omitted from this failure-only display; unknown failures are zero. These mechanisms and regime-specific outcomes are descriptive, not component-level causal effects.",
+  "disposition": "supplement",
+  "extracted_plot_data": {
+    "failure_categories": [
+      "physical_handoff_only",
+      "spoon_placement",
+      "unreachable_grasp",
+      "rgb_visibility",
+      "fork_correction_exhausted",
+      "forbidden_collision",
+      "fork_placement_and_handoff"
+    ],
+    "failure_counts": [
+      [
+        7,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        2,
+        12,
+        4,
+        1,
+        3,
+        0
+      ],
+      [
+        16,
+        1,
+        26,
+        26,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        0,
+        35,
+        41,
+        1,
+        0,
+        2
+      ]
+    ]
+  },
+  "family": "A",
+  "frozen_research_head": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "generator": {
+    "path": "paper/scripts/build_figures_v04.py",
+    "sha256": "c78e4ded47525a18a5d22033d833b5209ed29f341d437d8f72b67eb7ee8c9f59"
+  },
+  "layout": {
+    "all_text_at_least_8pt": true,
+    "approved_placement_widths_mm": [
+      180
+    ],
+    "canvas_height_mm": 134.99999987500001,
+    "canvas_width_mm": 179.99999983333333,
+    "counterfactual_at_90mm_minimum_pt": 4.000000003703703,
+    "intended_width_mm": 180,
+    "maximum_effective_font_pt": 9.000000008333334,
+    "measurement_method": "Recursive SVG transform matrices; norm of transformed font-height vector, then viewBox-to-physical-width scaling. No tight bounding-box export.",
+    "median_effective_font_pt": 8.000000007407408,
+    "minimum_effective_font_pt": 8.000000007407406,
+    "minimum_font_text_examples": [
+      "Direct only",
+      "Cautious only",
+      "Adaptive",
+      "0",
+      "25",
+      "50",
+      "75",
+      "100",
+      "Handoff",
+      "only",
+      "Spoon",
+      "placement",
+      "Unreachable",
+      "grasp",
+      "RGB",
+      "visibility"
+    ],
+    "svg_height_pt": 382.677165,
+    "svg_width_pt": 510.23622,
+    "text_elements": 57
+  },
+  "limits": [],
+  "new_experiments": false,
+  "old_generators_executed": false,
+  "outputs": {
+    "paper/figures/v0.4/figure-a-s1-recovery-detail.png": "d2a007bc4bacda7f857bef2bfec09c91a21e0242d7b86fc3856e2b7040cf28e8",
+    "paper/figures/v0.4/figure-a-s1-recovery-detail.svg": "6038661f418fbd049f7ad3d3345ccc0f3c304a7f12ce5b9d800075f189199cc1"
+  },
+  "panels": {
+    "a": "recovery.variants[direct_only,cautious_only,adaptive]",
+    "b": "robustness.rows[variant=normal_rgb].exclusive_outcomes"
+  },
+  "schema": "mise.publication.figure-provenance.v0.4",
+  "scientific_image_operations": "None: saved arrays displayed in full, without enhancement, cropping, or recoloring. Display scaling only.",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "python": "3.12.3"
+  },
+  "sources": [
+    {
+      "fields": [
+        "recovery.variants",
+        "robustness.rows"
+      ],
+      "path": "paper/figures/v0.2/figure-a-recovery.data.json",
+      "sample_units": "matched full-task episode within each separately sampled study",
+      "sha256": "f904f437710e7cd071695cae31706358fd055016c0e368b399504144b3e843be",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "sources",
+        "statistics"
+      ],
+      "path": "paper/figures/v0.2/figure-a-recovery.provenance.json",
+      "sample_units": "frozen upstream extraction lineage",
+      "sha256": "8373e5e968512982365a4d1d6943c0f7c1fdfc227ec99fed14e942b556ae2b0a",
+      "transformations": []
+    }
+  ],
+  "statistics": "Descriptive extraction of frozen values; saved Wilson intervals where indicated. No new inferential tests."
+}

@@ -1,0 +1,92 @@
+{
+  "asset": "figure-d1-visual-severity",
+  "caption": "Supplementary Figure D1. Offline visual corruption accuracy for five frozen training seeds, their mean (black), and reused clean mean (dashed). Each native transform's actual settings are shown in increasing-severity order; decreasing factors/quality therefore run right-to-left numerically where appropriate. Brightness and contrast are factors, Gaussian blur is a pixel radius, noise is 8-bit intensity SD, JPEG is quality, and occlusion is a single gray square's nominal area fraction. Transformations precede 128\u00d7128 classifier resize. The common accuracy axis is restricted to 38\u2013101%; lines connect only three preregistered levels, not a fitted response. These are offline classifications, not closed-loop success or evidence of general corruption robustness. Five training seeds share their evaluation examples. Three commands per image and frames within a trajectory are dependent; model sample SD is descriptive, not a confidence interval. No frame/model pooling is used for inferential uncertainty.",
+  "disposition": "supplement",
+  "family": "D",
+  "frozen_research_head": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "generator": {
+    "path": "paper/scripts/build_figures_v04.py",
+    "sha256": "c78e4ded47525a18a5d22033d833b5209ed29f341d437d8f72b67eb7ee8c9f59"
+  },
+  "layout": {
+    "all_text_at_least_8pt": true,
+    "approved_placement_widths_mm": [
+      180
+    ],
+    "canvas_height_mm": 170.00000007777777,
+    "canvas_width_mm": 179.99999983333333,
+    "counterfactual_at_90mm_minimum_pt": 4.000000003703704,
+    "intended_width_mm": 180,
+    "maximum_effective_font_pt": 9.000000008333334,
+    "measurement_method": "Recursive SVG transform matrices; norm of transformed font-height vector, then viewBox-to-physical-width scaling. No tight bounding-box export.",
+    "median_effective_font_pt": 8.000000007407408,
+    "minimum_effective_font_pt": 8.000000007407408,
+    "minimum_font_text_examples": [
+      "0.85",
+      "0.65",
+      "0.45",
+      "40",
+      "60",
+      "80",
+      "100",
+      "0.8",
+      "0.5",
+      "0.25",
+      "40",
+      "60",
+      "80",
+      "100",
+      "0.5",
+      "1.5"
+    ],
+    "svg_height_pt": 481.889764,
+    "svg_width_pt": 510.23622,
+    "text_elements": 67
+  },
+  "limits": [
+    "Five training seeds share their evaluation examples. Three commands per image and frames within a trajectory are dependent; model sample SD is descriptive, not a confidence interval. No frame/model pooling is used for inferential uncertainty."
+  ],
+  "new_experiments": false,
+  "old_generators_executed": false,
+  "outputs": {
+    "paper/figures/v0.4/figure-d1-visual-severity.png": "28eba6f233eec681e6e0048423b0f0c7fa88e4742200960e22b9048da5558f0d",
+    "paper/figures/v0.4/figure-d1-visual-severity.svg": "57d77d7ad74b73e9f0cd740d2766e8bd8da7d1f452f388816142bacb068aef4c"
+  },
+  "panels": {
+    "a\u2013f": "conditions[id=<family>_<severity>].{condition.visual_value,per_model_seed[*].frame_command_metrics.accuracy}"
+  },
+  "schema": "mise.publication.figure-provenance.v0.4",
+  "scientific_image_operations": "None: saved arrays displayed in full, without enhancement, cropping, or recoloring. Display scaling only.",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "python": "3.12.3"
+  },
+  "sources": [
+    {
+      "fields": [
+        "conditions[*].{condition,per_model_seed,model_seed_variation}",
+        "figure_data.panel_e_class_degradation",
+        "figure_data.panel_d_trajectory_accuracy_heatmap"
+      ],
+      "path": "artifacts/research/vla_ood_five_seed.json",
+      "sample_units": "same five models \u00d7 24 trajectories \u00d7 10080 dependent frame-command examples per condition",
+      "sha256": "06af84eeeac91de94f5a3b5ee6ba5a18aad083769b09731b1518a4415d5c0778",
+      "transformations": [
+        "all proportions multiplied by 100; signed drop = clean minus condition; model means not pooled samples"
+      ]
+    },
+    {
+      "fields": [
+        "visual",
+        "language",
+        "combined"
+      ],
+      "path": "eval/research/vla_ood_protocol.yaml",
+      "sample_units": "frozen corruption settings, applied at native 256\u00d7256 before classifier resize",
+      "sha256": "a53e52353ffd3ca43e88e7e2965e23a1316ac9e86a01068a077e732bb6761179",
+      "transformations": []
+    }
+  ],
+  "statistics": "Descriptive extraction of frozen values; saved Wilson intervals where indicated. No new inferential tests."
+}

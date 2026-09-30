@@ -1,0 +1,165 @@
+{
+  "asset": "table-s3-robustness",
+  "base_commit": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "caption": "Four jointly scaled physical-scene perturbation severities and a paired privileged-visibility diagnostic, each with 100 episodes on the same seeds 3001–3100. Integer failure columns count episodes; marginal intervals are Wilson 95%. Reusing seeds across severities does not create 400 independent environments. Selected fork/handoff trace counts below use separate failure-conditioned denominators.",
+  "generator": {
+    "path": "paper/scripts/build_tables_v04.py",
+    "sha256": "4492f4c34c581bec8402b26a026d5e34fe8e5726e8e3d82e2cd36fa268e0dbab"
+  },
+  "layout": {
+    "body_font_pt_minimum_target": 9,
+    "font_policy": "Wrap text or paginate blocks; never shrink text to force fit.",
+    "maximum_columns": 5,
+    "recommended_width_mm": 180,
+    "status": "Reflowed Markdown; final PDF/typeset fit remains unmeasured in this no-PDF phase."
+  },
+  "limitations": [
+    "Markdown has no intrinsic typeset dimensions; placement recommendations require author-review PDF proofing.",
+    "No prospective statistical status is created by this publication-only reconstruction."
+  ],
+  "new_experiments": false,
+  "outputs": [
+    {
+      "bytes": 3182,
+      "path": "paper/tables/v0.4/table-s3-robustness.md",
+      "sha256": "3663d620acdded684c9caf85f75f744d9158e008848ee7a98bcbcae7635ba258"
+    },
+    {
+      "bytes": 161219,
+      "path": "paper/tables/v0.4/table-s3-robustness.json",
+      "sha256": "e21571c31749bfa806e9f60c1d1466b4700b2a7b0c84ed2d7d30f890a8e6272a"
+    }
+  ],
+  "schema": "mise.publication.table-provenance.v0.4",
+  "sources": [
+    {
+      "bytes": 445073,
+      "fields": [
+        "variants.*.results[*].{seed,severity,success,failure,recovery_attempts,direct_object_write}"
+      ],
+      "path": "artifacts/research/robustness_severity_100.json",
+      "sample_units": "100 scene episodes per severity, repeated seeds 3001–3100",
+      "sha256": "98b42fa296adca61a05b9520fcf56835c4add068304f4d9bf7aea5726d7ee396",
+      "transformations": [
+        "Exclusive terminal-outcome classification by exact message and one anchored reachability regex."
+      ]
+    },
+    {
+      "bytes": 253535,
+      "fields": [
+        "variants.*.results[*].{seed,success,failure,localization_counts}",
+        "variants.*.{episodes_using_oracle_fallback,oracle_fallback_calls}"
+      ],
+      "path": "artifacts/research/perception_visibility_ceiling_100.json",
+      "sample_units": "Same 100 seeds per severity, diagnostic privileged intervention",
+      "sha256": "94fd22a66a70a16c2bb0a9c8395b8625a07a1118584ee65f627b69c16b86b7e3",
+      "transformations": [
+        "Join normal/fallback seed outcomes; count invoked fallback episodes and calls."
+      ]
+    },
+    {
+      "bytes": 98381,
+      "fields": [
+        "cases",
+        "fork_trace[*].{preclassification,handler_outcome}"
+      ],
+      "path": "artifacts/research/fork_recovery_trace.json",
+      "sample_units": "36 selected seed–severity cases, 28 unique seeds, 72 handler events",
+      "sha256": "aa2c3392b1550fe118a43639361a191f66f9c33b806009182aed733a76e45b15",
+      "transformations": [
+        "Count saved diagnostic classifications; no prevalence or confidence interval."
+      ]
+    },
+    {
+      "bytes": 568460,
+      "fields": [
+        "results[*].{seed,severity,classification}"
+      ],
+      "path": "artifacts/research/handoff_trace.json",
+      "sample_units": "50 selected seed–severity cases, 28 unique seeds",
+      "sha256": "c8307f859eff3aedc5e1345d89bc1e3c8dd6b9d9cf750daee2127d1a85bdd3aa",
+      "transformations": [
+        "Count saved mechanism taxonomy; selected repeated cases are not independent trials."
+      ]
+    },
+    {
+      "bytes": 148914,
+      "fields": [
+        "entire frozen numerical record"
+      ],
+      "path": "paper/tables/v0.2/table-3-robustness.json",
+      "sample_units": "original units retained",
+      "sha256": "e323d769255954d9d58a3ab342ea45c70ef7213623c37bf8193ddd1daa2e6914",
+      "transformations": []
+    },
+    {
+      "bytes": 5717,
+      "fields": [
+        "sources",
+        "statistics",
+        "caption",
+        "limitations"
+      ],
+      "path": "paper/tables/v0.2/table-3-robustness.provenance.json",
+      "sample_units": "provenance chain",
+      "sha256": "5cd0813d14cf1942128058f1d3a4de4f8acb967cc77e0fc35f624a66ba5a89da",
+      "transformations": []
+    },
+    {
+      "bytes": 145777,
+      "fields": [
+        "Draft tables: Table 3",
+        "Results",
+        "Discussion",
+        "Limitations"
+      ],
+      "path": "paper/mise-manuscript-v0.3.md",
+      "sample_units": "corrected interpretation",
+      "sha256": "72204ac4541814a0ce632de3d12b2bf6966309cd9049d1599c41cd0c3cc835a5",
+      "transformations": []
+    },
+    {
+      "bytes": 14624,
+      "fields": [
+        "Six-table review",
+        "Must fix"
+      ],
+      "path": "paper/manual-review-findings-v0.3.md",
+      "sample_units": "layout and target-label corrections",
+      "sha256": "a77ce2edd57dee2732db0c83cb0fab63b9b62b6b82b8e095a6bde2dcce2e4bda",
+      "transformations": []
+    },
+    {
+      "bytes": 14621,
+      "fields": [
+        "Units, dependence and denominators",
+        "Interval and matched-test conventions"
+      ],
+      "path": "docs/research/paper-statistical-audit.md",
+      "sample_units": "statistical interpretation",
+      "sha256": "f08d886b0c5ac0aaae865319b827417fd23d1f8b2a7fb68aa4fdc75f54152991",
+      "transformations": []
+    },
+    {
+      "bytes": 9812,
+      "fields": [
+        "SUPPORTED",
+        "SUPPORTED WITH QUALIFICATION",
+        "NOT SUPPORTED"
+      ],
+      "path": "docs/research/paper-claim-ledger.md",
+      "sample_units": "claim boundaries",
+      "sha256": "3df2b85cf404b84ba9008b7b5fe4bd91bf4407eee81ccd725a7fc8d63f483c1f",
+      "transformations": []
+    }
+  ],
+  "statistics": "Frozen Wilson 95% marginal intervals; exact two-sided matched McNemar; study-specific multiplicity only. Model SD is sample SD, not CI.",
+  "title": "Supplementary Table S3. Complete severity and failure accounting",
+  "transformations": [
+    "Verify input Git blobs and prior SHA-256; retain original full-precision data.",
+    "Reflow prose and table blocks; compact selected main rows without pooling observations.",
+    "Recheck saved recovery pairing, Wilson intervals, model means/SD, and matched p values.",
+    "Wilson 95% intervals are marginal; selected mechanism cases are not independent population samples."
+  ],
+  "version": "0.4"
+}

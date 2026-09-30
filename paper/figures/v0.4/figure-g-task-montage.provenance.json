@@ -1,0 +1,413 @@
+{
+  "asset": "figure-g-task-montage",
+  "caption": "Figure G. Complete eight-boundary stream from preregistered seed 9001/model 2026, in recorded order, so the task progression can be inspected without opening the video. Stage and phase labels are outside the unchanged saved images. Panels b\u2013g precede the labeled phase; they do not show that phase completed. Initial a and phase-1 b have identical pixels, qpos and time (0.6 s); the dashed connection means authorization only, not motion. Solid arrows, including d-to-e row wrap, indicate recorded executor progression. Between b and c, drawer opening and concurrent mug placement (steps 1 and 7) complete; subsequent intervals execute plate placement (2), spoon retrieval (3), handoff (4), spoon placement with bounded recovery (5), and fork placement plus arm-B parking (6). These are observed transitions, not new DAG edges or learned low-level actions. Predicted/eligible phase labels show constrained authorization, while deterministic skills execute motions and the final evaluator independently establishes success. Images are existing 768\u00d7768 offline visualizations from the original captured states, not the separate 256\u00d7256 gate inputs; this generator performs no simulation or new rendering. Eight frames contain seven distinct images. Fixed framing partially clips arm B and cannot verify contact retention; no unsaved moving-handoff state is invented. One preselected successful episode is qualitative evidence, not a success-rate sample.",
+  "disposition": "main",
+  "extracted_plot_data": {
+    "frames": [
+      {
+        "completed_steps": [],
+        "decision": null,
+        "index": 0,
+        "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/00_initial_overhead768.png",
+        "simulation_seconds": 0.6000000000000004
+      },
+      {
+        "completed_steps": [],
+        "decision": {
+          "acceptance_reason": "eligible_phase",
+          "accepted": true,
+          "active_step": {
+            "arm": "A",
+            "id": 1,
+            "object": "drawer",
+            "skill": "open_drawer",
+            "target": "drawer_open"
+          },
+          "command": "Set the table.",
+          "confidence": 0.9971502423286438,
+          "control_step_index": 0,
+          "decision_index": 0,
+          "expected_phase": 1,
+          "inference_latency_ms": 4.9771154299378395,
+          "latest_completed_phase": null,
+          "predicted_phase": 1,
+          "rejection_reason": null,
+          "simulation_seconds": 0.6000000000000004
+        },
+        "index": 1,
+        "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/01_drawer_mug_start_overhead768.png",
+        "simulation_seconds": 0.6000000000000004
+      },
+      {
+        "completed_steps": [
+          1,
+          7
+        ],
+        "decision": {
+          "acceptance_reason": "completed_phase_progress",
+          "accepted": true,
+          "active_step": {
+            "arm": "A",
+            "id": 2,
+            "object": "plate",
+            "skill": "pick_place",
+            "target": "table_center"
+          },
+          "command": "Set the table.",
+          "confidence": 0.9971713423728943,
+          "control_step_index": 627,
+          "decision_index": 1,
+          "expected_phase": 2,
+          "inference_latency_ms": 4.562503658235073,
+          "latest_completed_phase": 1,
+          "predicted_phase": 1,
+          "rejection_reason": null,
+          "simulation_seconds": 21.499999999998963
+        },
+        "index": 2,
+        "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/02_plate_start_after_drawer_mug_overhead768.png",
+        "simulation_seconds": 21.499999999998963
+      },
+      {
+        "completed_steps": [
+          1,
+          7,
+          2
+        ],
+        "decision": {
+          "acceptance_reason": "completed_phase_progress",
+          "accepted": true,
+          "active_step": {
+            "arm": "A",
+            "id": 3,
+            "object": "spoon",
+            "skill": "pick",
+            "target": "held_by_A"
+          },
+          "command": "Set the table.",
+          "confidence": 0.9963108897209167,
+          "control_step_index": 1197,
+          "decision_index": 2,
+          "expected_phase": 3,
+          "inference_latency_ms": 5.9634363278746605,
+          "latest_completed_phase": 2,
+          "predicted_phase": 2,
+          "rejection_reason": null,
+          "simulation_seconds": 40.50000000000353
+        },
+        "index": 3,
+        "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/03_retrieval_start_after_plate_overhead768.png",
+        "simulation_seconds": 40.50000000000353
+      },
+      {
+        "completed_steps": [
+          1,
+          7,
+          2,
+          3
+        ],
+        "decision": {
+          "acceptance_reason": "completed_phase_progress",
+          "accepted": true,
+          "active_step": {
+            "arm": "both",
+            "id": 4,
+            "object": "spoon",
+            "skill": "handoff",
+            "target": "held_by_B"
+          },
+          "command": "Set the table.",
+          "confidence": 0.9967054724693298,
+          "control_step_index": 2037,
+          "decision_index": 3,
+          "expected_phase": 4,
+          "inference_latency_ms": 5.425897426903248,
+          "latest_completed_phase": 3,
+          "predicted_phase": 3,
+          "rejection_reason": null,
+          "simulation_seconds": 68.50000000002176
+        },
+        "index": 4,
+        "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/04_handoff_start_after_retrieval_overhead768.png",
+        "simulation_seconds": 68.50000000002176
+      },
+      {
+        "completed_steps": [
+          1,
+          7,
+          2,
+          3,
+          4
+        ],
+        "decision": {
+          "acceptance_reason": "eligible_phase",
+          "accepted": true,
+          "active_step": {
+            "arm": "B",
+            "id": 5,
+            "object": "spoon",
+            "skill": "pick_place",
+            "target": "table_right"
+          },
+          "command": "Set the table.",
+          "confidence": 0.9957433342933655,
+          "control_step_index": 2502,
+          "decision_index": 4,
+          "expected_phase": 5,
+          "inference_latency_ms": 5.565612576901913,
+          "latest_completed_phase": 4,
+          "predicted_phase": 5,
+          "rejection_reason": null,
+          "simulation_seconds": 83.99999999998563
+        },
+        "index": 5,
+        "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/05_spoon_placement_start_after_handoff_overhead768.png",
+        "simulation_seconds": 83.99999999998563
+      },
+      {
+        "completed_steps": [
+          1,
+          7,
+          2,
+          3,
+          4,
+          5
+        ],
+        "decision": {
+          "acceptance_reason": "completed_phase_progress",
+          "accepted": true,
+          "active_step": {
+            "arm": "A",
+            "id": 6,
+            "object": "fork",
+            "skill": "pick_place",
+            "target": "table_left"
+          },
+          "command": "Set the table.",
+          "confidence": 0.9960313439369202,
+          "control_step_index": 3252,
+          "decision_index": 5,
+          "expected_phase": 6,
+          "inference_latency_ms": 6.6756680607795715,
+          "latest_completed_phase": 5,
+          "predicted_phase": 5,
+          "rejection_reason": null,
+          "simulation_seconds": 108.99999999992737
+        },
+        "index": 6,
+        "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/06_fork_start_after_spoon_placement_overhead768.png",
+        "simulation_seconds": 108.99999999992737
+      },
+      {
+        "completed_steps": [
+          1,
+          7,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "decision": null,
+        "index": 7,
+        "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/07_terminal_overhead768.png",
+        "simulation_seconds": 137.99999999993082
+      }
+    ],
+    "outgoing_interval_labels": [
+      "Authorization only",
+      "Executed 1 + 7",
+      "Executed 2",
+      "Executed 3",
+      "Executed 4",
+      "Executed 5 + recovery",
+      "Executed 6 + B park"
+    ]
+  },
+  "family": "G",
+  "frozen_research_head": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "generator": {
+    "path": "paper/scripts/build_figures_v04.py",
+    "sha256": "c78e4ded47525a18a5d22033d833b5209ed29f341d437d8f72b67eb7ee8c9f59"
+  },
+  "layout": {
+    "all_text_at_least_8pt": true,
+    "approved_placement_widths_mm": [
+      180
+    ],
+    "canvas_height_mm": 164.99999984722223,
+    "canvas_width_mm": 179.99999983333333,
+    "counterfactual_at_90mm_minimum_pt": 4.000000003703704,
+    "intended_width_mm": 180,
+    "maximum_effective_font_pt": 10.00000000925926,
+    "measurement_method": "Recursive SVG transform matrices; norm of transformed font-height vector, then viewBox-to-physical-width scaling. No tight bounding-box export.",
+    "median_effective_font_pt": 8.000000007407408,
+    "minimum_effective_font_pt": 8.000000007407408,
+    "minimum_font_text_examples": [
+      "t = 0.6 s",
+      "same state as b",
+      "t = 0.6 s",
+      "pred. 1 / eligible 1",
+      "accept eligible",
+      "t = 21.5 s",
+      "pred. 1 / eligible 2",
+      "accept completed",
+      "t = 40.5 s",
+      "pred. 2 / eligible 3",
+      "accept completed",
+      "t = 68.5 s",
+      "pred. 3 / eligible 4",
+      "accept completed",
+      "t = 84 s",
+      "pred. 5 / eligible 5"
+    ],
+    "svg_height_pt": 467.716535,
+    "svg_width_pt": 510.23622,
+    "text_elements": 40
+  },
+  "limits": [
+    "No new simulation, rendering, camera changes, crop or image enhancement.",
+    "Partial clipping in original camera retained.",
+    "Initial and phase-1 frame are the same physical state."
+  ],
+  "new_experiments": false,
+  "old_generators_executed": false,
+  "outputs": {
+    "paper/figures/v0.4/figure-g-task-montage.png": "459fd4f80cb4f5387a33f580c370126d3c6824dc9647ea316d050587ea5e2aa6",
+    "paper/figures/v0.4/figure-g-task-montage.svg": "01e82b74a4eb5cc2b2b20f760ff349f145e16f4aef15b43b985c722547106c06"
+  },
+  "panels": {
+    "connectors": "recorded completed_steps progression, not new dependency edges",
+    "gate annotations": "frames[*].decision",
+    "panels a\u2013h": "manifest.frames[0:8] in saved order",
+    "terminal outcome": "episode.result.independent_full_task_success"
+  },
+  "schema": "mise.publication.figure-provenance.v0.4",
+  "scientific_image_operations": "None: saved arrays displayed in full, without enhancement, cropping, or recoloring. Display scaling only.",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "python": "3.12.3"
+  },
+  "sources": [
+    {
+      "fields": [
+        "frames[*]"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/manifest.json",
+      "sample_units": "complete eight-boundary stream of one preregistered seed/model episode",
+      "sha256": "7d082f3c82e0bdbbece0dde4610cbefbd69cba44467b069dd0484ae28b729320",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/00_initial_overhead768.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "5261c3c1be5351ed439536eecd34e6d2c330705f2334d1e5f08dd258a0098b57",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/01_drawer_mug_start_overhead768.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "5261c3c1be5351ed439536eecd34e6d2c330705f2334d1e5f08dd258a0098b57",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/02_plate_start_after_drawer_mug_overhead768.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "79af44435ca6042a801830cb0b6e25f6ba3579e003bc6f3ff7bffdee7f3592fc",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/03_retrieval_start_after_plate_overhead768.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "6ee132a8e645bb368f78113b2bec2055a095c3e3a192bf705b1b0356809a70f9",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/04_handoff_start_after_retrieval_overhead768.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "80fc7f5efa7a1a153fad674bb81308098ef36b93d04a0262a92e5c66829ff4c8",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/05_spoon_placement_start_after_handoff_overhead768.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "d0f46c54bb82776511fc327cdf0ebee8ee9fa37a5ae2863b62cf3df867a61b7c",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/06_fork_start_after_spoon_placement_overhead768.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "eeda609c871e23df770f9e3b13153178f1f243dd2d620c1f1609a9b48491c61c",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "complete original RGB pixel array"
+      ],
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/07_terminal_overhead768.png",
+      "sample_units": "one saved, preregistered observation or visualization",
+      "sha256": "d451be2471adea449c78a404973884d3d512c164a7cc22b7e3ec2438a489f9ff",
+      "transformations": [
+        "lossless pixel/hash verification; full-array display only"
+      ]
+    },
+    {
+      "fields": [
+        "result.success",
+        "result.independent_full_task_success",
+        "result.decisions",
+        "result.completed_steps"
+      ],
+      "path": "artifacts/research/vla_closed_loop_50_episodes/seed_9001_vla_2026.json",
+      "sample_units": "independent evaluation of the one depicted episode",
+      "sha256": "856986e8b148b22aa452ae22c069eed5486ab63b90241500040a07317e27ec01",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "visualization"
+      ],
+      "path": "eval/research/vla_closed_loop_50_protocol.yaml",
+      "sample_units": "preregistered visualization seed/checkpoint",
+      "sha256": "01b2d04395c1acea511df340ad007049defb05c85e476375f261c83803345cc1",
+      "transformations": []
+    }
+  ],
+  "statistics": "Descriptive extraction of frozen values; saved Wilson intervals where indicated. No new inferential tests."
+}

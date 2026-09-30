@@ -1,0 +1,350 @@
+{
+  "base_commit": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "caption": "Corrected task-specific progress classification in two test populations. Metrics are percentages reported as mean ± sample SD across five frozen training seeds (42, 123, 2026, 3407, 7777); SD is in percentage points, not a confidence interval. The same models share each population, and each image contributes three dependent command examples. These are classifier scores, not physical task success.",
+  "disposition": "main",
+  "interpretation_corrections": [
+    "Different-phase-image values retain the original image's phase target; not accuracy against replacement-image labels.",
+    "Matching command target is recorded source-controller phase; incompatible command target is WAIT 0.",
+    "Success-conditioned fresh 24/25 trajectory population and model-versus-trajectory SD remain explicit."
+  ],
+  "layout": {
+    "body_font_pt_minimum_target": 9,
+    "font_policy": "Wrap text or paginate blocks; never shrink text to force fit.",
+    "maximum_columns": 4,
+    "recommended_width_mm": 180,
+    "status": "Reflowed Markdown; final PDF/typeset fit remains unmeasured in this no-PDF phase."
+  },
+  "numerical_data": {
+    "across_model_seed": {
+      "fresh": {
+        "accuracy": {
+          "maximum": 0.9734126984126984,
+          "mean": 0.9733333333333334,
+          "minimum": 0.9731150793650793,
+          "n": 5,
+          "sample_standard_deviation": 0.00012934925407148066
+        },
+        "blocked_command_accuracy": {
+          "maximum": 0.9916666666666667,
+          "mean": 0.9916071428571429,
+          "minimum": 0.9913690476190476,
+          "n": 5,
+          "sample_standard_deviation": 0.000133099284374987
+        },
+        "different_phase_image_accuracy": {
+          "maximum": 0.03244047619047619,
+          "mean": 0.03244047619047619,
+          "minimum": 0.03244047619047619,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "macro_f1": {
+          "maximum": 0.969334631359405,
+          "mean": 0.969256271319232,
+          "minimum": 0.9690492183782348,
+          "n": 5,
+          "sample_standard_deviation": 0.00012457661383190135
+        },
+        "macro_recall": {
+          "maximum": 0.963405434769189,
+          "mean": 0.9633307938016908,
+          "minimum": 0.9631424592085943,
+          "n": 5,
+          "sample_standard_deviation": 0.00011559657089402679
+        },
+        "matching_command_accuracy": {
+          "maximum": 0.9642857142857143,
+          "mean": 0.9642857142857142,
+          "minimum": 0.9642857142857143,
+          "n": 5,
+          "sample_standard_deviation": 1.2412670766236366e-16
+        },
+        "normal_full_task_accuracy": {
+          "maximum": 0.9642857142857143,
+          "mean": 0.9641071428571429,
+          "minimum": 0.9636904761904762,
+          "n": 5,
+          "sample_standard_deviation": 0.000266198568749974
+        },
+        "paired_command_switch_accuracy": {
+          "maximum": 0.9642857142857143,
+          "mean": 0.9642261904761906,
+          "minimum": 0.9639880952380953,
+          "n": 5,
+          "sample_standard_deviation": 0.000133099284374987
+        },
+        "visual_causal_drop": {
+          "maximum": 0.9318452380952381,
+          "mean": 0.9316666666666669,
+          "minimum": 0.93125,
+          "n": 5,
+          "sample_standard_deviation": 0.00026619856874997397
+        }
+      },
+      "inspected_fixed": {
+        "accuracy": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "blocked_command_accuracy": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "different_phase_image_accuracy": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "minimum": 0.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "macro_f1": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "macro_recall": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "matching_command_accuracy": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "normal_full_task_accuracy": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "paired_command_switch_accuracy": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        },
+        "visual_causal_drop": {
+          "maximum": 1.0,
+          "mean": 1.0,
+          "minimum": 1.0,
+          "n": 5,
+          "sample_standard_deviation": 0.0
+        }
+      }
+    },
+    "model_seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "populations": [
+      {
+        "dependent_frame_command_examples": 1665,
+        "planned_trajectories": 5,
+        "population": "inspected_fixed",
+        "previously_inspected": true,
+        "represented_trajectories": 4,
+        "represented_trajectory_seeds": [
+          62000,
+          62002,
+          62003,
+          62004
+        ],
+        "unique_images": 555,
+        "unrepresented_planned_trajectory_ids": [
+          "test-62001"
+        ]
+      },
+      {
+        "dependent_frame_command_examples": 10080,
+        "failed_source_outcomes": [
+          {
+            "failure": "Full task was not independently verified.",
+            "recorded_observations": 1234,
+            "represented_vla_examples": 0,
+            "seed": 8024,
+            "source_wall_seconds": 808.716740116477,
+            "success": false,
+            "trajectory_id": "test-8024",
+            "usable_frames_at_frozen_stride": 124
+          }
+        ],
+        "planned_trajectories": 25,
+        "population": "fresh",
+        "previously_inspected_at_protocol_freeze": false,
+        "represented_trajectories": 24,
+        "represented_trajectory_seeds": [
+          8001,
+          8002,
+          8003,
+          8004,
+          8005,
+          8006,
+          8007,
+          8008,
+          8009,
+          8010,
+          8011,
+          8012,
+          8013,
+          8014,
+          8015,
+          8016,
+          8017,
+          8018,
+          8019,
+          8020,
+          8021,
+          8022,
+          8023,
+          8025
+        ],
+        "unique_images": 3360
+      }
+    ],
+    "trajectory_variation_separate_unit": {
+      "across_independent_trajectory_mean_accuracy": {
+        "maximum": 0.9774891774891774,
+        "mean": 0.9733002906915951,
+        "minimum": 0.9685990338164251,
+        "n": 24,
+        "sample_standard_deviation": 0.0028491551650591156,
+        "unit": "source_trajectory"
+      },
+      "model_mean_accuracy_by_trajectory": {
+        "8001": 0.9734299516908212,
+        "8002": 0.9758454106280193,
+        "8003": 0.9685990338164251,
+        "8004": 0.9734299516908212,
+        "8005": 0.9758454106280193,
+        "8006": 0.9710144927536232,
+        "8007": 0.9774891774891774,
+        "8008": 0.9758454106280193,
+        "8009": 0.9774891774891774,
+        "8010": 0.9758454106280193,
+        "8011": 0.9718614718614719,
+        "8012": 0.9734299516908212,
+        "8013": 0.9758454106280193,
+        "8014": 0.9710144927536232,
+        "8015": 0.9685990338164251,
+        "8016": 0.9758454106280193,
+        "8017": 0.9710144927536232,
+        "8018": 0.9758454106280193,
+        "8019": 0.9734299516908212,
+        "8020": 0.9710144927536232,
+        "8021": 0.9710144927536232,
+        "8022": 0.9758454106280193,
+        "8023": 0.9710144927536232,
+        "8025": 0.9685990338164251
+      },
+      "per_model_trajectory_accuracy": {
+        "123": {
+          "maximum": 0.9783549783549783,
+          "mean": 0.9733724407637451,
+          "minimum": 0.9685990338164251,
+          "n": 24,
+          "sample_standard_deviation": 0.002967856882377512,
+          "unit": "source_trajectory"
+        },
+        "2026": {
+          "maximum": 0.9783549783549783,
+          "mean": 0.9733724407637451,
+          "minimum": 0.9685990338164251,
+          "n": 24,
+          "sample_standard_deviation": 0.002967856882377512,
+          "unit": "source_trajectory"
+        },
+        "3407": {
+          "maximum": 0.9783549783549783,
+          "mean": 0.9733724407637451,
+          "minimum": 0.9685990338164251,
+          "n": 24,
+          "sample_standard_deviation": 0.002967856882377512,
+          "unit": "source_trajectory"
+        },
+        "42": {
+          "maximum": 0.9783549783549783,
+          "mean": 0.9732822531735575,
+          "minimum": 0.9685990338164251,
+          "n": 24,
+          "sample_standard_deviation": 0.002839997278722096,
+          "unit": "source_trajectory"
+        },
+        "7777": {
+          "maximum": 0.9761904761904762,
+          "mean": 0.9731018779931824,
+          "minimum": 0.9685990338164251,
+          "n": 24,
+          "sample_standard_deviation": 0.002633795240595613,
+          "unit": "source_trajectory"
+        }
+      },
+      "perfect_for_all_five_models": {
+        "proportion": 0.0,
+        "successes": 0,
+        "trials": 24,
+        "wilson_95_lower": 0.0,
+        "wilson_95_upper": 0.13797620467498017
+      },
+      "perfect_trajectory_proportion_per_model": {
+        "123": {
+          "proportion": 0.0,
+          "successes": 0,
+          "trials": 24,
+          "wilson_95_lower": 0.0,
+          "wilson_95_upper": 0.13797620467498017
+        },
+        "2026": {
+          "proportion": 0.0,
+          "successes": 0,
+          "trials": 24,
+          "wilson_95_lower": 0.0,
+          "wilson_95_upper": 0.13797620467498017
+        },
+        "3407": {
+          "proportion": 0.0,
+          "successes": 0,
+          "trials": 24,
+          "wilson_95_lower": 0.0,
+          "wilson_95_upper": 0.13797620467498017
+        },
+        "42": {
+          "proportion": 0.0,
+          "successes": 0,
+          "trials": 24,
+          "wilson_95_lower": 0.0,
+          "wilson_95_upper": 0.13797620467498017
+        },
+        "7777": {
+          "proportion": 0.0,
+          "successes": 0,
+          "trials": 24,
+          "wilson_95_lower": 0.0,
+          "wilson_95_upper": 0.13797620467498017
+        }
+      }
+    }
+  },
+  "original_table_number": 4,
+  "precision": "Full original precision retained; rounding is display-only.",
+  "schema": "mise.publication.table.v0.4",
+  "title": "Table 4. Classifier populations and model variation",
+  "version": "0.4"
+}

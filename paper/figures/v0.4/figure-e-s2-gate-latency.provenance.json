@@ -1,0 +1,80 @@
+{
+  "asset": "figure-e-s2-gate-latency",
+  "caption": "Supplementary Figure E-S2. Empirical CDF of all 300 synchronized prediction calls per clean-study model, including preprocessing and initial calls, but excluding rendering and model loading. The logarithmic horizontal scale retains the slow first call (about 346 ms) rather than clipping or warming it away. Five curves describe separately run checkpoints in fixed run order, not randomized hardware comparisons. The 1500 calls share 50 environment seeds and are not independent episode replications. Latency is secondary implementation evidence, not success or safety evidence.",
+  "disposition": "supplement",
+  "family": "E",
+  "frozen_research_head": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "generator": {
+    "path": "paper/scripts/build_figures_v04.py",
+    "sha256": "c78e4ded47525a18a5d22033d833b5209ed29f341d437d8f72b67eb7ee8c9f59"
+  },
+  "layout": {
+    "all_text_at_least_8pt": true,
+    "approved_placement_widths_mm": [
+      90
+    ],
+    "canvas_height_mm": 110.00000013333332,
+    "canvas_width_mm": 89.99999991666667,
+    "counterfactual_at_90mm_minimum_pt": 8.000000007407408,
+    "intended_width_mm": 90,
+    "maximum_effective_font_pt": 8.500000007870371,
+    "measurement_method": "Recursive SVG transform matrices; norm of transformed font-height vector, then viewBox-to-physical-width scaling. No tight bounding-box export.",
+    "median_effective_font_pt": 8.000000007407408,
+    "minimum_effective_font_pt": 8.000000007407408,
+    "minimum_font_text_examples": [
+      "5",
+      "10",
+      "50",
+      "100",
+      "400",
+      "0.0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1.0",
+      "42",
+      "123",
+      "2026",
+      "3407",
+      "7777"
+    ],
+    "svg_height_pt": 311.811024,
+    "svg_width_pt": 255.11811,
+    "text_elements": 19
+  },
+  "limits": [
+    "Fixed run order, no hardware causality claim.",
+    "All calls including first calls retained."
+  ],
+  "new_experiments": false,
+  "old_generators_executed": false,
+  "outputs": {
+    "paper/figures/v0.4/figure-e-s2-gate-latency.png": "79017d9bf9285b2074dee562675952205681d7c7506890acd24f96dd6c79c997",
+    "paper/figures/v0.4/figure-e-s2-gate-latency.svg": "dc984284adbd8c2a27d49403dccc6e84f52a220b8925ad1958bc37f33561ac56"
+  },
+  "panels": {
+    "curves": "extracted_plot_data.latency[vla_<seed>].all_call_latency_ms"
+  },
+  "schema": "mise.publication.figure-provenance.v0.4",
+  "scientific_image_operations": "None: saved arrays displayed in full, without enhancement, cropping, or recoloring. Display scaling only.",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "python": "3.12.3"
+  },
+  "sources": [
+    {
+      "fields": [
+        "extracted_plot_data"
+      ],
+      "path": "paper/figures/v0.2/figure-e-clean-closed-loop.provenance.json",
+      "sample_units": "50 matched environment seeds \u00d7 seven variants; five separately trained models",
+      "sha256": "fcb79cbb17af14b348c3a1ed40c84a8771ec9f76feeaef438c1c1eaf03d7bf6e",
+      "transformations": [
+        "paired cells counted directly from saved seed-by-variant outcome matrix"
+      ]
+    }
+  ],
+  "statistics": "Descriptive extraction of frozen values; saved Wilson intervals where indicated. No new inferential tests."
+}

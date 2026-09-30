@@ -1,0 +1,87 @@
+{
+  "asset": "figure-a-recovery",
+  "caption": "Figure A. Recovery and shifted-scene success. (a) Marginal full-task success with saved 95% Wilson intervals on 100 matched nominal seeds (2001\u20132100); paired gains/losses and tests are in Table 2. (b) Each severity uses the same 100 seeds (3001\u20133100), a different block from (a). Filled circles show normal RGB execution and open squares the privileged-fallback diagnostic; their rates coincide. The diagnostic is not a deployable perception result. Severity levels are discrete scene-randomization regimes, not an interpolated physical scale. Both success axes start at zero; intervals describe environment episodes, not control steps.",
+  "disposition": "main",
+  "family": "A",
+  "frozen_research_head": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "generator": {
+    "path": "paper/scripts/build_figures_v04.py",
+    "sha256": "c78e4ded47525a18a5d22033d833b5209ed29f341d437d8f72b67eb7ee8c9f59"
+  },
+  "layout": {
+    "all_text_at_least_8pt": true,
+    "approved_placement_widths_mm": [
+      180
+    ],
+    "canvas_height_mm": 85.00000003888889,
+    "canvas_width_mm": 179.99999983333333,
+    "counterfactual_at_90mm_minimum_pt": 4.000000003703704,
+    "intended_width_mm": 180,
+    "maximum_effective_font_pt": 9.000000008333334,
+    "measurement_method": "Recursive SVG transform matrices; norm of transformed font-height vector, then viewBox-to-physical-width scaling. No tight bounding-box export.",
+    "median_effective_font_pt": 8.000000007407408,
+    "minimum_effective_font_pt": 8.000000007407408,
+    "minimum_font_text_examples": [
+      "No recovery",
+      "Blind retry",
+      "Adaptive",
+      "0",
+      "25",
+      "50",
+      "75",
+      "100",
+      "1",
+      "2",
+      "3",
+      "4",
+      "0",
+      "25",
+      "50",
+      "75"
+    ],
+    "svg_height_pt": 240.944882,
+    "svg_width_pt": 510.23622,
+    "text_elements": 23
+  },
+  "limits": [],
+  "new_experiments": false,
+  "old_generators_executed": false,
+  "outputs": {
+    "paper/figures/v0.4/figure-a-recovery.png": "126d1fd72e1b9d7b7c91fc5f98f84bd0cc970052ae4ac62f18577d38aa12615c",
+    "paper/figures/v0.4/figure-a-recovery.svg": "91109d68b3deca51c6985aa9304709146a2aff4eded86b9141ca5b2d58cee76f"
+  },
+  "panels": {
+    "a": "recovery.variants[none,blind_retry,adaptive].{rate,wilson95}",
+    "b": "robustness.rows[*].{severity,variant,rate,wilson95}"
+  },
+  "schema": "mise.publication.figure-provenance.v0.4",
+  "scientific_image_operations": "None: saved arrays displayed in full, without enhancement, cropping, or recoloring. Display scaling only.",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.4.4",
+    "python": "3.12.3"
+  },
+  "sources": [
+    {
+      "fields": [
+        "recovery.variants",
+        "robustness.rows"
+      ],
+      "path": "paper/figures/v0.2/figure-a-recovery.data.json",
+      "sample_units": "matched full-task episode within each separately sampled study",
+      "sha256": "f904f437710e7cd071695cae31706358fd055016c0e368b399504144b3e843be",
+      "transformations": []
+    },
+    {
+      "fields": [
+        "sources",
+        "statistics"
+      ],
+      "path": "paper/figures/v0.2/figure-a-recovery.provenance.json",
+      "sample_units": "frozen upstream extraction lineage",
+      "sha256": "8373e5e968512982365a4d1d6943c0f7c1fdfc227ec99fed14e942b556ae2b0a",
+      "transformations": []
+    }
+  ],
+  "statistics": "Descriptive extraction of frozen values; saved Wilson intervals where indicated. No new inferential tests."
+}

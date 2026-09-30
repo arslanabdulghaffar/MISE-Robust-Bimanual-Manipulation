@@ -1,0 +1,79 @@
+{
+  "base_commit": "bbb4d8803c431d1048e3f014aab701ea78c98f79",
+  "caption": "Prepared-input classifier inference on one recorded Windows machine using CPU, integrated GPU, and NPU. Each device has 30 warmup calls and 300 timed calls; means/quantiles are descriptive milliseconds, not independent deployment trials. This is a legacy-model component-deployment record, not current-model accuracy or real-robot validation.",
+  "disposition": "supplementary",
+  "interpretation_corrections": [
+    "Legacy contaminated-objective model only; no corrected-model accuracy or robot throughput claim."
+  ],
+  "layout": {
+    "body_font_pt_minimum_target": 9,
+    "font_policy": "Wrap text or paginate blocks; never shrink text to force fit.",
+    "maximum_columns": 4,
+    "recommended_width_mm": 180,
+    "status": "Reflowed Markdown; final PDF/typeset fit remains unmeasured in this no-PDF phase."
+  },
+  "numerical_data": {
+    "excluded_fields": [
+      "held_out_accuracy",
+      "held_out_samples",
+      "single_stream_fps"
+    ],
+    "legacy_checkpoint_sha256": "d0666bf0a1c1ab147e42e0e02504fd03556e80fe0aa29f428e132e9febe41fa9",
+    "model_bin_sha256": "1d6604bf740cf72d88aa7598b1f1ebd578253ba9d8bbff35984d8c98d41618b2",
+    "model_xml_sha256": "55b43178fa262e15733c971456bae3d7a618fbd183bbbd7534e862783fd9eb9d",
+    "openvino_version": "2026.0.0-20965-c6d6a13a886-releases/2026/0",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "results": [
+      {
+        "benchmark_iterations": 300,
+        "compile_seconds": 0.2606923000421375,
+        "device_requested": "CPU",
+        "execution_devices": [
+          "CPU"
+        ],
+        "full_device_name": "Intel(R) Core(TM) Ultra 7 155H",
+        "inference_precision_hint": "<Type: 'float32'>",
+        "latency_mean_ms": 8.037793004574874,
+        "latency_p50_ms": 7.354000001214445,
+        "latency_p95_ms": 11.468480119947344,
+        "performance_hint": "LATENCY",
+        "warmup_iterations": 30
+      },
+      {
+        "benchmark_iterations": 300,
+        "compile_seconds": 8.45694709988311,
+        "device_requested": "GPU",
+        "execution_devices": [
+          "GPU.0"
+        ],
+        "full_device_name": "Intel(R) Arc(TM) Graphics (iGPU)",
+        "inference_precision_hint": "<Type: 'float16'>",
+        "latency_mean_ms": 1.006630330812186,
+        "latency_p50_ms": 0.9636500617489219,
+        "latency_p95_ms": 1.3142701005563142,
+        "performance_hint": "PerformanceMode.LATENCY",
+        "warmup_iterations": 30
+      },
+      {
+        "benchmark_iterations": 300,
+        "compile_seconds": 1.1432798001915216,
+        "device_requested": "NPU",
+        "execution_devices": "NPU",
+        "full_device_name": "Intel(R) AI Boost",
+        "inference_precision_hint": "<Type: 'float16'>",
+        "latency_mean_ms": 2.103379664476961,
+        "latency_p50_ms": 2.078499994240701,
+        "latency_p95_ms": 2.9005248332396154,
+        "performance_hint": "PerformanceMode.LATENCY",
+        "warmup_iterations": 30
+      }
+    ],
+    "scope": "legacy classifier only; repeated prepared-input component calls on one machine",
+    "version": "0.2"
+  },
+  "original_table_number": 6,
+  "precision": "Full original precision retained; rounding is display-only.",
+  "schema": "mise.publication.table.v0.4",
+  "title": "Supplementary Table S6. Historical Intel component timing",
+  "version": "0.4"
+}
