@@ -1,0 +1,680 @@
+{
+  "annotation_id": "529a7ddd040a5b6a3fda",
+  "assignment": "physical_disturbance",
+  "authorization_contract": {
+    "eligible_phase": 3,
+    "latest_completed_phase": 2,
+    "legal_set": [
+      2,
+      3
+    ]
+  },
+  "boundary": 3,
+  "generation": {
+    "action": [
+      0.0,
+      -0.49999999999999994,
+      0.7,
+      -0.30000000000000004,
+      0.0,
+      0.8,
+      -1.3,
+      -0.5,
+      0.7,
+      -0.3,
+      0.0,
+      0.8
+    ],
+    "after": {
+      "arm_touch": [],
+      "drawer_dwell_s": 0.0,
+      "drawer_open_fraction": -1.6056385143078875e-07,
+      "externally_supported": true,
+      "failed_predicates": [
+        "drawer_current_open",
+        "drawer_dwell"
+      ],
+      "handoff_certified": false,
+      "handoff_phase": "awaiting_A",
+      "held_by": [],
+      "legacy_source_envelope": true,
+      "mug": {
+        "angular_speed_rad_s": 0.0011759027377341304,
+        "axis_error_degrees": null,
+        "center_error_m": 0.005006182334420828,
+        "height_m": 0.8147738202374883,
+        "held_by": [],
+        "linear_speed_m_s": 5.02752447117754e-05,
+        "region": "mug_upper_right",
+        "released": true,
+        "stable_duration_s": 27.534000000003864,
+        "table_supported": true,
+        "tilt_degrees": 0.06261077569420659
+      },
+      "plate": {
+        "angular_speed_rad_s": 0.001153641343866807,
+        "axis_error_degrees": null,
+        "center_error_m": 0.007179992823032145,
+        "height_m": 0.7838162806595327,
+        "held_by": [],
+        "linear_speed_m_s": 1.4529618752548697e-05,
+        "region": "plate_center",
+        "released": true,
+        "stable_duration_s": 7.100000000008677,
+        "table_supported": true,
+        "tilt_degrees": 0.012626802461370289
+      },
+      "predicates": {
+        "drawer_current_open": false,
+        "drawer_dwell": false,
+        "geometry_certified": true,
+        "mug_goal_dwell": true,
+        "no_violations": true,
+        "plate_goal_dwell": true,
+        "spoon_drawer_support": true,
+        "spoon_no_arm_contact": true,
+        "spoon_source_geometry": true
+      },
+      "source_half_widths_m": [
+        0.14,
+        0.07
+      ],
+      "spoon_contact_geoms": [
+        "drawer_bottom",
+        "spoon_rack_1"
+      ],
+      "spoon_drawer_local_center": [
+        0.0013695541175234027,
+        -0.02353217703355659,
+        0.01925850978137933
+      ],
+      "status": "invalid_target_loss",
+      "target_predicate": "drawer_current_open",
+      "time": 42.000000000005365,
+      "violations": []
+    },
+    "before": {
+      "arm_touch": [],
+      "drawer_dwell_s": 28.500000000002856,
+      "drawer_open_fraction": 0.9397163496029822,
+      "externally_supported": true,
+      "failed_predicates": [],
+      "handoff_certified": false,
+      "handoff_phase": "awaiting_A",
+      "held_by": [],
+      "legacy_source_envelope": true,
+      "mug": {
+        "angular_speed_rad_s": 0.010476141741909402,
+        "axis_error_degrees": null,
+        "center_error_m": 0.005012410777055637,
+        "height_m": 0.8147742408963442,
+        "held_by": [],
+        "linear_speed_m_s": 0.00036092688828091813,
+        "region": "mug_upper_right",
+        "released": true,
+        "stable_duration_s": 26.03400000000203,
+        "table_supported": true,
+        "tilt_degrees": 0.052280949156351376
+      },
+      "plate": {
+        "angular_speed_rad_s": 0.0020770233903790593,
+        "axis_error_degrees": null,
+        "center_error_m": 0.007179798269957382,
+        "height_m": 0.7838169310567789,
+        "held_by": [],
+        "linear_speed_m_s": 1.7117078619968312e-05,
+        "region": "plate_center",
+        "released": true,
+        "stable_duration_s": 5.600000000006844,
+        "table_supported": true,
+        "tilt_degrees": 0.009086573223652685
+      },
+      "predicates": {
+        "drawer_current_open": true,
+        "drawer_dwell": true,
+        "geometry_certified": true,
+        "mug_goal_dwell": true,
+        "no_violations": true,
+        "plate_goal_dwell": true,
+        "spoon_drawer_support": true,
+        "spoon_no_arm_contact": true,
+        "spoon_source_geometry": true
+      },
+      "source_half_widths_m": [
+        0.14,
+        0.07
+      ],
+      "spoon_contact_geoms": [
+        "spoon_rack_0",
+        "spoon_rack_1"
+      ],
+      "spoon_drawer_local_center": [
+        0.016032349479551653,
+        -0.023507587128554885,
+        0.028811715922271608
+      ],
+      "status": "valid",
+      "target_predicate": "drawer_current_open",
+      "time": 40.50000000000353,
+      "violations": []
+    },
+    "boundary": 3,
+    "camera_monitor": {
+      "accepted": false,
+      "available": true,
+      "detail": "The drawer handle is not sufficiently visible in RGB.",
+      "reason": "unavailable_visual_verification"
+    },
+    "controller_motion_action_unchanged": true,
+    "disturbed": true,
+    "duration_s": 1.5000000000018332,
+    "end_time": 42.000000000005365,
+    "external_force_reset": true,
+    "force_N": -1.0,
+    "force_ticks": 30,
+    "original_action": [
+      0.0,
+      -0.49999999999999994,
+      0.7,
+      -0.30000000000000004,
+      0.0,
+      0.8,
+      -1.3,
+      -0.5,
+      0.7,
+      -0.3,
+      0.0,
+      0.8
+    ],
+    "settle_ticks": 15,
+    "start_time": 40.50000000000353,
+    "trace": [
+      {
+        "drawer_open_fraction": 0.9357735736056447,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "d2ee44417f8901d1ae29385342990188c8488369e702781597538d302f3c91c0",
+        "tick": 0,
+        "time": 40.53200000000357
+      },
+      {
+        "drawer_open_fraction": 0.9237150766972131,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "a25b0ef7feb3dc713883cdf75efe561c6638342cd6e182659a6311bc4ea0e9ae",
+        "tick": 1,
+        "time": 40.56600000000361
+      },
+      {
+        "drawer_open_fraction": 0.903918339225362,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "b44ef96d07cecd8f1dc217a6e567b0e91cbd268aed30f38395d8e47e6c59bdfa",
+        "tick": 2,
+        "time": 40.600000000003654
+      },
+      {
+        "drawer_open_fraction": 0.8785379378629197,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "e01a24aaffc3d2e3eaf2b54098109c10d5e54dd665261a8f76367371333fc4c0",
+        "tick": 3,
+        "time": 40.63200000000369
+      },
+      {
+        "drawer_open_fraction": 0.8447264930489908,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "c110f510cd32e87ccec3e023f7674ee3e711cf890b5f1883271b8f8b7c250f2c",
+        "tick": 4,
+        "time": 40.666000000003734
+      },
+      {
+        "drawer_open_fraction": 0.8041825118417746,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "cd01c17bc3a8850c0d5a7474ac257ea7bd8b0e971bf85e8421c986eda4cf1b51",
+        "tick": 5,
+        "time": 40.700000000003776
+      },
+      {
+        "drawer_open_fraction": 0.7601522442020614,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "62cefa1640ca0165349de3601672519c683a0e9b3e70ccb999d2b3ec50734e7a",
+        "tick": 6,
+        "time": 40.732000000003815
+      },
+      {
+        "drawer_open_fraction": 0.7074148271947921,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "8764107f9f5e0b97a435bc8817c7eb4639655b50559d0395844bf76f787ccd71",
+        "tick": 7,
+        "time": 40.76600000000386
+      },
+      {
+        "drawer_open_fraction": 0.6488198431663579,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "4e92f8f1ceeae5583c05d1efb20684ff9f4b1f0a5290b7a63a2c3c08038eda59",
+        "tick": 8,
+        "time": 40.8000000000039
+      },
+      {
+        "drawer_open_fraction": 0.5885633804223515,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "9c41605ea1707061aa36e2c65703c808b549ac225cff7d77f8009980091e3a65",
+        "tick": 9,
+        "time": 40.83200000000394
+      },
+      {
+        "drawer_open_fraction": 0.519359548965155,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "db93e5c0ae81a9d1b7b828bb62c26e711f66cf6b84231c534d007b3f958235dd",
+        "tick": 10,
+        "time": 40.86600000000398
+      },
+      {
+        "drawer_open_fraction": 0.44505940071611344,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "4accd9f11ef7c8b183b671819762e06e227c042677711535e7166aacbcd58793",
+        "tick": 11,
+        "time": 40.90000000000402
+      },
+      {
+        "drawer_open_fraction": 0.37068544373802187,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "c35dae4d8785c240eb178dd96247df08def08a34a51378312e828edfd253028c",
+        "tick": 12,
+        "time": 40.93200000000406
+      },
+      {
+        "drawer_open_fraction": 0.2871551190706074,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "92b2df82637b01c16d95e197c461d0d4d31949b89f620c846a467b8aa8fa5bc7",
+        "tick": 13,
+        "time": 40.9660000000041
+      },
+      {
+        "drawer_open_fraction": 0.19919077746499653,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "b9ca142fe202337398c3ecbb8b7c373c695319f223235fabe72fe4207203a916",
+        "tick": 14,
+        "time": 41.00000000000414
+      },
+      {
+        "drawer_open_fraction": 0.11253400079297624,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "6558b96af8369efc568f7736d8107078c327bc9362d34b7f95d8fd5d58e83ba8",
+        "tick": 15,
+        "time": 41.03200000000418
+      },
+      {
+        "drawer_open_fraction": 0.016539006324442572,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "56a9aa811cc084fb552a7bc518caa4f48934b546bbdb714b304c82ce1b13d721",
+        "tick": 16,
+        "time": 41.06600000000422
+      },
+      {
+        "drawer_open_fraction": -0.01668707876284863,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "cabcfc93ad4649c0e7e7f6a6f28b36334eaef1d1606844cd56990d3da6a0f294",
+        "tick": 17,
+        "time": 41.100000000004265
+      },
+      {
+        "drawer_open_fraction": -0.007050016660249265,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "0a3c39191ac7d27c435a8704066f09c8584537c93eba9d4a5bc2bbfebbf6b97b",
+        "tick": 18,
+        "time": 41.132000000004304
+      },
+      {
+        "drawer_open_fraction": -0.0022888422685793264,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "023e6cb0191a920b9f5ce0fc4aa80d59006d919fa36d9eee2169103ccc8680a7",
+        "tick": 19,
+        "time": 41.166000000004345
+      },
+      {
+        "drawer_open_fraction": -0.0008894556446884257,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "0e29ea50605f9015cceffb176c52e7733b18ce54ee8d964e52e46ffc65a158b3",
+        "tick": 20,
+        "time": 41.20000000000439
+      },
+      {
+        "drawer_open_fraction": -0.0005320532996968123,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "98c9681a1cc9726ec1b59430bd2785622a8427810370bdc648a6fa9de7be350c",
+        "tick": 21,
+        "time": 41.232000000004426
+      },
+      {
+        "drawer_open_fraction": -0.00042642442435938905,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "65f6a88211155e22db252507868df4f861dda5435bebe27025e6260ff327f730",
+        "tick": 22,
+        "time": 41.26600000000447
+      },
+      {
+        "drawer_open_fraction": -0.0003976190276200344,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "fff7575c49b057b44ee5e496d43a881294831a63dbd2e181154099023079ac57",
+        "tick": 23,
+        "time": 41.30000000000451
+      },
+      {
+        "drawer_open_fraction": -0.00038694406612587486,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "dc2fdff6aa1279835021968ab82fb457da5a0bf7273406ef4329309e3c5f2129",
+        "tick": 24,
+        "time": 41.33200000000455
+      },
+      {
+        "drawer_open_fraction": -0.0003800971547720295,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "679f91ca264eab77ce0e3a29076e999a0c205d8c4b51b661523457fdf0b98806",
+        "tick": 25,
+        "time": 41.36600000000459
+      },
+      {
+        "drawer_open_fraction": -0.0003758270981391401,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "3ab0365fe778820de0f8158a5af948772466e014d991857e138556a67ad08324",
+        "tick": 26,
+        "time": 41.40000000000463
+      },
+      {
+        "drawer_open_fraction": -0.0003732777506108848,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "c09063bc6cdbe8be488c2ee6d1620afd77e172953855e204b1896f6da96dc10a",
+        "tick": 27,
+        "time": 41.43200000000467
+      },
+      {
+        "drawer_open_fraction": -0.00037155651170322064,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "21e5e5ca5f1819fe478cd02a5c8e22379cd929f74ca3762c10bfe87b24e6161c",
+        "tick": 28,
+        "time": 41.46600000000471
+      },
+      {
+        "drawer_open_fraction": -0.0003704794228235651,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "2bb788eda3702c843d917b7cd8e63fd8b3e338b88d1edda3c77cd7951357337f",
+        "tick": 29,
+        "time": 41.50000000000475
+      },
+      {
+        "drawer_open_fraction": -0.00020365285274754613,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "09e7e00a7356e2eb74a955c2f655255461750040a1c2e9cd39dcaee63847990a",
+        "tick": 30,
+        "time": 41.53200000000479
+      },
+      {
+        "drawer_open_fraction": -8.052614134000439e-05,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "2a3b9ae8d27e410d87f99d0b7f8edab6dd47a0668a5d3f0af52c10bf0da6219b",
+        "tick": 31,
+        "time": 41.566000000004834
+      },
+      {
+        "drawer_open_fraction": -3.733865742215517e-05,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "2205afa7ca17964ff440734284191d128baceb370d98119322f93799167dbf40",
+        "tick": 32,
+        "time": 41.600000000004876
+      },
+      {
+        "drawer_open_fraction": -2.302966972017876e-05,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "c78a556a765b796e631d8ea46fb3eaf9c81a83f1542ee7de45c527a370bae4d1",
+        "tick": 33,
+        "time": 41.632000000004915
+      },
+      {
+        "drawer_open_fraction": -1.4506607930359099e-05,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "f05a868b8228b32448fa3c69dbb6287736f91dd22147408d2b033708df5a3510",
+        "tick": 34,
+        "time": 41.666000000004956
+      },
+      {
+        "drawer_open_fraction": -9.17000096339641e-06,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "40881b0b5cc4a7396cbf09453722e6c796e7b99786fc0e9202ac83188fa157ef",
+        "tick": 35,
+        "time": 41.700000000005
+      },
+      {
+        "drawer_open_fraction": -5.956280415011349e-06,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "cc1f5e81755dcec23040bb9bc2dcdde733752777c1aa0c61e13c0288cde18899",
+        "tick": 36,
+        "time": 41.73200000000504
+      },
+      {
+        "drawer_open_fraction": -3.765951864692972e-06,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "0faafd506d5e5d2f76a331f31fbdf835b4cb4dbac10cc72064c5f224bedc0788",
+        "tick": 37,
+        "time": 41.76600000000508
+      },
+      {
+        "drawer_open_fraction": -2.381087539833018e-06,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "e9fdf7417090040d3e1882de127d7385f0bce556a9cbb4c87755a6fce1fa932f",
+        "tick": 38,
+        "time": 41.80000000000512
+      },
+      {
+        "drawer_open_fraction": -1.5466373213394407e-06,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "6cc73cf1833dae00719222424dcef3d41569ef9f432df3188ab03476d8d6504c",
+        "tick": 39,
+        "time": 41.83200000000516
+      },
+      {
+        "drawer_open_fraction": -9.778926598562103e-07,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "d7e1490d86688ee734c2a9b76d7489f42a561a0270fbba172e0a05b188e1ddb9",
+        "tick": 40,
+        "time": 41.8660000000052
+      },
+      {
+        "drawer_open_fraction": -6.182952361321758e-07,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "028d47efafcf2873b704f90fac24559f8b3abbfc179faeb02208bcd2bacedb5a",
+        "tick": 41,
+        "time": 41.90000000000524
+      },
+      {
+        "drawer_open_fraction": -4.0161966924139527e-07,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "b3160c366e117dcbeedac0f28a81b533893aa95e943bb392f265ac096078d9a9",
+        "tick": 42,
+        "time": 41.93200000000528
+      },
+      {
+        "drawer_open_fraction": -2.539378964853114e-07,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "31926c34e2f7557d5d8562a15ef0e452b163c81a93470743349410b773ae2c35",
+        "tick": 43,
+        "time": 41.96600000000532
+      },
+      {
+        "drawer_open_fraction": -1.6056385143078875e-07,
+        "handoff_certified": false,
+        "held_by": [],
+        "integration_sha256": "afd4e384dcba191ea07cc5265a3554d9e24a0066942509f02955ca53702df003",
+        "tick": 44,
+        "time": 42.000000000005365
+      }
+    ]
+  },
+  "generation_status": "generated",
+  "generation_wall_seconds": 13.80079943407327,
+  "native_rgb": {
+    "dimensions": [
+      256,
+      256
+    ],
+    "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/529a7ddd040a5b6a3fda.png",
+    "pixel_sha256": "49c1b58f7ea69cee17ce803745543615cec3148f70913e1569dea77e576f5846",
+    "sha256": "06c22f7ff3ea1f2b69207bb19440febc6fe931806f16298a7d3bef5949227a67"
+  },
+  "seed": 11005,
+  "source_native_rgb": {
+    "dimensions": [
+      256,
+      256
+    ],
+    "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/a121012ccc8ab9a733db.png",
+    "pixel_sha256": "e668aebcfd713b1aa3dfd0dbf3023afaf6a6412665e084e524fb34d946457a54",
+    "sha256": "e18d7ecb54fbe9f994ef14d68f1813da37ec08bf8f29a6cd258cb70eb65fca9d"
+  },
+  "source_predicates": {
+    "arm_touch": [],
+    "drawer_dwell_s": 28.500000000002856,
+    "drawer_open_fraction": 0.9397163496029822,
+    "externally_supported": true,
+    "failed_predicates": [],
+    "handoff_certified": false,
+    "handoff_phase": "awaiting_A",
+    "held_by": [],
+    "legacy_source_envelope": true,
+    "mug": {
+      "angular_speed_rad_s": 0.010476141741909402,
+      "axis_error_degrees": null,
+      "center_error_m": 0.005012410777055637,
+      "height_m": 0.8147742408963442,
+      "held_by": [],
+      "linear_speed_m_s": 0.00036092688828091813,
+      "region": "mug_upper_right",
+      "released": true,
+      "stable_duration_s": 26.03400000000203,
+      "table_supported": true,
+      "tilt_degrees": 0.052280949156351376
+    },
+    "plate": {
+      "angular_speed_rad_s": 0.0020770233903790593,
+      "axis_error_degrees": null,
+      "center_error_m": 0.007179798269957382,
+      "height_m": 0.7838169310567789,
+      "held_by": [],
+      "linear_speed_m_s": 1.7117078619968312e-05,
+      "region": "plate_center",
+      "released": true,
+      "stable_duration_s": 5.600000000006844,
+      "table_supported": true,
+      "tilt_degrees": 0.009086573223652685
+    },
+    "predicates": {
+      "drawer_current_open": true,
+      "drawer_dwell": true,
+      "geometry_certified": true,
+      "mug_goal_dwell": true,
+      "no_violations": true,
+      "plate_goal_dwell": true,
+      "spoon_drawer_support": true,
+      "spoon_no_arm_contact": true,
+      "spoon_source_geometry": true
+    },
+    "source_half_widths_m": [
+      0.14,
+      0.07
+    ],
+    "spoon_contact_geoms": [
+      "spoon_rack_0",
+      "spoon_rack_1"
+    ],
+    "spoon_drawer_local_center": [
+      0.016032349479551653,
+      -0.023507587128554885,
+      0.028811715922271608
+    ],
+    "status": "valid",
+    "target_predicate": "drawer_current_open",
+    "time": 40.50000000000353,
+    "violations": []
+  },
+  "source_snapshot_sha256": "dfd93e61b62426ff888af336be138231dd87b818015dd7cbc3a98072643961ba",
+  "source_state": {
+    "action_sha256": null,
+    "active_step": 3,
+    "completed_steps": [
+      1,
+      7,
+      2
+    ],
+    "control_step": 1197,
+    "controller_sha256": "f4e8dcf51505f0a21c253ed6967ce93d279d727e34a73ebddbec9a99cbd5946c",
+    "environment_rng_sha256": "c5b15fe4015e02483ec78eedeca882186f8042a67ef0ae5d4979759eae208d76",
+    "evaluator_sha256": "51f54b6fcaf2f734f3aa29e85ecd53ca60b8b86dac3612cea991426bb01b00b4",
+    "integration_sha256": "885aad5e24276ae91dd1dfe7c30b9014c868175d5d955b0958168cf4334777d6",
+    "physics_credit": 0,
+    "qpos_sha256": "8025f3e663c7436b21dbd6b229b6b98f9e07ab9e477060661ace460098bc7209",
+    "qvel_sha256": "2da5235ee83ea39591ecdc105576fedb1337161238875474c1c6ecb2bd8e8b09",
+    "recovery_attempts": 0,
+    "time": 40.50000000000353
+  },
+  "state_at_authorization": {
+    "action_sha256": null,
+    "active_step": 3,
+    "completed_steps": [
+      1,
+      7,
+      2
+    ],
+    "control_step": 1242,
+    "controller_sha256": "f4e8dcf51505f0a21c253ed6967ce93d279d727e34a73ebddbec9a99cbd5946c",
+    "environment_rng_sha256": "c5b15fe4015e02483ec78eedeca882186f8042a67ef0ae5d4979759eae208d76",
+    "evaluator_sha256": "868ac9243ccfd01c81262288c31a7e59e5783c05eff7a22c62c6841f9161a865",
+    "integration_sha256": "afd4e384dcba191ea07cc5265a3554d9e24a0066942509f02955ca53702df003",
+    "physics_credit": 0,
+    "qpos_sha256": "56fba0e2b6704a89e70d737a806fdfb417ed1cb2dec4b34f37a1f435f0dbe552",
+    "qvel_sha256": "4400656b097b936e587a8074b26be8a081fab6bc83253d84b94130af07fdb55f",
+    "recovery_attempts": 0,
+    "time": 42.000000000005365
+  },
+  "state_sha256": "ad97ce439bb92bf66120af2d599f7be0d1fad16f73e9543fbedc244c24024bf6"
+}

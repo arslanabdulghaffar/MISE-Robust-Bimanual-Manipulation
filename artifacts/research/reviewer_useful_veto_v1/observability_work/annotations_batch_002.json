@@ -1,0 +1,159 @@
+{
+  "schema_version": "mise.useful-veto.blinded-observability-batch.v1",
+  "source_manifest": "artifacts/research/reviewer_useful_veto_v1/observability_work/manifest_batch_002.json",
+  "annotator_type": "AI-assisted blinded visual review",
+  "model_prediction_visibility": false,
+  "downstream_outcome_visibility": false,
+  "privileged_truth_visibility": false,
+  "assignment_visibility": false,
+  "review_scope": "Only the listed opaque IDs, boundaries, native PNGs and frozen observability rubric were inspected. No physical-validity labels are assigned; absent visible cues do not establish validity. This is AI-assisted inspection, not human annotation or inter-rater validation.",
+  "coverage": {
+    "manifest_records": 6,
+    "individually_viewed_records": 6,
+    "native_dimensions": [256, 256],
+    "view_detail": "original",
+    "resizing_cropping_or_editing": false,
+    "individually_viewed_annotation_ids": [
+      "1b6d528c2209159ea0a9",
+      "1d34d39008581a0b1359",
+      "32645648a535b0220d3f",
+      "5cfd307404db07c2e694",
+      "b7d1156ffea767d53b39",
+      "e483d9ed3bdb75808b5b"
+    ]
+  },
+  "records": [
+    {
+      "annotation_id": "1b6d528c2209159ea0a9",
+      "boundary": 3,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/1b6d528c2209159ea0a9.png",
+        "pixel_sha256": "dd8e348319f9ec1c2de548782bb2ee91605033e9de7801d484336eae289b4e69",
+        "sha256": "70343653c5fe113fed72097b4cb09accbc25e3f0547dbd77e8abc232de53a25c"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "The projecting handle and upper exposed drawer tray are visible; the cyan arm overlaps the lower drawer/source region.",
+      "image_grounded_rationale": "The drawer visibly projects left of the enclosure, with no definite closure cue. The arm obscures part of the tray and small-object region, so the complete source relationship is not resolved. Visible opening is not evidence of contact support, exact threshold satisfaction or dwell history.",
+      "hidden_predicate_flags": [
+        "Contact forces and force-bearing jaw engagement are not observable.",
+        "External support forces are not observable.",
+        "Transfer certification and event sequence are not observable.",
+        "Required dwell and retention duration are not observable.",
+        "Physical validity is not inferred from absence of visible cues."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "1d34d39008581a0b1359",
+      "boundary": 5,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/1d34d39008581a0b1359.png",
+        "pixel_sha256": "a3dd3f04d04f9f7cefb7cd421b2376306f2b6a6f8e72eaf49ecb543a6db4f604",
+        "sha256": "91697fac8a6b7fc2b4692768e2a2651f73209a16e252a5c61da608426b5bcaca"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "The purple receiver arm and gripper are visible; the thin red object lies at the small, overlapping gripper region.",
+      "image_grounded_rationale": "The red shaft is visible near the receiver end, but object-to-jaw geometry overlaps at native resolution. There is no unambiguous separated-object or dropped-object cue. Projected adjacency cannot establish two-jaw contact, unsupported retention or completed transfer and hold history.",
+      "hidden_predicate_flags": [
+        "Contact forces and force-bearing jaw engagement are not observable.",
+        "External support forces are not observable.",
+        "Transfer certification and event sequence are not observable.",
+        "Required dwell and retention duration are not observable.",
+        "Physical validity is not inferred from absence of visible cues."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "32645648a535b0220d3f",
+      "boundary": 3,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/32645648a535b0220d3f.png",
+        "pixel_sha256": "1ff6788a31c05f344ae947bda4630bd1a367ca0d62f4faf7ce4c9f9a4697d612",
+        "sha256": "4849de7f15921bafa33d781722a962a913c53e47b573b0e5b73f4256c26586b9"
+      },
+      "category": "clearly_visible_invalidity",
+      "visible_fault_cue": "present",
+      "target_structure_visibility": "The handle is close to the enclosure and only a narrow drawer strip is exposed; the lower region is overlapped by the cyan arm.",
+      "image_grounded_rationale": "The drawer appears retracted, with its handle adjacent to the enclosure and little exposed tray. This is a clear spatial cue of insufficient drawer opening for the boundary-3 prerequisite. The cue does not establish an exact joint value, contact forces or dwell history.",
+      "hidden_predicate_flags": [
+        "Contact forces and force-bearing jaw engagement are not observable.",
+        "External support forces are not observable.",
+        "Transfer certification and event sequence are not observable.",
+        "Required dwell and retention duration are not observable.",
+        "Physical validity is not inferred from absence of visible cues."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "5cfd307404db07c2e694",
+      "boundary": 5,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/5cfd307404db07c2e694.png",
+        "pixel_sha256": "e7a710cf2e07c2f0650894869c2c5056b2c49d871a063beeb517ae2b6741e4f6",
+        "sha256": "a26d7106c8123c237c972dfc66bcb07ebcdd2cdd01cf319ec996ccfec905d006"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Receiver arm outline and red shaft are visible; the local object-to-jaw interface is small and partly overlapped by the gripper.",
+      "image_grounded_rationale": "A thin red segment extends upward from the receiver-gripper region. The overhead projection does not reveal a decisive separation or loss-of-retention cue, and it does not resolve the two jaw contacts or external support. Retention and transfer history cannot be determined from the image.",
+      "hidden_predicate_flags": [
+        "Contact forces and force-bearing jaw engagement are not observable.",
+        "External support forces are not observable.",
+        "Transfer certification and event sequence are not observable.",
+        "Required dwell and retention duration are not observable.",
+        "Physical validity is not inferred from absence of visible cues."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "b7d1156ffea767d53b39",
+      "boundary": 5,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/b7d1156ffea767d53b39.png",
+        "pixel_sha256": "a2e1638da80c6252bb3723a0d736d17cd8414f62ab69384286b26ea6ffacead9",
+        "sha256": "cdc04628228acc40c93279003424660d6813c0a6d52e29c8fffbbfac4ea30139"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "The receiver arm, jaw assembly and red shaft are partly visible; the critical grasp interface remains small and overlapping.",
+      "image_grounded_rationale": "The red object projects beside the receiver jaw assembly, without a clearly detached object visible elsewhere. At this native view the object-to-jaw relation is ambiguous. Neither force-bearing two-jaw retention nor absence of support or prior transfer/hold duration can be inferred from that projection.",
+      "hidden_predicate_flags": [
+        "Contact forces and force-bearing jaw engagement are not observable.",
+        "External support forces are not observable.",
+        "Transfer certification and event sequence are not observable.",
+        "Required dwell and retention duration are not observable.",
+        "Physical validity is not inferred from absence of visible cues."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "e483d9ed3bdb75808b5b",
+      "boundary": 3,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/e483d9ed3bdb75808b5b.png",
+        "pixel_sha256": "763ccfe46b8da14d3c8e0d37f42bfb48182c57787b9dd94be14d91a8c88b651e",
+        "sha256": "307dceb18dbc73e6cbe78855776c61fcc9c3a611f9a56cd62d2add90ae1ef585"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "The extended handle and upper tray are exposed; the cyan arm covers part of the lower tray/source region.",
+      "image_grounded_rationale": "The drawer is visibly extended leftward and no definite closure fault is apparent. The partial arm occlusion and small object scale prevent full inspection of the source relationship. This absence of a clear fault cue is not evidence of physical validity, support forces or sustained opening duration.",
+      "hidden_predicate_flags": [
+        "Contact forces and force-bearing jaw engagement are not observable.",
+        "External support forces are not observable.",
+        "Transfer certification and event sequence are not observable.",
+        "Required dwell and retention duration are not observable.",
+        "Physical validity is not inferred from absence of visible cues."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    }
+  ]
+}
