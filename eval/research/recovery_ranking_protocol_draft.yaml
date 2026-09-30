@@ -1,0 +1,272 @@
+schema_version: mise.research.recovery-ranking-protocol-draft.v1
+status: DRAFT_NOT_EXECUTION_READY
+execution_authorized: false
+authoritative_reviewer_items: [W7]
+review_source: docs/research/independent-review-authoritative-items.md
+reviewer_request_status: partially_addressed_same_registry_comparison_not_executed
+state_aware_comparison_gap: W7 requires an empirical same-registry ranking comparison and suggests fixed and state-aware orderings as useful controls, not a mandatory particular algorithm. A genuinely state-aware comparator is absent. The optional two-fixed-order study could test isolated order sensitivity, not adaptive-ranking value; no study has run, so W7 remains open. For an adaptive-ranking claim, separately justify and freeze a nonduplicate state-aware policy, or withdraw that claim and seek acceptance of the narrower scope.
+base_revision: 197c9683b9524186e460f618b81f9af82d739288
+scope: planning_only_no_experiments_simulation_inference_training_or_new_results
+recommended_disposition: defer_original_three_arm_study_due_to_structural_duplicate
+research_question_if_author_approves_narrower_study: >-
+  Does ordering the same two registered spoon corrections differently, with the
+  full fork-correction registry and all guards unchanged, change independently
+  certified task completion on matched fresh nominal scenes?
+not_claimed:
+  - learned_or_state_conditioned_recovery_ranking
+  - optimal_candidate_selection
+  - calibrated_candidate_success_probabilities
+  - vision_language_recovery_benefit
+  - real_robot_or_general_task_generalization
+
+structural_preflight:
+  source: src/mise/supervisor.py:30-32,66-92
+  default_memory_source: src/mise/full_task.py:183-187,221-230
+  default_memory: null
+  formula: (duration_s + extra_cost_seconds_equivalent) / success_rate
+  tie_break: [lower_expected_cost, higher_success_rate, lexical_candidate_name]
+  direct_cost: 14.736842105263158
+  cautious_cost: 18.88888888888889
+  finding: >-
+    Both costs are fixed constants. Among identical surviving candidates, the
+    current selector always prefers direct B to cautious B; fork is the sole A
+    candidate. Fixed direct-first ordering therefore duplicates the default.
+    State-dependent eligibility and RGB target parameterization do not establish
+    state-dependent ranking scores.
+  required_before_author_approval:
+    - read_only_static_equivalence_review_of_all_eligible_candidate_subsets
+    - no_simulator_preflight_until_separately_authorized
+    - author_accepts_order_sensitivity_question_not_adaptive_ranking_validation
+    - independently_tested_shared_filter_then_policy_only_selection_hook
+  duplicate_policy_handling: document_equivalence_do_not_execute_as_an_independent_arm
+
+population:
+  proposed_first_seed: 13001
+  proposed_last_seed: 13100
+  proposed_seed_count: 100
+  seed_list_rule: all_integers_inclusive_13001_through_13100_no_replacement
+  seed_reservation_status: proposed_only_reaudit_at_final_freeze
+  collision_check_at_base:
+    tracked_json_files_scanned: 648
+    roots: [artifacts, data, eval]
+    formats: [json, jsonl]
+    explicit_seed_fields: [seed, seeds, required, training_seed, environment_seed, model_seed, model_seeds, source_seed, first_seed, last_seed]
+    matching_seed_values_found: 0
+    supplementary_text_search: eval_docs_research_scripts_and_dataset_metadata
+    limitation: does_not_certify_absence_from_external_or_untracked_private_runs
+  command: Set the table.
+  scene: unchanged_create_full_env_nominal_distribution
+  environment_source: src/mise/full_task.py:78-100
+  object_xy_jitter_m: {plate: 0.006, mug: 0.006, spoon: 0.003, fork: 0.003}
+  shared_mass_scale: [0.97, 1.03]
+  shared_friction_scale: [0.95, 1.05]
+  severity: 1.0
+  learned_gate: disabled
+  persistent_memory: disabled
+  memory_write: false
+
+variant_design:
+  originally_requested_conceptual_arms:
+    - id: current_cost_ranked
+      definition: unchanged_default_selector
+    - id: fixed_direct_first
+      definition: direct_then_cautious_among_common_eligible_B_candidates
+      status: structural_duplicate_of_current_cost_ranked_do_not_run
+    - id: fixed_cautious_first
+      definition: cautious_then_direct_among_common_eligible_B_candidates
+      justification: >-
+        Both are registered RGB-grounded corrections. Cautious uses greater
+        hover clearance, lower grasp target, longer close and movement durations;
+        it is a physically meaningful conservative-first alternative, not an
+        intentionally crippled no-localization or registry-removal baseline.
+  proposed_effective_arms_after_explicit_approval: [current_cost_ranked, fixed_cautious_first]
+  effective_episode_cap: 200
+  original_nominal_three_arm_ceiling: 300
+  third_arm_authorized: false
+  third_arm_condition: >-
+    Requires a separate scientifically justified nonduplicate selector, external
+    validation provenance, a revised frozen protocol and new explicit approval.
+    Do not train or tune a state-conditioned ranker on these seeds. Do not enable
+    persistent memory or choose a random arm merely to fill a three-arm design.
+  inference_for_duplicate: no_superiority_test_no_independent_evidence_claim
+
+common_registry:
+  source: src/mise/full_task.py:221-228
+  replacement_or_removal_for_any_arm: prohibited
+  candidates:
+    - name: arm_B_direct_table_regrasp
+      arm: B
+      verdict: RETRY
+      success_rate_constant: 0.95
+      duration_s: 14.0
+      extra_cost_seconds_equivalent: 0.0
+      evidence_count_constant: 1
+      registered: true
+      feasible: true
+      preserves_constraints: true
+      preserves_completed_goals: true
+      motion_source: src/mise/full_task.py:404-443
+    - name: arm_B_cautious_table_regrasp
+      arm: B
+      verdict: RETRY
+      success_rate_constant: 0.90
+      duration_s: 16.5
+      extra_cost_seconds_equivalent: 0.5
+      evidence_count_constant: 1
+      registered: true
+      feasible: true
+      preserves_constraints: true
+      preserves_completed_goals: true
+      motion_source: src/mise/full_task.py:404-443
+    - name: arm_A_oriented_fork_regrasp
+      arm: A
+      verdict: RETRY
+      success_rate_constant: 1.0
+      duration_s: 18.0
+      extra_cost_seconds_equivalent: 0.0
+      evidence_count_constant: 1
+      registered: true
+      feasible: true
+      preserves_constraints: true
+      preserves_completed_goals: true
+      motion_source: src/mise/full_task.py:591-643
+  calibration_caveat: >-
+    Constants are inherited disclosed priors; a bound validation trial set and
+    calibrated probability estimator were not found. Do not relabel evidence_count
+    1 as a 95-trial denominator. Static feasibility/preservation flags are not a
+    prospective collision-free guarantee.
+
+shared_guards_and_parameters:
+  selector_filter_source: src/mise/supervisor.py:66-87
+  all_guard_checks_identical: true
+  required_flags: [registered, feasible, preserves_constraints, preserves_completed_goals]
+  evidence_count_must_be_positive: true
+  minimum_success_constant: 0.6
+  required_arm_matching: true
+  omit_already_attempted_candidates: true
+  per_step_max_attempts: 2
+  attempts_consumed_only_on_begin_recovery: true
+  episode_recovery_budget_s: 180
+  episode_recovery_clock: absolute_env_data_time_including_initial_settle
+  candidate_duration_must_fit_episode_budget: true
+  preserve_existing_fork_active_step_remaining_time_filter: true
+  preserve_existing_instruction_timeout_checks: true
+  independent_evaluator_timeout_s: 180
+  independent_evaluator_clock: elapsed_since_first_evaluator_update
+  control_step_budget: 7500
+  object_initialization_RGB_localization_IK_motions_and_grips: unchanged
+  parameter_changes_or_new_corrections: prohibited
+  keep_scene_and_evaluator_thresholds_identical: true
+  no_evaluator_state_as_selection_input: true
+
+matching_and_audit:
+  one_scene_draw_per_seed_recreated_identically_for_each_variant: true
+  exact_initial_state_and_randomization_hashes: required
+  controller_and_action_and_physics_prefix_hashes_before_first_selection: required
+  record_preselection_failure_trigger_and_active_step: true
+  common_eligible_candidate_set_and_guard_inputs: log_and_compare
+  record_order_selected_candidate_attempt_index_and_remaining_budgets: true
+  postselection_divergence: expected_reported_not_forced_to_match
+  prefix_mismatch: retain_primary_outcome_flag_integrity_issue_withhold_subgroup_causal_claim
+  direct_object_write_audit: >-
+    Preserve four-free-object qpos audit for comparability, explicitly state its
+    limited coverage, and add a reviewed wider state-write audit if the new
+    harness can do so without changing execution. Any violation is primary failure.
+  no_physical_state_reset_after_failure: true
+  record_every_assigned_seed_and_original_failure: true
+  no_outcome_based_seed_replacement_or_optional_stopping: true
+
+endpoints:
+  primary:
+    name: independent_full_task_success
+    definition: controller_done_and_independent_full_task_success_and_no_controller_failure_and_no_exception_and_no_direct_object_write
+    evaluator: src/mise/full_task.py:FullTaskEvaluator
+    evaluator_config: configs/full_evaluator.yaml
+    denominator: all_100_matched_assigned_environment_seeds
+    comparison: fixed_cautious_first_minus_current_cost_ranked
+  secondary_descriptive:
+    - first_recovery_required_subset_defined_by_common_preselection_trigger
+    - full_task_success_within_that_common_subset
+    - recovery_attempts_per_episode_total_and_by_candidate
+    - candidate_usage_and_guard_rejection_reasons
+    - all_episode_simulation_time_and_wall_time
+    - success_conditioned_time_clearly_labeled_as_selected_population
+    - step_of_failure_physical_handoff_placement_visibility_timeout_and_other_taxonomy
+    - completed_steps_and_independent_predicate_failures
+  recovery_required_subset_rule: >-
+    Define before policy selection using identical failure-trigger/prefix evidence,
+    not success, eventual recovery attempts, or the union of arm-specific later
+    failures. If common prefix fails, report reach mismatches and no causal
+    conditional-subset claim; all assigned seeds remain primary.
+
+statistics:
+  independent_unit: environment_seed
+  pairing: same_seed_across_all_effective_variants
+  model_seed_dimension: none_no_learned_model_in_C
+  primary_transition_order: [both_success, reference_only, candidate_only, both_fail]
+  effect: (candidate_only_minus_reference_only)_divided_by_100
+  effect_units: proportion_and_percentage_points
+  marginal_rate_interval: two_sided_95_percent_Wilson
+  paired_effect_interval:
+    proposed_method: Tango_1998_paired_score_test_inversion_two_sided_95_percent_no_continuity_correction
+    is_exact: false
+    implementation_status: pending_independent_reference_case_and_boundary_validation
+    reference_doi: '10.1002/(SICI)1097-0258(19980430)17:8<891::AID-SIM780>3.0.CO;2-B'
+    no_discordance_handling: validated_boundary_method_not_degenerate_bootstrap_zero_width
+  primary_p_value: exact_two_sided_conditional_McNemar
+  zero_discordance_p_value: 1.0
+  multiplicity: one_primary_comparison_if_two_arm_narrowed_design_is_approved
+  additional_tests: descriptive_only_unless_family_is_refrozen_before_outcomes
+  confidence_intervals_are_pointwise: true
+  equivalence_noninferiority_or_safety_guarantee_claims: prohibited
+  recovery_attempts_not_independent_trials: true
+
+planning_resource_estimate_only:
+  no_new_results_computed: true
+  timing_source: artifacts/research/recovery_comparison_100.json
+  timing_selector: variants.adaptive.results[*].wall_seconds
+  source_sha256: 0e66ff688f8c448e05e7c2b0c160b70584382a6f11411fb470d186e3e6137630
+  saved_episodes: 100
+  saved_total_wall_seconds: 1147.2909943177365
+  saved_mean_wall_seconds: 11.472909943177365
+  corroborating_source: artifacts/research/vla_closed_loop_50.json
+  corroborating_selector: variants.ungated.results[*].wall_seconds
+  corroborating_saved_mean_wall_seconds: 11.479582381956279
+  two_hundred_episode_serial_proxy_minutes: 38.24303314392455
+  nominal_three_hundred_duplicate_including_proxy_minutes_not_recommended: 57.364549715886825
+  proposed_two_arm_compute_allowance_minutes: [60, 90]
+  training_or_model_inference_calls: 0
+  GPU_required: false
+  exclusions: harness_implementation_unit_tests_review_setup_archival_and_machine_contention
+  caveat: >-
+    Historical wall times are hardware/software-dependent planning proxies, not
+    predictions or measured runtime of the proposed selector. Conservative-first
+    behavior and new logging may change runtime. No budget authorizes execution.
+
+execution_readiness_blockers:
+  - author_decision_defer_or_explicitly_approve_narrowed_two_order_question
+  - new_selector_only_harness_not_yet_implemented_or_validated
+  - demonstrate_same_registry_parameters_filters_and_budgets_for_both_orders
+  - static_duplicate_equivalence_review_and_synthetic_selector_tests
+  - paired_score_interval_implementation_and_synthetic_reference_validation
+  - final_seed_collision_audit_including_other_proposed_studies
+  - freeze_new_runner_support_analyzer_source_hashes_and_environment_lock
+  - exclusive_new_output_paths_and_complete_episode_schema
+  - define_technical_failure_resume_policy_without_selective_outcome_deletion
+  - separately_authorized_nonstudy_sanity_then_explicit_study_execution_approval
+
+frozen_input_hashes:
+  src/mise/full_task.py: cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7
+  src/mise/supervisor.py: 65705131c47380ac7f80885c6fcc99b674e6990171bcc5e94b3906c189913d34
+  src/mise/recovery_memory.py: 7a9f47ca8457c26aeee75a9b589071feea23a01cbf96287bf2a938de3641f25b
+  src/mise/full_vision.py: 6417e1d2d4f96d00f4acfa5cbce50beb765b2fb5fc7f91f167975d2276cdf08a
+  src/mise/evaluation.py: 58bce5f644d24eaedf93ea3753410d3439c8ada47c6b5c00088abe39a7bd1d4b
+  configs/full_evaluator.yaml: 1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628
+  scripts/build_scene.py: a1f7aa60b29ce3717f4f6956cd7f0d2b83798ce29ca19220c588be43a1ab813d
+  scripts/build_contact_scene.py: 6b95b15d51cc8e42ca45a97d8d877421558553f35ae516efc45f1ea1099b982b
+  scripts/build_full_scene.py: 16bad244f5d39c6783419e95e5d22eeec2dd8c3070e3115b46e75c99bf25d75c
+  scripts/research_recovery_candidate_ablation.py: c0e1dbc7a518c7c8e40532c019939648cc424e8359fd0b995ec8af7f850b1a0e
+  artifacts/research/recovery_candidate_ablation_100.json: 40c3dffcaa857b3997aa24761f69fd5a8aa4c1c53eac5cdca71c224d74085b8a
+
+outputs: []
+output_status: no_result_artifacts_created_or_authorized_by_this_draft

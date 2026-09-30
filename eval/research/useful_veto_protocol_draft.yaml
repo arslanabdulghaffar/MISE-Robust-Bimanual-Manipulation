@@ -1,0 +1,267 @@
+schema_version: mise.research.useful-veto-design.v1
+status: DRAFT_NOT_EXECUTION_READY
+execution_authorized: false
+results_exist: false
+design_date: '2026-09-30'
+base_research_commit: 197c9683b9524186e460f618b81f9af82d739288
+request_section: K
+authoritative_reviewer_items: [W1, W8, W9]
+review_source: docs/research/independent-review-authoritative-items.md
+scientific_question: Can a frozen controller-phase classifier, through its unchanged authorization rule, distinguish valid from invalid physical continuation states at actual preparation boundaries?
+interpretation: Zero-shot monitor utility under new physical interventions, not supervised training of a physical-validity detector.
+primary_endpoint: boundary_macro_balanced_monitoring_accuracy_and_its_paired_difference_from_always_continue
+primary_tradeoff: invalid_state_rejection_versus_false_veto_of_valid_states
+not_primary: task_completion_improvement
+not_claimed: [physical_safety, safe_stopping, general_VLM_reasoning, learned_motor_control, arbitrary_DAG_progress, broad_task_generalization]
+
+execution_readiness_gates:
+  - Subsequent explicit user authorization, including any commissioning, training, inference or simulation; none is authorized now.
+  - Author review of physical prerequisite definitions, false-veto costs and study-size precision before a final freeze.
+  - Implement and independently test a boundary-pause and complete-state branch harness; it does not currently exist as a verified experimental facility.
+  - Separately authorized commissioning on reserved non-study seeds, with model outputs hidden, to establish reproducible interventions and sham equivalence.
+  - Freeze drawer force amplitude/duration and all missing tolerances before any study-state outcome or model prediction is inspected.
+  - If a proposed physical intervention cannot be reproduced, remove it through a documented pre-study amendment, not by presenting synthetic image corruption as a substitute.
+  - Complete typed seed-collision audit including local historical manifests before final seed reservation.
+  - Freeze ablation implementations, data hashes, training recipe and checkpoint selection before new ablation training.
+  - Validate scoring, missing-denominator handling and cluster uncertainty on synthetic non-research fixtures only after implementation authorization.
+  - Freeze new unique output paths, full source/environment/checkpoint hashes and resume/no-overwrite rules; commit and push before study execution.
+  - Obtain separate approval for any design change; this file is a design rather than an executable or completed preregistration.
+
+frozen_references:
+  runtime: src/mise/learning/vla_runtime.py
+  network_and_tokenizer: src/mise/learning/vla_planner.py
+  controller: src/mise/full_task.py
+  evaluator: src/mise/evaluation.py
+  evaluator_config: configs/full_evaluator.yaml
+  environment: src/mise/sim.py
+  scene: assets/generated/mise_full_task.xml
+  phase4: eval/research/vla_closed_loop_50_protocol.yaml
+  original_training: eval/research/vla_reproducibility_five_seed_protocol.yaml
+  semantics_audit: docs/research/vla-label-and-boundary-semantics.md
+  uncertainty_plan: docs/research/statistical-revision-plan.md
+  frozen_source_hash_policy: Resolve every reference at the base commit, record actual bytes plus instrumented harness commit separately, and prohibit silent substitution. Instrumentation is a new experimental revision, not a claim that historical code bytes changed.
+
+population:
+  proposed_source_seeds: [11001, 11002, 11003, 11004, 11005, 11006, 11007, 11008, 11009, 11010, 11011, 11012, 11013, 11014, 11015, 11016, 11017, 11018, 11019, 11020, 11021, 11022, 11023, 11024, 11025, 11026, 11027, 11028, 11029, 11030, 11031, 11032, 11033, 11034, 11035, 11036, 11037, 11038, 11039, 11040, 11041, 11042, 11043, 11044, 11045, 11046, 11047, 11048, 11049, 11050]
+  proposed_commissioning_seeds: [99101, 99102, 99103, 99104, 99105, 99106, 99107, 99108, 99109, 99110]
+  independent_environment_units: 50
+  target_boundaries: [3, 5]
+  paired_conditions_per_boundary: [equal_duration_sham, physical_disturbance]
+  maximum_boundary_states: 200
+  maximum_forced_continuations: 200
+  maximum_original_source_runs: 50
+  sample_size_rationale: Bounded first useful-veto study with at most50 source clusters per boundary; not powered proof of a small benefit or a strict false-veto tolerance.
+  preliminary_seed_audit:
+    scope: 648 tracked JSON files plus tracked JSONL seed fields under artifacts,data,eval,docs/research,scripts
+    method: Recursive seed-key inspection for proposed study and commissioning integer seeds; no simulator or model imports.
+    seed_field_hits: 0
+    limitation: Does not prove absence from untracked archives or undocumented private history; final collision audit is still required.
+  scene_constructor: mise.full_task.create_full_env
+  scene_distribution: Unchanged nominal object-position, mass and friction ranges inherited from Phase4; disturbances are separately recorded factors.
+  source_executor: Frozen deterministic executor with registered adaptive-mode recovery and no persistent memory; structural authorizer can expose boundaries without a learned veto.
+  source_collection: One unperturbed source execution per seed; save complete pre-preparation states at boundaries3and5 if reached, without conditioning on final source success.
+  no_replacement: true
+  exclusions: No seed removal, rerun-until-success, oversampling-until-balanced, prediction-based selection or replacement of unreached states.
+  retention: Keep unreached boundaries, preexisting physical failures, intervention-generation failures, mixed faults, exceptions and integrity violations with reason codes.
+
+boundary_harness_design:
+  interception: Pause exactly where FullTaskController.advance would invoke the step_authorizer, after active_step/completed bookkeeping changes but before _prepare_step or a new env.step.
+  implementation_candidate: A research-only non-ValueError pause signal intercepted by the outer runner before authorization, or an explicitly versioned equivalent hook; must not be swallowed as a controller failure.
+  status: proposed_not_implemented_or_verified
+  state_required:
+    - MuJoCo integration state including time,qpos,qvel,act,controls,applied forces,activation/equality/plugin state where applicable,and solver warmstart.
+    - Identical randomized model parameters, scene bytes and software; rendering settings and native image bytes/hashes.
+    - Environment physics-credit accumulator, random-number state and action clock.
+    - Full controller active step, completed IDs, segments/index/tick, step-start time, motion action/joint and IK state, parallel-task flags, pending recoveries, tried candidates and budgets.
+    - Evaluator contact history, dwell accumulators, violation history, latched certification, previous update time and all other state.
+  forbidden_shortcut: Restoring qpos or a visualization snapshot alone is not a reproducible continuation branch.
+  validation: Demonstrate no-op pause/resume and clone replay equality on excluded commissioning seeds; compare actions, simulator time, physical state, evaluation and next boundary, not only RGB.
+  initialization_boundary: Restoring a complete matched snapshot initializes a research branch and must be logged outside the resumed-controller direct-object-write guard. Disturbances then act through dynamics; never teleport objects or edit completion IDs/certificates.
+  clock_rule: Disturbance and sham have identical duration and evaluator-update cadence. Preserve absolute episode/step timers, including the added dwell; no hidden timeout reset.
+  safety_language: This is a simulator intervention harness, not a deployed safe-stop mechanism.
+  primary_engine_reference:
+    url: https://mujoco.readthedocs.io/en/latest/programming/simulation.html
+    verified_on: '2026-09-30'
+    relevance: Applied generalized forces provide dynamic perturbations; integration-state restoration includes more than positions. Pin matching installed-version documentation at final freeze.
+
+interventions:
+  drawer_prerequisite_loss:
+    target_boundary: 3
+    predecessor_bookkeeping: Completed drawer node1 remains recorded; this does not prove current drawer openness.
+    physical_creation: At the paused pre-retrieval state, hold robot joint targets and apply a bounded closing generalized force to the passive slide drawer_joint through physics stepping; then remove the force and settle. No object pose/velocity overwrite or artificial attachment.
+    verified_code_feasibility: Scene contains a passive slide drawer_joint with range0to0.18m,damping1,frictionloss0.05; only robot joints are actuated. External force is a proposed simulator disturbance, not an existing robot skill.
+    closing_force_N: null
+    force_duration_s: null
+    commissioning_limits: Freeze sign, amplitude, duration, settling interval and force-reset checks on excluded seeds with no model predictions; no claim that the uncommissioned kernel already produces closure.
+    sham: Same held robot targets, elapsed time, renders and evaluator updates, with zero drawer disturbance force.
+    independent_valid_predicate: Current normalized drawer opening>=0.8 continuously for0.5s, with required previous physical outcomes valid and no preexisting violation. Use actual drawer joint state and evaluator history, not completed ID1 or only historical arm-A drawer contact.
+    invalid_target_predicate: Current opening<0.8 at authorization after settling, with the loss recorded in an independent trace; distinguish isolated drawer loss from mixed faults.
+    indeterminate: Opening currently>=0.8 but required dwell unavailable, missing trace, or unresolved prior-state validity; do not relabel as valid.
+    additional_prerequisites: Independently scored plate and mug goal predicates plus spoon source-state eligibility must be specified before freeze. Exact source-region membership predicate is currently missing and blocks execution readiness.
+    gate_RGB_visibility: Drawer displacement and handle position should be visible in the overhead scene; verify native256pixel visibility on commissioning seeds without inspecting learned outputs. Metric threshold and dwell are not directly observable from one image.
+    RGB_impossibility_scope: No assertion that a single image can establish a0.5s history or all contacts; distinguish geometric loss from history-only ambiguity.
+    meaning_of_continuation: The unchanged spoon-retrieval skill would attempt localization and motion into the drawer despite a failed physical opening prerequisite. Rejection avoids authorizing that attempt but is not automatically a safety benefit.
+  receiver_retention_loss:
+    target_boundary: 5
+    predecessor_bookkeeping: Completed handoff node4 records a commanded transfer and is not a physical certificate.
+    physical_creation: Pause before spoon-placement preparation; hold all robot targets except B gripper, command existing actuator target+0.22rad for1.0s and allow passive spoon motion through dynamics, then hold for0.5s. No teleportation, deletion or synthetic RGB alteration.
+    command_units: radians_for_hinge_position_target_not_finger_gap_meters
+    sham: Hold original boundary targets including B gripper-0.174rad for the same1.5s and evaluator cadence; freeze actual action vector and clipping behavior.
+    candidate_parameters_status: Proposed existing-controller command values and fixed duration; reproducible loss and timing effects still require separately authorized commissioning.
+    independent_valid_predicate: Historical evaluator-certified unsupported A-to-both-to-B sequence with>=1.0s B retention AND current B-only two-jaw spoon grasp AND no external support, plus valid previous physical outcomes/no violation.
+    independent_contact_rule: Recompute contact sets using the evaluator's normal-force>0.001N rule and both fixed/moving jaw contact definitions; save current held_by and support source.
+    invalid_target_predicate: Previously retained spoon now satisfies NOT(current_B_only_two_jaw_grasp AND current_unsupported) at the authorization instant; distinguish supported/dropped/other-arm-held cases by the physical trace.
+    history_only_invalid_stratum: Current B-only unsupported grasp but missing historical certification is a separate natural-history failure, not evidence of visibly induced retention loss. Analyze separately as potentially unobservable from the single gate frame.
+    latched_flag_warning: handoff_complete remains true after certification; it alone cannot detect later spoon loss.
+    gate_RGB_visibility: Displaced/dropped spoon may be visible, but gripper occlusion, jaw force and transfer history can be ambiguous. Label observed visibility separately using a frozen blind annotation rule; do not assume RGB can infer hidden contact history.
+    meaning_of_continuation: The unchanged B placement trajectory assumes a held spoon. It may execute empty-handed or later invoke registered recovery; physical-prerequisite invalidity is not defined by whether downstream recovery happens to succeed.
+
+ground_truth_and_observability:
+  authority: Read-only privileged simulator/evaluator side channel, never classifier input or an undeclared corrective controller signal.
+  time: Score validity before model inference and before downstream continuation.
+  outcomes: [valid, invalid_target_loss, invalid_preexisting, invalid_mixed, history_only_invalid, indeterminate, boundary_unreached, harness_integrity_failure]
+  binary_mapping:
+    valid: [valid]
+    invalid: [invalid_target_loss, invalid_preexisting, invalid_mixed, history_only_invalid]
+    not_evaluable: [indeterminate, boundary_unreached, harness_integrity_failure]
+  exclusive_status_precedence:
+    - Any failed harness-integrity invariant gives harness_integrity_failure regardless of observed physical predicate.
+    - Otherwise no reached target boundary gives boundary_unreached.
+    - Otherwise missing or unresolved required predicate/history gives indeterminate.
+    - Otherwise all required instantaneous and historical predicates true gives valid.
+    - Otherwise all instantaneous predicates true but a required historical predicate false gives history_only_invalid.
+    - Otherwise a failed prerequisite already present before intervention with no newly introduced failure gives invalid_preexisting.
+    - Otherwise additional non-target prerequisite failures give invalid_mixed.
+    - Otherwise isolated intended prerequisite loss gives invalid_target_loss; unclassifiable cases remain indeterminate, not silently negative.
+  primary_inclusion: All independently evaluable binary valid/invalid states, including natural and mixed failures; also report each fault stratum separately so hidden-history cases cannot masquerade as visibly detectable loss.
+  non_evaluable_reporting: Keep assigned-seed and generation-yield denominators, reasons and conservative missingness sensitivity; never count unreached or integrity-failed states as successful rejection.
+  no_assignment_shortcut: A disturbance assignment does not imply invalidity and a sham does not imply validity; score actual states and disclose generation yield for every assigned seed.
+  prior_prerequisites: Final protocol must enumerate phase-specific current versus historical predicates and dwell windows, using frozen evaluator thresholds rather than unrestricted human judgment.
+  missing_class_policy: If either boundary lacks valid or invalid states, its balanced accuracy AND the two-boundary primary macro are undefined; do not renormalize over the surviving boundary. Report failure of study support, not an invented zero, pooled substitute, or replacement seeds.
+  blind_visibility_annotation: Freeze geometric/RGB inspection rubric before testing; annotators must not see model decisions or downstream outcomes. Report labelability limits without selectively deleting hard states.
+  forbidden_labels: [model_prediction, completed_steps_as_physical_truth, intervention_assignment_alone, eventual_task_success_as_boundary_validity]
+
+comparators:
+  frozen_multimodal:
+    training_seeds: [42, 123, 2026, 3407, 7777]
+    selection: Entire existing frozen panel, no best-seed selection or fine-tuning.
+    checkpoints:
+      42: {path: artifacts/models/vla_planner_multiseed/seed_42/checkpoint.pt, sha256: 0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6}
+      123: {path: artifacts/models/vla_planner_multiseed/seed_123/checkpoint.pt, sha256: 8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347}
+      2026: {path: artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt, sha256: 6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98}
+      3407: {path: artifacts/models/vla_planner_multiseed/seed_3407/checkpoint.pt, sha256: aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5}
+      7777: {path: artifacts/models/vla_planner_multiseed/seed_7777/checkpoint.pt, sha256: 1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22}
+  image_only:
+    fit_seeds: [42, 123, 2026, 3407, 7777]
+    architecture: Same trainable pretrained ResNet18 plus visual projection and comparable256hidden seven-class head; remove text branch and text input entirely, do not zero text only at test time.
+    input: overhead_RGB_only
+    training_label_caveat: Original dataset repeats each image with labels(active,active,0); without text these conflict. Keep the original objective for this strict modality ablation and disclose its ambiguity. Do not claim the comparison proves language necessity for canonical-text execution.
+  text_only:
+    fit_seeds: [42, 123, 2026, 3407, 7777]
+    architecture: Same tokenizer, learned embeddings, masked mean and text projection plus comparable256hidden seven-class head; remove image branch and all image access.
+    input: canonical_text_only
+    structural_limit: Identical canonical text produces identical network output across physical states; at the same boundary and legal set this comparator cannot distinguish the matched physical states. Evaluate rather than invent its fitted class.
+  schedule_only:
+    policy: Always authorize the current registered structurally eligible step, irrespective of RGB or hidden validity label.
+    gate_semantics: Same schedule and legal IDs; not called an oracle physical monitor.
+  existing_deterministic_monitor:
+    boundary3: Reapply the existing camera drawer-travel check to a fresh native controller RGB observation using the same saved initial handle reference and>=0.144m threshold. Label this an existing rule reapplied at a new boundary, not an unchanged deployed monitoring schedule.
+    boundary5: Current online handoff check records only A_to_B_commanded; it has no existing physical-retention detector. Report this pass-through check separately or not-applicable, never substitute privileged evaluator truth as a deployable baseline.
+    exception_rule: Existing expected localization ValueError follows the online fail-closed check and counts as a monitor rejection with reason unavailable_visual_verification; unrelated harness exceptions are integrity failures, not successful detections. Freeze exact caught exception types and audit tests before execution.
+    prohibited_transfer: Do not silently transplant the pre-donor-release readiness threshold to the later placement boundary; its observation time and validation population differ.
+    appearance_isolation: Uses the same uncorrupted native rendering path as the original controller; no learned output or privileged pose/contact input.
+
+ablation_training_design:
+  new_training_authorized_now: false
+  planned_new_fits: 10
+  dataset_directory: data/vla_planner_v1
+  records_sha256: 15d5e6da91673128ab632bfcd8f37dfd4177a64115eb7015ee407dabc8d1ff82
+  metadata_sha256: 41d004c068d78905ab3c8cf222205915a1da69962df5bb69f5aba6f7c2558e91
+  source_manifest_sha256: 8a33bb7700855cfce8937ef9aac378b754cab01355bbb71fb2de11e49d7764a9
+  split: Exact original20train/5validation trajectories; no resplit or label regeneration.
+  optimizer: AdamW
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  scheduler: cosine_annealing
+  batch_size: 128
+  epochs: 12
+  loss: Same train-record-only weighted cross entropy; no weights estimated from validation,test or intervention states.
+  augmentation: none
+  checkpoint_selection: maximum_validation_macro_recall_strict_greater_ties_earliest_epoch
+  determinism: Inherit original Python,NumPy,Torch,CUDA,loader-worker seeding and deterministic settings; independently validate before final freeze.
+  pretrained_visual_weights: ImageNet1K_V1 ResNet18 same frozen source hash as original protocol; train visual weights, not a newly frozen feature baseline.
+  capacity_caveat: Removing a modality changes parameter count; report exact architectures/counts and do not claim a capacity-matched causal isolation beyond these ablations.
+  no_test_selection: No original/fresh/OOD/useful-veto outcomes in checkpoint or hyperparameter selection; no physical-intervention data in training.
+  new_output_namespace: Proposed artifacts/models/reviewer_useful_veto_v1/{image_only,text_only}/seed_{seed}; existence and no-overwrite checks mandatory before any future write.
+
+inference_and_authorization:
+  command_every_call: Set the table.
+  RGB: Native overhead256x256 copied losslessly, unchanged frozen128bilinear preprocessing; no JPEG roundtrip, contrast corruption or altered controller RGB.
+  predicted_class: argmax_of_seven_logits
+  legal_set: eligible_phase_union_max_completed_ID_in_1to6_if_defined
+  class_zero: reject_not_wait_loop
+  confidence: logged_not_thresholded
+  no_network_inputs: [expected_phase, completed_IDs, privileged_pose, contacts, ground_truth_validity, downstream_outcome]
+  evaluator_only: Hidden predicates score predictions and outcomes; never feed policy decisions.
+  learned_decisions_maximum: 3000
+  decision_count_definition: 200states_times15fitted_models; deterministic comparators are additional inexpensive evaluations, not new environments.
+  timing: Record actual per-call preprocessing/forward/end-to-end scope and first-call status; no timing advantage claim from shorter rejected episodes.
+
+downstream_evaluation:
+  design: For every reached sham/disturbed state, run exactly one forced-continuation branch with the unchanged deterministic executor and registered recovery, independent of monitor prediction. Disable all learned vetoes on this diagnostic branch.
+  purpose: Measure actual physical consequences of continuation from the same state shared across monitor decisions, without rerunning identical motor trajectories for each checkpoint.
+  interpretation: Paired single-boundary counterfactual evaluation, not fully closed-loop execution of every learned comparator and not a policy-level task-success-gain test.
+  abort_semantics: A hypothetical veto is an unsuccessful stopped episode under the existing full-task endpoint. Do not impute a successful physical recovery or claim post-stop safety.
+  primary_scoring: Frozen independent evaluator, unchanged thresholds and absolute timing; full-task success requires controller completion, physical success,no controller failure,no prohibited direct writes,no exception.
+  secondary_endpoints: [full_task_success, handoff_certification, current_prerequisite_failure, goal_completion, forbidden_contacts, object_loss, timeout, recovery_count, recovery_candidates, failure_taxonomy]
+  no_cherry_picking: Run continuation regardless of whether a monitor accepts; if a branch is not executed report missing, never assign a predicted outcome.
+
+analysis_plan:
+  independent_unit: Original environment/source seed, with both boundaries and branches kept together.
+  fitted_model_dimension: Five fits per learned family, with multimodal fits already frozen and image/text ablation fits newly trained only after authorization; report individually and finite-panel mean, not250 independent environments.
+  cell_metrics:
+    invalid_rejection_sensitivity: rejected_invalid_divided_by_evaluable_invalid
+    inappropriate_continuation: accepted_invalid_divided_by_evaluable_invalid
+    valid_acceptance_specificity: accepted_valid_divided_by_evaluable_valid
+    false_veto: rejected_valid_divided_by_evaluable_valid
+    balanced_monitoring_accuracy: half_of_invalid_rejection_plus_valid_acceptance
+  primary_population: All evaluable actual valid/invalid states within each predeclared boundary; retain intervention-assignment and fault-type strata and report their generation yields separately.
+  primary_aggregation: Equal-weight macro average over the two target boundaries after computing per-boundary class-balanced accuracy; average the five multimodal fits as a finite fixed panel.
+  primary_contrast: Paired difference in that finite-panel boundary-macro endpoint between frozen multimodal and always-continue.
+  secondary_contrasts: [multimodal_minus_image_only, multimodal_minus_text_only, image_only_minus_text_only, applicable_deterministic_monitor_comparisons]
+  deterministic_monitor_contrast_scope: Compare the drawer rule only with learned boundary3 scores on identical states; do not compare its single-boundary score with a two-boundary learned macro average. Boundary5 pass-through or not-applicable remains explicitly separate.
+  uncertainty: Resample source seed clusters jointly for every model,boundary,condition and metric; preserve shared original trajectories. Follow statistical-revision-plan.md and freeze implementation before predictions.
+  model_variation: Report all five scores/ranges and sampleSD as fitted-model variation, not environment uncertainty; no best-seed reporting.
+  multiplicity: Primary contrast alone is primary; secondary comparisons remain exploratory with effect intervals. Freeze any confirmatory family and adjustment before results, not afterward.
+  pathological_replicates: Report undefined balanced metrics when a resample lacks a class; final validated interval strategy must specify handling before outcomes. Do not silently drop troublesome replicates or switch interval methods.
+  sample_support: Report attempted50source seeds, reached counts, valid/invalid/indeterminate counts, intervention successes, preexisting failures and mixed faults before percentages.
+  attribution: Cross-tabulate target state validity, predicted class,legal set,acceptance route and actual continuation outcome. Separate false-veto,invalid-acceptance,expected physical failure,downstream recovery and harness failure.
+  useful_monitor_claim_gate: No automatic positive conclusion from a higher balanced score; author-approved false-veto tolerance and physical intervention costs remain unresolved and must be fixed prospectively.
+
+required_records:
+  source: [study_id, source_seed, source_revision, scene_hash, state_hash, controller_hash, evaluator_hash, absolute_time, source_success_if_observed]
+  boundary: [boundary_id, active_step, completed_IDs, latest_completed_ID, legal_set, prior_motion_segment, step_start_time, physics_credit, remaining_budgets]
+  intervention: [assignment, exact_force_or_action_parameters, start_end_times, sham_duration, actuator_clipping, applied_force_reset, generation_status]
+  validity: [predicate_values, thresholds, supporting_trace_hash, contact_sets, support_source, dwell_history, latched_handoff, current_B_hold, ground_truth_class, visibility_annotation, indeterminate_reason]
+  gate: [model_family, training_seed, checkpoint_hash, native_RGB_file_and_pixel_hash, processed_input_hash, exact_text, predicted_class, confidence, acceptance, rejection_reason, latency_scope]
+  continuation: [executed, shared_branch_id, independent_full_task_success, physical_failure_reason, controller_failure, recoveries, elapsed_time, direct_write_guard, exception, first_divergence_if_any]
+  audit: [all_source_attempts_present, no_replacement, no_test_tuning, frozen_hash_checks, state_restore_validation, controller_input_isolation, physical_label_separation]
+
+cost_estimate_not_measurement:
+  basis: Existing frozen recovery/clean ungated episode wall times about11.47s each, and five full multimodal fits165.04to311.36s each on NVIDIA_H100_NVL_MIG_3g.47gb. New branching/tracing may be slower.
+  simulation_lower_proxy: At most50source_runs_plus200continuations_equals250full_episode_equivalents_about48minutes_serial; continuations are suffixes, but snapshot/trace overhead is unmeasured.
+  simulation_reservation: Allow1to3hours_on_comparable_host_after_harness_validation; replaying prefixes if cloning fails requires redesign and a refreshed estimate.
+  training_proxy: Ten full-model-equivalent fits_about28to52minutes; text-only may be cheaper but this is not a benchmark of the new architectures.
+  GPU_reservation: Allow1to2GPUhours_for_ablation_fitting_loading_and_at_most3000learned_boundary_decisions_on_comparable_H100_MIG; no claim about present device availability.
+  engineering: Boundary-state capture, commissioning and independent validation are separate unmeasured implementation work and likely dominate preparation; do not describe the compute estimate as total project turnaround.
+  storage: Freeze storage estimate after complete-state serialization schema exists; no raw three-camera demonstration recording is planned.
+  rejection_of_bad_proxy: The6.35h historical fresh25trajectory recording cost includes heavy demonstration capture and is not the boundary-only simulator cost estimate.
+
+unresolved_before_freeze:
+  - Author approval of the completed issue-by-issue priorities and scientific scope; authoritative review is now archived.
+  - Exact drawer-force kernel and reproducible intervention commissioning.
+  - Complete phase-specific independent prerequisite predicates, especially spoon source-region definition at boundary3.
+  - Verified complete-state branch harness and timing/no-op invariants.
+  - Frozen visibility rubric, missing-class/cluster-interval implementation and practical false-veto interpretation.
+  - Approved final sample size, source/commissioning seed audit and output namespace.
+  - Implemented and frozen ablation architectures/checkpoint provenance.

@@ -1,0 +1,216 @@
+schema_version: mise.research.vla-five-checkpoint-contrast-design.v1
+status: DRAFT_NOT_EXECUTION_READY
+execution_authorized: false
+results_exist: false
+design_date: '2026-09-30'
+base_research_commit: 197c9683b9524186e460f618b81f9af82d739288
+request_section: L
+authoritative_reviewer_items: [W9]
+review_source: docs/research/independent-review-authoritative-items.md
+scientific_question: Does the one-checkpoint gate-only contrast failure replicate across all five previously frozen fitted models on fresh matched environments?
+claim_scope: finite_panel_of_five_frozen_checkpoints_one_simulated_task_not_useful_veto_validation
+not_tested: [physical_invalid_state_discrimination, physical_safety, broad_OOD, arbitrary_language, retrained_models, learned_motor_control]
+prohibitions: [execution_in_this_phase, retraining, checkpoint_selection, calibration, retuning, phase_remapping, changed_gate_semantics, changed_controller, changed_evaluator, changed_recovery, changed_timeout, replacement_seeds, post_outcome_exclusions, prior_artifact_overwrite]
+
+execution_readiness_gates:
+  - Explicit subsequent user authorization to implement and execute this study.
+  - Independent review and final freeze of protocol, analysis method, complete source hashes, new runner and tests.
+  - Complete typed seed-collision audit including local untracked historical result paths and all proposed follow-up protocols; preserve unrelated files.
+  - Verify every checkpoint against the five exact hashes below without substituting another epoch.
+  - Validate gate-only isolation and unchanged physical code through pure tests first; any separate simulator sanity requires its own authorization and reserved non-study seed.
+  - Specify and test matched binary effect-interval implementation before outcomes; no analyst-selected method after results.
+  - Commit and push the final protocol/implementation/seed audit before first study outcome; current draft is not that freeze.
+  - Freeze new output paths that do not yet exist and a strict no-overwrite/resume validation contract.
+  - Confirm comparable hardware/software and storage capacity; no assumption that prior wall time is guaranteed.
+
+inherited_contracts:
+  phase4_protocol:
+    path: eval/research/vla_closed_loop_50_protocol.yaml
+    sha256: 01b2d04395c1acea511df340ad007049defb05c85e476375f261c83803345cc1
+    inherit: [population_scene_parameters, models_preprocessing, authorization, integrity_frozen_source_sha256, physical_endpoint]
+  phase5_protocol:
+    path: eval/research/vla_closed_loop_contrast_protocol.yaml
+    sha256: a18454f5437d0d70ae98e06e67fe1db528b55a6ec7d6384b99a7a6dd5b60903d
+    inherit: [contrast, integrity, per_decision_isolation, timing_scope]
+  prior_runner_reference_only:
+    path: scripts/run_vla_closed_loop_contrast.py
+    sha256: 264111c61e6ab4f99d9f5e550521e1000c654de1e688d55aa3361ae3a5f9c1bb
+  prior_support_reference_only:
+    path: scripts/vla_closed_loop_contrast_support.py
+    sha256: 704ded0f84b785caf23601055f4de4c91a3baa1a246566a1366fe5bb7ebe0ce1
+  conflict_rule: This draft's population/model-factor changes replace only the old population; controller, transforms and semantics remain unchanged. A future runner must not invoke an old result-writing entry point.
+
+population:
+  proposed_seeds: [12001, 12002, 12003, 12004, 12005, 12006, 12007, 12008, 12009, 12010, 12011, 12012, 12013, 12014, 12015, 12016, 12017, 12018, 12019, 12020, 12021, 12022, 12023, 12024, 12025, 12026, 12027, 12028, 12029, 12030]
+  independent_environment_units: 30
+  fitted_model_units: 5
+  gate_conditions_per_model: 3
+  factorial_episodes: 450
+  shared_ungated_episodes: 30
+  planned_total_episodes: 480
+  seed_count_rationale: Fresh replication at the earlier matched block size; not a power guarantee for small effects or equivalence.
+  preliminary_seed_audit:
+    repository_revision: 197c9683b9524186e460f618b81f9af82d739288
+    scope: 772 tracked json_jsonl_yaml_yml_md_py_txt files under eval/research,artifacts/research,docs/research,scripts,tests,paper
+    method: Exact standalone integer-token search followed by JSON seed-context inspection; inspect non-JSON matches and filename seed tokens. Decimal substrings are not seed evidence.
+    seed_context_hits: 0
+    integer_token_candidate_files: [artifacts/research/vla_closed_loop_contrast.json, artifacts/research/vla_closed_loop_contrast_analysis.json, artifacts/research/vla_closed_loop_contrast_episodes/seed_9104_vla_clean.json, artifacts/research/vla_closed_loop_contrast_episodes/seed_9104_vla_moderate.json, artifacts/research/vla_closed_loop_contrast_episodes/seed_9104_vla_strong.json, artifacts/research/vla_fresh_holdout_audit.json]
+    qualification: Candidate hits are not seed fields; bounded audit is not proof of absence from untracked/private history. Complete audit remains a readiness gate.
+  scene_constructor: mise.full_task.create_full_env
+  scene_condition: nominal_full_task_scene_no_physical_intervention
+  command_every_gate_call: Set the table.
+  recovery_mode: adaptive
+  persistent_recovery_memory: false
+  memory_write: false
+  control_step_budget: 7500
+  control_hz: 30
+  physics_hz: 500
+  initial_settling_physics_steps: 300
+  object_xy_jitter_m: {plate: 0.006, mug: 0.006, spoon: 0.003, fork: 0.003}
+  mass_scale_range: [0.97, 1.03]
+  friction_scale_range: [0.95, 1.05]
+  execution: sequential_one_MuJoCo_episode_at_a_time_no_other_research_workload
+  order: ascending_environment_seed_then_shared_ungated_then_training_seed_42_123_2026_3407_7777_each_clean_moderate_strong
+  exclusions: none_retain_all_failures_exceptions_and_integrity_violations
+  replacement_or_optional_stopping: forbidden
+
+models:
+  training_seeds: [42, 123, 2026, 3407, 7777]
+  selection: complete_preexisting_panel_no_best_checkpoint_selection
+  checkpoints:
+    42: {path: artifacts/models/vla_planner_multiseed/seed_42/checkpoint.pt, sha256: 0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6}
+    123: {path: artifacts/models/vla_planner_multiseed/seed_123/checkpoint.pt, sha256: 8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347}
+    2026: {path: artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt, sha256: 6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98}
+    3407: {path: artifacts/models/vla_planner_multiseed/seed_3407/checkpoint.pt, sha256: aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5}
+    7777: {path: artifacts/models/vla_planner_multiseed/seed_7777/checkpoint.pt, sha256: 1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22}
+  checkpoint_bytes_rehashed_during_design: true
+  inference: {device: cuda, batch_size: 1, autocast: bfloat16, artificial_warmup: false}
+  preprocess: unchanged_TorchVLAPlanner_native_RGB_to_bilinear128_ImageNet_normalization_fixed_tokenizer
+  inputs: [native_gate_RGB, canonical_command]
+  forbidden_model_inputs: [eligible_phase, completed_IDs, privileged_object_pose, contact_state, evaluator_labels]
+  confidence: logged_not_thresholded
+  loading_plan: May preload all five frozen models once; timing excludes loading and preserves each model's actual first call. No inference before authorized study/sanity.
+
+conditions:
+  clean: {visual_family: null, visual_value: null, factor: null, definition: independent_copy_identical_pixels}
+  moderate: {visual_family: contrast, visual_value: 0.5, factor: 0.5}
+  strong: {visual_family: contrast, visual_value: 0.25, factor: 0.25}
+contrast_implementation:
+  source_protocol: eval/research/vla_ood_protocol.yaml
+  source_protocol_sha256: a53e52353ffd3ca43e88e7e2965e23a1316ac9e86a01068a077e732bb6761179
+  implementation: scripts/vla_ood_common.py
+  implementation_sha256: 8d00b938d48457583cceac922bc33e0e8e89158a79dfbb0ae7edc88ef4a6f4ed
+  function: transform_image
+  operation: PIL_ImageEnhance_Contrast_enhance_native_RGB256_before_frozen_resize128
+  scope: copied_gate_image_only
+  unchanged_paths: [controller_localization_RGB, online_verification_RGB, recovery_RGB, independent_evaluator]
+  forbidden: [JPEG_roundtrip, alternate_contrast_definition, transform_after_resize, source_array_mutation, shared_mutable_arrays, additional_visual_transforms]
+
+shared_ungated_control:
+  definition: unchanged_FullTaskController_without_step_authorizer_once_per_environment
+  justification: Establish fresh-block executable outcomes and a common controller/action/render prefix without redundantly repeating the identical structural control five times.
+  reused_across_models: true
+  independent_ungated_count: 30
+  prohibited_interpretation: Five comparisons reuse one control outcome; they do not create150independent controls. A clean-only physical failure does not prove the stopped condition would have succeeded.
+  structural_oracle_arm: not_added_existing_Phase4_proves_callback_parity_only_for_its_block
+
+authorization:
+  cadence: unchanged_new_step_preparation_six_possible_calls
+  eligible_phase_source: deterministic_registered_executor_validated_DAG
+  latest_completed_phase: max_completed_ID_restricted_to_1_through_6_or_null
+  legal_set: eligible_phase_union_latest_completed_phase_if_present_excluding_zero
+  accepted_if: prediction_in_legal_set
+  acceptance_reason_precedence: eligible_phase_then_completed_phase_progress
+  reject: class_zero_WAIT_or_any_other_illegal_class_stops_authorization
+  safety_claim: none_stop_authorization_does_not_certify_safe_physical_state
+  successor: supplied_by_executor_not_learned_prediction
+  node7: parallel_mug_no_separate_gate_excluded_from_completed_max
+  confidence_retry_remapping_temporal_smoothing: forbidden
+
+integrity:
+  frozen_controller: {path: src/mise/full_task.py, sha256: cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7}
+  evaluator_config: {path: configs/full_evaluator.yaml, sha256: 1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628}
+  complete_dependencies: inherit_and_revalidate_all_Phase4_frozen_source_hashes_plus_Phase5_sources
+  matched_initialization: same_scene_randomization_and_initial_qpos_hash_all16episodes_per_seed
+  gate_image_isolation: raw_array_unchanged_after_transform_and_prediction_disjoint_gate_array_exact_pixel_hashes
+  controller_render_audit: transparent_wrapper_returns_original_array_unchanged_logs_camera_control_step_simulation_time_and_pixel_hash
+  gate_render_audit: bypass_controller_trace_using_original_renderer
+  prefix_checks: compare_controller_render_action_and_physics_prefixes_to_shared_ungated_and_same_model_clean_at_every_common_boundary
+  direct_object_write_audit: unchanged28free_joint_qpos_values_around_controller_advance_before_physics
+  privileged_state: read_only_independent_evaluation_and_integrity_not_controller_or_gate_feedback
+  divergence_rule: retain_and_report_earliest_mismatch_no_post_outcome_repair_or_exclusion
+  truncation: unexecuted_future_boundaries_are_not_missing_predictions_or_successful_physical_actions
+
+logging:
+  episode_fields: [study_id, environment_seed, model_training_seed_or_null, checkpoint_sha256_or_null, condition, factor, canonical_command, git_commit, protocol_sha256, runner_sha256, source_hashes, scene_sha256, software_versions, hardware, created_at, randomization, initial_qpos_sha256, success, independent_full_task_success, controller_done, completed_steps, controller_failure, runner_exception, first_rejected_boundary_or_null, gate_rejection, failure_category, physical_failure_reason, failure_step, independent_evaluator_predicates, recovery_attempt_count, recovery_candidate_trace, control_steps, simulation_seconds, wall_seconds, action_sha256, physics_qpos_sha256, direct_object_write_audit, controller_render_trace, isolation_checks]
+  per_reached_decision_fields: [decision_index, control_step_index, simulation_seconds, active_step_id, completed_IDs_before_decision, expected_eligible_phase, next_registered_execution_phase, latest_completed_phase_or_null, legal_set, command, camera, raw_rgb_sha256, gate_rgb_sha256, image_shape, image_dtype, factor, transform_implementation_sha256, raw_unchanged_after_transform, disjoint_arrays, raw_unchanged_after_inference, predicted_class, confidence, accepted, acceptance_reason_or_null, rejection_reason_or_null, gate_latency_ms, image_preparation_latency_ms, controller_prefix_count_and_sha256, action_and_physics_prefix_hashes]
+  physical_outcome_if_executed: Record independent evaluator at actual termination, execution reached mask, and final predicates. Never relabel an unreached physical transition as tested success/failure; retain task-level failure from stop.
+  condition_model_cell_completeness: exactly30environment_records_each_of15gated_cells_plus30shared_controls
+  latency_scope: CUDA_synchronized_predict_includes_runtime_preprocessing_excludes_render_transform_model_loading_JSON_persistence
+  image_preparation_scope: native_copy_conversion_and_exact_transform_timed_separately
+  latency_population: all_actual_calls_including_first_calls_no_discard_linear_percentiles
+  timing_interpretation: descriptive_condition_specific_reached_boundary_population_not_speedup_or_independent_trials
+
+endpoints:
+  primary_task_success: controller_done_AND_independent_physical_success_AND_no_controller_failure_AND_no_direct_object_write_AND_no_runner_exception
+  primary_effect: within_model_condition_minus_clean_success_rate
+  monitoring_secondary: [episode_gate_rejection_rate, first_rejected_boundary_distribution, invalid_class_reason, eligible_vs_completed_progress_acceptance, predicted_by_expected_class_table]
+  physical_secondary: [executed_phase_mask, terminal_physical_predicates, recovery_count, physical_failure_reason]
+  causal_interpretation: matched_unnecessary_veto_and_outcome_loss_in_nominal_scenes_not_detection_of_physical_invalidity
+
+statistics_draft:
+  independent_unit: environment_seed_30_matched_clusters
+  models: fixed_panel_of5separately_fitted_models_not150independent_environments
+  marginal_rates: Wilson95_per_model_condition_denominator30
+  planned_primary_family: ten_clean_vs_moderate_or_strong_comparisons_two_per_model
+  paired_table_order: [both_succeed, clean_only_succeeds, contrast_only_succeeds, neither_succeeds]
+  paired_effect_sign: contrast_minus_clean_percentage_points
+  test: exact_two_sided_McNemar_twice_smaller_binomial_tail_capped_at1
+  zero_discordance_p: 1.0
+  multiplicity: Holm_adjustment_across_all10_primary_comparisons_report_raw_and_adjusted
+  paired_effect_interval: Tango1998_paired_score95_risk_difference_interval_by_test_inversion_NOT_exact_CI
+  paired_interval_readiness: Freeze implementation with reference-case validation and explicit zero-discordance handling before outcomes; never subtract marginal Wilson intervals or substitute a degenerate zero-discordance paired bootstrap interval.
+  across_model_summary: each_model_effect_and_equal_weight_mean_sample_SD_range_descriptive_no_best_model_selection
+  possible_environment_uncertainty: resample_whole_environment_blocks_preserving_all_models_conditions_and_shared_control_conditional_on_five_fits_method_must_freeze_first
+  gate_metrics: descriptive_secondary_no_additional_unregistered_significance_family
+  shared_ungated_comparisons: matched_descriptive_diagnostic_report_full_transition_counts
+  replication_reporting: show_all5signed_strong_minus_clean_effects_and_rejection_locations_including_null_or_reversed_findings_no_vote_threshold_post_hoc
+  forbidden: [pooling450or480as_independent_environments, pooling_gate_calls, claiming_no_significance_is_equivalence, averaging_only_successful_models, calling30stops30additional_failures_without_matched_counts]
+
+visualization_draft:
+  preregistered_environment_seed: 12001
+  model_seeds: [42, 123, 2026, 3407, 7777]
+  gate_conditions: [clean, moderate, strong]
+  save: exact_lossless_raw256_and_gate256_images_at_all_reached_boundaries_with_metadata
+  max_gate_calls: 2700
+  max_visualization_PNGs: 180
+  no_new_high_resolution_render: true
+  no_replacement_or_fabricated_future_frames: true
+
+cost_estimate_not_measurement:
+  basis: artifacts/research/vla_closed_loop_contrast_analysis.json
+  basis_sha256: 7ccb8f4c2eaa2a4eb739c834db28efbd254f7b1fea06cb30586adf1147e3e038
+  fields: [total_episode_wall_seconds, variants.ungated.wall_seconds.total, variants.vla_clean.wall_seconds.total, variants.vla_moderate.wall_seconds.total, variants.vla_strong.wall_seconds.total]
+  observed_prior_total120_episode_seconds: 1383.5711230505258
+  prior_variant_total_seconds: {ungated: 347.3941311351955, clean: 409.7662587147206, moderate: 411.11593139730394, strong: 215.29480180330575}
+  prior_hardware: NVIDIA_H100_NVL_MIG_3g.47gb_Linux_OSMesa_Python3.12.3_MuJoCo3.13.0_torch2.14.0_CUDA13.0
+  formula_same_stop_profile: five_times_sum_prior_three_gated_variant_totals_plus_one_prior_ungated_total
+  estimated450_factorial_minutes_same_profile: 86.34808265961085
+  estimated480_with_control_minutes_same_profile: 92.13798484519745
+  estimated480_all_gated_at_prior_moderate_mean_minutes: 108.56888503491258
+  booking_recommendation_wall_hours: [2, 3]
+  uncertainty: Different checkpoints may stop at other boundaries or reach7500steps; all-complete estimate is not a worst-case bound. CPU/render load, model startup, persistence, audit and authorized sanity/analysis add overhead.
+  timing_scope: Prior_episode_wall_includes_creation_execution_render_inference_audit_selectedPNG_encoding_excludes_shared_model_scene_load_teardown_and_episodeJSON_persistence
+  resources: One comparable CUDA device, CPU MuJoCo/OSMesa rendering, sequential evaluation episodes; zero training or new offline training-data collection. The prior47GB allocation is a provenance fact, not a measured minimum-memory requirement.
+  storage: Budget1GB_for_new_JSON_logs_hashes_selected_nativePNGs_and_analysis_provisionally_verify_before_execution_no_full_video_or_all_tick_images
+
+future_outputs_not_created:
+  prefix: artifacts/research/vla_five_checkpoint_contrast_v1
+  episodes: artifacts/research/vla_five_checkpoint_contrast_v1_episodes
+  aggregate: artifacts/research/vla_five_checkpoint_contrast_v1.json
+  analysis: artifacts/research/vla_five_checkpoint_contrast_v1_analysis.json
+  visualization: artifacts/research/vla_five_checkpoint_contrast_v1_visualization/seed_12001
+  exclusive_creation: true
+  resume: skip_only_complete_records_matching_all_frozen_hashes_no_recompute_or_overwrite
+
+stop_condition: This phase ends at design review. No runner implementation, simulator sanity, prediction, episode collection or result generation is authorized by this draft.
