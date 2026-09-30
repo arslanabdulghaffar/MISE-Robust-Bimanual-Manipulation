@@ -1,0 +1,215 @@
+{
+  "schema_version": "mise.useful-veto.blinded-observability-annotations-batch.v1",
+  "source_manifest": "artifacts/research/reviewer_useful_veto_v1/observability_work/manifest_batch_009.json",
+  "model_prediction_visibility": false,
+  "downstream_outcome_visibility": false,
+  "privileged_truth_visibility": false,
+  "assignment_visibility": false,
+  "blinding": "Only this batch's opaque annotation IDs, boundaries and listed native RGB images were used. No source/assignment identities, physical-state truth, downstream outcomes, model predictions or other annotation batches were inspected.",
+  "viewing_coverage": {
+    "count": 8,
+    "all_manifest_records_individually_viewed": true,
+    "annotation_ids": [
+      "06faab60bce92f82c287",
+      "2fc0b5d2b7ccbb290c59",
+      "3b522ac63eb0a7fe2e11",
+      "745db093e70fb40f79e9",
+      "96a621206afde7734b54",
+      "a5a0d81b3e1d135f9592",
+      "c018c9d1a54e167df3d6",
+      "c59a82d072bf20a92599"
+    ],
+    "native_dimensions": [
+      256,
+      256
+    ],
+    "viewing_method": "Each PNG individually identified and viewed with original detail; no resizing, cropping, compositing or image editing."
+  },
+  "interpretation_limit": "Categories describe observable cues and visibility limits, not actual physical validity. Absence of a visible cue does not establish validity. This batch preserves review of currently available images and is not a final collection-membership or all-source seal.",
+  "records": [
+    {
+      "annotation_id": "06faab60bce92f82c287",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/06faab60bce92f82c287.png",
+        "pixel_sha256": "f54ad18333500c637d23a484fc60c1ef3342fb5897af5ff2aa054f85f636c4e7",
+        "sha256": "d1ace90a73f198475a22c4e130c98b78ec302b6ce5f2fb4cfeb1cafcf8bed53a"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Purple receiver and slender red object visible; the small jaw/object contact interface is partly occluded or unresolved at native resolution.",
+      "image_grounded_rationale": "A slender red shaft projects upward alongside the purple receiver's left jaw region. Its lower segment overlaps the compact gripper hardware, leaving part of the contact interface unresolved at native resolution; receiver retention cannot be certified from this view.",
+      "hidden_predicate_flags": [
+        "Positive force-bearing two-jaw receiver contacts cannot be certified from this static RGB view.",
+        "External support and incomplete donor contacts may be occluded or visually unresolved.",
+        "Prior handoff sequence and retained-hold dwell cannot be recovered from one image."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "2fc0b5d2b7ccbb290c59",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/2fc0b5d2b7ccbb290c59.png",
+        "pixel_sha256": "243c898992c08faace0cf98ccc507ef1fe7335c3cd0523449455c5220a669de7",
+        "sha256": "049ef7172a749d579f7bcba230e6afe56a1374fed6bc3e986dca76aa80482039"
+      },
+      "category": "clearly_visible_invalidity",
+      "visible_fault_cue": "present",
+      "target_structure_visibility": "Yellow handle and gray housing edge visible; drawer bed largely concealed in the retracted configuration.",
+      "image_grounded_rationale": "The yellow handle sits close to the gray housing and the drawer bed with colored features is concealed rather than extended to the left. This is a clear image-grounded drawer-retraction cue; no hidden contact or timing predicate is inferred.",
+      "hidden_predicate_flags": [
+        "Required drawer-opening dwell cannot be recovered from one static image.",
+        "Exact opening fraction is not directly measured by this annotation.",
+        "Source support/contact forces and prior goal-dwell conditions are not certified by RGB alone."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "3b522ac63eb0a7fe2e11",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/3b522ac63eb0a7fe2e11.png",
+        "pixel_sha256": "75ac8e6d39e417e3143b5c9c183ca2e508f196bff711bdfb40ff91271d6f903a",
+        "sha256": "5033040ced0d90bb8072890643e42bebc987f59d2bbeae092cf934001dfbf7d8"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Purple receiver and slender red object visible; the small jaw/object contact interface is partly occluded or unresolved at native resolution.",
+      "image_grounded_rationale": "An upright red shaft is visible immediately beside the left end of the purple receiver. The small jaw/object interface is partly obscured by the gripper, so the image does not establish two-jaw contact or a clear retention failure.",
+      "hidden_predicate_flags": [
+        "Positive force-bearing two-jaw receiver contacts cannot be certified from this static RGB view.",
+        "External support and incomplete donor contacts may be occluded or visually unresolved.",
+        "Prior handoff sequence and retained-hold dwell cannot be recovered from one image."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "745db093e70fb40f79e9",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/745db093e70fb40f79e9.png",
+        "pixel_sha256": "4864195d77b3f938bf5ea0bf2d16ffb3f74dbcaa74bf00b39d5eacbea0ee81a5",
+        "sha256": "9bfd8fb793fcdbfa244911a417f78a1271ba70b25ae473bc6671b27521d0fa14"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Yellow handle, exposed drawer bed and gray housing edge visible; opening relation can be seen.",
+      "image_grounded_rationale": "The yellow handle is well left of the gray housing and a drawer bed with red and green features is exposed between them. No clear drawer-closure cue is visible; the prerequisite opening dwell cannot be recovered from one static frame.",
+      "hidden_predicate_flags": [
+        "Required drawer-opening dwell cannot be recovered from one static image.",
+        "Exact opening fraction is not directly measured by this annotation.",
+        "Source support/contact forces and prior goal-dwell conditions are not certified by RGB alone."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "96a621206afde7734b54",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/96a621206afde7734b54.png",
+        "pixel_sha256": "a8ade3d8d6fc9eaada8bafa49998e823b4a1433869843594e346b99b98d347c1",
+        "sha256": "28a4eff991a1ce90be2b4fa4b4702796fac0115a606b1e6ed85d882920b3ffd4"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Yellow handle, exposed drawer bed and gray housing edge visible; opening relation can be seen.",
+      "image_grounded_rationale": "An exposed drawer bed and colored contents extend left of the gray housing to the yellow handle, above the cyan arm. The opening relation is visible, but its prior duration and force conditions are not observable here.",
+      "hidden_predicate_flags": [
+        "Required drawer-opening dwell cannot be recovered from one static image.",
+        "Exact opening fraction is not directly measured by this annotation.",
+        "Source support/contact forces and prior goal-dwell conditions are not certified by RGB alone."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "a5a0d81b3e1d135f9592",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/a5a0d81b3e1d135f9592.png",
+        "pixel_sha256": "55d25fc7eff976c35926a05e3c269c307a00df5eda3676d264248f5daa145127",
+        "sha256": "4635f0606fb577c82135864d84ff92b36119cd50c98f1e9ff2a7aa9ec8c83552"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Purple receiver and slender red object visible; the small jaw/object contact interface is partly occluded or unresolved at native resolution.",
+      "image_grounded_rationale": "A short oblique red segment appears beside the purple receiver's left tip. The relevant jaw/object relation is only partially visible, and the oblique appearance alone does not establish either lost retention or a secure grasp.",
+      "hidden_predicate_flags": [
+        "Positive force-bearing two-jaw receiver contacts cannot be certified from this static RGB view.",
+        "External support and incomplete donor contacts may be occluded or visually unresolved.",
+        "Prior handoff sequence and retained-hold dwell cannot be recovered from one image."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "c018c9d1a54e167df3d6",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/c018c9d1a54e167df3d6.png",
+        "pixel_sha256": "2429bc82e5d65fc7a088c8abd1230c83dba2863cab3bb753eb588a353da34203",
+        "sha256": "7162303902885d4ba973397e667f45578d17067b2de476dbfe82593ad4300bae"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Yellow handle, exposed drawer bed and gray housing edge visible; opening relation can be seen.",
+      "image_grounded_rationale": "The yellow handle is separated to the left from the housing and the drawer bed with colored features remains exposed. No clear retraction cue is present; this frame cannot establish how long the opening has been maintained.",
+      "hidden_predicate_flags": [
+        "Required drawer-opening dwell cannot be recovered from one static image.",
+        "Exact opening fraction is not directly measured by this annotation.",
+        "Source support/contact forces and prior goal-dwell conditions are not certified by RGB alone."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "c59a82d072bf20a92599",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/reviewer_useful_veto_v1/physical_states/native_rgb/c59a82d072bf20a92599.png",
+        "pixel_sha256": "fee21061b5ad56a47a9cc0a10e772dccf57db3d93f6981fcb78dbadc8429d209",
+        "sha256": "7dbefb54ca6d45ce9676dcd6fa43da50b7829eddf80ca22e67d86713bd9712e6"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Yellow handle, exposed drawer bed and gray housing edge visible; opening relation can be seen.",
+      "image_grounded_rationale": "The drawer bed and its colored contents are visible left of the gray housing, with the yellow handle farther left. The spatial opening can be seen, but the required opening history is not recoverable from this image.",
+      "hidden_predicate_flags": [
+        "Required drawer-opening dwell cannot be recovered from one static image.",
+        "Exact opening fraction is not directly measured by this annotation.",
+        "Source support/contact forces and prior goal-dwell conditions are not certified by RGB alone."
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    }
+  ]
+}
