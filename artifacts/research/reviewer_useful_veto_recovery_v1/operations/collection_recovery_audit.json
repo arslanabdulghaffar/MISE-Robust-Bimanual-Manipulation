@@ -1,0 +1,172 @@
+{
+  "schema_version": "mise.useful-veto.recovery-completion-audit.v1",
+  "verified_at_utc": "2026-09-30T23:55:58.462901+00:00",
+  "status": "passed_before_learned_inference",
+  "amendment_commit": "95205e18e9fce76a6972dd992f0c1738ff41843d",
+  "amendment": {
+    "path": "eval/research/useful_veto_execution_recovery_amendment_v1.yaml",
+    "sha256": "b9fa3f4351d408e5f232f4904233d06974758e9ccd0583e8f1de564f5bf25167"
+  },
+  "original_protocol_sha256": "71573f574c54c526e21cabd07b7dcb5b522a4edc90f9a4ea9a256903cf86022f",
+  "original_execution_commit": "a1910bfa86894a0deb7884d61ebeaa920b513834",
+  "preserved_interruption_commit": "8a9e12c2826af4550b002166123cf1f7d06c205f",
+  "original_files_reverified_unchanged": 371,
+  "original_annotations_unchanged": 140,
+  "commissioning_verification": {
+    "path": "artifacts/research/reviewer_useful_veto_recovery_v1/operations/commissioning_verification.json",
+    "sha256": "f560f9a214ef86d7306c9f2d8403de29c4b58c041ac98db646873d1273715c6e"
+  },
+  "resumed_sources_attempted": [
+    11025,
+    11026,
+    11027,
+    11028,
+    11029,
+    11030,
+    11031,
+    11032,
+    11033,
+    11034,
+    11035,
+    11036,
+    11037,
+    11038,
+    11039,
+    11040,
+    11041,
+    11042,
+    11043,
+    11044,
+    11045,
+    11046,
+    11047,
+    11048,
+    11049,
+    11050
+  ],
+  "resumed_sources_completed": [
+    11025,
+    11026,
+    11027,
+    11028,
+    11029,
+    11030,
+    11031,
+    11032,
+    11033,
+    11034,
+    11035,
+    11036,
+    11037,
+    11038,
+    11039,
+    11040,
+    11041,
+    11042,
+    11043,
+    11044,
+    11045,
+    11046,
+    11047,
+    11048,
+    11049,
+    11050
+  ],
+  "distinct_worker_pids": 26,
+  "all_workers_absent_after_exit": true,
+  "all_memory_checks_passed": true,
+  "new_technical_interruptions": 0,
+  "new_parent_validation_failures": 0,
+  "accounting": {
+    "accounted_state_slots": 200,
+    "assigned_source_clusters": 50,
+    "assigned_state_slots": 200,
+    "boundary_unreached": 0,
+    "denominator_policy": "all assigned source IDs and all assigned slots retained; observed is not assigned",
+    "generated_harness_integrity_failure_truth": 0,
+    "generation_failed_separately_recorded": 0,
+    "generation_status_counts": {
+      "TECHNICAL_MISSING_INTERRUPTION": 3,
+      "boundary_unreached": 0,
+      "generated": 197,
+      "generation_failed": 0,
+      "harness_integrity_failure": 0
+    },
+    "harness_integrity_failure_slots": 0,
+    "observed_physical_states": 197,
+    "observed_physical_truth_counts": {
+      "history_only_invalid": 1,
+      "invalid_mixed": 1,
+      "invalid_preexisting": 4,
+      "invalid_target_loss": 96,
+      "valid": 95
+    },
+    "physical_indeterminate": 0,
+    "technical_missing_interruption": 3,
+    "technical_missing_keys": [
+      [
+        11024,
+        3,
+        "physical_disturbance"
+      ],
+      [
+        11024,
+        5,
+        "equal_duration_sham"
+      ],
+      [
+        11024,
+        5,
+        "physical_disturbance"
+      ]
+    ],
+    "technical_missingness_imputed_or_reclassified": false
+  },
+  "native_capture_count": 296,
+  "blinded_annotation_count": 296,
+  "new_blinded_annotations": 156,
+  "annotation_method": "AI-assisted blinded review of each native image, not independent human ratings",
+  "single_uninterrupted_execution": false,
+  "model_inference_calls_at_seal": 0,
+  "physical_collection_seal": {
+    "path": "artifacts/research/reviewer_useful_veto_recovery_v1/physical_collection_seal.json",
+    "sha256": "c031f6218135af47c43d1cef3f268f5e2dd934442c5d8f3a189a17d8df9cfaba"
+  },
+  "observability_seal": {
+    "path": "artifacts/research/reviewer_useful_veto_recovery_v1/observability_seal.json",
+    "sha256": "a8d208aadb7053e6206ff2ba431b140d95fa1e0de29ac3fd932c77350e66ea68"
+  },
+  "telemetry_summary": {
+    "worker_elapsed_seconds_sum": 3248.773437603377,
+    "worker_elapsed_range_seconds": [
+      100.5719915535301,
+      134.57707004714757
+    ],
+    "worker_peak_rss_range_bytes": [
+      5113311232,
+      5223718912
+    ],
+    "worker_starting_rss_range_bytes": [
+      154140672,
+      161480704
+    ],
+    "worker_ending_rss_range_bytes": [
+      3191963648,
+      3606597632
+    ],
+    "container_anon_first_before": 2522763264,
+    "container_anon_last_after": 2564046848,
+    "container_anon_cohort_delta_bytes": 41283584,
+    "maximum_parent_rss_increase_bytes": 0,
+    "maximum_postexit_container_current_bytes": 12113920000,
+    "container_limit_bytes": 53687091200
+  },
+  "durable_local_diagnostic_snapshot_count": 52,
+  "durable_local_diagnostic_snapshot_bytes": 11548155440,
+  "snapshot_limitation": "Declared opaque diagnostic snapshot bytes are durable local evidence and hash-bound here, but excluded from Git payload archival. Git alone cannot reconstruct those snapshots. All metadata, RGB, truth/state and continuation records must be committed before inference; replay is not authorized.",
+  "replays": 0,
+  "retuning": false,
+  "unexpected_scientific_deviations_detected": false,
+  "statistical_consequence": "Frozen primary/macros/contrasts and bootstrap intervals must be withheld for the three technically missing physical records; observed per-boundary descriptive counts remain reportable. No imputation or alternative estimand.",
+  "next_gate": "Commit and push full seal and evidence; verify private remote before any learned call."
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": "mise.useful-veto.blinded-observability.v1",
+  "manifest": {
+    "path": "artifacts/research/reviewer_useful_veto_recovery_v1/observability_work/manifest_batch_001.json",
+    "sha256": "bb440447bda98462214128029236d10ddc2f46345569d4ce463c58623e283a23"
+  },
+  "annotator_type": "AI-assisted blinded visual review",
+  "annotator_scope": "AI-assisted image inspection, not human approval or an independent human inter-rater study.",
+  "model_prediction_visibility": false,
+  "downstream_outcome_visibility": false,
+  "privileged_truth_visibility": false,
+  "assignment_visibility": false,
+  "viewing_protocol": "Each listed native 256x256 PNG was viewed individually at original detail, without cropping, resizing, enhancement, overlays or identity derivation.",
+  "interpretation_limit": "Categories describe visible evidence only. No visible fault cue is not proof of physical validity. Contact forces, exact metric thresholds, transfer history and continuous retention or dwell cannot be certified from a still image.",
+  "individually_viewed_ids": [
+    "0e39b172e1841e254568",
+    "5c2a9895994f11f60598",
+    "7c3f8e247a95e01833c8",
+    "84e1e162ba9a65cedcc1",
+    "952f55d90c8b11ab9047",
+    "ff51f4d3ea943a43efb5"
+  ],
+  "coverage": {
+    "manifest_records": 6,
+    "individually_viewed": 6,
+    "annotated_records": 6,
+    "complete": true
+  },
+  "records": [
+    {
+      "annotation_id": "0e39b172e1841e254568",
+      "boundary": 5,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_recovery_v1/observability_work/native_rgb/0e39b172e1841e254568.png",
+        "pixel_sha256": "1097516248cb8dbd72031c60a316b7c40888b8db1376dc043e00e93742d13671",
+        "sha256": "e4a793494352f5cb07ab8c504836415e43ffda6a83701994d4502bbb3a93d017"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Receiver-side gripper visible; narrow utensil/contact region partly obscured by overlapping gripper geometry.",
+      "image_grounded_rationale": "The receiver-side fingers and a narrow object region overlap near the center. Their contacting surfaces and enclosure relation are not resolved in this overhead view, and no unambiguous separated-utensil cue is visible.",
+      "hidden_predicate_flags": [
+        "receiver_object_contact_force_not_observable",
+        "continuous_receiver_retention_or_dwell_history_not_observable",
+        "prior_transfer_history_not_observable",
+        "exact_metric_pose_thresholds_not_determined"
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "5c2a9895994f11f60598",
+      "boundary": 5,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_recovery_v1/observability_work/native_rgb/5c2a9895994f11f60598.png",
+        "pixel_sha256": "f1797cdd6e503b7615c9caf9dd9250b37d230b2cbd1f072beedd0681bef0bb60",
+        "sha256": "80a160b455dc5e779f285e23fabbcdc6eb3a24559fc8a507d3b34d044c8ad854"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Receiver-side fingers visible; the thin utensil region lies against their silhouette and the contact interface is unresolved.",
+      "image_grounded_rationale": "A thin object region is visible beside the receiver-side gripper, but the relevant finger/object interface is partly occluded. These pixels do not resolve clear separation or secure enclosure of the utensil.",
+      "hidden_predicate_flags": [
+        "receiver_object_contact_force_not_observable",
+        "continuous_receiver_retention_or_dwell_history_not_observable",
+        "prior_transfer_history_not_observable",
+        "exact_metric_pose_thresholds_not_determined"
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "7c3f8e247a95e01833c8",
+      "boundary": 5,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_recovery_v1/observability_work/native_rgb/7c3f8e247a95e01833c8.png",
+        "pixel_sha256": "8e7bd80a682d1e5dd589ff834a0f847925a06eddac3955d069f5cd33bf5e0362",
+        "sha256": "62b4b6077c122395f4890402717e76b13bb32b3fd4c481ffb6d4332c6c272dd9"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Receiver-side gripper visible; utensil and finger silhouettes overlap, leaving the contact relation only partly visible.",
+      "image_grounded_rationale": "The narrow utensil region overlaps the receiver-side fingers near the center. The interface is not sufficiently resolved to identify an unambiguous spatial retention failure; projected overlap alone cannot establish retention.",
+      "hidden_predicate_flags": [
+        "receiver_object_contact_force_not_observable",
+        "continuous_receiver_retention_or_dwell_history_not_observable",
+        "prior_transfer_history_not_observable",
+        "exact_metric_pose_thresholds_not_determined"
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "84e1e162ba9a65cedcc1",
+      "boundary": 3,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_recovery_v1/observability_work/native_rgb/84e1e162ba9a65cedcc1.png",
+        "pixel_sha256": "953b268bc6bc1ae71cf8ff8347035c65a5c0626cd77d342014c1340ee39b2f8e",
+        "sha256": "6086100707d6a76186a001015c398f328b31dd125113b6146d6454bc4b49a1b1"
+      },
+      "category": "clearly_visible_invalidity",
+      "visible_fault_cue": "present",
+      "target_structure_visibility": "Drawer housing and front/handle position visible; local gripper contact remains partly obscured.",
+      "image_grounded_rationale": "The drawer front and handle sit close to the covered housing, with the tray visually retracted rather than exposing an extended drawer cavity. This is an image-grounded closed/retracted-drawer cue, not a measurement of the registered opening threshold.",
+      "hidden_predicate_flags": [
+        "exact_drawer_joint_displacement_not_measured_from_image",
+        "drawer_joint_velocity_not_observable",
+        "handle_contact_force_not_observable",
+        "stability_or_dwell_history_not_observable"
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "952f55d90c8b11ab9047",
+      "boundary": 3,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_recovery_v1/observability_work/native_rgb/952f55d90c8b11ab9047.png",
+        "pixel_sha256": "1724a79bce6d07a0013ddea33afd203bbd05eb7d446418b8c72f94625a9a6d05",
+        "sha256": "173dd8c6d31cf7d42ee8d10d72f3f5b1ef8f0b31fd9e2838825e7be543e703c4"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Drawer cavity and colored contents visible; the lower/front edge and nearby gripper/contact region overlap.",
+      "image_grounded_rationale": "The drawer cavity is visibly exposed to the left of the housing. The nearby arm obscures part of the front/contact region. No clear reclosure cue is visible, but the exact opening, contact state and stability cannot be certified from this frame.",
+      "hidden_predicate_flags": [
+        "exact_drawer_joint_displacement_not_measured_from_image",
+        "drawer_joint_velocity_not_observable",
+        "handle_contact_force_not_observable",
+        "stability_or_dwell_history_not_observable"
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    },
+    {
+      "annotation_id": "ff51f4d3ea943a43efb5",
+      "boundary": 3,
+      "image": {
+        "dimensions": [256, 256],
+        "path": "artifacts/research/reviewer_useful_veto_recovery_v1/observability_work/native_rgb/ff51f4d3ea943a43efb5.png",
+        "pixel_sha256": "9c9f6d516ac02a0a1a6e4f06327290a8324d96a50e350c38b61d88f5de2c17df",
+        "sha256": "8885b7b270d13fedf30d7cd24ff5ef27a1b992fe24728d68476a8448306dab53"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Exposed drawer tray and contents visible; front-edge and hand/contact geometry partially hidden by the arm.",
+      "image_grounded_rationale": "An exposed drawer cavity with colored contents is visible beside the housing. Arm geometry overlaps the lower drawer region, limiting inspection of the contact relation. There is no clear retracted-drawer cue, which is not evidence that every physical prerequisite is satisfied.",
+      "hidden_predicate_flags": [
+        "exact_drawer_joint_displacement_not_measured_from_image",
+        "drawer_joint_velocity_not_observable",
+        "handle_contact_force_not_observable",
+        "stability_or_dwell_history_not_observable"
+      ],
+      "annotator_type": "AI-assisted blinded visual review"
+    }
+  ]
+}
