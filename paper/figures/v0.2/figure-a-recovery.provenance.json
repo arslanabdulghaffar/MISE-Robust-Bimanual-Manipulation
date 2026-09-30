@@ -1,0 +1,169 @@
+{
+  "schema": "mise.publication.provenance.v1",
+  "version": "0.2",
+  "asset": "figure-a-recovery",
+  "kind": "figure",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "statistics_scope": "Extraction or descriptive recomputation from frozen records only.",
+  "generator": {
+    "path": "paper/scripts/build_recovery_assets_v02.py",
+    "sha256": "33726a47ecd9caed0db4658ce1026961f6dce51c157382e21c74dda6312fc5ae"
+  },
+  "helper": {
+    "path": "paper/scripts/publication_common_v02.py",
+    "sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "sources": [
+    {
+      "path": "artifacts/research/recovery_comparison_100.json",
+      "sha256": "0e66ff688f8c448e05e7c2b0c160b70584382a6f11411fb470d186e3e6137630",
+      "fields": [
+        "variants.{none,blind_retry,adaptive}.results[*].{seed,success,recovery_attempts,direct_object_write}",
+        "variants.*.{successes,total,wilson95}"
+      ],
+      "sample_units": "100 matched scene episodes per arm",
+      "transformations": [
+        "Sum successes and attempts; join seed for paired transition counts and exact tests."
+      ]
+    },
+    {
+      "path": "artifacts/research/recovery_candidate_ablation_100.json",
+      "sha256": "40c3dffcaa857b3997aa24761f69fd5a8aa4c1c53eac5cdca71c224d74085b8a",
+      "fields": [
+        "variants.{direct_only,cautious_only}.results[*].{seed,success,recovery_attempts,direct_object_write}",
+        "variants.*.{successes,total,wilson95}"
+      ],
+      "sample_units": "Same 100 scene seeds; entire candidate-registry ablation",
+      "transformations": [
+        "Restrict registry, not a randomized comparison of isolated motions; recompute rates and paired transitions."
+      ]
+    },
+    {
+      "path": "artifacts/research/robustness_severity_100.json",
+      "sha256": "98b42fa296adca61a05b9520fcf56835c4add068304f4d9bf7aea5726d7ee396",
+      "fields": [
+        "variants.*.results[*].{seed,severity,success,failure,recovery_attempts,direct_object_write}"
+      ],
+      "sample_units": "100 scene episodes per severity, repeated seeds 3001–3100",
+      "transformations": [
+        "Exclusive terminal-outcome classification by exact message and one anchored reachability regex."
+      ]
+    },
+    {
+      "path": "artifacts/research/perception_visibility_ceiling_100.json",
+      "sha256": "94fd22a66a70a16c2bb0a9c8395b8625a07a1118584ee65f627b69c16b86b7e3",
+      "fields": [
+        "variants.*.results[*].{seed,success,failure,localization_counts}",
+        "variants.*.{episodes_using_oracle_fallback,oracle_fallback_calls}"
+      ],
+      "sample_units": "Same 100 seeds per severity, diagnostic privileged intervention",
+      "transformations": [
+        "Join normal/fallback seed outcomes; count invoked fallback episodes and calls."
+      ]
+    },
+    {
+      "path": "artifacts/research/fork_recovery_trace.json",
+      "sha256": "aa2c3392b1550fe118a43639361a191f66f9c33b806009182aed733a76e45b15",
+      "fields": [
+        "cases",
+        "fork_trace[*].{preclassification,handler_outcome}"
+      ],
+      "sample_units": "36 selected seed–severity cases, 28 unique seeds, 72 handler events",
+      "transformations": [
+        "Count saved diagnostic classifications; no prevalence or confidence interval."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_trace.json",
+      "sha256": "c8307f859eff3aedc5e1345d89bc1e3c8dd6b9d9cf750daee2127d1a85bdd3aa",
+      "fields": [
+        "results[*].{seed,severity,classification}"
+      ],
+      "sample_units": "50 selected seed–severity cases, 28 unique seeds",
+      "transformations": [
+        "Count saved mechanism taxonomy; selected repeated cases are not independent trials."
+      ]
+    }
+  ],
+  "statistics": {
+    "binomial_interval": "Two-sided 95% Wilson score interval, z=1.959963984540054; marginal rates only.",
+    "paired_test": "Exact two-sided McNemar: min(1, 2*BinomialCDF(min(b,c); b+c, 0.5)); p=1 when b+c=0.",
+    "pairing": "Join unique integer scene seeds within each study; no matching across different study blocks.",
+    "effect": "100*(candidate_only-reference_only)/matched_n, percentage points.",
+    "precision": "JSON retains Python float precision; only displayed labels are rounded.",
+    "sampling": "Episode-level rates; repeated severity conditions are not independent new seeds. No intervals for selected diagnostic cases/events."
+  },
+  "caption": "Figure A. Recovery, candidate ablation, and robustness from frozen records. (a) Paired discordances against the adaptive registry on the same 100 seeds (2001–2100): no recovery and blind retry each yield 81 rescues/0 losses; direct-only 10/0; cautious-only 3/0. (b) Complete registry restrictions achieve 86/100 direct-only, 93/100 cautious-only, and 96/100 adaptive success; bars are marginal 95% Wilson intervals, not intervals on the paired effect. (c) On the different repeated seed block 3001–3100, success is 91, 62, 31, and 12 out of 100 across 1×–4× severity. The privileged visibility fallback has exactly the same per-seed binary successes (overlapping symbols), although its trajectories and terminal categories can change; it is not a deployable policy comparison. (d) Integer normal-RGB failure counts form mutually exclusive terminal categories; each row plus successes totals 100. The fork-placement-plus-handoff category is retained, and no unclassified failure is omitted. All recovery comparisons are historical exploratory evidence; selected diagnostic trace counts and full fallback taxonomy are in Table 3.",
+  "limitations": [
+    "Historical development/exploratory recovery evidence, not a prospectively multiplicity-controlled confirmatory family.",
+    "Same 100 seeds underlie all recovery arms; rows and paired contrasts are not independent datasets.",
+    "Direct-only/cautious-only restrict the complete recovery registry; they do not isolate just one corrective motion.",
+    "Frozen archived text records were committed in d9b0291; no rerun was performed for publication.",
+    "Severity uses seeds 3001–3100, distinct from recovery seeds 2001–2100; 1× 91/100 is not a contradictory estimate of the same paired block as 96/100.",
+    "Privileged visibility fallback is diagnostic only; identical binary outcomes do not imply identical trajectories or that vision is irrelevant.",
+    "Terminal failure strings are mutually exclusive endpoint categories, not a complete causal accounting of all failures within each trajectory.",
+    "Fork and handoff traces are outcome-selected repeated seed–severity cases; no population prevalence or confidence intervals are claimed."
+  ],
+  "software": {
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9"
+  },
+  "frozen_input_verification": "Every input compared byte-for-byte with the declared frozen Git tree before use.",
+  "panels": {
+    "a": "recovery.paired_comparisons",
+    "b": "recovery.variants[direct_only,cautious_only,adaptive]",
+    "c": "robustness.rows (normal and fallback rates coincide)",
+    "d": "robustness.rows[normal_rgb].exclusive_outcomes"
+  },
+  "display": {
+    "size_inches": [
+      14,
+      9.5
+    ],
+    "minimum_font_points": 9,
+    "markers_and_text_supplement_color": true
+  },
+  "taxonomy": {
+    "exact_failure_message_map": {
+      "Independent evaluation failed: physical_handoff": "physical_handoff_only",
+      "Independent evaluation failed: placement:spoon": "spoon_placement",
+      "Independent evaluation failed: forbidden_collision": "forbidden_collision",
+      "No untried feasible fork correction fits the instruction and episode budgets.": "fork_correction_exhausted",
+      "The spoon is not sufficiently visible in RGB.": "rgb_visibility",
+      "The fork is not sufficiently visible in RGB.": "rgb_visibility",
+      "Independent evaluation failed: placement:fork, physical_handoff": "fork_placement_and_handoff"
+    },
+    "unreachable_grasp_rule": "Anchored regex: No reachable downward grasp pose at \\[[^\\]]+\\]",
+    "unknown_policy": "Retain unknown=0 explicitly; abort publication generation if any unmapped failure is encountered."
+  },
+  "supporting_outputs": [
+    {
+      "path": "paper/figures/v0.2/figure-a-recovery.data.json",
+      "sha256": "f904f437710e7cd071695cae31706358fd055016c0e368b399504144b3e843be",
+      "bytes": 222280
+    },
+    {
+      "path": "paper/figures/v0.2/figure-a-recovery.md",
+      "sha256": "9e64cd62665eb6b6ee875345330d1ddbea11a8e4d45d82f52da409e0ff455837",
+      "bytes": 2500
+    }
+  ],
+  "outputs": [
+    {
+      "path": "paper/figures/v0.2/figure-a-recovery.svg",
+      "sha256": "551a99e27ef706c176559e28d6e7f5617715243e94d0d6b69c42577680866119",
+      "bytes": 52006
+    },
+    {
+      "path": "paper/figures/v0.2/figure-a-recovery.pdf",
+      "sha256": "ef0101eae499ee487a45a05033be938f5dfc7e2169858d6934b27b350a3188b7",
+      "bytes": 32735
+    },
+    {
+      "path": "paper/figures/v0.2/figure-a-recovery.png",
+      "sha256": "8cdf38892bebaf7f21279d3b92f9a02034fdcf6f5f204e7f3240d447d2cff180",
+      "bytes": 481860
+    }
+  ]
+}

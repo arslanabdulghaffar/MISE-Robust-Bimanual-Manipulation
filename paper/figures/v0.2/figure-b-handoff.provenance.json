@@ -1,0 +1,220 @@
+{
+  "schema": "mise.publication.provenance.v1",
+  "version": "0.2",
+  "asset": "figure-b-handoff",
+  "kind": "figure",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "statistics_scope": "Extraction or descriptive recomputation from frozen records only.",
+  "generator": {
+    "path": "paper/scripts/build_recovery_assets_v02.py",
+    "sha256": "33726a47ecd9caed0db4658ce1026961f6dce51c157382e21c74dda6312fc5ae"
+  },
+  "helper": {
+    "path": "paper/scripts/publication_common_v02.py",
+    "sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "sources": [
+    {
+      "path": "artifacts/research/handoff_trace.json",
+      "sha256": "c8307f859eff3aedc5e1345d89bc1e3c8dd6b9d9cf750daee2127d1a85bdd3aa",
+      "fields": [
+        "results[*].{seed,severity,classification}"
+      ],
+      "sample_units": "50 selected cases over 28 seeds",
+      "transformations": [
+        "Count the three stored classifications; no inferential intervals."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_proprioception_dev_2x.json",
+      "sha256": "e35fcba26443b54b6693de44ff08987c3af32ec23873c7aa358b5b445cb1d449",
+      "fields": [
+        "results[*].{seed,reached_handoff,handoff_complete}",
+        "results[*].phase_features.receiver_grasp.end_actual_std",
+        "results[*].samples[*].{phase,actual_B_gripper}"
+      ],
+      "sample_units": "One readiness value per episode reaching handoff, radians",
+      "transformations": [
+        "Recompute population SD (ddof=0) on final 10 receiver_grasp samples and verify saved feature.",
+        "Apply frozen <= threshold rule; physical certification is offline label, not classifier input."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_readiness_confirm_100.json",
+      "sha256": "d162f918bdfd393e8a8cf524e7575a046a4f3b71d5b89da67c62e662b49a5213",
+      "fields": [
+        "results[*].{seed,reached_handoff,handoff_complete}",
+        "results[*].phase_features.receiver_grasp.end_actual_std",
+        "results[*].samples[*].{phase,actual_B_gripper}"
+      ],
+      "sample_units": "One readiness value per episode reaching handoff, radians",
+      "transformations": [
+        "Recompute population SD (ddof=0) on final 10 receiver_grasp samples and verify saved feature.",
+        "Apply frozen <= threshold rule; physical certification is offline label, not classifier input."
+      ]
+    },
+    {
+      "path": "eval/research/handoff_readiness_threshold.yaml",
+      "sha256": "b7a4b2fb1dfbf5e99111513360a2032650285f12809e9d2098d2f4d93bc65e50",
+      "fields": [
+        "threshold",
+        "window_frames",
+        "decision_rule",
+        "development",
+        "confirmatory_protocol"
+      ],
+      "sample_units": "Frozen scalar readiness threshold in radians",
+      "transformations": [
+        "No threshold selection or retuning."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_readiness_confirm_summary.json",
+      "sha256": "554b66762a720511e43eb3d7254097251cf59079a1868c2e428c57f86dd34623",
+      "fields": [
+        "tp",
+        "fp",
+        "tn",
+        "fn",
+        "sensitivity*",
+        "specificity*"
+      ],
+      "sample_units": "93 reached confirmation episodes",
+      "transformations": [
+        "Cross-check recomputed confusion and Wilson intervals."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_stability_dwell_dev_20.json",
+      "sha256": "feb168bb61a462a6065128151ea3aa27e8165d275aaee834f1c30648de219c01",
+      "fields": [
+        "variants.*.results[*].{seed,reached_handoff,handoff_complete,full_task_success,handoff_dwell_count,direct_object_write}"
+      ],
+      "sample_units": "Matched scene episodes; handoff conditional on equal reach, full-task all episodes",
+      "transformations": [
+        "Confirm reach status identical for all variants and seeds; join successes for exact paired tests."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_dwell_confirm_100.json",
+      "sha256": "9346a62a07225a5a3691de937f1e3547207d202ffef70e7f1d2ff193b971fe97",
+      "fields": [
+        "variants.*.results[*].{seed,reached_handoff,handoff_complete,full_task_success,handoff_dwell_count,direct_object_write}"
+      ],
+      "sample_units": "Matched scene episodes; handoff conditional on equal reach, full-task all episodes",
+      "transformations": [
+        "Confirm reach status identical for all variants and seeds; join successes for exact paired tests."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_stability_dwell_dev_20_analysis.json",
+      "sha256": "924baf06297fab5a6ee7d47cd71c73d2e4d3a90efcf1ffd9939397cf89195f77",
+      "fields": [
+        "paired_vs_baseline.gated_dwell"
+      ],
+      "sample_units": "20 reached development episodes",
+      "transformations": [
+        "Cross-check development primary-transition p value."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_dwell_confirm_100_analysis.json",
+      "sha256": "f83c30795efb307891c9765e9b6c1790f4fbe89eb7681c231a68bb51b3eed8bc",
+      "fields": [
+        "paired_comparisons.baseline_vs_gated_dwell.handoff",
+        "primary_inferential_result"
+      ],
+      "sample_units": "93 reached confirmation episodes",
+      "transformations": [
+        "Cross-check frozen primary transition counts and p value."
+      ]
+    },
+    {
+      "path": "eval/research/handoff_dwell_confirm_protocol.yaml",
+      "sha256": "9adc51941f81c6e8ba567f59e0b5d476218f7221777829d0dff3e8dd5fa7917e",
+      "fields": [
+        "intervention",
+        "primary_analysis",
+        "readiness",
+        "population"
+      ],
+      "sample_units": "Frozen one-second dwell protocol",
+      "transformations": [
+        "Report failed prespecified positive-effect plus p<0.05 criterion."
+      ]
+    }
+  ],
+  "statistics": {
+    "binomial_interval": "Two-sided 95% Wilson score interval, z=1.959963984540054; marginal rates only.",
+    "paired_test": "Exact two-sided McNemar: min(1, 2*BinomialCDF(min(b,c); b+c, 0.5)); p=1 when b+c=0.",
+    "pairing": "Join unique integer scene seeds within each study; no matching across different study blocks.",
+    "effect": "100*(candidate_only-reference_only)/matched_n, percentage points.",
+    "precision": "JSON retains Python float precision; only displayed labels are rounded.",
+    "sampling": "Episode-level rates; repeated severity conditions are not independent new seeds. No intervals for selected diagnostic cases/events."
+  },
+  "caption": "Figure B. Selected handoff mechanisms, frozen proprioceptive readiness, and failed dwell confirmation. (a) Among 50 outcome-selected seed–severity cases spanning 28 unique seeds, 39 never retained after donor release, 8 showed retention without physical certification, and 3 never established dual grasp; these are diagnostic counts, not independent prevalence estimates. (b) Each point is the actual saved receiver-grasp final-ten-sample population SD (radians; recomputed from saved gripper samples). A threshold of 0.003489705660270892 rad was selected using development seeds 3001–3100 and frozen for confirmation seeds 5001–5100. Only reached episodes are shown: 94/100 development and 93/100 confirmation; deterministic horizontal offsets aid visibility only. (c–d) Confirmation yields TP/FP/TN/FN = 56/0/27/10, sensitivity 56/66 = 84.8% (95% Wilson 74.3–91.6%) and specificity 27/27 = 100% (87.5–100%). Physical certification is an offline label, not a policy input. (e) Baseline/always/gated one-second dwell yield 14/17/17 certified handoffs among 20 reached development episodes and 68/72/73 among 93 reached confirmation episodes; marginal intervals are 95% Wilson. (f) Gated versus baseline confirmation rescues 7 and loses 2 cases (both successful 66; neither 18), +5.3763 percentage points, exact two-sided McNemar p=0.1796875. The prespecified positive-effect and p<0.05 criterion was not met. Confirmation full-task success, on all 100 episodes, is 63/70/68 for baseline/always/gated; gated versus baseline p=0.125 is secondary. The dwell is a one-second closed-gripper executed-pose hold, not a regrasp or retuned intervention.",
+  "limitations": [
+    "The 50-case taxonomy is selected diagnostic evidence over 28 unique seeds, not 50 independent random trials.",
+    "Development readiness was used to select the threshold; only the separate 5001–5100 block tests the frozen diagnostic.",
+    "Readiness sensitivity/specificity condition on reaching receiver grasp; 7/100 confirmation episodes did not reach it.",
+    "The confirmation raw readiness JSON retains a stale development_only flag; study role follows the frozen threshold/protocol and saved confirmation summary.",
+    "Zero observed false-secure predictions is not proof of zero risk: specificity Wilson lower bound is 87.5%.",
+    "Dwell confirmation failed its prespecified inferential criterion; a useful diagnostic did not establish an effective intervention.",
+    "Handoff denominators are 20 development and 93 confirmation reached episodes; full-task denominators are all 20 and 100, respectively.",
+    "Dwell seed blocks reuse numeric seeds from older stress studies; they are not globally unused.",
+    "The one-second executed-pose closed-gripper dwell is not a regrasp; no post-dwell threshold test, duration tuning, or production-controller change is inferred."
+  ],
+  "software": {
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9"
+  },
+  "frozen_input_verification": "Every input compared byte-for-byte with the declared frozen Git tree before use.",
+  "panels": {
+    "a": "selected_handoff_taxonomy.counts",
+    "b": "readiness.studies[*].points (feature distribution)",
+    "c": "readiness.studies[confirmation].confusion",
+    "d": "readiness.studies[confirmation].{sensitivity,specificity}",
+    "e": "dwell.studies[*].variants[*].certified_handoff",
+    "f": "dwell.studies[*].primary_comparison"
+  },
+  "display": {
+    "size_inches": [
+      14,
+      13
+    ],
+    "minimum_font_points": 9,
+    "readiness_y_axis": "logarithmic, radians",
+    "readiness_horizontal_offsets": "Deterministic seed-order modulo-nine offsets, layout only; exact coordinates saved.",
+    "markers_and_text_supplement_color": true
+  },
+  "supporting_outputs": [
+    {
+      "path": "paper/figures/v0.2/figure-b-handoff.data.json",
+      "sha256": "2a1fd8a2e944e9ea39e191347a0a06218d7c58c34b035f428a99df771f9e25ec",
+      "bytes": 243286
+    },
+    {
+      "path": "paper/figures/v0.2/figure-b-handoff.md",
+      "sha256": "93d9cef7a3480857c14cd562c4afe44f89baebada60979a35a1286051339459e",
+      "bytes": 3885
+    }
+  ],
+  "outputs": [
+    {
+      "path": "paper/figures/v0.2/figure-b-handoff.svg",
+      "sha256": "5a8f8f3155b350fa6f71401fab58aadb50cc2fe981d6d9b1c94bae5de7843d79",
+      "bytes": 84786
+    },
+    {
+      "path": "paper/figures/v0.2/figure-b-handoff.pdf",
+      "sha256": "5a5f2b32a86e3045661f250b5ec94889629af0a4ae13fbdb15fb71ad0bc976ec",
+      "bytes": 38154
+    },
+    {
+      "path": "paper/figures/v0.2/figure-b-handoff.png",
+      "sha256": "a78f96d4e35db83b1a0bb4bee8e0d606ff1deb8cd491a8c1150599b3bfbad923",
+      "bytes": 574536
+    }
+  ]
+}

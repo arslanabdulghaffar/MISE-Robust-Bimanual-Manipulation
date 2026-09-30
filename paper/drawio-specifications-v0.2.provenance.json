@@ -1,0 +1,161 @@
+{
+  "schema": "mise.publication.manual-vector-specification.v1",
+  "version": "0.2",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "generator": {
+    "path": "paper/scripts/build_roles_table_v02.py",
+    "sha256": "98505639853219e6b76d8290af06cd09401fa9205e7267868ebeed01ce7ff5a1"
+  },
+  "helper": {
+    "path": "paper/scripts/publication_common_v02.py",
+    "sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "source_files": [
+    {
+      "path": "src/mise/planner.py",
+      "sha256": "30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14",
+      "fields": [
+        "RuleBasedPlanner",
+        "validate_plan_graph",
+        "unordered_task dependency construction"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "src/mise/full_task.py",
+      "sha256": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7",
+      "fields": [
+        "_SIGNATURES",
+        "validate_full_plan",
+        "FullTaskController.advance",
+        "_prepare_step",
+        "_verify_step",
+        "recovery registry"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "src/mise/learning/vla_planner.py",
+      "sha256": "1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7",
+      "fields": [
+        "VLAPlanner",
+        "tokenize"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "src/mise/learning/vla_runtime.py",
+      "sha256": "988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27",
+      "fields": [
+        "TorchVLAPlanner.predict"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "src/mise/full_vision.py",
+      "sha256": "6417e1d2d4f96d00f4acfa5cbce50beb765b2fb5fc7f91f167975d2276cdf08a",
+      "fields": [
+        "calibrated object/handle/utensil localization"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "src/mise/supervisor.py",
+      "sha256": "65705131c47380ac7f80885c6fcc99b674e6990171bcc5e94b3906c189913d34",
+      "fields": [
+        "RecoveryCandidate.expected_cost",
+        "RecoverySupervisor.decide"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "src/mise/evaluation.py",
+      "sha256": "58bce5f644d24eaedf93ea3753410d3439c8ada47c6b5c00088abe39a7bd1d4b",
+      "fields": [
+        "TaskEvaluator",
+        "_update_handoff",
+        "_contacts"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "scripts/run_vla_closed_loop_50.py",
+      "sha256": "4419156ac74c11ae97066a95fa234cf4cce4ecf3750940508343b8c28a15b790",
+      "fields": [
+        "episode",
+        "step authorizer callback",
+        "direct object write check",
+        "success aggregation"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "eval/research/vla_closed_loop_50_protocol.yaml",
+      "sha256": "01b2d04395c1acea511df340ad007049defb05c85e476375f261c83803345cc1",
+      "fields": [
+        "authorization",
+        "models",
+        "variants",
+        "integrity"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "eval/research/handoff_readiness_threshold.yaml",
+      "sha256": "b7a4b2fb1dfbf5e99111513360a2032650285f12809e9d2098d2f4d93bc65e50",
+      "fields": [
+        "threshold",
+        "window_frames",
+        "decision_rule"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "eval/research/handoff_dwell_confirm_protocol.yaml",
+      "sha256": "9adc51941f81c6e8ba567f59e0b5d476218f7221777829d0dff3e8dd5fa7917e",
+      "fields": [
+        "intervention",
+        "variants",
+        "primary endpoint"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_50_episodes/seed_9001_vla_2026.json",
+      "sha256": "856986e8b148b22aa452ae22c069eed5486ab63b90241500040a07317e27ec01",
+      "fields": [
+        "result.completed_steps",
+        "result.decisions"
+      ],
+      "sample_units": "implemented component/interface; not a statistical sample",
+      "transformations": []
+    }
+  ],
+  "sample_units": "source-defined structures; observed clean route sequence",
+  "transformations": [
+    "Map information flow to specified boxes/arrows",
+    "Separate dependency graph from non-time-scaled registered schedule"
+  ],
+  "statistics": "No performance estimates in manual architecture figures",
+  "figures": {
+    "1": "Full MISE system architecture",
+    "2": "Validated task DAG and execution structure"
+  },
+  "output": {
+    "path": "paper/drawio-specifications-v0.2.md",
+    "sha256": "75b7f6f51f134b1d9b41c8af65c15f496c1134233306b66882cab2d90d21c7b0"
+  },
+  "delivery": "Detailed specification only; editable draw.io source and vector export to be recreated manually"
+}

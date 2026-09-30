@@ -1,0 +1,76 @@
+{
+  "schema": "mise.publication.provenance.v1",
+  "version": "0.2",
+  "asset": "table-2-recovery",
+  "kind": "table",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "statistics_scope": "Extraction or descriptive recomputation from frozen records only.",
+  "generator": {
+    "path": "paper/scripts/build_recovery_assets_v02.py",
+    "sha256": "33726a47ecd9caed0db4658ce1026961f6dce51c157382e21c74dda6312fc5ae"
+  },
+  "helper": {
+    "path": "paper/scripts/publication_common_v02.py",
+    "sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "sources": [
+    {
+      "path": "artifacts/research/recovery_comparison_100.json",
+      "sha256": "0e66ff688f8c448e05e7c2b0c160b70584382a6f11411fb470d186e3e6137630",
+      "fields": [
+        "variants.{none,blind_retry,adaptive}.results[*].{seed,success,recovery_attempts,direct_object_write}",
+        "variants.*.{successes,total,wilson95}"
+      ],
+      "sample_units": "100 matched scene episodes per arm",
+      "transformations": [
+        "Sum successes and attempts; join seed for paired transition counts and exact tests."
+      ]
+    },
+    {
+      "path": "artifacts/research/recovery_candidate_ablation_100.json",
+      "sha256": "40c3dffcaa857b3997aa24761f69fd5a8aa4c1c53eac5cdca71c224d74085b8a",
+      "fields": [
+        "variants.{direct_only,cautious_only}.results[*].{seed,success,recovery_attempts,direct_object_write}",
+        "variants.*.{successes,total,wilson95}"
+      ],
+      "sample_units": "Same 100 scene seeds; entire candidate-registry ablation",
+      "transformations": [
+        "Restrict registry, not a randomized comparison of isolated motions; recompute rates and paired transitions."
+      ]
+    }
+  ],
+  "statistics": {
+    "binomial_interval": "Two-sided 95% Wilson score interval, z=1.959963984540054; marginal rates only.",
+    "paired_test": "Exact two-sided McNemar: min(1, 2*BinomialCDF(min(b,c); b+c, 0.5)); p=1 when b+c=0.",
+    "pairing": "Join unique integer scene seeds within each study; no matching across different study blocks.",
+    "effect": "100*(candidate_only-reference_only)/matched_n, percentage points.",
+    "precision": "JSON retains Python float precision; only displayed labels are rounded.",
+    "sampling": "Episode-level rates; repeated severity conditions are not independent new seeds. No intervals for selected diagnostic cases/events."
+  },
+  "caption": "Matched recovery and complete candidate-registry ablation on scene seeds 2001–2100 (100 episodes per arm). Marginal intervals are 95% Wilson; all paired p values are exact two-sided McNemar and exploratory.",
+  "limitations": [
+    "Historical development/exploratory recovery evidence, not a prospectively multiplicity-controlled confirmatory family.",
+    "Same 100 seeds underlie all recovery arms; rows and paired contrasts are not independent datasets.",
+    "Direct-only/cautious-only restrict the complete recovery registry; they do not isolate just one corrective motion.",
+    "Frozen archived text records were committed in d9b0291; no rerun was performed for publication."
+  ],
+  "software": {
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9"
+  },
+  "frozen_input_verification": "Every input compared byte-for-byte with the declared frozen Git tree before use.",
+  "units": "Scene-episode success proportion, total recovery invocations, percentage-point paired effect",
+  "outputs": [
+    {
+      "path": "paper/tables/v0.2/table-2-recovery.md",
+      "sha256": "5a124c2daae064d65b81b1e7935e59c26c86f0808a2f48d44d1f0e87915e6d87",
+      "bytes": 1905
+    },
+    {
+      "path": "paper/tables/v0.2/table-2-recovery.json",
+      "sha256": "5108aa4b754253d7bb48f356ba2f8f5e096a8bb08a527e2e2e0399f1f1ff912e",
+      "bytes": 56845
+    }
+  ]
+}

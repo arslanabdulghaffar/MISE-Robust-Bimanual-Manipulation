@@ -1,0 +1,59 @@
+{
+  "version": "0.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "openvino_version": "2026.0.0-20965-c6d6a13a886-releases/2026/0",
+  "model_xml_sha256": "55b43178fa262e15733c971456bae3d7a618fbd183bbbd7534e862783fd9eb9d",
+  "model_bin_sha256": "1d6604bf740cf72d88aa7598b1f1ebd578253ba9d8bbff35984d8c98d41618b2",
+  "legacy_checkpoint_sha256": "d0666bf0a1c1ab147e42e0e02504fd03556e80fe0aa29f428e132e9febe41fa9",
+  "results": [
+    {
+      "device_requested": "CPU",
+      "full_device_name": "Intel(R) Core(TM) Ultra 7 155H",
+      "execution_devices": [
+        "CPU"
+      ],
+      "inference_precision_hint": "<Type: 'float32'>",
+      "performance_hint": "LATENCY",
+      "compile_seconds": 0.2606923000421375,
+      "warmup_iterations": 30,
+      "benchmark_iterations": 300,
+      "latency_mean_ms": 8.037793004574874,
+      "latency_p50_ms": 7.354000001214445,
+      "latency_p95_ms": 11.468480119947344
+    },
+    {
+      "device_requested": "GPU",
+      "full_device_name": "Intel(R) Arc(TM) Graphics (iGPU)",
+      "execution_devices": [
+        "GPU.0"
+      ],
+      "inference_precision_hint": "<Type: 'float16'>",
+      "performance_hint": "PerformanceMode.LATENCY",
+      "compile_seconds": 8.45694709988311,
+      "warmup_iterations": 30,
+      "benchmark_iterations": 300,
+      "latency_mean_ms": 1.006630330812186,
+      "latency_p50_ms": 0.9636500617489219,
+      "latency_p95_ms": 1.3142701005563142
+    },
+    {
+      "device_requested": "NPU",
+      "full_device_name": "Intel(R) AI Boost",
+      "execution_devices": "NPU",
+      "inference_precision_hint": "<Type: 'float16'>",
+      "performance_hint": "PerformanceMode.LATENCY",
+      "compile_seconds": 1.1432798001915216,
+      "warmup_iterations": 30,
+      "benchmark_iterations": 300,
+      "latency_mean_ms": 2.103379664476961,
+      "latency_p50_ms": 2.078499994240701,
+      "latency_p95_ms": 2.9005248332396154
+    }
+  ],
+  "excluded_fields": [
+    "held_out_accuracy",
+    "held_out_samples",
+    "single_stream_fps"
+  ],
+  "scope": "legacy classifier only; repeated prepared-input component calls on one machine"
+}

@@ -1,0 +1,559 @@
+{
+  "schema": "mise.publication.provenance.v1",
+  "version": "0.2",
+  "asset": "figure-g-task-montage",
+  "kind": "figure",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "statistics_scope": "Extraction or descriptive recomputation from frozen records only.",
+  "caption": "Figure G. Complete preselected seed 9001/model 2026 visualization stream, in recorded order. Each image is an existing 768×768 overhead visualization saved from captured boundary state after the original episode; no simulator rendering is performed for publication. Panels b–g are before the labeled phase, not proof that it has executed. Initial panel a and phase-1 panel b have identical pixels, qpos and time (0.600 s): the dashed arrow denotes authorization only, Δt=0. There are eight frames but seven distinct images. Times and completed symbolic IDs come from the manifest; p/e denote predicted/eligible phase, with the recorded acceptance route. Interval labels describe observed executor transitions, not additional DAG edges. Terminal independent success is sourced from the episode evaluator. The policy consumed separate native 256×256 observations. Fixed framing partially clips arm B; these overhead views cannot establish contact retention, and no unsaved moving-handoff intermediate is fabricated.",
+  "sources": [
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/manifest.json",
+      "sha256": "7d082f3c82e0bdbbece0dde4610cbefbd69cba44467b069dd0484ae28b729320",
+      "fields": [
+        "frames[*].{path,sha256,high_quality_rgb_pixels_sha256,native_path,native_sha256,gate_rgb_pixels_sha256,simulation_seconds,completed_steps,controller_phase,decision,snapshot_qpos_values,snapshot_qpos_sha256}"
+      ],
+      "sample_units": "eight preselected boundary snapshots from one successful episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_50_episodes/seed_9001_vla_2026.json",
+      "sha256": "856986e8b148b22aa452ae22c069eed5486ab63b90241500040a07317e27ec01",
+      "fields": [
+        "result.decisions",
+        "result.success",
+        "result.evaluation",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one preselected qualitative episode, not a success-rate sample",
+      "transformations": []
+    },
+    {
+      "path": "eval/research/vla_closed_loop_50_protocol.yaml",
+      "sha256": "01b2d04395c1acea511df340ad007049defb05c85e476375f261c83803345cc1",
+      "fields": [
+        "visualization"
+      ],
+      "sample_units": "pre-outcome visual selection",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/00_initial_overhead768.png",
+      "sha256": "5261c3c1be5351ed439536eecd34e6d2c330705f2334d1e5f08dd258a0098b57",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "505e9732f74b63ff6b0045d66de7b3f9fb03df5e044c254c8b9ad2e439d0f040",
+      "dimensions": [
+        768,
+        768
+      ],
+      "role": "saved high-quality visualization, not gate input",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/01_drawer_mug_start_overhead768.png",
+      "sha256": "5261c3c1be5351ed439536eecd34e6d2c330705f2334d1e5f08dd258a0098b57",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "505e9732f74b63ff6b0045d66de7b3f9fb03df5e044c254c8b9ad2e439d0f040",
+      "dimensions": [
+        768,
+        768
+      ],
+      "role": "saved high-quality visualization, not gate input",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/01_drawer_mug_start_gate256.png",
+      "sha256": "68c3d2416cbb9e3deb25f9c870a72bda2168572ea2175fdcd1d0951a7ce62268",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "2a37b926029a0f872db78d1de48f35c48e3afb41b355ff8d3e103bf6d45f55b8",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "native gate observation; verified but not displayed",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/02_plate_start_after_drawer_mug_overhead768.png",
+      "sha256": "79af44435ca6042a801830cb0b6e25f6ba3579e003bc6f3ff7bffdee7f3592fc",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "c454d292a6916527c4f42206a60cc66bd009073cb1b045f207b267f580d7b6ab",
+      "dimensions": [
+        768,
+        768
+      ],
+      "role": "saved high-quality visualization, not gate input",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/02_plate_start_after_drawer_mug_gate256.png",
+      "sha256": "cd83d3d835bfd7914dd67bc4427449493a016b6c67369bdd7f68a4fba02edfc4",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "8ad7defad7c969aeee47d25ee2d2df6caa1c287e7029ae10b6281bc76fdebd17",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "native gate observation; verified but not displayed",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/03_retrieval_start_after_plate_overhead768.png",
+      "sha256": "6ee132a8e645bb368f78113b2bec2055a095c3e3a192bf705b1b0356809a70f9",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "939a5b2e7e7bd808fdb67f14e48b7d90b2ea8bbd377b55f98b53d62a1657e104",
+      "dimensions": [
+        768,
+        768
+      ],
+      "role": "saved high-quality visualization, not gate input",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/03_retrieval_start_after_plate_gate256.png",
+      "sha256": "d54b20cf60fd6338ec118016ddada5f3605bf192837ee27071d29515f25fb71e",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "fdddf2b80aa1855ef02b34196d7fee6589ceba0746dbb200657eb766aa18e45c",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "native gate observation; verified but not displayed",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/04_handoff_start_after_retrieval_overhead768.png",
+      "sha256": "80fc7f5efa7a1a153fad674bb81308098ef36b93d04a0262a92e5c66829ff4c8",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "9a904dc7d14ccdec50a077dd80cc8d400c505d253212f43b60c1348d4c06c76a",
+      "dimensions": [
+        768,
+        768
+      ],
+      "role": "saved high-quality visualization, not gate input",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/04_handoff_start_after_retrieval_gate256.png",
+      "sha256": "7473f08c5b896d4b9aa47910266c7e2d462b09f3345b73910410f5902b7a818b",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "a5bb85fa7042fdb3681cfd0f0b26cada1cd04a9b86afa19d1bcaf42d20f0af49",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "native gate observation; verified but not displayed",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/05_spoon_placement_start_after_handoff_overhead768.png",
+      "sha256": "d0f46c54bb82776511fc327cdf0ebee8ee9fa37a5ae2863b62cf3df867a61b7c",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "7faf6e2146ffb156edb638720cc4da8c251de4f47910793e3ec8acd6981562b8",
+      "dimensions": [
+        768,
+        768
+      ],
+      "role": "saved high-quality visualization, not gate input",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/05_spoon_placement_start_after_handoff_gate256.png",
+      "sha256": "9ca1f03ea7b0a974c4bc63d5fbe4b10e7d31d76eac4be851e42220407a9275e7",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "5f753512792db23f2947d7fd2fb6159e5ca19a4bdd6490d77519b74f72cc020f",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "native gate observation; verified but not displayed",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/06_fork_start_after_spoon_placement_overhead768.png",
+      "sha256": "eeda609c871e23df770f9e3b13153178f1f243dd2d620c1f1609a9b48491c61c",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "858fb7cac36e8b78d96ae16dd44328d42604f6a9b55ef170ecbdd6f229438545",
+      "dimensions": [
+        768,
+        768
+      ],
+      "role": "saved high-quality visualization, not gate input",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/06_fork_start_after_spoon_placement_gate256.png",
+      "sha256": "9913f279b389cd7515d9eb69e177b22058b4ff4622eb542b3d8716acade3f566",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "057b885a737b135e2e0a7ab92941de58e26a3603709faf854f59533cf7af0630",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "native gate observation; verified but not displayed",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/07_terminal_overhead768.png",
+      "sha256": "d451be2471adea449c78a404973884d3d512c164a7cc22b7e3ec2438a489f9ff",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "cd5086a24613e382caafc9f3264ad6d92ecb76d74adc936492a23b73578f36c8",
+      "dimensions": [
+        768,
+        768
+      ],
+      "role": "saved high-quality visualization, not gate input",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    }
+  ],
+  "panel_field_map": {
+    "a-h": "manifest.frames[0:8] in original order, complete path pixel arrays; simulation_seconds/completed_steps/decision",
+    "terminal_success": "seed_9001_vla_2026 result.success and independent evaluation"
+  },
+  "statistics": {
+    "sampling": "one preselected qualitative episode; no rate, interval, or significance test",
+    "distinct_image_count": 7,
+    "saved_frame_count": 8
+  },
+  "limitations": [
+    "Boundary snapshots are not moving-action video",
+    "Symbolic completion is not physical certification",
+    "High-quality images were not model inputs",
+    "Initial and phase-1 image duplicate is intentional and disclosed"
+  ],
+  "generator": {
+    "path": "paper/scripts/build_closed_loop_assets_v02.py",
+    "sha256": "5aec92c4b66d892695c044d9a5efd740036515b1dc9784cc57a34c520d045218",
+    "helper_path": "paper/scripts/publication_common_v02.py",
+    "helper_sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "software": {
+    "python": "3.12.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "Pillow": "12.2.0"
+  },
+  "image_validation": {
+    "all8_RGB768_and6_RGB256_file_pixel_hashes_match": true,
+    "all_qpos_snapshot_hashes_match": true,
+    "all_decisions_match_episode": true,
+    "initial_phase1_pixels_qpos_and_time_equal": true
+  },
+  "image_display": {
+    "original_pixels": true,
+    "crop": null,
+    "color_normalization": null,
+    "interpolation": "none; native rasters embedded in vector outputs; display sampling in PNG",
+    "annotations": "outside image content"
+  },
+  "extracted_plot_data": [
+    {
+      "panel": "a",
+      "title": "Initial settled scene",
+      "source_frame_index": 0,
+      "source_path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/00_initial_overhead768.png",
+      "time_seconds": 0.6000000000000004,
+      "completed_symbolic_ids": [],
+      "decision": null,
+      "outgoing_execution_interval_label": "No motion: authorization only; Δt = 0"
+    },
+    {
+      "panel": "b",
+      "title": "Before phase 1: drawer + mug",
+      "source_frame_index": 1,
+      "source_path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/01_drawer_mug_start_overhead768.png",
+      "time_seconds": 0.6000000000000004,
+      "completed_symbolic_ids": [],
+      "decision": {
+        "acceptance_reason": "eligible_phase",
+        "accepted": true,
+        "active_step": {
+          "arm": "A",
+          "id": 1,
+          "object": "drawer",
+          "skill": "open_drawer",
+          "target": "drawer_open"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9971502423286438,
+        "control_step_index": 0,
+        "decision_index": 0,
+        "expected_phase": 1,
+        "inference_latency_ms": 4.9771154299378395,
+        "latest_completed_phase": null,
+        "predicted_phase": 1,
+        "rejection_reason": null,
+        "simulation_seconds": 0.6000000000000004
+      },
+      "outgoing_execution_interval_label": "1 ∥ 7 executed"
+    },
+    {
+      "panel": "c",
+      "title": "Before phase 2: plate",
+      "source_frame_index": 2,
+      "source_path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/02_plate_start_after_drawer_mug_overhead768.png",
+      "time_seconds": 21.499999999998963,
+      "completed_symbolic_ids": [
+        1,
+        7
+      ],
+      "decision": {
+        "acceptance_reason": "completed_phase_progress",
+        "accepted": true,
+        "active_step": {
+          "arm": "A",
+          "id": 2,
+          "object": "plate",
+          "skill": "pick_place",
+          "target": "table_center"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9971713423728943,
+        "control_step_index": 627,
+        "decision_index": 1,
+        "expected_phase": 2,
+        "inference_latency_ms": 4.562503658235073,
+        "latest_completed_phase": 1,
+        "predicted_phase": 1,
+        "rejection_reason": null,
+        "simulation_seconds": 21.499999999998963
+      },
+      "outgoing_execution_interval_label": "2 executed"
+    },
+    {
+      "panel": "d",
+      "title": "Before phase 3: retrieval",
+      "source_frame_index": 3,
+      "source_path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/03_retrieval_start_after_plate_overhead768.png",
+      "time_seconds": 40.50000000000353,
+      "completed_symbolic_ids": [
+        1,
+        7,
+        2
+      ],
+      "decision": {
+        "acceptance_reason": "completed_phase_progress",
+        "accepted": true,
+        "active_step": {
+          "arm": "A",
+          "id": 3,
+          "object": "spoon",
+          "skill": "pick",
+          "target": "held_by_A"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9963108897209167,
+        "control_step_index": 1197,
+        "decision_index": 2,
+        "expected_phase": 3,
+        "inference_latency_ms": 5.9634363278746605,
+        "latest_completed_phase": 2,
+        "predicted_phase": 2,
+        "rejection_reason": null,
+        "simulation_seconds": 40.50000000000353
+      },
+      "outgoing_execution_interval_label": "3 executed → next row"
+    },
+    {
+      "panel": "e",
+      "title": "Before phase 4: handoff",
+      "source_frame_index": 4,
+      "source_path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/04_handoff_start_after_retrieval_overhead768.png",
+      "time_seconds": 68.50000000002176,
+      "completed_symbolic_ids": [
+        1,
+        7,
+        2,
+        3
+      ],
+      "decision": {
+        "acceptance_reason": "completed_phase_progress",
+        "accepted": true,
+        "active_step": {
+          "arm": "both",
+          "id": 4,
+          "object": "spoon",
+          "skill": "handoff",
+          "target": "held_by_B"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9967054724693298,
+        "control_step_index": 2037,
+        "decision_index": 3,
+        "expected_phase": 4,
+        "inference_latency_ms": 5.425897426903248,
+        "latest_completed_phase": 3,
+        "predicted_phase": 3,
+        "rejection_reason": null,
+        "simulation_seconds": 68.50000000002176
+      },
+      "outgoing_execution_interval_label": "4 controller step executed"
+    },
+    {
+      "panel": "f",
+      "title": "Before phase 5: spoon placement",
+      "source_frame_index": 5,
+      "source_path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/05_spoon_placement_start_after_handoff_overhead768.png",
+      "time_seconds": 83.99999999998563,
+      "completed_symbolic_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "decision": {
+        "acceptance_reason": "eligible_phase",
+        "accepted": true,
+        "active_step": {
+          "arm": "B",
+          "id": 5,
+          "object": "spoon",
+          "skill": "pick_place",
+          "target": "table_right"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9957433342933655,
+        "control_step_index": 2502,
+        "decision_index": 4,
+        "expected_phase": 5,
+        "inference_latency_ms": 5.565612576901913,
+        "latest_completed_phase": 4,
+        "predicted_phase": 5,
+        "rejection_reason": null,
+        "simulation_seconds": 83.99999999998563
+      },
+      "outgoing_execution_interval_label": "5 executed with bounded recovery"
+    },
+    {
+      "panel": "g",
+      "title": "Before phase 6: fork",
+      "source_frame_index": 6,
+      "source_path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/06_fork_start_after_spoon_placement_overhead768.png",
+      "time_seconds": 108.99999999992737,
+      "completed_symbolic_ids": [
+        1,
+        7,
+        2,
+        3,
+        4,
+        5
+      ],
+      "decision": {
+        "acceptance_reason": "completed_phase_progress",
+        "accepted": true,
+        "active_step": {
+          "arm": "A",
+          "id": 6,
+          "object": "fork",
+          "skill": "pick_place",
+          "target": "table_left"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9960313439369202,
+        "control_step_index": 3252,
+        "decision_index": 5,
+        "expected_phase": 6,
+        "inference_latency_ms": 6.6756680607795715,
+        "latest_completed_phase": 5,
+        "predicted_phase": 5,
+        "rejection_reason": null,
+        "simulation_seconds": 108.99999999992737
+      },
+      "outgoing_execution_interval_label": "6 executed with B parking"
+    },
+    {
+      "panel": "h",
+      "title": "Terminal scene",
+      "source_frame_index": 7,
+      "source_path": "artifacts/research/vla_closed_loop_visualization/seed_9001_model_2026/07_terminal_overhead768.png",
+      "time_seconds": 137.99999999993082,
+      "completed_symbolic_ids": [
+        1,
+        7,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "decision": null,
+      "outgoing_execution_interval_label": "Independent episode success"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "paper/figures/v0.2/figure-g-task-montage.svg",
+      "sha256": "05b23006ca357d94e6db91aa9d3927c48d7ab1703e4911d4486b124f1bd573e9",
+      "bytes": 1981835
+    },
+    {
+      "path": "paper/figures/v0.2/figure-g-task-montage.pdf",
+      "sha256": "a5fb87684b02c3eb12f4d5ca6e0cef50386638ed7ed00c8632ca583f56b6ea68",
+      "bytes": 1333950
+    },
+    {
+      "path": "paper/figures/v0.2/figure-g-task-montage.png",
+      "sha256": "de8eebb6b41299727b08124a02e84b404e31b5fde16a25b7ed635a172ef3d78a",
+      "bytes": 1128666
+    }
+  ]
+}

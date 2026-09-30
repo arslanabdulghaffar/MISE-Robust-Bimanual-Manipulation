@@ -1,0 +1,111 @@
+{
+  "schema": "mise.publication.provenance.v1",
+  "version": "0.2",
+  "asset": "table-3-robustness",
+  "kind": "table",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "statistics_scope": "Extraction or descriptive recomputation from frozen records only.",
+  "generator": {
+    "path": "paper/scripts/build_recovery_assets_v02.py",
+    "sha256": "33726a47ecd9caed0db4658ce1026961f6dce51c157382e21c74dda6312fc5ae"
+  },
+  "helper": {
+    "path": "paper/scripts/publication_common_v02.py",
+    "sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "sources": [
+    {
+      "path": "artifacts/research/robustness_severity_100.json",
+      "sha256": "98b42fa296adca61a05b9520fcf56835c4add068304f4d9bf7aea5726d7ee396",
+      "fields": [
+        "variants.*.results[*].{seed,severity,success,failure,recovery_attempts,direct_object_write}"
+      ],
+      "sample_units": "100 scene episodes per severity, repeated seeds 3001–3100",
+      "transformations": [
+        "Exclusive terminal-outcome classification by exact message and one anchored reachability regex."
+      ]
+    },
+    {
+      "path": "artifacts/research/perception_visibility_ceiling_100.json",
+      "sha256": "94fd22a66a70a16c2bb0a9c8395b8625a07a1118584ee65f627b69c16b86b7e3",
+      "fields": [
+        "variants.*.results[*].{seed,success,failure,localization_counts}",
+        "variants.*.{episodes_using_oracle_fallback,oracle_fallback_calls}"
+      ],
+      "sample_units": "Same 100 seeds per severity, diagnostic privileged intervention",
+      "transformations": [
+        "Join normal/fallback seed outcomes; count invoked fallback episodes and calls."
+      ]
+    },
+    {
+      "path": "artifacts/research/fork_recovery_trace.json",
+      "sha256": "aa2c3392b1550fe118a43639361a191f66f9c33b806009182aed733a76e45b15",
+      "fields": [
+        "cases",
+        "fork_trace[*].{preclassification,handler_outcome}"
+      ],
+      "sample_units": "36 selected seed–severity cases, 28 unique seeds, 72 handler events",
+      "transformations": [
+        "Count saved diagnostic classifications; no prevalence or confidence interval."
+      ]
+    },
+    {
+      "path": "artifacts/research/handoff_trace.json",
+      "sha256": "c8307f859eff3aedc5e1345d89bc1e3c8dd6b9d9cf750daee2127d1a85bdd3aa",
+      "fields": [
+        "results[*].{seed,severity,classification}"
+      ],
+      "sample_units": "50 selected seed–severity cases, 28 unique seeds",
+      "transformations": [
+        "Count saved mechanism taxonomy; selected repeated cases are not independent trials."
+      ]
+    }
+  ],
+  "statistics": {
+    "binomial_interval": "Two-sided 95% Wilson score interval, z=1.959963984540054; marginal rates only.",
+    "paired_test": "Exact two-sided McNemar: min(1, 2*BinomialCDF(min(b,c); b+c, 0.5)); p=1 when b+c=0.",
+    "pairing": "Join unique integer scene seeds within each study; no matching across different study blocks.",
+    "effect": "100*(candidate_only-reference_only)/matched_n, percentage points.",
+    "precision": "JSON retains Python float precision; only displayed labels are rounded.",
+    "sampling": "Episode-level rates; repeated severity conditions are not independent new seeds. No intervals for selected diagnostic cases/events."
+  },
+  "caption": "Severity stress and the paired privileged-visibility diagnostic: 100 episodes per row using the same 100 seeds (3001–3100) across severity. Every success and terminal failure is accounted for once.",
+  "limitations": [
+    "Severity uses seeds 3001–3100, distinct from recovery seeds 2001–2100; 1× 91/100 is not a contradictory estimate of the same paired block as 96/100.",
+    "Privileged visibility fallback is diagnostic only; identical binary outcomes do not imply identical trajectories or that vision is irrelevant.",
+    "Terminal failure strings are mutually exclusive endpoint categories, not a complete causal accounting of all failures within each trajectory.",
+    "Fork and handoff traces are outcome-selected repeated seed–severity cases; no population prevalence or confidence intervals are claimed."
+  ],
+  "software": {
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9"
+  },
+  "frozen_input_verification": "Every input compared byte-for-byte with the declared frozen Git tree before use.",
+  "units": "Scene episodes for severity; selected seed–severity cases and handler events for diagnostic block",
+  "taxonomy": {
+    "exact_failure_message_map": {
+      "Independent evaluation failed: physical_handoff": "physical_handoff_only",
+      "Independent evaluation failed: placement:spoon": "spoon_placement",
+      "Independent evaluation failed: forbidden_collision": "forbidden_collision",
+      "No untried feasible fork correction fits the instruction and episode budgets.": "fork_correction_exhausted",
+      "The spoon is not sufficiently visible in RGB.": "rgb_visibility",
+      "The fork is not sufficiently visible in RGB.": "rgb_visibility",
+      "Independent evaluation failed: placement:fork, physical_handoff": "fork_placement_and_handoff"
+    },
+    "unreachable_grasp_rule": "Anchored regex: No reachable downward grasp pose at \\[[^\\]]+\\]",
+    "unknown_policy": "Retain unknown=0 explicitly; abort publication generation if any unmapped failure is encountered."
+  },
+  "outputs": [
+    {
+      "path": "paper/tables/v0.2/table-3-robustness.md",
+      "sha256": "6d8c4b70ab9765ce8d5a384ab3613e7b99251fe3a495d5e857ccae65689c51e4",
+      "bytes": 2736
+    },
+    {
+      "path": "paper/tables/v0.2/table-3-robustness.json",
+      "sha256": "e323d769255954d9d58a3ab342ea45c70ef7213623c37bf8193ddd1daa2e6914",
+      "bytes": 148914
+    }
+  ]
+}

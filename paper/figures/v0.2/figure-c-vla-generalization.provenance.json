@@ -1,0 +1,184 @@
+{
+  "schema": "mise.publication.provenance.v1",
+  "version": "0.2",
+  "asset": "figure-c-vla-generalization",
+  "kind": "figure",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "statistics_scope": "Extraction or descriptive recomputation from frozen records only.",
+  "caption": "Five corrected frozen models evaluated on the same inspected fixed split (4 represented trajectories, 555 images, 1,665 frame-command examples) and fresh holdout (24 represented trajectories, 3,360 images, 10,080 examples). (a) The 5×24 accuracy matrix uses a labeled narrow 96.8–98.0% color scale; planned source 8024 failed independent source-task verification and contributes zero classifier examples. (b1–b3) Linked model points show accuracy, macro recall, and macro F1; small deterministic horizontal offsets separate coincident points without changing values. (c) Each ECDF unit is one trajectory's five-model mean; this variation is not training-seed SD. (d) Prespecified different-phase images under the same broad command reduce mean accuracy from 96.411% to 3.244%. (e) Same-image matching, blocked, and paired instruction diagnostics use fixed templates. These bounded interventions do not establish arbitrary instruction understanding, execution success, or general causal scene understanding.",
+  "sources": [
+    {
+      "path": "artifacts/research/vla_five_seed_reproducibility.json",
+      "sha256": "0f58fa511a851980c6f38e9a713f05a4d53b3232d6d36769614abd05e9124ec2",
+      "fields": [
+        "per_seed[].{seed,checkpoint_sha256,test.frame_command_metrics,causal}",
+        "across_model_seed",
+        "test_split_previously_inspected",
+        "independent_represented_test_trajectories",
+        "frame_command_test_examples"
+      ],
+      "sample_units": "5 model seeds on the same 4 represented source trajectories; 555 images and 1665 dependent frame-command examples",
+      "transformations": [
+        "fraction × 100 for percentages; sample SD × 100 gives pp"
+      ]
+    },
+    {
+      "path": "artifacts/research/vla_fresh_holdout_five_seed.json",
+      "sha256": "7a4468e79ea95bf549c1041713585123802e907581b4b70b6414ac0329e6cdb3",
+      "fields": [
+        "per_model_seed[].{training_seed,checkpoint_sha256,frame_command_metrics,per_trajectory,causal}",
+        "model_seed_variation",
+        "trajectory_variation",
+        "figure_data.panel_a_accuracy_heatmap",
+        "source_outcomes",
+        "planned_source_trajectories",
+        "represented_holdout_trajectories",
+        "fresh_unique_images",
+        "fresh_frame_command_examples"
+      ],
+      "sample_units": "5 model seeds on the same 24 represented fresh trajectories; 3360 images and 10080 dependent frame-command examples",
+      "transformations": [
+        "fraction × 100; trajectories kept separate from training seeds"
+      ]
+    },
+    {
+      "path": "artifacts/research/vla_split_audit.json",
+      "sha256": "7fc03abdfc602e67f8736132b166f65454908be10b8781b1fb2ac61d3457aae0",
+      "fields": [
+        "splits.test",
+        "overlap",
+        "integrity_flags",
+        "limitations"
+      ],
+      "sample_units": "planned/represented source trajectories and exact image identities",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_fresh_holdout_audit.json",
+      "sha256": "1f57f811db79899a26bff25c519fda0335f24d228b778ad62df4833757c473b4",
+      "fields": [
+        "exact_overlap_free",
+        "overlap_with_original_all_splits",
+        "represented_seed_ids",
+        "source_outcomes"
+      ],
+      "sample_units": "fresh sources compared with all original splits",
+      "transformations": []
+    },
+    {
+      "path": "eval/research/vla_reproducibility_five_seed_protocol.yaml",
+      "sha256": "a4c6655eb315140a820a422489b3ade17583b8b66fc146a43fa57b6200e03a3f",
+      "fields": [
+        "entire frozen protocol"
+      ],
+      "sample_units": "corrected objective, five training seeds, inspected split",
+      "transformations": []
+    },
+    {
+      "path": "eval/research/vla_fresh_holdout_protocol.yaml",
+      "sha256": "772f111fbd5c69808f60468abee2201a75a3fddf2f13c9524c11a04b84130974",
+      "fields": [
+        "entire frozen protocol"
+      ],
+      "sample_units": "fresh trajectory collection and frozen evaluation",
+      "transformations": []
+    },
+    {
+      "path": "docs/research/vla-reproducibility-audit.md",
+      "sha256": "43301d1b0b64d4de4e3218da57791d0e9af9bd1343a75313412e96e4879f2704",
+      "fields": [
+        "contamination diagnosis and corrected training procedure"
+      ],
+      "sample_units": "historical provenance; no legacy checkpoint metrics included",
+      "transformations": []
+    }
+  ],
+  "panels": {
+    "a": {
+      "source": "artifacts/research/vla_fresh_holdout_five_seed.json",
+      "selectors": [
+        "figure_data.panel_a_accuracy_heatmap.{accuracy_rows,training_seeds,source_trajectory_seeds}",
+        "source_outcomes[seed=8024]"
+      ],
+      "transform": "100×fraction; no interpolation; five rows and 24 columns",
+      "color_limits_percent": [
+        96.8,
+        98.0
+      ]
+    },
+    "b1-b3": {
+      "sources": [
+        "artifacts/research/vla_five_seed_reproducibility.json",
+        "artifacts/research/vla_fresh_holdout_five_seed.json"
+      ],
+      "selectors": [
+        "per_seed[].test.frame_command_metrics.{accuracy,macro_recall,macro_f1}",
+        "per_model_seed[].frame_command_metrics.{accuracy,macro_recall,macro_f1}"
+      ],
+      "transform": "join frozen model seeds; multiply by 100; deterministic x offsets only",
+      "uncertainty": "sample SD across 5 models (ddof=1), not CI"
+    },
+    "c": {
+      "source": "artifacts/research/vla_fresh_holdout_five_seed.json",
+      "selectors": [
+        "trajectory_variation.model_mean_accuracy_by_trajectory",
+        "trajectory_variation.across_independent_trajectory_mean_accuracy",
+        "trajectory_variation.perfect_for_all_five_models"
+      ],
+      "transform": "100×fraction; empirical CDF with all 24 values (ties retained); deterministic rug offset; unweighted mean/sample SD across 24 trajectory means"
+    },
+    "d-e": {
+      "source": "artifacts/research/vla_fresh_holdout_five_seed.json",
+      "selectors": [
+        "per_model_seed[].causal.visual_test.{normal_full_task_accuracy,different_phase_image_accuracy,causal_drop,samples}",
+        "per_model_seed[].causal.language_test.{matching_command_accuracy,blocked_command_accuracy,paired_command_switch_accuracy,same_image_pairs}"
+      ],
+      "transform": "100×fraction; 5 per-model points; no new counterfactual evaluations"
+    }
+  },
+  "limits": [
+    "Five frozen training seeds share the same test populations. Frames within a trajectory and the three commands per image are dependent. Model sample SD is descriptive, not a confidence interval; the 24 trajectory means are a separate variation axis. No frame-level tests or pooled model/frame confidence intervals are computed.",
+    "The corrected fixed test was previously inspected; it is not untouched confirmation.",
+    "No failed-source frame is recoded as correct or incorrect; collection denominator is 25, classifier trajectory denominator is 24.",
+    "The historical legacy checkpoint objective used global class counts; only corrected five-seed models are shown.",
+    "Clean per-record predictions were not retained; no individual error-transition inference is made."
+  ],
+  "generator": {
+    "path": "paper/scripts/build_vla_assets_v02.py",
+    "sha256": "8ad98ef7216b9a704dbf20eb559e94f84fbde1bc1ef13e8b471d4011910cd3bc",
+    "helper_path": "paper/scripts/publication_common_v02.py",
+    "helper_sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "software": {
+    "python": "3.12.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9"
+  },
+  "style": {
+    "font": "DejaVu Sans",
+    "minimum_font_points": 9,
+    "svg_text_editable": true,
+    "pdf_fonttype": 42,
+    "png_dpi": 240
+  },
+  "statistical_unit_warning": "Five frozen training seeds share the same test populations. Frames within a trajectory and the three commands per image are dependent. Model sample SD is descriptive, not a confidence interval; the 24 trajectory means are a separate variation axis. No frame-level tests or pooled model/frame confidence intervals are computed.",
+  "validation": "Frozen byte equality; independent confusion-matrix metric recomputation; model mean/sample SD; checkpoint identity; source counts; heatmap cells and signed drops cross-checked in memory.",
+  "outputs": [
+    {
+      "path": "paper/figures/v0.2/figure-c-vla-generalization.svg",
+      "sha256": "7b461366a623c63e852c8eee382fdfac8003003d298114d098f2257048088807",
+      "bytes": 92014
+    },
+    {
+      "path": "paper/figures/v0.2/figure-c-vla-generalization.pdf",
+      "sha256": "8d667f4eddc05a3e4e9370c049d1263f8132d38be30bf6cc048e5de9cc3bcc90",
+      "bytes": 39138
+    },
+    {
+      "path": "paper/figures/v0.2/figure-c-vla-generalization.png",
+      "sha256": "a6c9023e959ad876212996c5a71694b6f5ef6454e08df1d896abcf4bb0a7f95f",
+      "bytes": 760462
+    }
+  ]
+}

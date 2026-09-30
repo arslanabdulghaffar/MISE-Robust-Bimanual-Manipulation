@@ -1,0 +1,2937 @@
+{
+  "schema": "mise.publication.provenance.v1",
+  "version": "0.2",
+  "asset": "figure-f-contrast-boundary",
+  "kind": "figure",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "statistics_scope": "Extraction or descriptive recomputation from frozen records only.",
+  "caption": "Figure F. Targeted contrast boundary for checkpoint 2026 on 30 matched environments, a separate seed block from Figure E. (a–c) Exact saved native 256×256 RGB gate inputs at seed 9101's common pre-handoff boundary; clean and moderate predict completed phase 3 and are accepted, while strong predicts 2 when the expected phase is 4 and latest completed phase is 3. Geometry and raw pixels agree; no new simulator images, enhancement, or crops are used. (d) Task successes with marginal Wilson 95% intervals. (e) Strong causes 30 episode-level gate stops but 29 additional failures relative to clean, since 9111 already fails physical certification under clean. (f) Strong stops before handoff; later phases are unreached, not classification errors. Matched strong-minus-clean effect is −96.667 pp, exact McNemar p=3.725290298461914e−9 and Holm(two) p=7.450580596923828e−9. Gate-only corruption is not controller-perception corruption, physical-handoff failure, or five-model closed-loop OOD evidence.",
+  "sources": [
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_analysis.json",
+      "sha256": "7ccb8f4c2eaa2a4eb739c834db28efbd254f7b1fea06cb30586adf1147e3e038",
+      "fields": [
+        "variants.*",
+        "paired_comparisons.*",
+        "figure_data.*",
+        "statistics",
+        "direct_object_write_audit",
+        "visualization"
+      ],
+      "sample_units": "matched environment seed, separated by study; model fits descriptive",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast.json",
+      "sha256": "9240a7f029523c0cd5132fad6afd5bc44e186eb46b9517cfb9f8bdfc51e0a1d0",
+      "fields": [
+        "episode_files[*].{path,sha256}",
+        "protocol_sha256"
+      ],
+      "sample_units": "episode inventory, not independent observations",
+      "transformations": []
+    },
+    {
+      "path": "eval/research/vla_closed_loop_contrast_protocol.yaml",
+      "sha256": "a18454f5437d0d70ae98e06e67fe1db528b55a6ec7d6384b99a7a6dd5b60903d",
+      "fields": [
+        "population",
+        "variants",
+        "statistics",
+        "authorization",
+        "visualization"
+      ],
+      "sample_units": "frozen study design",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9101_ungated.json",
+      "sha256": "523b2fc629130f7b1057f4e8ae69c5a4e489e1500b173a29ff2147b2e7b72ec7",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9101_vla_clean.json",
+      "sha256": "2517908de07220a601d1542d24fa7526723df805cadd301ecd295b6f9f9ea786",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9101_vla_moderate.json",
+      "sha256": "7f0fa2e26aeb33e604ab23ac0f9084d4bf83a12f64656bf6e0bf15da16609207",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9101_vla_strong.json",
+      "sha256": "3fb0592b9423361cff911ea3302669e3c76daa91b66015f102f09a499214c9ee",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9102_ungated.json",
+      "sha256": "8017d3f7ad1467afefcb1dd716de8e46a5c62464d36f612286c8d46ca5a3a4c5",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9102_vla_clean.json",
+      "sha256": "afa4b1941f30f013926bfe762f2858c5b59e7b268d9aefad0464211765054c79",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9102_vla_moderate.json",
+      "sha256": "3f7325f50affe399e53d19da845ff0d6438b876ef31eb348ec938f823de6874a",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9102_vla_strong.json",
+      "sha256": "b66235c2de47da9b8b7cf60f27dd6e933a7e4a6fd7ed201a26195e37b788f0be",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9103_ungated.json",
+      "sha256": "41cce894141c75ead8f63550a5193af212716bc1790feafe84365124c880d0ae",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9103_vla_clean.json",
+      "sha256": "d89c10ea875337b601e4da58b3bc1a3bf62f99f9e9abafb0b9a47fff8a0ebee9",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9103_vla_moderate.json",
+      "sha256": "c7b89b07be4678c4df6a7eb3e712105df7bcd3630d5bc1769e187408857a081c",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9103_vla_strong.json",
+      "sha256": "f552f52727e11c60d09a3db59a5adbdc8c52f1570d4711c79cb9cbfabad13a4a",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9104_ungated.json",
+      "sha256": "c77db81f2b153021456595d881f1940877f0781da5bcc1f0d30932e89690736c",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9104_vla_clean.json",
+      "sha256": "d52ca07eac3bedefdb9e31c13a2398ba0fbcadbdb26add45011dc76f9bfa89b1",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9104_vla_moderate.json",
+      "sha256": "d7c2e89fc329402dcc1d3340f839dfdff127d1fa6891f54a9102a1799292f7eb",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9104_vla_strong.json",
+      "sha256": "9651bd87f8ca87b3e80411b2dbf979fc0778599dd8cb17b6e29587d3d3a0777d",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9105_ungated.json",
+      "sha256": "118bbbeec1472b779a61f0442cad2d1918075839795a237b25e3f9e3d1733e85",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9105_vla_clean.json",
+      "sha256": "1405302e88d27fbb665d8a4f19280603a56a0f50fd82d4b42454c0a641bc3a06",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9105_vla_moderate.json",
+      "sha256": "866ac78f80b515b10605fa8e2a9e3b65c23bacb4de0b93974ad0907b6be8f5f0",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9105_vla_strong.json",
+      "sha256": "ddc3f585cf7fd114385cfb58d66c7952e2ba07e0c20fae2d284c60cac8ec4978",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9106_ungated.json",
+      "sha256": "0237d857168371ce44d93543f875518c5f99f00ca7a5b0e811019a532c82b080",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9106_vla_clean.json",
+      "sha256": "3844bde6db9290f4b8fda886856801de51fe715ff1bd31e0e5b7690b68ac1f71",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9106_vla_moderate.json",
+      "sha256": "dac1fa00bbec6e5f900cb76d210c624e61abf553d826af56dc66f0936a9a28ff",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9106_vla_strong.json",
+      "sha256": "e1a3df9aae7ef65589cc5cc647d6056797ad1a2cbd14841b835cad34d23f59de",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9107_ungated.json",
+      "sha256": "35e2e796e1468f9eadd2a9ce6127d0e826ac8e992f3601c698077ff318d3a002",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9107_vla_clean.json",
+      "sha256": "a4682bf5f9d37d7cacc5a063771d8fa84577918227ff4dbe15898baa02ae97f7",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9107_vla_moderate.json",
+      "sha256": "3edadf341fe7cc081113708d8bce4162d040a2de4bf81af1bd49dec3aeb43769",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9107_vla_strong.json",
+      "sha256": "722a6db84542a327421268776bab33774e97e77ee10a91b212fb3a1a70ff6d69",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9108_ungated.json",
+      "sha256": "0925c62439603a615f47efa3d91159a12d02935a901eb3840aef412aaa039990",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9108_vla_clean.json",
+      "sha256": "ebde7f5a014155cf690cd980660c550ce838562318d0a58e17231699252b2246",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9108_vla_moderate.json",
+      "sha256": "87b4b9194a5a245ff645b5bee91066925cde9406383df44de89576ba49168d40",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9108_vla_strong.json",
+      "sha256": "9aa9a820a3790bdb2c4c5a65a92315344edb364fa79972ba64cb84f81bf7b39f",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9109_ungated.json",
+      "sha256": "8cb17d31c8009b40d4f72bc145b9c4a0a50778e96045d7f4f22719b4512f62d9",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9109_vla_clean.json",
+      "sha256": "bca4d6364ec97218fc9f746fd5e66150895d4fee6d08144a7b3b26bfea9ca80f",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9109_vla_moderate.json",
+      "sha256": "c7c5613e2a4652447287d3493cc67a0b85b613a73bad70316ea08e7e2ecd959d",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9109_vla_strong.json",
+      "sha256": "a6e4192a9d6fbda82ddff42e7877560e0e77489a87f56b940ce95414c4cfb888",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9110_ungated.json",
+      "sha256": "13545ce910a792a548f11f37d2e60bbf7bbe28d1f62b3fb03e4b9285f4a37784",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9110_vla_clean.json",
+      "sha256": "a4e27e40089638fef00b22e4530ad13bb93a5ef3f509fb5cde38ab0b08e52248",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9110_vla_moderate.json",
+      "sha256": "de8ebee1aa7ec80a834619be7d9720fd2025d45b09cc19adb29aa326e91cc6e7",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9110_vla_strong.json",
+      "sha256": "6ca783642907863e56e05a4d081567a5c656c9899374d982af985e5012fbdfb9",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9111_ungated.json",
+      "sha256": "08910a23bc2f6e6ad13bd0d2f608bbcf17abc9d3478954fa38d3a759b6a23b42",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9111_vla_clean.json",
+      "sha256": "76ec5170f4a419d1bb7d1b34db5dcbaef6d5f84064a98178d739ace333f1d6c1",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9111_vla_moderate.json",
+      "sha256": "10a675bcdf647945af45fbf06a1608e4b9bde4e80f012194840991ea91a7816c",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9111_vla_strong.json",
+      "sha256": "bb8576586d2243408e0b76c3101040161fd419e8f1dccdc4a4b4124b838e00cf",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9112_ungated.json",
+      "sha256": "645372977bb54baf424719325175de1f0ee33bae691fcc4b63cbe00573ae0a9a",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9112_vla_clean.json",
+      "sha256": "58fce0ef211975dc637b732e65a8d4f83b9cc1a2612eeb0ba52b985a6b644614",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9112_vla_moderate.json",
+      "sha256": "0a225660920ea0ca0545af646d1e1315c1492f61c0bbbc3b01e4ee81131e5944",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9112_vla_strong.json",
+      "sha256": "c18fcd00ba69c4aaf07fcba75b749ec2aa07bbb35fcb1ca44d53d6b208784395",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9113_ungated.json",
+      "sha256": "7d32748e7f1bcd6d0049d417f71c2287967d8258a63ba9eda17f7604875a923b",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9113_vla_clean.json",
+      "sha256": "96fe27bea7477687ed36d7a16c6f356f2a4e87b850795650b75e2bd804a911ba",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9113_vla_moderate.json",
+      "sha256": "768db77f6c69ff8072c81d877e595e157818095a71640fe40a70fdcc01a04f74",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9113_vla_strong.json",
+      "sha256": "1f9906f21acdf17a990dd773bc986de965f6da4e5a2490f6e3540b2c0a034585",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9114_ungated.json",
+      "sha256": "0e12e06b2181ca59308ed8dd74c3d17d73343092b08ee8ddd97ce59d43f5e7fd",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9114_vla_clean.json",
+      "sha256": "9b7b2286ce58abb5f5bb51f4893269570a987e7ac84b814c93b5188f9eabc918",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9114_vla_moderate.json",
+      "sha256": "891f6c321165c05b516f4a3b0af232a74b26a7b69b8ca87c5ec1c367ad171780",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9114_vla_strong.json",
+      "sha256": "ca694b7e0b24e96afbb7154e7ab21fcd89610abeae53f9c6f9d4b283393c547e",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9115_ungated.json",
+      "sha256": "79783adc24a8e944529a9022bdcc5852233fbaf38d33a059d4af6239624618ce",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9115_vla_clean.json",
+      "sha256": "9900632acbbf6a4000ed34aa6d586176a97f811d2e0182d876e5d0939e3a5fcb",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9115_vla_moderate.json",
+      "sha256": "8bdd606fb696079a8efc2d6d4a22456592c1fa83959c8a6d67c339351cbb0359",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9115_vla_strong.json",
+      "sha256": "14cab37b4a90d84a4317596750c0cfa10b3a5cdbd7d1efbffbcd3371d9a53658",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9116_ungated.json",
+      "sha256": "3f87171add1685b22e197076351ee0f62ee4019156329088df3dd764751954e9",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9116_vla_clean.json",
+      "sha256": "68d1fdb7daba23b9f9d4f202024bb44dd98b97e8608b0f9386cced5bae9cc601",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9116_vla_moderate.json",
+      "sha256": "f5cb227ddf5e1ccd9d7e201c7bb4efeb7bbac9752621e8cc86e45da4421606bc",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9116_vla_strong.json",
+      "sha256": "777fba2328106951b6d1d182df58da5217d07b76aebc19f8df7cfb7c517da48b",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9117_ungated.json",
+      "sha256": "41d2aa6af38fab8d634d0edf615b1031f3e4f27f87ba0e0723df3cbee5e00265",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9117_vla_clean.json",
+      "sha256": "9337708c37cad170250036dd2d2ab9563e1189130893306f15ff0cd5177b0b8a",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9117_vla_moderate.json",
+      "sha256": "ff89708f8a7645e1bcc470e603dfa7c12290f7bdf83df9136b3fde3665a4454c",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9117_vla_strong.json",
+      "sha256": "cf64530c0e37d21d1551ffda0df18f64bc5f7b583789e19af7918328e91b800d",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9118_ungated.json",
+      "sha256": "7002f0795694b6b52756f737ae4da581d88851a31517aaa18b4a89dff5c86b91",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9118_vla_clean.json",
+      "sha256": "2a69a818db9803413a6d5a91a300c4a57213a93eb9978f49acd1c1e2ea967d92",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9118_vla_moderate.json",
+      "sha256": "b0653726f2f459440b3e31eec648a07068cf1427d20681dc6da1c2104830a3fd",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9118_vla_strong.json",
+      "sha256": "8e34d772f9c72e906a4dfde7895ea43b53b9af1eb37dcf95c125072ba71b9820",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9119_ungated.json",
+      "sha256": "e820a1461b425e6eccb2920d9c3bb36b4deeb7e83ea32254540589167fa62436",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9119_vla_clean.json",
+      "sha256": "718071cf9346fda8a80f8e6545f48c32017c2e162ad787af66ebaa2cc30e50fe",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9119_vla_moderate.json",
+      "sha256": "de2dafe347c60abb119c90051547db9f5791ba3a4c56f87cff2c1810d8203620",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9119_vla_strong.json",
+      "sha256": "a3813d93762cc7e9e201980c01d4bd1c61ede27f6a9c5ad344037282a4faa0a4",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9120_ungated.json",
+      "sha256": "ceaa1305e1210f44d4126c47608804153493a6d30d8e374bbfbd8958a3c84ffc",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9120_vla_clean.json",
+      "sha256": "0878b6299c11a61ba2e76e8c9c61aaa85f723d550c80d2c25acf041baa82113e",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9120_vla_moderate.json",
+      "sha256": "f5fc3597b2e9af4cdaa02187f55fcba73f333be83d89c033ee33c0a3d776ac40",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9120_vla_strong.json",
+      "sha256": "c93342180ed47679c5dd8322171670d0dd971044b26a1069eafd16f7a8e502c7",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9121_ungated.json",
+      "sha256": "8d666bd18921101a5c90e3549a4a9e6408395df4249098d06b5c6959ed4bcbed",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9121_vla_clean.json",
+      "sha256": "a11adf61743daea8bc192b63d3077f273091f63258296757ee6d3d6e1cb96181",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9121_vla_moderate.json",
+      "sha256": "20bb52ded686817cd7d6b41fab790adbe40a10602e32838cbb6cb9a6e12eef76",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9121_vla_strong.json",
+      "sha256": "b856d58fd1dbdd8348f29f86769dc1254863062b10532de0749b0ae3abf8deaf",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9122_ungated.json",
+      "sha256": "fdc9359d86da20e05db2237855e75c899abe21b49fd0236f9a48753ff0d93c71",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9122_vla_clean.json",
+      "sha256": "b290175c83bee4f14277a1ac73ef2a3c8be9fc104c7bdeb353e02e6cb4e8ef95",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9122_vla_moderate.json",
+      "sha256": "1c574c9a571d555dc7e6664ea01a8a3cc1a2c777147bfc2dff771ba0a9fc3480",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9122_vla_strong.json",
+      "sha256": "a296b11659bcd7f21d378a2d8e800440afb06352669fe0cde0cb474cdcbbfa36",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9123_ungated.json",
+      "sha256": "c33c11684d29d917599f0e023598ab3853d47d88bf1bae7a0e9e701ea84382ed",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9123_vla_clean.json",
+      "sha256": "0d18abc0c5d62bac2770ebed9e594f4735a39cc31d5b202667265c64f135a2dc",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9123_vla_moderate.json",
+      "sha256": "d3f8177f6fe9d90b9f50edeb9e8f26ec10f07f79fc0ee8c53a9eea7ca1527fec",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9123_vla_strong.json",
+      "sha256": "b12e0cb99916b455455911266198561d5f0e75f84a9326df329195b1f558eef4",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9124_ungated.json",
+      "sha256": "40c0f9b69a2c68a660d392cd12fe8c1ab20e9c4488d508cd2507955c05d81070",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9124_vla_clean.json",
+      "sha256": "4f0514d102d7077a3e1404e6c5f960a7d649641565fbfc809aa6eb7a6d6fa871",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9124_vla_moderate.json",
+      "sha256": "ebedfe5787c13e877b4125e8dc8d28449fc3076523cc471ee150a7f936307751",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9124_vla_strong.json",
+      "sha256": "e98ff7bc40124e8035df52f622144f0931ee0f47e4710e35fca5bb6fa91ed66b",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9125_ungated.json",
+      "sha256": "45df81f9b053de9b06db4b896701d72775d6f587ad709f6b3e53052c27538843",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9125_vla_clean.json",
+      "sha256": "560a8f6b78d811d1f613c5c499ca01e8ca67de93a12568bc99842a2b2655939a",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9125_vla_moderate.json",
+      "sha256": "d2e569a5804964eb6911dff170fcf11a7a833526642132fdc5623a639e09c636",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9125_vla_strong.json",
+      "sha256": "5fbab63ed86b4b00e87691610555582046f69379bc8d62e2f4727dfc69f19902",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9126_ungated.json",
+      "sha256": "7b99afca0304d98f86b1b6557be0fbc0330f93ec3eca16b58b6701ceaf892cf3",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9126_vla_clean.json",
+      "sha256": "608eaf1b4c5d913042e80fc7e0fccbfbf9f2a4eb8c323aac5b047869bde2f7c1",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9126_vla_moderate.json",
+      "sha256": "8cc2bde92927743da75c86cf38fbc8a9e7d85320b60997283b2fbf7058be9520",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9126_vla_strong.json",
+      "sha256": "70f181b0a9e0228fab17e0d84143c5ce8dfe049eb8b0c18f2dbf2c399df48bdf",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9127_ungated.json",
+      "sha256": "0dd76354e5c4729cde940fe4daf01f1e6db7b48b02446f5b5bbc1f6ec5ba502e",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9127_vla_clean.json",
+      "sha256": "190fd4edd0e3e29c030fe4e127fcfe35fe429e0d206f798cd38cb278d51c38b3",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9127_vla_moderate.json",
+      "sha256": "3188ce0ef0379dc3b996e2384e625e9014541f9b3b6a0863616b9c7a01d7b025",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9127_vla_strong.json",
+      "sha256": "d9f94690b196a9ffa591735ca32e840a268ebd73f80a8f472222df426a25626c",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9128_ungated.json",
+      "sha256": "b7e5d8f2b15ad03b4e4679335a3c0a95866b28680287e5658a2939dee495a8d8",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9128_vla_clean.json",
+      "sha256": "425c607f407d3b25971708c138dbd21b91c345e617348efce136d94b973f0bf9",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9128_vla_moderate.json",
+      "sha256": "0600622e34a3683a4b9a65d3db24cf69843893bd07af58f0bc6160122a17906f",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9128_vla_strong.json",
+      "sha256": "f15935a05665b385673c082109f1462d8a4e1952a5e9e17a1f9bf1481283bc00",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9129_ungated.json",
+      "sha256": "241723ecf27358ba3b859874c096147818b463d5ed45c2b15fa6affe9bf5a679",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9129_vla_clean.json",
+      "sha256": "e1a9012c29384906232f14249134fde1720f8f274962a9cc2ad57266dfb69f5b",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9129_vla_moderate.json",
+      "sha256": "37e0e773fb7dbd05cf4182089fd45f1f83f3fd268b73b1f3cf197ede1e36d999",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9129_vla_strong.json",
+      "sha256": "7903204525e149c3c54787eaf51c092edbf341b02ed6cfb911162363e2b64cd7",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9130_ungated.json",
+      "sha256": "1208b44847f24e78ad9c892b427b6950d31ed1a1f4a400d1598ca05e1b0332a4",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9130_vla_clean.json",
+      "sha256": "3a9f4ca0c07d0c5daca19f863453d9bcb289708654d6cb2b0a6982093cc45237",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9130_vla_moderate.json",
+      "sha256": "8c09b92e68b7d841d28615a46de611d3b53e5ecd5c9b7493bd0353952b3e8b84",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_episodes/seed_9130_vla_strong.json",
+      "sha256": "66045f22c1495c97e84ff5f218b7c8ff911a81b8722b244516bc26410e13e121",
+      "fields": [
+        "seed",
+        "variant",
+        "result.success",
+        "result.failure_category",
+        "result.decisions[*].{expected_phase,predicted_phase,accepted,acceptance_reason,inference_latency_ms}",
+        "result.gate_rejection",
+        "result.completed_steps",
+        "result.recovery_attempts"
+      ],
+      "sample_units": "one environment×variant episode; decisions nested within episode",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/manifest.json",
+      "sha256": "57d22a38b5109716453c4391d61e3542ed7485e06e1f2d12a29a43b24c14d3d4",
+      "fields": [
+        "frames[*].{decision,raw_path,gate_path,raw_file_sha256,gate_file_sha256,raw_rgb_sha256,gate_rgb_sha256}",
+        "episode_failure"
+      ],
+      "sample_units": "one preselected visualization episode per variant",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_00_phase_1_raw.png",
+      "sha256": "7ac2d75ad3a547fff01851b21595a2ad7b3b7ff6015c5a914a8d338d7bada040",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "11df1d239f5c17d56a16e5d69f7c1618f9cf2fdc3a2847c2fef6782aaeb1a689",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_00_phase_1_gate.png",
+      "sha256": "7ac2d75ad3a547fff01851b21595a2ad7b3b7ff6015c5a914a8d338d7bada040",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "11df1d239f5c17d56a16e5d69f7c1618f9cf2fdc3a2847c2fef6782aaeb1a689",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_01_phase_2_raw.png",
+      "sha256": "42f10082d79b1bc8645c84a0c4a336edf6f2a7e1ddcc14b66e27cba2209c2344",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "58f880457a10e036223cc63c99758201f89cd3ad97cd14cf33adbc564929b938",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_01_phase_2_gate.png",
+      "sha256": "42f10082d79b1bc8645c84a0c4a336edf6f2a7e1ddcc14b66e27cba2209c2344",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "58f880457a10e036223cc63c99758201f89cd3ad97cd14cf33adbc564929b938",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_02_phase_3_raw.png",
+      "sha256": "cc380fe38201ab61d874c9d6de0b17dffe50dcbef1a18eea684ddadb8b35d406",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "9557ef95c05a3c4a67434c118c2aca2f8e1baa6cd7db014b694bf2d1cfd791d6",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_02_phase_3_gate.png",
+      "sha256": "cc380fe38201ab61d874c9d6de0b17dffe50dcbef1a18eea684ddadb8b35d406",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "9557ef95c05a3c4a67434c118c2aca2f8e1baa6cd7db014b694bf2d1cfd791d6",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_03_phase_4_raw.png",
+      "sha256": "dffe4dbfbe38b1c28d43ac8501e2f0fd2af4eeab96a8a34d07180f3dc8a3a14e",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_03_phase_4_gate.png",
+      "sha256": "dffe4dbfbe38b1c28d43ac8501e2f0fd2af4eeab96a8a34d07180f3dc8a3a14e",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_04_phase_5_raw.png",
+      "sha256": "15acda9479b62dd9735922726f8216fbe7f2b599477adc46ac3680c30d4528b6",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "4e16a288670dadf180220eb5647a20b23b02c3c9ddd334050b28cbdde74ce390",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_04_phase_5_gate.png",
+      "sha256": "15acda9479b62dd9735922726f8216fbe7f2b599477adc46ac3680c30d4528b6",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "4e16a288670dadf180220eb5647a20b23b02c3c9ddd334050b28cbdde74ce390",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_05_phase_6_raw.png",
+      "sha256": "1e0723d9857f00c8c1ac900e403e5abc687ebed85235a29164c44fb190374c35",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "b0837a625ce2b937644c5b3ec3199633d6901890cfa2fa3a52a3780f06fa8981",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_clean/decision_05_phase_6_gate.png",
+      "sha256": "1e0723d9857f00c8c1ac900e403e5abc687ebed85235a29164c44fb190374c35",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "b0837a625ce2b937644c5b3ec3199633d6901890cfa2fa3a52a3780f06fa8981",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/manifest.json",
+      "sha256": "accd7a1559efa56d868649076523ffc1ba2f2c457fcf052495cb2e7bb92107e5",
+      "fields": [
+        "frames[*].{decision,raw_path,gate_path,raw_file_sha256,gate_file_sha256,raw_rgb_sha256,gate_rgb_sha256}",
+        "episode_failure"
+      ],
+      "sample_units": "one preselected visualization episode per variant",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_00_phase_1_raw.png",
+      "sha256": "7ac2d75ad3a547fff01851b21595a2ad7b3b7ff6015c5a914a8d338d7bada040",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "11df1d239f5c17d56a16e5d69f7c1618f9cf2fdc3a2847c2fef6782aaeb1a689",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_00_phase_1_gate.png",
+      "sha256": "37560bba3926e2c1545ce157780486b3e968623ff65cb68e307a6c877fd33139",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "b05eb65e9c1ecd0b29d8dec2b355e5b81958cbdb09f4d763119dc01de06065d3",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_01_phase_2_raw.png",
+      "sha256": "42f10082d79b1bc8645c84a0c4a336edf6f2a7e1ddcc14b66e27cba2209c2344",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "58f880457a10e036223cc63c99758201f89cd3ad97cd14cf33adbc564929b938",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_01_phase_2_gate.png",
+      "sha256": "51759980793509f0a67fae5fe989e6567fe6576cfdfe45cb6332f93e81be1b9b",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "d15d58bcbb07167f0f08638db2ec897eeaceac202dc8ff6ad5fff519bf995a68",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_02_phase_3_raw.png",
+      "sha256": "cc380fe38201ab61d874c9d6de0b17dffe50dcbef1a18eea684ddadb8b35d406",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "9557ef95c05a3c4a67434c118c2aca2f8e1baa6cd7db014b694bf2d1cfd791d6",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_02_phase_3_gate.png",
+      "sha256": "b6963fee7b1d39b231dc0efa0cad4dc5043dc7575b87e1a24e984e51960577a5",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "716fa82e8439bfd5d5cfc588bec31bd7567f58776af6fe451e88d30861d44f36",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_03_phase_4_raw.png",
+      "sha256": "dffe4dbfbe38b1c28d43ac8501e2f0fd2af4eeab96a8a34d07180f3dc8a3a14e",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_03_phase_4_gate.png",
+      "sha256": "31b0f372f8aa41a443d57bfc8c509cef91d90fb4bb4aaa2351fac713d14f90de",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "f6597f13a2d312a30e1e02f8a23615364dcfb130610429fc1a8627ec327ddf19",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_04_phase_5_raw.png",
+      "sha256": "15acda9479b62dd9735922726f8216fbe7f2b599477adc46ac3680c30d4528b6",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "4e16a288670dadf180220eb5647a20b23b02c3c9ddd334050b28cbdde74ce390",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_04_phase_5_gate.png",
+      "sha256": "7571a2501eb45aaa155d0631b4f4a098bf8588e3caabfa6f43d9b674161641e4",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "3f4badf6719026bd73d7fb4b6d9e27c0b09cdf33e2a1f82c9de98a6d8e64640d",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_05_phase_6_raw.png",
+      "sha256": "1e0723d9857f00c8c1ac900e403e5abc687ebed85235a29164c44fb190374c35",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "b0837a625ce2b937644c5b3ec3199633d6901890cfa2fa3a52a3780f06fa8981",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_moderate/decision_05_phase_6_gate.png",
+      "sha256": "3104762ca7471bb02b2796ff30a254a227ed7ad40f7542c3add770e8e0628730",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "d8042b4e54419add3838db70e1aba6d9a5198b02fee0b2f787ed2f76603e44f3",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/manifest.json",
+      "sha256": "c6c224bd337d8cff2ce58d46884af3c536e7a8a6a44a8f7f1520dd436df2a2fe",
+      "fields": [
+        "frames[*].{decision,raw_path,gate_path,raw_file_sha256,gate_file_sha256,raw_rgb_sha256,gate_rgb_sha256}",
+        "episode_failure"
+      ],
+      "sample_units": "one preselected visualization episode per variant",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_00_phase_1_raw.png",
+      "sha256": "7ac2d75ad3a547fff01851b21595a2ad7b3b7ff6015c5a914a8d338d7bada040",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "11df1d239f5c17d56a16e5d69f7c1618f9cf2fdc3a2847c2fef6782aaeb1a689",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_00_phase_1_gate.png",
+      "sha256": "9a9ccc2cb05dd863db607cfa7c7630a82beb7a8f0954662cb3156e798cfe1fad",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "9e4d4a73df0fe3666672c927f4b14591be718f5eeeda92f4339c926ab086910e",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_01_phase_2_raw.png",
+      "sha256": "42f10082d79b1bc8645c84a0c4a336edf6f2a7e1ddcc14b66e27cba2209c2344",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "58f880457a10e036223cc63c99758201f89cd3ad97cd14cf33adbc564929b938",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_01_phase_2_gate.png",
+      "sha256": "a1cd63cb18e56a38b2f32d1f8e987ac1239a0ccfd56634a23593b8ace5c37715",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "3144ce1c88c03d7e0e8f142f94d6232d815b280f12476e615eee7e5b68109121",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_02_phase_3_raw.png",
+      "sha256": "cc380fe38201ab61d874c9d6de0b17dffe50dcbef1a18eea684ddadb8b35d406",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "9557ef95c05a3c4a67434c118c2aca2f8e1baa6cd7db014b694bf2d1cfd791d6",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_02_phase_3_gate.png",
+      "sha256": "1fd70b8c9841128c82fa1aacddbb3feb67aa85db47bd946449449ad04ba10c62",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "86b86339788000eda4592c90f89e9a6d36009a5c172992272d73091669aef269",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_03_phase_4_raw.png",
+      "sha256": "dffe4dbfbe38b1c28d43ac8501e2f0fd2af4eeab96a8a34d07180f3dc8a3a14e",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "raw",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "artifacts/research/vla_closed_loop_contrast_visualization/seed_9101/vla_strong/decision_03_phase_4_gate.png",
+      "sha256": "8c463e664ee584d2da962464b0e91e91dd530afc2057cc1ba9990dfde79495c3",
+      "fields": [
+        "complete lossless RGB pixel array"
+      ],
+      "sample_units": "one saved visualization boundary",
+      "transformations": [],
+      "rgb_pixels_sha256": "ec857a176aed0cd9f0337110ff256b24f15c86c3e78ab2ba532aa035836b4918",
+      "dimensions": [
+        256,
+        256
+      ],
+      "role": "gate",
+      "pixel_operations": "none; no crop, enhancement, normalization, or simulator rerender"
+    },
+    {
+      "path": "eval/research/vla_ood_protocol.yaml",
+      "sha256": "a53e52353ffd3ca43e88e7e2965e23a1316ac9e86a01068a077e732bb6761179",
+      "fields": [
+        "visual.contrast"
+      ],
+      "sample_units": "inherited fixed native RGB contrast factors",
+      "transformations": []
+    },
+    {
+      "path": "scripts/vla_ood_common.py",
+      "sha256": "8d00b938d48457583cceac922bc33e0e8e89158a79dfbb0ae7edc88ef4a6f4ed",
+      "fields": [
+        "transform_image: ImageEnhance.Contrast.enhance"
+      ],
+      "sample_units": "original transform definition; not invoked through a robotics runtime",
+      "transformations": []
+    }
+  ],
+  "panel_field_map": {
+    "a-c": "three manifests frames[3] (decision_index 3, expected_phase 4); complete gate_path pixels",
+    "d": "variants.*.full_task_success_rate/full_task_wilson95",
+    "e": "variants.<gated>.gate_rejection_episodes / episodes; paired_comparisons.vla_strong_vs_vla_clean.transition_counts",
+    "f": "seed_9101_vla_strong result.decisions plus fixed authorization rule"
+  },
+  "statistics": {
+    "success_CI": "saved Wilson 95%, rechecked",
+    "gate_rejection_rate": "episode-level fraction, not rejected-decision fraction",
+    "paired_tests": "saved exact two-sided McNemar; Holm across two registered comparisons"
+  },
+  "limitations": [
+    "One checkpoint; 30 matched environments",
+    "30 stops but 29 additional failures",
+    "No later physical outcome under strong",
+    "Overhead pixels do not certify contact or identify which visual feature caused the changed class"
+  ],
+  "generator": {
+    "path": "paper/scripts/build_closed_loop_assets_v02.py",
+    "sha256": "5aec92c4b66d892695c044d9a5efd740036515b1dc9784cc57a34c520d045218",
+    "helper_path": "paper/scripts/publication_common_v02.py",
+    "helper_sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "software": {
+    "python": "3.12.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "Pillow": "12.2.0"
+  },
+  "image_display": {
+    "original_pixels": true,
+    "crop": null,
+    "color_normalization": null,
+    "interpolation": "none (native embedded raster in SVG/PDF; display sampling only for figure PNG)",
+    "annotations": "outside image content"
+  },
+  "image_validation": {
+    "all32_saved_PNGs_file_and_pixel_hash_checked": true,
+    "all16_saved_gate_transforms_exact": [
+      {
+        "variant": "vla_clean",
+        "index": 0,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": null
+      },
+      {
+        "variant": "vla_clean",
+        "index": 1,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": null
+      },
+      {
+        "variant": "vla_clean",
+        "index": 2,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": null
+      },
+      {
+        "variant": "vla_clean",
+        "index": 3,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": null
+      },
+      {
+        "variant": "vla_clean",
+        "index": 4,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": null
+      },
+      {
+        "variant": "vla_clean",
+        "index": 5,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": null
+      },
+      {
+        "variant": "vla_moderate",
+        "index": 0,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.5
+      },
+      {
+        "variant": "vla_moderate",
+        "index": 1,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.5
+      },
+      {
+        "variant": "vla_moderate",
+        "index": 2,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.5
+      },
+      {
+        "variant": "vla_moderate",
+        "index": 3,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.5
+      },
+      {
+        "variant": "vla_moderate",
+        "index": 4,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.5
+      },
+      {
+        "variant": "vla_moderate",
+        "index": 5,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.5
+      },
+      {
+        "variant": "vla_strong",
+        "index": 0,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.25
+      },
+      {
+        "variant": "vla_strong",
+        "index": 1,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.25
+      },
+      {
+        "variant": "vla_strong",
+        "index": 2,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.25
+      },
+      {
+        "variant": "vla_strong",
+        "index": 3,
+        "file_and_pixel_hashes_match": true,
+        "original_contrast_pixels_match": true,
+        "factor": 0.25
+      }
+    ],
+    "common_raw_pixel_arrays_equal": true
+  },
+  "extracted_plot_data": {
+    "phase4_decisions": {
+      "vla_clean": {
+        "acceptance_reason": "completed_phase_progress",
+        "accepted": true,
+        "active_step": {
+          "arm": "both",
+          "id": 4,
+          "object": "spoon",
+          "skill": "handoff",
+          "target": "held_by_B"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9967057108879089,
+        "control_step_index": 2037,
+        "controller_prefix": {
+          "count": 6,
+          "trace_sha256": "e8579837b72ee406a207057d43eb34bdda49515d34100f7e06e67e6db4df7bb5"
+        },
+        "decision_index": 3,
+        "execution_prefix": {
+          "action_sha256": "18985f4cb3809aba23700a72764b28272af28f27b737f8025e7ee676f7504d1c",
+          "control_steps": 2037,
+          "physics_qpos_sha256": "29293f16466e748d7b5119bc1d39f9e6957391a468ca1c0864d5f2c68ec10d03"
+        },
+        "expected_phase": 4,
+        "image_transform": {
+          "disjoint_arrays": true,
+          "factor": null,
+          "gate_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+          "raw_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+          "raw_unchanged": true,
+          "severity": "clean",
+          "transform_wall_ms": 0.9440155699849129
+        },
+        "inference_latency_ms": 5.280354060232639,
+        "latest_completed_phase": 3,
+        "predicted_phase": 3,
+        "raw_unchanged_after_inference": true,
+        "rejection_reason": null,
+        "simulation_seconds": 68.50000000002176
+      },
+      "vla_moderate": {
+        "acceptance_reason": "completed_phase_progress",
+        "accepted": true,
+        "active_step": {
+          "arm": "both",
+          "id": 4,
+          "object": "spoon",
+          "skill": "handoff",
+          "target": "held_by_B"
+        },
+        "command": "Set the table.",
+        "confidence": 0.9957142472267151,
+        "control_step_index": 2037,
+        "controller_prefix": {
+          "count": 6,
+          "trace_sha256": "e8579837b72ee406a207057d43eb34bdda49515d34100f7e06e67e6db4df7bb5"
+        },
+        "decision_index": 3,
+        "execution_prefix": {
+          "action_sha256": "18985f4cb3809aba23700a72764b28272af28f27b737f8025e7ee676f7504d1c",
+          "control_steps": 2037,
+          "physics_qpos_sha256": "29293f16466e748d7b5119bc1d39f9e6957391a468ca1c0864d5f2c68ec10d03"
+        },
+        "expected_phase": 4,
+        "image_transform": {
+          "disjoint_arrays": true,
+          "factor": 0.5,
+          "gate_rgb_sha256": "f6597f13a2d312a30e1e02f8a23615364dcfb130610429fc1a8627ec327ddf19",
+          "raw_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+          "raw_unchanged": true,
+          "severity": "moderate",
+          "transform_wall_ms": 2.504759468138218
+        },
+        "inference_latency_ms": 4.456343129277229,
+        "latest_completed_phase": 3,
+        "predicted_phase": 3,
+        "raw_unchanged_after_inference": true,
+        "rejection_reason": null,
+        "simulation_seconds": 68.50000000002176
+      },
+      "vla_strong": {
+        "acceptance_reason": null,
+        "accepted": false,
+        "active_step": {
+          "arm": "both",
+          "id": 4,
+          "object": "spoon",
+          "skill": "handoff",
+          "target": "held_by_B"
+        },
+        "command": "Set the table.",
+        "confidence": 0.5401047468185425,
+        "control_step_index": 2037,
+        "controller_prefix": {
+          "count": 6,
+          "trace_sha256": "e8579837b72ee406a207057d43eb34bdda49515d34100f7e06e67e6db4df7bb5"
+        },
+        "decision_index": 3,
+        "execution_prefix": {
+          "action_sha256": "18985f4cb3809aba23700a72764b28272af28f27b737f8025e7ee676f7504d1c",
+          "control_steps": 2037,
+          "physics_qpos_sha256": "29293f16466e748d7b5119bc1d39f9e6957391a468ca1c0864d5f2c68ec10d03"
+        },
+        "expected_phase": 4,
+        "image_transform": {
+          "disjoint_arrays": true,
+          "factor": 0.25,
+          "gate_rgb_sha256": "ec857a176aed0cd9f0337110ff256b24f15c86c3e78ab2ba532aa035836b4918",
+          "raw_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+          "raw_unchanged": true,
+          "severity": "strong",
+          "transform_wall_ms": 1.90832931548357
+        },
+        "inference_latency_ms": 6.029590032994747,
+        "latest_completed_phase": 3,
+        "predicted_phase": 2,
+        "raw_unchanged_after_inference": true,
+        "rejection_reason": "illegal_phase",
+        "simulation_seconds": 68.50000000002176
+      }
+    },
+    "common_raw_rgb_sha256": "f8c20241b292e0954796af1db86e05eb54ad8ba8bba51db46d962cd2aafe24a1",
+    "paired_comparisons": {
+      "vla_moderate_vs_vla_clean": {
+        "Holm_adjusted_p_across_two_primary_comparisons": 1.0,
+        "clean_successes": 29,
+        "clean_variant": "vla_clean",
+        "corrupted_successes": 29,
+        "corrupted_variant": "vla_moderate",
+        "discordant_pairs": 0,
+        "effect_percentage_points_corrupted_minus_clean": 0.0,
+        "exact_two_sided_mcnemar_p": 1.0,
+        "matched_environment_seeds": 30,
+        "transition_counts": {
+          "both_fail": 1,
+          "both_succeed": 29,
+          "clean_only_succeeds": 0,
+          "corrupted_only_succeeds": 0
+        },
+        "transition_seeds": {
+          "both_fail": [
+            9111
+          ],
+          "both_succeed": [
+            9101,
+            9102,
+            9103,
+            9104,
+            9105,
+            9106,
+            9107,
+            9108,
+            9109,
+            9110,
+            9112,
+            9113,
+            9114,
+            9115,
+            9116,
+            9117,
+            9118,
+            9119,
+            9120,
+            9121,
+            9122,
+            9123,
+            9124,
+            9125,
+            9126,
+            9127,
+            9128,
+            9129,
+            9130
+          ],
+          "clean_only_succeeds": [],
+          "corrupted_only_succeeds": []
+        }
+      },
+      "vla_strong_vs_vla_clean": {
+        "Holm_adjusted_p_across_two_primary_comparisons": 7.450580596923828e-09,
+        "clean_successes": 29,
+        "clean_variant": "vla_clean",
+        "corrupted_successes": 0,
+        "corrupted_variant": "vla_strong",
+        "discordant_pairs": 29,
+        "effect_percentage_points_corrupted_minus_clean": -96.66666666666667,
+        "exact_two_sided_mcnemar_p": 3.725290298461914e-09,
+        "matched_environment_seeds": 30,
+        "transition_counts": {
+          "both_fail": 1,
+          "both_succeed": 0,
+          "clean_only_succeeds": 29,
+          "corrupted_only_succeeds": 0
+        },
+        "transition_seeds": {
+          "both_fail": [
+            9111
+          ],
+          "both_succeed": [],
+          "clean_only_succeeds": [
+            9101,
+            9102,
+            9103,
+            9104,
+            9105,
+            9106,
+            9107,
+            9108,
+            9109,
+            9110,
+            9112,
+            9113,
+            9114,
+            9115,
+            9116,
+            9117,
+            9118,
+            9119,
+            9120,
+            9121,
+            9122,
+            9123,
+            9124,
+            9125,
+            9126,
+            9127,
+            9128,
+            9129,
+            9130
+          ],
+          "corrupted_only_succeeds": []
+        }
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "paper/figures/v0.2/figure-f-contrast-boundary.svg",
+      "sha256": "00631111d521c0be39e1049b35641d22dd2b3a7065a9bd54c9dcb6cf42884ff9",
+      "bytes": 166963
+    },
+    {
+      "path": "paper/figures/v0.2/figure-f-contrast-boundary.pdf",
+      "sha256": "4cb5dafd2a946ecb44a7e92e00321b1608bf95727443f6ae263bf4c3164d9b65",
+      "bytes": 125607
+    },
+    {
+      "path": "paper/figures/v0.2/figure-f-contrast-boundary.png",
+      "sha256": "87d3a5a819303e2230ee3de59e1b11946a2050a5ce0ac13a2fe87997a7ff8f2c",
+      "bytes": 582243
+    }
+  ]
+}

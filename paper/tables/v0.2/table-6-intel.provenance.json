@@ -1,0 +1,100 @@
+{
+  "schema": "mise.publication.provenance.v1",
+  "version": "0.2",
+  "asset": "table-6-intel",
+  "kind": "table",
+  "frozen_research_head": "c9e89153fe4fcde1afa4720f800f681efcbad108",
+  "new_experiments": false,
+  "statistics_scope": "Extraction or descriptive recomputation from frozen records only.",
+  "caption": "Table 6. Historical Intel/OpenVINO component timing on a single recorded machine for the legacy classifier; 30 warmups and 300 timed calls per device on one prepared input. No accuracy or robot-throughput claim.",
+  "sources": [
+    {
+      "path": "docs/evidence/intel/intel_vla_openvino_benchmark.json",
+      "sha256": "a71f3b2f4d70e3693ddd090aa7c740622f6c8f6d5c37c515117b11d2627b838c",
+      "fields": [
+        "platform",
+        "openvino_version",
+        "model_xml_sha256",
+        "model_bin_sha256",
+        "results[*].device_requested",
+        "results[*].full_device_name",
+        "results[*].execution_devices",
+        "results[*].inference_precision_hint",
+        "results[*].performance_hint",
+        "results[*].compile_seconds",
+        "results[*].warmup_iterations",
+        "results[*].benchmark_iterations",
+        "results[*].latency_mean_ms",
+        "results[*].latency_p50_ms",
+        "results[*].latency_p95_ms"
+      ],
+      "sample_units": "repeated component call; one historical model/machine",
+      "transformations": []
+    },
+    {
+      "path": "artifacts/models/vla_planner_v1/openvino/model_manifest.json",
+      "sha256": "085bcd8310aea534760e45bff105cc7016d9425dc4ec0d52ca528bb473c8a374",
+      "fields": [
+        "source_checkpoint_sha256",
+        "files_sha256"
+      ],
+      "sample_units": "legacy export identity only",
+      "transformations": []
+    },
+    {
+      "path": "scripts/benchmark_vla_intel.py",
+      "sha256": "c2fba0d7bc135ed070df341d650684c8bd3cb2d6842a08fe0f7711f3e961fef8",
+      "fields": [
+        "prepared first-record inputs; infer warmup and timing loop"
+      ],
+      "sample_units": "measurement scope",
+      "transformations": []
+    },
+    {
+      "path": "docs/research/vla-reproducibility-audit.md",
+      "sha256": "43301d1b0b64d4de4e3218da57791d0e9af9bd1343a75313412e96e4879f2704",
+      "fields": [
+        "global class-count contamination and corrected-model distinction"
+      ],
+      "sample_units": "historical accuracy limitation",
+      "transformations": []
+    }
+  ],
+  "panel_field_map": {
+    "rows": "results[*] filtered to metadata and compile/mean/p50/p95 fields; no accuracy/FPS extraction"
+  },
+  "statistics": {
+    "timing": "saved descriptive summaries; no confidence interval or speedup inference",
+    "display": "latency six decimals; compile three; full precision JSON"
+  },
+  "limitations": [
+    "Legacy model, not corrected checkpoints",
+    "Precision hints only",
+    "Prepared-input component timing excludes sensing/preprocessing/control",
+    "No accuracy column"
+  ],
+  "generator": {
+    "path": "paper/scripts/build_closed_loop_assets_v02.py",
+    "sha256": "5aec92c4b66d892695c044d9a5efd740036515b1dc9784cc57a34c520d045218",
+    "helper_path": "paper/scripts/publication_common_v02.py",
+    "helper_sha256": "d65cbc61b4fc8e37595139aef712b9e7638fb48a36cb68fcb12e35ee11e471d5"
+  },
+  "software": {
+    "python": "3.12.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "Pillow": "12.2.0"
+  },
+  "outputs": [
+    {
+      "path": "paper/tables/v0.2/table-6-intel.md",
+      "sha256": "384e3423f4a91ca13649cbfa80d58aeecb651f781571c42218c3f88339aa578c",
+      "bytes": 1521
+    },
+    {
+      "path": "paper/tables/v0.2/table-6-intel.json",
+      "sha256": "99ba50ae5ea2eb1af21a70562a2fc89588154f1c491a8dc10649d4c56c6875db",
+      "bytes": 2102
+    }
+  ]
+}
