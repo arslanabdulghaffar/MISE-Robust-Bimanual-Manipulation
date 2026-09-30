@@ -1,0 +1,57 @@
+{
+  "boundaries": [
+    3,
+    5
+  ],
+  "kernel": {
+    "B_gripper_open_target_rad": 0.22,
+    "drawer_closing_generalized_force_N": -1.0,
+    "drawer_force_direction": "negative slide DOF; world +X for frozen yaw-180 drawer",
+    "evaluator_cadence": "once after each30Hz control step;500Hz physics with saved credit",
+    "force_or_gripper_open_ticks": 30,
+    "hold": "copy actual boundary12 actuator targets; change B gripper only in B5 disturbance",
+    "nominal_force_or_open_duration_s": 1.0,
+    "parameter_basis": "force sign from joint geometry;1N magnitude is commissioning candidate, not a learned/calibrated threshold; B target/durations inherited draft",
+    "readiness_yield_requirement": "at least8/10 valid-sham/isolated-target-loss pairs per boundary; every source-valid sham preserves validity; repeated kernels exact. This prospective feasibility screen corresponds to approximately40of50 planned pairs, not a statistical guarantee or model-performance criterion.",
+    "selection": "single prospective kernel evaluated on all ten seeds; no model predictions",
+    "settle_duration_s": 0.5,
+    "settle_ticks": 15,
+    "sham": "same45 control ticks, zero force, retain every saved actuator target",
+    "timers": "preserve absolute episode and step timers; intervention consumes time and steps",
+    "version": "geometry_signed_existing_actuation_candidate_01",
+    "yield_limit": "Ten commissioning seeds cannot guarantee study yield; retain unreached/mixed/history-only states and report all denominators regardless of screen result.",
+    "yield_rule": "retain every assigned seed; no replacement or resampling"
+  },
+  "kind": "commissioning_not_efficacy",
+  "no_model_inference": true,
+  "no_study_seeds": true,
+  "no_training": true,
+  "physical_predicates": "prospectively defined in useful_veto_harness.prerequisite_state",
+  "prerequisites": {
+    "immediate_state_audit": {
+      "path": "artifacts/research/useful_veto_snapshot_audit_v1/audit.json",
+      "sha256": "fd05a37325b6e81151b65300209e03e8f030256f2be6b194058d950d9fb1e181"
+    },
+    "trajectory_validation": {
+      "path": "artifacts/research/useful_veto_commissioning_v1/harness_validation_03/validation.json",
+      "sha256": "8ac0e6aee0e9116b61fe9c4150302d401b0a37715fc7ceb36b323783259f83f8"
+    }
+  },
+  "seeds": [
+    99101,
+    99102,
+    99103,
+    99104,
+    99105,
+    99106,
+    99107,
+    99108,
+    99109,
+    99110
+  ],
+  "sham_equivalence_definition": "equal elapsed clocks/actions/evaluator cadence; zero-force repeat bitwise replay; no newly invalid prerequisite in source-valid shams. NOT equality to zero-delay physics.",
+  "source_sha256": {
+    "scripts/commission_useful_veto_interventions.py": "41636f4ad2a4f1a15eeed2f699db2af008739e28dc6070449e9d0c5273025077",
+    "scripts/useful_veto_harness.py": "766fd390bc81c6bad7c48473a87a9bd3a0552d649f5177d5cb5e5a4bec89172e"
+  }
+}

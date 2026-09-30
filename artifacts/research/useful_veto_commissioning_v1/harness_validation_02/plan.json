@@ -1,0 +1,42 @@
+{
+  "boundaries": [
+    3,
+    5
+  ],
+  "environment": {
+    "mujoco": "3.13.0",
+    "numpy": "2.4.4",
+    "python": "3.12.3",
+    "render_backend": "egl"
+  },
+  "equality": {
+    "actions": "float64 bytes",
+    "controller": "canonical state including motion, IK integration state, recovery",
+    "evaluator": "canonical complete mutable state",
+    "excluded": [
+      "wall-clock timings",
+      "MuJoCo profiling timers",
+      "renderer resource identity",
+      "memory addresses",
+      "serialization compression metadata"
+    ],
+    "native_RGB": "exact uint8 pixels at corresponding boundaries",
+    "physics": "mjSTATE_INTEGRATION and qpos/qvel bytes",
+    "policy": "exact_byte_equality_no_posthoc_tolerance",
+    "time": "exact float64"
+  },
+  "interventions_allowed_only_after_pass": true,
+  "kind": "commissioning_not_research_efficacy",
+  "model_inference": false,
+  "seed": 99101,
+  "source_sha256": {
+    "assets/generated/mise_full_task.xml": "311bc6e15851ac025edbf17e6ff4cb38923126ba95449822acb743fe38622a91",
+    "configs/full_evaluator.yaml": "1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628",
+    "scripts/commission_useful_veto.py": "0c1e0d2265ae700e56c3b5e22f3287667c1da1d38c65229da67b294a922272ff",
+    "scripts/useful_veto_harness.py": "a09d4692ce632e837363f000841e099383efd376c7c984028416bffdb4b28cbc",
+    "src/mise/evaluation.py": "58bce5f644d24eaedf93ea3753410d3439c8ada47c6b5c00088abe39a7bd1d4b",
+    "src/mise/full_task.py": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7",
+    "src/mise/kinematics.py": "92a3836d035061ccf2820f1c502d9cda84c19e00a477d1d8fbee22721f3d7945",
+    "src/mise/sim.py": "c0a3fcfade98f0081811207104d6db3ed636a6244a8e761d409640aab07486d3"
+  }
+}

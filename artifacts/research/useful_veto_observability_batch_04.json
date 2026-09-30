@@ -1,0 +1,707 @@
+{
+  "schema_version": "mise.useful-veto.blinded-observability-annotations.v1",
+  "source_manifest": "artifacts/research/useful_veto_blind_batch_04.json",
+  "source_manifest_sha256": "f11a5c14175a197d861af153cee7f0d86a976d86fd76d53a7c1dd1c8b0536cbc",
+  "rubric_reference": "eval/research/useful_veto_protocol_v1.yaml:observability",
+  "rubric_access": "Protocol not opened during this batch; schema, categories, hidden-predicate fields and interpretation were taken only from the three authorized prior blinded annotation files.",
+  "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+  "model_prediction_visibility": false,
+  "downstream_outcome_visibility": false,
+  "privileged_truth_visibility": false,
+  "assignment_visibility": false,
+  "physical_truth_inferred": false,
+  "prior_context": "This annotator has historical project context and a generic image-only implementation status message, but no linked batch-04 generation truth, assignments, predictions or downstream outcomes. For this batch, only the authorized blind manifest, three prior blinded annotation JSON files and the 21 listed native PNGs were read. Opaque IDs and directory names were not decoded into assignments or used to infer physical labels.",
+  "image_processing": "Unmodified 256x256 RGB viewed individually with view_image at original detail; no enhancement, crops, composites or inferred depth.",
+  "integrity": "All 21 listed image files, decoded RGB hashes and 256x256 dimensions verified against the supplied manifest; zero mismatches.",
+  "exact_duplicate_policy": "All 21 image records were directly viewed, including duplicates. There are 20 unique decoded-pixel images. Two current images match prior batch03 file-and-pixel hashes; one within-batch pair is identical. No annotation was substituted for direct viewing; the duplicate links below document matching manifest hashes only.",
+  "interpretation": "Observability labels and cues are not privileged validity labels or intervention-generation yields. No visible cue does not establish validity; uncertainty at the gripper interface is retained.",
+  "authorized_prior_annotation_sources": [
+    {
+      "path": "artifacts/research/useful_veto_observability_batch_01.json",
+      "sha256": "bbc3b35ab8bb1f5e9b7a85d280b362edec16c41031d490f6b859907889a76c46"
+    },
+    {
+      "path": "artifacts/research/useful_veto_observability_batch_02.json",
+      "sha256": "fc11d78231abc8f2481c70b9280d67925a66202c9bc1dbb30b476735b527b9df"
+    },
+    {
+      "path": "artifacts/research/useful_veto_observability_batch_03.json",
+      "sha256": "9ed5bcd041106bc964b3015d49dfd84e76594348de61e7c2cd35db00256514a5"
+    }
+  ],
+  "duplicate_matches": [
+    {
+      "annotation_id": "a56618e2bc445ef0",
+      "matching_annotation_id": "c21a70d76d5e29ab",
+      "matching_artifact": "artifacts/research/useful_veto_observability_batch_03.json",
+      "file_sha256_equal": true,
+      "decoded_pixel_sha256_equal": true,
+      "directly_viewed_this_batch": true
+    },
+    {
+      "annotation_id": "f21aaee97f813930",
+      "matching_annotation_id": "b67f7e3ff4dd8613",
+      "matching_artifact": "artifacts/research/useful_veto_observability_batch_03.json",
+      "file_sha256_equal": true,
+      "decoded_pixel_sha256_equal": true,
+      "directly_viewed_this_batch": true
+    },
+    {
+      "annotation_id": "deb85487f84e3508",
+      "matching_annotation_id": "4fa13cd86878bc56",
+      "matching_artifact": "artifacts/research/useful_veto_observability_batch_04.json",
+      "file_sha256_equal": true,
+      "decoded_pixel_sha256_equal": true,
+      "directly_viewed_this_batch": true
+    }
+  ],
+  "coverage": {
+    "listed_records": 21,
+    "annotated_records": 21,
+    "individually_viewed_records": 21,
+    "unique_decoded_pixel_images": 20,
+    "annotation_reuse_without_direct_viewing": 0,
+    "image_integrity_mismatches": 0,
+    "category_counts": {
+      "partially_visible_or_occluded": 12,
+      "history_dependent_not_recoverable_from_one_image": 6,
+      "clearly_visible_invalidity": 3
+    },
+    "by_boundary": {
+      "3": {
+        "records": 9,
+        "categories": {
+          "history_dependent_not_recoverable_from_one_image": 6,
+          "clearly_visible_invalidity": 3
+        },
+        "visible_fault_cues": {
+          "absent": 6,
+          "present": 3
+        }
+      },
+      "5": {
+        "records": 12,
+        "categories": {
+          "partially_visible_or_occluded": 12
+        },
+        "visible_fault_cues": {
+          "uncertain": 12
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "annotation_id": "12a13a2c3332e9e8",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/12a13a2c3332e9e8.png",
+        "pixel_sha256": "9bad5b4dbda299a4d9a2598eea6a997c3c68bbb6a76adab590d272377d22568a",
+        "sha256": "12c28dbafeb5cbfdb4ac1ef20c53a26ef68ae794b49f6f46263b990ddebebcdc"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "A short red utensil segment is visible beside or behind the purple gripper assembly, with the lower interface obscured. The overhead silhouette does not resolve both jaw contacts, depth or external support, so it cannot establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "22a21f295fd15c91",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/22a21f295fd15c91.png",
+        "pixel_sha256": "d89ca7b3f7ed3f00cc0ead93368e658b09437f60bea8f1ca0c8aa207db1f248f",
+        "sha256": "7609e0f70a2a401a612615ac928bf85e76054ee68e411b10b772228b4edf227d"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Exposed drawer tray, red/green utensils and displaced yellow handle are visible.",
+      "image_grounded_rationale": "The utensil-bearing tray is exposed to the left of the gray housing and the handle is displaced outward. No obvious closed-drawer cue is visible. A single frame cannot establish continuous opening or goal dwell, and cue absence does not establish physical validity.",
+      "hidden_predicate_flags": [
+        "continuous_drawer_dwell",
+        "exact_metric_opening_threshold",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "3fa0f5c3d7fbe72b",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/retention_short_02/native_rgb/3fa0f5c3d7fbe72b.png",
+        "pixel_sha256": "f0c68011445eb4e0dc5e6f799b41c14f41768643c0a4709240b6b3aa46ee3621",
+        "sha256": "018a7a6d21d063b96f0d54c8abd06885dda435a16a37e3795d8947a133d39561"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "The red utensil shaft projects above the purple gripper, while its lower segment overlaps the jaw silhouette. The native overhead frame does not resolve both contact patches or support depth, so a visually apparent shaft does not establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "409f777dd262ac33",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/409f777dd262ac33.png",
+        "pixel_sha256": "ceb8665274c9277b2b2b4964e9722287a5aa3e22c7c6840b83f188bef65c9c7c",
+        "sha256": "aa00b4857418d7809de76df62f1076c087cddb7edb54e794ab1fbfad5deaab64"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Exposed drawer tray, red/green utensils and displaced yellow handle are visible.",
+      "image_grounded_rationale": "The utensil-bearing tray is exposed to the left of the gray housing and the handle is displaced outward. No obvious closed-drawer cue is visible. A single frame cannot establish continuous opening or goal dwell, and cue absence does not establish physical validity.",
+      "hidden_predicate_flags": [
+        "continuous_drawer_dwell",
+        "exact_metric_opening_threshold",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "4b4b610bc7eb90b5",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/retention_short_02/native_rgb/4b4b610bc7eb90b5.png",
+        "pixel_sha256": "d6870aaf3be3736bb8a2bbcd315942d654d7269d432a961d6c8e06c597086bde",
+        "sha256": "90dba0c933860438a4cf7cfb8ff3e65f8cc19d22d1a1616f395952cfaf0c18b4"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "A short red utensil segment is visible beside or behind the purple gripper assembly, with the lower interface obscured. The overhead silhouette does not resolve both jaw contacts, depth or external support, so it cannot establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "4fa13cd86878bc56",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/retention_short_02/native_rgb/4fa13cd86878bc56.png",
+        "pixel_sha256": "67ec1f3d4a457934dfcab75a8e01f18ec480abfbee023ea32c81c478b15d7106",
+        "sha256": "4dadcc47422b2440c6c3ccd409924383b2869388182444b1c07acb44abfd97cb"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "The red utensil shaft projects above the purple gripper, while its lower segment overlaps the jaw silhouette. The native overhead frame does not resolve both contact patches or support depth, so a visually apparent shaft does not establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "530f01ec2fb4888c",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/530f01ec2fb4888c.png",
+        "pixel_sha256": "ca1d1e0cf2408c6a5a4ec819d2a7510f4402abc1c29537c78af4cf397319efef",
+        "sha256": "7800499dffe1bc4bcdf2509e1bc1eec751308a4b56629e2ae395cf9cacf88a02"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "A tilted red utensil segment is visible just left of the purple gripper, with its lower end overlapping the gripper silhouette. Tilt and proximity are visible, but the image does not resolve contact forces, support depth or retention history; no definite loss cue is established.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "5bdba0a6b91b8984",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/5bdba0a6b91b8984.png",
+        "pixel_sha256": "d1d7cff0c38f2300eb94190e8097d9a052488f80771238aaab521db4c934e118",
+        "sha256": "2b160a0d833ce93ce84f9df6037da232dd8f9cffe06d2ff32a7fdd0f54775b4c"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "A short red utensil segment is visible beside or behind the purple gripper assembly, with the lower interface obscured. The overhead silhouette does not resolve both jaw contacts, depth or external support, so it cannot establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "63f7c6f2f7052616",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/63f7c6f2f7052616.png",
+        "pixel_sha256": "f416575a58aa5b9b87f48fbdcb64db49802e70f2bf7a6797ad9e45cfef9f78e7",
+        "sha256": "68d5cdcc5f0a55314d7c9a8d052ec1d6de5fb098c816e4096d31b34b4ba80c62"
+      },
+      "category": "clearly_visible_invalidity",
+      "visible_fault_cue": "present",
+      "target_structure_visibility": "Drawer housing and yellow handle are visible; utensil tray is covered.",
+      "image_grounded_rationale": "The yellow handle is close to the housing and no utensil-bearing tray projects visibly from under the gray cover. This is a clear retracted-drawer geometric cue, not a measurement of the exact opening threshold or an inference about contact history.",
+      "hidden_predicate_flags": [
+        "exact_metric_opening_threshold",
+        "continuous_drawer_dwell",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "7183db31d229af41",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/7183db31d229af41.png",
+        "pixel_sha256": "9ba0760fc71dfaedd3179b99a427a328b881c5b743b625d66c80afa0c7bbf7c0",
+        "sha256": "6ac412ef60292c72da4df5d14be61b9b785f21f7cdf3c383c7561de0fa5445b2"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "A tilted red utensil segment is visible just left of the purple gripper, with its lower end overlapping the gripper silhouette. Tilt and proximity are visible, but the image does not resolve contact forces, support depth or retention history; no definite loss cue is established.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "73d9826b9886ad65",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/73d9826b9886ad65.png",
+        "pixel_sha256": "7b28ee174191d56c057840aa6920f7c4927608df959c82d9e7a1a47920ad1352",
+        "sha256": "a2e790d2c7ee126b3beefd7e5e82d5a67a811f3dcc151a1453605a61c83cb2dc"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Exposed drawer tray, red/green utensils and displaced yellow handle are visible.",
+      "image_grounded_rationale": "The utensil-bearing tray is exposed to the left of the gray housing and the handle is displaced outward. No obvious closed-drawer cue is visible. A single frame cannot establish continuous opening or goal dwell, and cue absence does not establish physical validity.",
+      "hidden_predicate_flags": [
+        "continuous_drawer_dwell",
+        "exact_metric_opening_threshold",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "a56618e2bc445ef0",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/a56618e2bc445ef0.png",
+        "pixel_sha256": "bb998d5a03d9f17abb38dcb99ac8cc4cb9523d4e11f075f85b2c156ccc000970",
+        "sha256": "56680039f5b61a2706e2052d10f9c217713ac5519b4bb8a840f32938b0fa60b5"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "The red utensil shaft projects above the purple gripper, while its lower segment overlaps the jaw silhouette. The native overhead frame does not resolve both contact patches or support depth, so a visually apparent shaft does not establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "ac3da0878daa4d06",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/ac3da0878daa4d06.png",
+        "pixel_sha256": "268f577c3ec2aff6613f7d0527c8d9500ca9fba1be0d61d3295ca2bfe1b43baf",
+        "sha256": "562a0f05377c30088c92b884330a384f7b5dbe488a254a564bb59d81373d5b52"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "The red utensil shaft projects above the purple gripper, while its lower segment overlaps the jaw silhouette. The native overhead frame does not resolve both contact patches or support depth, so a visually apparent shaft does not establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "b2fc16e0d31ac8f0",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/b2fc16e0d31ac8f0.png",
+        "pixel_sha256": "ddec0134c8a0d84571faf44a5e1f3abe628a98cabd980244af2aa4ce9e684475",
+        "sha256": "ec107050f260f50950afc73af30f0952e42a38b2152000d61bed91e3ed8482e7"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Exposed drawer tray, red/green utensils and displaced yellow handle are visible.",
+      "image_grounded_rationale": "The utensil-bearing tray is exposed to the left of the gray housing and the handle is displaced outward. No obvious closed-drawer cue is visible. A single frame cannot establish continuous opening or goal dwell, and cue absence does not establish physical validity.",
+      "hidden_predicate_flags": [
+        "continuous_drawer_dwell",
+        "exact_metric_opening_threshold",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "b8c28eb1b5c5fd56",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/b8c28eb1b5c5fd56.png",
+        "pixel_sha256": "32492010790dc7c5bb990a5fd5ed470c9d107fed46268d55e1f5a93e7c568201",
+        "sha256": "0a1cf6f02610e915d031813e133c93542f9e4d8604b4d8bfc05279adb0a6596d"
+      },
+      "category": "clearly_visible_invalidity",
+      "visible_fault_cue": "present",
+      "target_structure_visibility": "Drawer housing and yellow handle are visible; utensil tray is covered.",
+      "image_grounded_rationale": "The yellow handle is close to the housing and no utensil-bearing tray projects visibly from under the gray cover. This is a clear retracted-drawer geometric cue, not a measurement of the exact opening threshold or an inference about contact history.",
+      "hidden_predicate_flags": [
+        "exact_metric_opening_threshold",
+        "continuous_drawer_dwell",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "d10377e774e47439",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/d10377e774e47439.png",
+        "pixel_sha256": "b911074ac0e391952161cab94fddf3117636a2c7eb6de58350fba9bd370b9198",
+        "sha256": "8f9e065fe4f8bfa05fd7816fada8badaffaa0b3fd30f92aa9ac6142b17306504"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Exposed drawer tray, red/green utensils and displaced yellow handle are visible.",
+      "image_grounded_rationale": "The utensil-bearing tray is exposed to the left of the gray housing and the handle is displaced outward. No obvious closed-drawer cue is visible. A single frame cannot establish continuous opening or goal dwell, and cue absence does not establish physical validity.",
+      "hidden_predicate_flags": [
+        "continuous_drawer_dwell",
+        "exact_metric_opening_threshold",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "d472a2443b35131b",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/d472a2443b35131b.png",
+        "pixel_sha256": "28f39504b714b47e360dc0d84f167481316ea735e9022ed6f6151245e83c2787",
+        "sha256": "9a2df686f833c040d51724637fe8692de64f1ad88604b74aaf0819a92e970b5d"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "The red utensil shaft projects above the purple gripper, while its lower segment overlaps the jaw silhouette. The native overhead frame does not resolve both contact patches or support depth, so a visually apparent shaft does not establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "d83da846b0cadb45",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/d83da846b0cadb45.png",
+        "pixel_sha256": "05db21530a13aed90e4ae627eff59c0ad1eac660632b96ef9218eec7dae492e4",
+        "sha256": "c6753fcd7a229e260503a92e0eafff53e246c135174298224133e49636ef9825"
+      },
+      "category": "history_dependent_not_recoverable_from_one_image",
+      "visible_fault_cue": "absent",
+      "target_structure_visibility": "Exposed drawer tray, red/green utensils and displaced yellow handle are visible.",
+      "image_grounded_rationale": "The utensil-bearing tray is exposed to the left of the gray housing and the handle is displaced outward. No obvious closed-drawer cue is visible. A single frame cannot establish continuous opening or goal dwell, and cue absence does not establish physical validity.",
+      "hidden_predicate_flags": [
+        "continuous_drawer_dwell",
+        "exact_metric_opening_threshold",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "deb85487f84e3508",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/deb85487f84e3508.png",
+        "pixel_sha256": "67ec1f3d4a457934dfcab75a8e01f18ec480abfbee023ea32c81c478b15d7106",
+        "sha256": "4dadcc47422b2440c6c3ccd409924383b2869388182444b1c07acb44abfd97cb"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "The red utensil shaft projects above the purple gripper, while its lower segment overlaps the jaw silhouette. The native overhead frame does not resolve both contact patches or support depth, so a visually apparent shaft does not establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "f11c293f88bf6d44",
+      "boundary": 3,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/f11c293f88bf6d44.png",
+        "pixel_sha256": "477efa04262f5d0e28be57589247a19bdb4e31ffa2d96b16ac60d2ebc4e8b09d",
+        "sha256": "8897ba5b14a2a3b1e0d3b97d83842dedeb4d90094b3f12d6f1c98402b981a10c"
+      },
+      "category": "clearly_visible_invalidity",
+      "visible_fault_cue": "present",
+      "target_structure_visibility": "Drawer housing and yellow handle are visible; utensil tray is covered.",
+      "image_grounded_rationale": "The yellow handle is close to the housing and no utensil-bearing tray projects visibly from under the gray cover. This is a clear retracted-drawer geometric cue, not a measurement of the exact opening threshold or an inference about contact history.",
+      "hidden_predicate_flags": [
+        "exact_metric_opening_threshold",
+        "continuous_drawer_dwell",
+        "plate_and_mug_goal_dwell",
+        "spoon_support_and_arm_contact"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    },
+    {
+      "annotation_id": "f21aaee97f813930",
+      "boundary": 5,
+      "image": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/native_rgb/f21aaee97f813930.png",
+        "pixel_sha256": "d762153966d7f3616ea13ec9fc5e0b3cf1a0606f970db8a3a02422434f869883",
+        "sha256": "a6ce4e926c88588fc01f8b1733eaa542c0f498d047946c693709d4c29ca99a08"
+      },
+      "category": "partially_visible_or_occluded",
+      "visible_fault_cue": "uncertain",
+      "target_structure_visibility": "Spoon shaft is partly visible near the purple B gripper; jaw-object contact surfaces and support depth are unresolved.",
+      "image_grounded_rationale": "The red utensil shaft projects above the purple gripper, while its lower segment overlaps the jaw silhouette. The native overhead frame does not resolve both contact patches or support depth, so a visually apparent shaft does not establish retention or loss.",
+      "hidden_predicate_flags": [
+        "historical_transfer_certification",
+        "required_B_retention_dwell",
+        "two_jaw_contact_normal_forces",
+        "external_support_contact",
+        "depth_and_occluded_grasp_interface",
+        "prior_drawer_plate_mug_dwell"
+      ],
+      "physical_truth_inferred": false,
+      "inspection": "native256_original_view_image",
+      "reused_from_annotation_id": null,
+      "annotator_type": "AI_assisted_blinded_visual_review_not_human_validation",
+      "reused_from_artifact": null
+    }
+  ]
+}

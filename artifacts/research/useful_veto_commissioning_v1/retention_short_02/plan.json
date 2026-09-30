@@ -1,0 +1,46 @@
+{
+  "B_gripper_open_target_rad": 0.22,
+  "boundary": 5,
+  "candidate": "retention_short_02",
+  "control_hz": 30,
+  "decision_before_new_candidate_results": "Test a0.5s matched hold instead of1.5s; retain all physical truth predicates and actuator targets. No prediction or downstream outcome used.",
+  "feasibility_screen": "at least8/10 valid-sham/isolated-target-loss pairs; every source-valid sham remains valid; exact repeatability; no replacement",
+  "kind": "commissioning_not_efficacy",
+  "no_models": true,
+  "no_study_seeds": true,
+  "no_training": true,
+  "open_ticks": 6,
+  "parameter_selection_limit": "Development on reserved seeds; not independent efficacy evidence or a guarantee of study yield",
+  "prerequisites": {
+    "immediate_state": {
+      "path": "artifacts/research/useful_veto_snapshot_audit_v1/audit.json",
+      "sha256": "fd05a37325b6e81151b65300209e03e8f030256f2be6b194058d950d9fb1e181"
+    },
+    "trajectory": {
+      "path": "artifacts/research/useful_veto_commissioning_v1/harness_validation_03/validation.json",
+      "sha256": "8ac0e6aee0e9116b61fe9c4150302d401b0a37715fc7ceb36b323783259f83f8"
+    }
+  },
+  "seeds": [
+    99101,
+    99102,
+    99103,
+    99104,
+    99105,
+    99106,
+    99107,
+    99108,
+    99109,
+    99110
+  ],
+  "settle_ticks": 9,
+  "sham": "unaltered saved12actuator targets",
+  "source_sha256": {
+    "scripts/commission_useful_veto_retention_short.py": "76acc9b3362ac9efda39e167116e88ba9ec8f702590361446a5ea006d8b1ab71",
+    "scripts/useful_veto_harness.py": "766fd390bc81c6bad7c48473a87a9bd3a0552d649f5177d5cb5e5a4bec89172e"
+  },
+  "trigger": {
+    "path": "artifacts/research/useful_veto_commissioning_v1/kernel_01/seed_99101_boundary_5_equal_duration_sham_state.json",
+    "sha256": "3113806bdb36102700623de82f4bf63db2a411d56a67af66a6188b816a969e2e"
+  }
+}

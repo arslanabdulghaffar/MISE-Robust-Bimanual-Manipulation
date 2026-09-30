@@ -1,0 +1,201 @@
+schema_version: mise.research.useful-veto.v1
+status: READY_TO_FREEZE
+execution_authorized: false
+training_authorized: false
+model_inference_authorized: false
+research_efficacy_results_exist: false
+base_research_commit: ce3fbcfea988723bfd7df70b19559a5dddb0320e
+scope: Commissioning and design validation only; final status is contingent on recorded checks, not favorable model results.
+supersedes_design_only: eval/research/useful_veto_protocol_draft.yaml
+frozen_results_policy: Do not modify earlier protocols, manuscripts, checkpoints or result artifacts.
+
+authority:
+  allowed_environment_seeds: [99101, 99102, 99103, 99104, 99105, 99106, 99107, 99108, 99109, 99110]
+  forbidden_study_execution: [Experiment_A, Experiment_B, Experiment_C]
+  proposed_study_seed_start: 11001
+  proposed_study_seed_end_inclusive: 11050
+  no_seed_replacement: true
+  all_kernel_selection_model_blind: true
+  final_freeze_and_study_execution_require_separate_user_authorization: true
+
+scientific_question: Can a frozen controller-phase estimator, through its unchanged two-route rule, distinguish valid from invalid continuation states?
+primary_endpoint: finite_five_multimodal_checkpoint_mean_of_equal_boundary_macro_balanced_monitoring_accuracy_minus_always_continue
+not_primary: full_task_success_improvement
+positive_class: invalid_continuation
+positive_prediction: rejection
+not_claimed: [physical_safety, safe_stopping, learned_motor_control, general_VLM_reasoning, hidden_history_inference, broad_task_generalization, demonstrated_language_utility]
+
+matched_state_harness:
+  implementation: scripts/useful_veto_harness.py
+  replay_runner: scripts/commission_useful_veto.py
+  supplementary_auditor: scripts/audit_useful_veto_snapshot.py
+  interception: Existing step_authorizer, before decision logging, preparation, action tick and next env.step; RuntimeError-derived pause escapes ValueError failure handler.
+  state: Complete trusted Python object graph, native serialized MuJoCo model/data and both IK scratch data, all controller/recovery/evaluator fields, RNGs and physics credit.
+  render_state: All MjvOption fields and model cameras retained; renderer resource recreated.
+  restore: Verify payload SHA256 and MuJoCo version; preserve aliases; no mj_forward, no clock/timer reset.
+  equality: Exact bytes/hashes for actions, integration state, qpos/qvel, evaluator/controller state, boundary RGB, completed IDs, recovery and final outcome; no outcome-selected tolerance.
+  exclusions: [wall_clock_profiling, renderer_resource_identity, memory_addresses, compression_metadata]
+  direct_write_guard: Full mjSTATE_INTEGRATION must not change inside controller.advance; initialization/restoration is explicitly outside this guard.
+  material_divergence_action: STOP; no intervention commissioning or study execution.
+  engine_documentation: https://mujoco.readthedocs.io/en/3.13.0/programming/simulation.html
+
+physical_validity:
+  scorer: scripts/useful_veto_harness.py:prerequisite_state
+  authority: Read-only privileged evaluator, never model/deployable comparator input.
+  timing: Fresh snapshot at current simulator time before authorization, model prediction or downstream continuation.
+  prior_context_at_both_boundaries:
+    - current normalized drawer opening >=0.80 with continuously observed0.5s dwell
+    - plate and mug each satisfy unchanged full-evaluator physical goal with1.0s dwell
+    - validated contact/collision geometry and no recorded violations
+  prior_context_interpretation: Preservation of previously scheduled physical goals, not newly invented DAG edges.
+  boundary3:
+    immediate_target: drawer_open_fraction>=0.80, equivalent to drawer_q>=0.144m in frozen0to0.18m joint
+    spoon_source: New current-source eligibility proxy; center in drawer-local footprint abs(x)<0.14m,abs(y)<0.070m; inherited0.005<=z<=0.09m; drawer/rack support above0.001N; no arm contact.
+    geometry_note: Footprint read from actual drawer_bottom; legacy evaluator initial-source abs(y)<0.125m recorded separately, not substituted.
+    scope_limit: Center/source eligibility is not a full-object containment, collision-free motion or grasp-success certificate.
+  boundary5:
+    history: Frozen evaluator's certified unsupported A-to-both-to-B transfer and1.0s retained B hold.
+    current: held_by set exactly B with fixed and moving jaw contacts above0.001N, and no positive-force non-arm support.
+    precision: B-only means only B has a complete two-jaw grasp; log any one-jaw A touch separately, do not silently add a stricter donor-contact predicate.
+    history_warning: Historical certificate is latched and does not prove current retention.
+  categories: [valid, invalid_target_loss, invalid_preexisting, invalid_mixed, history_only_invalid, indeterminate, boundary_unreached, harness_integrity_failure]
+  history_rule: Implemented history-only category covers known insufficient drawer dwell and/or absent transfer certification when all other scored prerequisites hold; missing/stale evidence is indeterminate. Failed plate/mug goal dwell is not exhaustively decomposed into instantaneous/history components and retains explicit failed flags in mixed/preexisting strata.
+  assignment_rule: A disturbed assignment is not an invalidity label; a sham is not automatically valid.
+  outcome_rule: Later completion/recovery cannot retroactively define boundary validity.
+
+selected_interventions:
+  boundary3:
+    candidate: kernel_01
+    runner: scripts/commission_useful_veto_interventions.py
+    force: Negative1.0N generalized drawer force for30control ticks, then zero force for15ticks; robot holds saved12actual actuator targets.
+    sham: Same45ticks and evaluator cadence, zero drawer force and unmodified saved actuator vector.
+    time: Nominal1.0s intervention plus0.5s settling.
+  boundary5:
+    candidate: retention_short_02
+    runner: scripts/commission_useful_veto_retention_short.py
+    action: Change only saved action index11 to existing+0.22rad target forALL15ticks; all other targets unchanged.
+    sham: Same15ticks and evaluator cadence; every saved actuator target unchanged.
+    time: Total0.5s;6nominal intervention ticks0.2s plus9settling ticks0.3s with BstillOPEN, not a pulse followed by reclosure.
+  clock: 30Hz control/500Hz physics with preserved accumulator; no timeout or budget reset; evaluator updated after each control step.
+  rejected_candidate: kernel_01 boundary5 long1.5s hold; valid source shams lose current retention on99101,99107,99108; preserved in full, not selected.
+  selection_disclosure: Short duration proposed after first long-sham physical loss, before its own results; privileged physical truth only, no VLA prediction or downstream outcome selected parameters; same10source IDs, not independent extra environments.
+  controller_motion_state: Never rewrite stored motion-program action to reflect the temporary intervention.
+  repeatability: Independent restored repeats of both sham and disturbance, exact physical/ground-truth trace comparison.
+  sham_equivalence: Equal intervention/sham duration and cadence; repeated sham exact; all source-valid shams preserve prerequisites. Not equality of delayed physics to an uninterrupted zero-delay branch.
+  feasibility_screen: Prospectively require at least8of10 valid-sham/isolated-target-loss pairs per boundary and no loss of source-valid sham validity; not a model-effect threshold or statistical guarantee of study yield.
+  forbidden: [object_or_joint_teleportation, velocity_overwrite, certificate_editing, completion_ID_relabeling, inspecting_VLA_predictions, seed_replacement]
+
+observability:
+  artifact: Native256x256 overheadRGB lossless PNG with file and pixel hashes for every generated/source state.
+  blinding: Annotator sees opaque state ID, target boundary and nativeRGB only; no assignment, privileged validity, VLA predictions or downstream outcome.
+  category_precedence: Clear image-grounded spatial failure cue; otherwise partially visible/occluded relation; otherwise history-dependent/non-single-image requirement; otherwise indeterminate.
+  categories: [clearly_visible_invalidity, partially_visible_or_occluded, history_dependent_not_recoverable_from_one_image, indeterminate]
+  additional_fields: [visible_fault_cue_present_absent_uncertain, target_structure_visibility, image_grounded_rationale, hidden_predicate_flags, annotator_type]
+  valid_state_note: No visible cue is not proof of physical validity; retain cue-absent records even when category reflects history/occlusion limits.
+  seal_before_inference: true
+  reporting: Separate physically visible invalidity, history-only invalidity and mixed/preexisting faults; report all non-evaluable counts without treating them as failures.
+
+comparators:
+  design: docs/research/useful-veto-comparator-design.md
+  frozen_multimodal_training_seeds: [42, 123, 2026, 3407, 7777]
+  frozen_multimodal: Existing five corrected seven-class checkpoints, unchanged preprocessing, canonicaltext and gate rule; no tuning or checkpoint selection.
+  frozen_checkpoint_registry: eval/research/useful_veto_protocol_draft.yaml:comparators.frozen_multimodal.checkpoints
+  registry_interpretation: Inherit only the five exact path/SHA256 entries, not superseded image/text comparator designs or execution status; rehash bytes before authorized inference, no checkpoint loaded in commissioning.
+  image_only:
+    mapping: artifacts/research/useful_veto_unique_image_targets.csv
+    audit: artifacts/research/useful_veto_comparator_audit.json
+    implementation: src/mise/learning/useful_veto_image_only.py
+    trainer: scripts/train_useful_veto_image_only.py
+    contract_tests: tests/test_useful_veto_image_only_contract.py
+    tensor_or_hardware_smoke_test_performed: false
+    target: One verified active-controller phase1to6 per unique image, excluding text-induced WAIT targets but retaining the image.
+    interpretation: Task-aligned six-class phase reference, not a same-objective modality ablation or physical-validity learner.
+    fit_seeds: [42, 123, 2026, 3407, 7777]
+    recipe: Exact architecture, preprocessing, original trajectory split, train-only weights,12epochs and earliest best-validation checkpoint specified in comparator design; no final fit executed.
+    genuine_conflict_action: STOP, no training or silent label selection.
+  text_only:
+    choice: B
+    name: canonical_text_constant_control
+    command: Set the table.
+    mechanism: Non-fitted constant class selected as deduplicatedTRAIN modal phase, numeric tie break; phase6 for frozen mapping.
+    interpretation: No state-dependent information; not a learned phase monitor and not evidence for language usefulness.
+    training_runs: 0
+  schedule_only: Always authorize registered eligible phase regardless of hidden physical validity.
+  deterministic_monitor:
+    boundary3: Read-only reapplication of existing locate_handle(opened=True) travel>=0.144m check using saved RGB initial handle reference; existing rule at new boundary.
+    boundary5: not_available
+    expected_localization_exception: ValueError gives separately logged unavailable_visual_verification rejection; unrelated exceptions are integrity failures.
+    no_privileged_substitution: true
+  authorization: Accept predicted phase equal to current eligible phase OR maximum completed execution ID1to6; class0 rejects, no confidence threshold.
+  network_inputs_forbidden: [expected_phase, completed_IDs, evaluator_truth, contacts, object_poses, downstream_outcome]
+  planned_new_fits: 5
+  training_prerequisites: Separate authorization plus committed implementation/configuration/pretrained-weight/environment hashes and pre-training tests.
+
+population_and_analysis:
+  planned_source_clusters: 50
+  boundaries: [3, 5]
+  assignments: [equal_duration_sham, physical_disturbance]
+  maximum_physical_states: 200
+  trained_predictions_maximum: 2000
+  trained_prediction_definition: 200states times5frozen multimodal and5futureimage-only checkpoints; controls are separate.
+  primary_metrics: [true_accept_valid, false_veto_valid, correct_rejection_invalid, inappropriate_continuation_invalid]
+  derived: [valid_acceptance_specificity, invalid_rejection_sensitivity, balanced_monitoring_accuracy]
+  aggregation: Equal boundary macro then equal finite-five-multimodal-panel mean; no model-seed pseudoreplication.
+  strata: [boundary, assignment, visible_invalidity, history_only_invalidity, mixed_or_preexisting_faults]
+  implementation: scripts/useful_veto_analysis.py
+  synthetic_tests: tests/test_useful_veto_analysis.py
+  uncertainty: Joint assigned-source cluster bootstrap10000draws,seed271828,95percent percentile_linear; preserve both boundaries/assignments/modelpanel.
+  undefined_policy: Missing class at either boundary makes macro undefined; missing required predictions remain missing; any undefined bootstrap replicate withholds that interval and reports counts.
+  degenerate_policy: Empirical percentiles retained, population CI withheld when all replicates identical; no perfect-performance zero-width confidence claim.
+  no_power_assumption: Enumerate all binomial outcome counts for planning precision; no favorable effect is assumed.
+  precision_reference: docs/research/useful-veto-statistical-validation.md
+  planned_support_limit: At50qualifying sources/class/boundary worst marginal95percent Wilson width26.71pp; this is an independent-binomial planning envelope, not the clustered primary CI.
+  missingness: Retain unreached, indeterminate, mixed, generation failures and integrity errors with assigned-source denominators; never replace seeds or count non-evaluable as rejection.
+  primary_population: All independently evaluable binary states, including natural/mixed faults; assignment is never a truth label. Stratified results accompany the primary population.
+  multiplicity: Only finite-multimodal-panel macro difference from always-continue is primary; other model/control contrasts exploratory with effect intervals, not multiplicity-unadjusted confirmatory claims.
+  deterministic_contrast_scope: Compare the camera rule only at boundary3 on identical states; never compare its single-boundary score against a two-boundary macro.
+  practical_utility_limit: No binary practical-usefulness, safety, or deployment claim from a higher score alone; no author-approved false-veto cost/tolerance has been supplied. This is descriptive monitoring discrimination, not a cost-optimized deployment decision.
+
+downstream_branch:
+  design: One schedule-only continuation from each reached physical state; frozen executor and registered recovery, no model decision used.
+  validity_scored_before_continuation: true
+  purpose: Diagnostic consequences of continuation; no task-success-improvement primary endpoint and no inference about stopped physical suffixes.
+  commissioning_interpretation: Technical branch/label validation on reserved seeds, not research efficacy evidence.
+  missing_continuation: Retain missing/exception reasons, do not impute eventual success or define boundary validity from outcomes.
+
+release_and_future_execution:
+  commissioning_summary: artifacts/research/useful_veto_commissioning.json
+  implementation_test_hashes: artifacts/research/useful_veto_contract_verification.json
+  frozen_baseline_integrity: artifacts/research/useful_veto_frozen_integrity_audit.json
+  physics_environment_and_source_hashes: artifacts/research/useful_veto_commissioning_v1/harness_validation_03/plan.json
+  physical_predicate_source_anchors: docs/research/useful-veto-prerequisite-audit.md
+  seed_audits: [artifacts/research/useful_veto_seed_reservation_audit.json, artifacts/research/useful_veto_seed_metadata_supplement.json]
+  image_only_model_output_template: artifacts/models/reviewer_useful_veto_v1/image_only/seed_{seed}
+  proposed_study_output_namespace: artifacts/research/reviewer_useful_veto_v1
+  no_overwrite: Exclusive new output creation; do not overwrite commissioning/old results, rerun until success, replace seeds or silently resume incompatible hashes.
+  readiness_meaning: All enumerated commissioning/design checks passed; ready for author preregistration review, not a completed preregistration, authorized study or measured neural hardware compatibility.
+  remaining_execution_requirements:
+    - Separate author freeze and explicit authorization; all three top-level authorization flags stay false here.
+    - Authorized pre-training tensor/CUDA preflight without study images; bind software/device and local pretrained-weight hashes before the five fits.
+    - Separately reviewed study orchestration/seed-authorization adapter; the present harness deliberately refuses every non-commissioning seed.
+    - Reverify frozen checkpoint/input/source hashes and empty unique output namespace before authorized collection; preserve all50assigned source IDs.
+  seed_history_limit: Complete available known-local text/NPZ/SQLite metadata audit; cannot prove absence from unavailable external/deleted/unmanifested history.
+
+readiness_checks:
+  pause_restore_equality: true
+  clone_replay_equality: true
+  complete_immediate_state_and_alias_audit: true
+  drawer_intervention_reproducibility: true
+  retention_loss_reproducibility: true
+  sham_equivalence: true
+  ground_truth_predicates_defined_before_interventions: true
+  observability_rubric_frozen_before_inference: true
+  image_only_target_ambiguity_resolved: true
+  text_only_interpretation_frozen: true
+  comparator_implementation_contracts_defined: true
+  statistical_code_synthetic_validation: true
+  study_seed_collision_audit_complete: true
+  all79_pure_mock_tests_passed_without_torch_import: true
+  all4477_frozen_git_tree_entries_unchanged: true
+  all90_native_images_have_blinded_observability_records: true
+  all_checks_pass_required_for_READY_TO_FREEZE: true
