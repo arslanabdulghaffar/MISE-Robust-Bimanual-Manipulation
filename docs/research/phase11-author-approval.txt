@@ -1,0 +1,523 @@
+Continue from verified research HEAD:
+
+f5f2447
+"Complete recovered useful-veto study and negative monitoring analysis"
+
+AUTHOR DECISION:
+
+1. Preserve Experiment A exactly as completed.
+2. Accept its negative monitoring result.
+3. Do NOT redesign/tune the learned gate.
+4. Authorize:
+   A. saved-data uncertainty analyses required by reviewer A3
+   B. Experiment B — five-checkpoint targeted contrast replication
+5. Continue to DEFER Experiment C.
+6. Do NOT revise the manuscript yet. Complete the remaining high-value evidence
+   first.
+
+============================================================
+PHASE 11 — STATISTICAL REPAIR + FIVE-CHECKPOINT CONTRAST REPLICATION
+============================================================
+
+CENTRAL SCIENTIFIC POSITION AFTER EXPERIMENT A
+
+The new evidence shows:
+
+- the current learned gate accepts valid continuation states,
+- but it also accepts all observed invalid states,
+- including 49/49 visually clear drawer-loss states at B3,
+- therefore useful learned physical-prerequisite monitoring is NOT demonstrated.
+
+Do not treat this as a failed project.
+
+It supports a sharper systems-analysis distinction:
+
+TASK-PROGRESS CLASSIFICATION
+≠
+VALID-CONTINUATION MONITORING
+≠
+PHYSICAL TASK COMPLETION
+
+The existing deterministic B3 camera monitor performed the tested visible
+prerequisite check better than every learned model.
+
+Do NOT modify the gate to improve this result.
+
+Do NOT retrain the multimodal models.
+
+============================================================
+PART A — REVIEWER A3 SAVED-DATA UNCERTAINTY ANALYSES
+============================================================
+
+No new robot episodes are needed for Part A.
+
+Use only frozen saved data.
+
+The reviewer requested uncertainty at the correct experimental unit.
+
+------------------------------------------------------------
+A1. FRESH TRAJECTORY VLA HOLDOUT
+------------------------------------------------------------
+
+Existing study:
+
+25 attempted source trajectories
+24 represented
+5 frozen model checkpoints
+
+Existing headline:
+
+mean record-level accuracy ≈ 97.333%
+model-seed SD ≈ 0.013 percentage points
+
+This model-seed SD is NOT trajectory-level uncertainty.
+
+Using the existing frozen prediction/result artifacts, compute uncertainty
+with trajectory as the resampling unit.
+
+Preferred analysis:
+
+- retain each represented trajectory intact
+- cluster/bootstrap trajectory IDs
+- retain all dependent images/command records within each sampled trajectory
+- preserve the finite five-model panel
+- 10,000 bootstrap replicates
+- fixed recorded seed
+- report trajectory-cluster uncertainty for the finite-panel mean accuracy
+
+Also report:
+
+- distribution of per-trajectory accuracy
+- median
+- IQR
+- min/max
+- number of trajectories
+- no-perfect-trajectory count
+
+Do not reinterpret bootstrap uncertainty as broad task/domain generalization.
+
+------------------------------------------------------------
+A2. OFFLINE OOD TRAJECTORY-LEVEL UNCERTAINTY
+------------------------------------------------------------
+
+For the frozen 24 represented fresh trajectories and five models:
+
+derive trajectory-cluster uncertainty for key conditions, especially:
+
+- clean
+- strong brightness
+- strong contrast
+- strong blur
+- strong combined corruption
+- language set 3
+
+Preserve:
+
+- model dimension
+- trajectory dependence
+- condition pairing where appropriate
+
+Do not treat frames as independent.
+
+Do not run new corruption inference unless existing frozen prediction records
+are insufficient.
+
+If exact per-trajectory predictions required for an analysis were not saved:
+state that limitation rather than reconstructing an unsupported test.
+
+------------------------------------------------------------
+A3. MATCHED BINARY EFFECT INTERVALS
+------------------------------------------------------------
+
+For existing matched episode studies, add paired effect uncertainty where it
+can be computed legitimately from saved paired outcomes.
+
+At minimum inspect:
+
+- adaptive vs none
+- adaptive vs blind
+- adaptive vs direct-only
+- adaptive vs cautious-only
+- gated dwell vs baseline
+- clean vs strong contrast
+- learned clean closed-loop vs deterministic controls
+
+Use a defensible paired binary risk-difference interval.
+
+Document the method.
+
+Do NOT turn zero discordance into an equivalence/noninferiority claim.
+
+For clean VLA vs controls:
+if all discordances remain zero,
+report the paired data faithfully and explain what can/cannot be inferred.
+
+------------------------------------------------------------
+A4. EXPERIMENT A MISSINGNESS
+------------------------------------------------------------
+
+Do NOT override Experiment A's frozen analysis.
+
+Its three technical-missing state records triggered the preregistered gate:
+
+- primary macro estimate withheld
+- bootstrap withheld
+
+Preserve that result.
+
+You may add a clearly labeled NON-PRIMARY sensitivity/bounds analysis ONLY if
+it is derivable without assumptions.
+
+For example, deterministic worst/best-case bounds over the three missing slots
+may be considered.
+
+But:
+
+- do not impute model predictions,
+- do not call a sensitivity bound the preregistered primary result,
+- do not execute the blocked bootstrap,
+- do not replace the assigned denominator 200 with 197.
+
+If a clean assumption-free bound is not useful, omit it.
+
+------------------------------------------------------------
+A5. OUTPUTS
+------------------------------------------------------------
+
+Create:
+
+docs/research/reviewer-a3-uncertainty-analysis.md
+artifacts/research/reviewer_a3_uncertainty.json
+
+Do not alter previous result files.
+
+============================================================
+PART B — EXPERIMENT B: FIVE-CHECKPOINT CONTRAST REPLICATION
+============================================================
+
+PURPOSE
+
+Reviewer W9 identified that the current closed-loop contrast result uses only
+model 2026.
+
+We now need to determine whether the targeted contrast failure replicates
+across ALL FIVE already-frozen corrected multimodal checkpoints.
+
+Do not retrain anything.
+
+Models:
+
+42
+123
+2026
+3407
+7777
+
+============================================================
+B1. FREEZE BEFORE EXECUTION
+============================================================
+
+Read and finalize the existing draft:
+
+eval/research/vla_five_checkpoint_contrast_protocol_draft.yaml
+
+Before any new study episode:
+
+- resolve all draft fields
+- perform seed collision audit
+- verify all checkpoint SHA256 hashes
+- verify unchanged gate-only transformation
+- verify controller/evaluator hashes
+- bind exact output namespace
+- bind analysis implementation
+- freeze no-replacement and no-retuning rules
+
+Create:
+
+eval/research/vla_five_checkpoint_contrast_protocol_final.yaml
+
+Set:
+
+status: FROZEN_READY_FOR_EXECUTION
+
+Commit and push BEFORE the first study environment.
+
+Suggested commit:
+
+"Freeze five-checkpoint VLA contrast replication"
+
+============================================================
+B2. DESIGN
+============================================================
+
+Use a fresh matched environment seed block as already specified by the draft
+protocol.
+
+Do not reuse previous outcome-selected environments unless the frozen draft
+explicitly justified that choice.
+
+For each frozen model run:
+
+CLEAN
+MODERATE CONTRAST ×0.5
+STRONG CONTRAST ×0.25
+
+Also include the matched UNGATED control only if already frozen in the draft
+design and scientifically necessary.
+
+Only the learned gate input may be transformed.
+
+Do NOT transform:
+
+- controller RGB
+- deterministic perception input
+- evaluator input
+- simulator state
+
+No model-specific corruption strengths.
+
+============================================================
+B3. RECORD BOUNDARY-LEVEL FAILURE INFORMATION
+============================================================
+
+For every model × environment × condition save:
+
+- final physical task outcome
+- whether gate rejected
+- first rejected authorization boundary
+- expected phase
+- latest completed phase
+- predicted phase
+- legal phase set
+- prediction confidence/logits if already in protocol
+- accepted route when accepted
+- completed symbolic steps
+- recovery attempts
+- independent physical outcome
+- latency
+
+For a rejection:
+
+later physical phases are UNOBSERVED.
+
+Do not assign them success/failure labels.
+
+============================================================
+B4. PRIMARY SCIENTIFIC QUESTION
+============================================================
+
+Does the strong gate-input contrast failure replicate across independently
+trained frozen model checkpoints?
+
+Report EACH model separately first.
+
+Then finite-panel summaries.
+
+Do not call the five models five independent environment populations.
+
+============================================================
+B5. IMPORTANT CONNECTION TO EXPERIMENT A
+============================================================
+
+Do not merge the two studies.
+
+Experiment A asks:
+
+Can the learned gate beneficially reject physically invalid continuation?
+
+Observed answer:
+not demonstrated.
+
+Experiment B asks:
+
+Can a gate-input visual shift make the learned gate reject an otherwise valid
+continuation?
+
+The prior one-model answer was yes.
+
+Together, if replicated, the scientifically important asymmetry would be:
+
+- physical invalidity may fail to trigger the gate,
+while
+- visual degradation may trigger unnecessary gate rejection.
+
+This would be a strong systems-analysis result.
+
+But do NOT write this conclusion until Experiment B actually supports it.
+
+============================================================
+B6. NO MODEL REDESIGN
+============================================================
+
+Regardless of outcome:
+
+Do NOT:
+
+- adjust contrast strength
+- change gate legal sets
+- add confidence thresholds
+- retrain
+- tune normalization
+- modify the text command
+- select models
+- change the acceptance rule
+
+The point is replication of the frozen failure boundary.
+
+============================================================
+B7. ANALYSIS
+============================================================
+
+Report:
+
+Per checkpoint:
+- clean success / N
+- moderate success / N
+- strong success / N
+- rejection counts
+- first rejection boundary distribution
+
+Matched comparisons:
+- clean vs moderate
+- clean vs strong
+
+Use exact paired tests where applicable.
+
+Use multiplicity correction according to the frozen protocol.
+
+Also report effect sizes and denominators.
+
+Do not use only p-values.
+
+============================================================
+B8. CROSS-MODEL FAILURE PATTERN
+============================================================
+
+Create a model × environment visualization/data table showing:
+
+- success
+- physical failure
+- gate rejection
+- first rejected boundary
+
+Also summarize the predicted class at the first rejection.
+
+We want to know whether:
+
+- all checkpoints fail at phase 4,
+- different checkpoints fail at different boundaries,
+- some checkpoints survive strong contrast,
+- or the prior model-2026 phenomenon was idiosyncratic.
+
+Do not collapse these possibilities into one mean.
+
+============================================================
+B9. OFFLINE VS CLOSED-LOOP LINK
+============================================================
+
+For each frozen checkpoint, join its already-frozen offline strong-contrast
+accuracy to its NEW closed-loop strong-contrast outcome summary.
+
+This is descriptive.
+
+Do NOT claim five points establish a general correlation.
+
+The reviewer highlighted that model 2026 had comparatively high offline
+strong-contrast accuracy yet failed 0/30 closed loop.
+
+The expanded panel can show whether aggregate offline performance predicts
+critical-boundary reliability poorly across this finite set.
+
+If computing a correlation:
+label it exploratory and do not overinterpret n=5.
+
+============================================================
+B10. OUTPUTS
+============================================================
+
+Create:
+
+docs/research/vla-five-checkpoint-contrast-study.md
+
+artifacts/research/vla_five_checkpoint_contrast_study.json
+
+artifacts/research/vla_five_checkpoint_contrast_analysis.json
+
+Preserve publication-ready machine-readable data for:
+
+- per-model outcome matrix
+- boundary rejection distribution
+- clean/moderate/strong comparison
+- offline-versus-closed-loop panel
+
+Do not beautify final journal graphics yet.
+
+============================================================
+B11. INTEGRITY
+============================================================
+
+Verify:
+
+- all five checkpoint hashes
+- frozen contrast transformation
+- no controller/evaluator transformation
+- all assigned seeds retained
+- no replacement
+- no retraining
+- no model-specific tuning
+- no frozen artifact modification
+- no Experiment C execution
+
+============================================================
+B12. GIT
+============================================================
+
+Meaningful milestones:
+
+1. final protocol freeze pushed before execution
+2. completed study + analysis pushed after verification
+
+Exact staging only.
+
+Never:
+git add .
+
+Suggested final commit:
+
+"Complete five-checkpoint VLA contrast replication"
+
+============================================================
+FINAL STOP CONDITION
+============================================================
+
+After A3 uncertainty analyses and Experiment B are complete:
+
+STOP.
+
+Do NOT run Experiment C.
+Do NOT rewrite the manuscript yet.
+
+Report:
+
+FACT:
+- A3 trajectory-level uncertainty
+- matched effect intervals
+- Experiment B population
+- every model's clean/moderate/strong outcomes
+- rejection boundaries
+- paired statistics
+- offline-vs-closed-loop relationship
+- runtime
+- integrity/provenance
+
+INFERENCE:
+- whether W9 is materially addressed
+- whether strong-contrast failure replicates across training seeds
+- whether the final scientific narrative should emphasize an asymmetry between
+  physical invalidity and gate-input corruption
+
+DECISION:
+whether any further experiment is scientifically necessary before manuscript
+revision.
+
+Then STOP for author review.

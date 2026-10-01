@@ -1,0 +1,607 @@
+schema_version: mise.research.vla-five-checkpoint-contrast-protocol.v1
+status: FROZEN_READY_FOR_EXECUTION
+execution_authorized: true
+design_date: '2026-09-30'
+base_research_commit: f5f244702b76d17f03cc5ec73e8b7bd7543b8942
+request_section: Phase11_PartB
+authoritative_reviewer_items:
+- W9
+review_source: docs/research/independent-review-authoritative-items.md
+scientific_question: Does the one-checkpoint gate-only contrast failure replicate across all five previously frozen
+  fitted models on fresh matched environments?
+claim_scope: finite_panel_of_five_frozen_checkpoints_one_simulated_task_not_useful_veto_validation
+not_tested:
+- physical_invalid_state_discrimination
+- physical_safety
+- broad_OOD
+- arbitrary_language
+- retrained_models
+- learned_motor_control
+prohibitions:
+- retraining
+- checkpoint_selection
+- calibration
+- retuning
+- phase_remapping
+- changed_gate_semantics
+- changed_controller
+- changed_evaluator
+- changed_recovery
+- changed_timeout
+- replacement_seeds
+- post_outcome_exclusions
+- prior_artifact_overwrite
+- ExperimentC
+- manuscript_revision
+- separate_unapproved_simulator_sanity
+- automatic_retry_of_incomplete_claim
+inherited_contracts:
+  phase4_protocol:
+    path: eval/research/vla_closed_loop_50_protocol.yaml
+    sha256: 01b2d04395c1acea511df340ad007049defb05c85e476375f261c83803345cc1
+    inherit:
+    - population_scene_parameters
+    - models_preprocessing
+    - authorization
+    - integrity_frozen_source_sha256
+    - physical_endpoint
+  phase5_protocol:
+    path: eval/research/vla_closed_loop_contrast_protocol.yaml
+    sha256: a18454f5437d0d70ae98e06e67fe1db528b55a6ec7d6384b99a7a6dd5b60903d
+    inherit:
+    - contrast
+    - integrity
+    - per_decision_isolation
+    - timing_scope
+  conflict_rule: Final population/model-factor and output namespace supersede draft/old populations only; physical
+    function, controller, transforms and gate semantics remain unchanged; scoped passive metadata and PNG routing
+    only.
+  frozen_evaluation_function:
+    path: scripts/run_vla_closed_loop_contrast.py
+    sha256: 264111c61e6ab4f99d9f5e550521e1000c654de1e688d55aa3361ae3a5f9c1bb
+    entry: evaluate_episode imported byte-unchanged; old CLI never invoked
+  frozen_gate_support:
+    path: scripts/vla_closed_loop_contrast_support.py
+    sha256: 704ded0f84b785caf23601055f4de4c91a3baa1a246566a1366fe5bb7ebe0ce1
+population:
+  independent_environment_units: 30
+  fitted_model_units: 5
+  gate_conditions_per_model: 3
+  factorial_episodes: 450
+  shared_ungated_episodes: 30
+  planned_total_episodes: 480
+  seed_count_rationale: Fresh replication at the earlier matched block size; not a power guarantee for small effects
+    or equivalence.
+  scene_constructor: mise.full_task.create_full_env
+  scene_condition: nominal_full_task_scene_no_physical_intervention
+  command_every_gate_call: Set the table.
+  recovery_mode: adaptive
+  persistent_recovery_memory: false
+  memory_write: false
+  control_step_budget: 7500
+  control_hz: 30
+  physics_hz: 500
+  initial_settling_physics_steps: 300
+  object_xy_jitter_m:
+    plate: 0.006
+    mug: 0.006
+    spoon: 0.003
+    fork: 0.003
+  mass_scale_range:
+  - 0.97
+  - 1.03
+  friction_scale_range:
+  - 0.95
+  - 1.05
+  execution: sequential_one_MuJoCo_episode_at_a_time_no_other_research_workload
+  order: ascending_environment_seed_then_shared_ungated_then_training_seed_42_123_2026_3407_7777_each_clean_moderate_strong
+  exclusions: none_retain_all_failures_exceptions_and_integrity_violations
+  replacement_or_optional_stopping: forbidden
+  seeds:
+  - 12001
+  - 12002
+  - 12003
+  - 12004
+  - 12005
+  - 12006
+  - 12007
+  - 12008
+  - 12009
+  - 12010
+  - 12011
+  - 12012
+  - 12013
+  - 12014
+  - 12015
+  - 12016
+  - 12017
+  - 12018
+  - 12019
+  - 12020
+  - 12021
+  - 12022
+  - 12023
+  - 12024
+  - 12025
+  - 12026
+  - 12027
+  - 12028
+  - 12029
+  - 12030
+  seed_audit: artifacts/research/vla_five_checkpoint_contrast_seed_audit.json
+  seed_audit_sha256: d7317dc6298710e4fed6ebf337dac8218298ca894f09fe263fa90f061a0059bd
+  command: Set the table.
+models:
+  training_seeds:
+  - 42
+  - 123
+  - 2026
+  - 3407
+  - 7777
+  selection: complete_preexisting_panel_no_best_checkpoint_selection
+  checkpoints:
+    42:
+      path: artifacts/models/vla_planner_multiseed/seed_42/checkpoint.pt
+      sha256: 0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6
+    123:
+      path: artifacts/models/vla_planner_multiseed/seed_123/checkpoint.pt
+      sha256: 8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347
+    2026:
+      path: artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt
+      sha256: 6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98
+    3407:
+      path: artifacts/models/vla_planner_multiseed/seed_3407/checkpoint.pt
+      sha256: aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5
+    7777:
+      path: artifacts/models/vla_planner_multiseed/seed_7777/checkpoint.pt
+      sha256: 1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22
+  inference:
+    device: cuda
+    batch_size: 1
+    autocast: bfloat16
+    artificial_warmup: false
+  preprocess: unchanged_TorchVLAPlanner_native_RGB_to_bilinear128_ImageNet_normalization_fixed_tokenizer
+  inputs:
+  - native_gate_RGB
+  - canonical_command
+  forbidden_model_inputs:
+  - eligible_phase
+  - completed_IDs
+  - privileged_object_pose
+  - contact_state
+  - evaluator_labels
+  confidence: logged_not_thresholded
+  loading_plan: One fresh native worker per environment; lazy load each of five frozen models once per worker, before
+    its first reached cell; preserve all actual calls with explicit first-call index and no warmup.
+  checkpoint_bytes_rehashed_at_freeze: true
+conditions:
+  clean:
+    visual_family: null
+    visual_value: null
+    factor: null
+    definition: independent_copy_identical_pixels
+  moderate:
+    visual_family: contrast
+    visual_value: 0.5
+    factor: 0.5
+  strong:
+    visual_family: contrast
+    visual_value: 0.25
+    factor: 0.25
+contrast_implementation:
+  source_protocol: eval/research/vla_ood_protocol.yaml
+  source_protocol_sha256: a53e52353ffd3ca43e88e7e2965e23a1316ac9e86a01068a077e732bb6761179
+  implementation: scripts/vla_ood_common.py
+  implementation_sha256: 8d00b938d48457583cceac922bc33e0e8e89158a79dfbb0ae7edc88ef4a6f4ed
+  function: transform_image
+  operation: PIL_ImageEnhance_Contrast_enhance_native_RGB256_before_frozen_resize128
+  scope: copied_gate_image_only
+  unchanged_paths:
+  - controller_localization_RGB
+  - online_verification_RGB
+  - recovery_RGB
+  - independent_evaluator
+  forbidden:
+  - JPEG_roundtrip
+  - alternate_contrast_definition
+  - transform_after_resize
+  - source_array_mutation
+  - shared_mutable_arrays
+  - additional_visual_transforms
+shared_ungated_control:
+  definition: unchanged_FullTaskController_without_step_authorizer_once_per_environment
+  justification: Establish fresh-block executable outcomes and a common controller/action/render prefix without
+    redundantly repeating the identical structural control five times.
+  reused_across_models: true
+  independent_ungated_count: 30
+  prohibited_interpretation: Five comparisons reuse one control outcome; they do not create150independent controls.
+    A clean-only physical failure does not prove the stopped condition would have succeeded.
+  structural_oracle_arm: not_added_existing_Phase4_proves_callback_parity_only_for_its_block
+authorization:
+  cadence: unchanged_new_step_preparation_six_possible_calls
+  eligible_phase_source: deterministic_registered_executor_validated_DAG
+  latest_completed_phase: max_completed_ID_restricted_to_1_through_6_or_null
+  legal_set: eligible_phase_union_latest_completed_phase_if_present_excluding_zero
+  accepted_if: prediction_in_legal_set
+  acceptance_reason_precedence: eligible_phase_then_completed_phase_progress
+  reject: class_zero_WAIT_or_any_other_illegal_class_stops_authorization
+  safety_claim: none_stop_authorization_does_not_certify_safe_physical_state
+  successor: supplied_by_executor_not_learned_prediction
+  node7: parallel_mug_no_separate_gate_excluded_from_completed_max
+  confidence_retry_remapping_temporal_smoothing: forbidden
+integrity:
+  frozen_controller:
+    path: src/mise/full_task.py
+    sha256: cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7
+  evaluator_config:
+    path: configs/full_evaluator.yaml
+    sha256: 1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628
+  complete_dependencies: inherit_and_revalidate_all_Phase4_frozen_source_hashes_plus_Phase5_sources
+  matched_initialization: same_scene_randomization_and_initial_qpos_hash_all16episodes_per_seed
+  gate_image_isolation: raw_array_unchanged_after_transform_and_prediction_disjoint_gate_array_exact_pixel_hashes
+  controller_render_audit: transparent_wrapper_returns_original_array_unchanged_logs_camera_control_step_simulation_time_and_pixel_hash
+  gate_render_audit: bypass_controller_trace_using_original_renderer
+  prefix_checks: Common controller-render prefixes versus shared ungated and same-model clean; direct action/physics/raw-image
+    boundary prefixes versus same-model clean; full action/physics/endpoints versus ungated for every nonrejected
+    gated run. Ungated has no authorization-boundary records; do not invent them.
+  direct_object_write_audit: unchanged28free_joint_qpos_values_around_controller_advance_before_physics
+  privileged_state: read_only_independent_evaluation_and_integrity_not_controller_or_gate_feedback
+  divergence_rule: Retain finding and halt automatic continuation without exclusion, repair, replacement or rerun;
+    later completion requires author direction if integrity/infrastructure blocks it.
+  truncation: unexecuted_future_boundaries_are_not_missing_predictions_or_successful_physical_actions
+logging:
+  episode_fields:
+  - study_id
+  - environment_seed
+  - model_training_seed_or_null
+  - checkpoint_sha256_or_null
+  - condition
+  - factor
+  - canonical_command
+  - git_commit
+  - protocol_sha256
+  - runner_sha256
+  - source_hashes
+  - scene_sha256
+  - software_versions
+  - hardware
+  - created_at
+  - randomization
+  - initial_qpos_sha256
+  - success
+  - independent_full_task_success
+  - controller_done
+  - completed_steps
+  - controller_failure
+  - runner_exception
+  - first_rejected_boundary_or_null
+  - gate_rejection
+  - failure_category
+  - physical_failure_reason
+  - failure_step
+  - independent_evaluator_predicates
+  - recovery_attempt_count
+  - recovery_candidate_trace
+  - control_steps
+  - simulation_seconds
+  - wall_seconds
+  - action_sha256
+  - physics_qpos_sha256
+  - direct_object_write_audit
+  - controller_render_trace
+  - isolation_checks
+  - worker_process_id
+  - model_call_start_index_in_worker
+  - legacy_diagnostic_episode_id
+  - execution_reached_mask
+  per_reached_decision_fields:
+  - decision_index
+  - control_step_index
+  - simulation_seconds
+  - active_step_id
+  - completed_IDs_before_decision
+  - expected_eligible_phase
+  - next_registered_execution_phase
+  - latest_completed_phase_or_null
+  - legal_set
+  - command
+  - camera
+  - raw_rgb_sha256
+  - gate_rgb_sha256
+  - image_shape
+  - image_dtype
+  - factor
+  - transform_implementation_sha256
+  - raw_unchanged_after_transform
+  - disjoint_arrays
+  - raw_unchanged_after_inference
+  - predicted_class
+  - confidence
+  - accepted
+  - acceptance_reason_or_null
+  - rejection_reason_or_null
+  - gate_latency_ms
+  - image_preparation_latency_ms
+  - controller_prefix_count_and_sha256
+  - action_and_physics_prefix_hashes
+  - model_call_index_in_worker
+  - first_call_in_worker_for_model
+  physical_outcome_if_executed: Record independent evaluator at actual termination, execution reached mask, and
+    final predicates. Never relabel an unreached physical transition as tested success/failure; retain task-level
+    failure from stop.
+  condition_model_cell_completeness: exactly30environment_records_each_of15gated_cells_plus30shared_controls
+  latency_scope: CUDA_synchronized_predict_includes_runtime_preprocessing_excludes_render_transform_model_loading_JSON_persistence
+  image_preparation_scope: native_copy_conversion_and_exact_transform_timed_separately
+  latency_population: all_actual_calls_including_first_calls_no_discard_linear_percentiles
+  timing_interpretation: descriptive_condition_specific_reached_boundary_population_not_speedup_or_independent_trials
+  actual_storage_contract: Existing frozen evaluate_episode field names retained; analysis/publication data expose
+    per-model and boundary tables. All fields derive from actual reached records; no logits beyond existing confidence
+    interface.
+endpoints:
+  primary_task_success: controller_done_AND_independent_physical_success_AND_no_controller_failure_AND_no_direct_object_write_AND_no_runner_exception
+  primary_effect: within_model_condition_minus_clean_success_rate
+  monitoring_secondary:
+  - episode_gate_rejection_rate
+  - first_rejected_boundary_distribution
+  - invalid_class_reason
+  - eligible_vs_completed_progress_acceptance
+  - predicted_by_expected_class_table
+  physical_secondary:
+  - executed_phase_mask
+  - terminal_physical_predicates
+  - recovery_count
+  - physical_failure_reason
+  causal_interpretation: matched_unnecessary_veto_and_outcome_loss_in_nominal_scenes_not_detection_of_physical_invalidity
+cost_estimate_not_measurement:
+  basis: artifacts/research/vla_closed_loop_contrast_analysis.json
+  basis_sha256: 7ccb8f4c2eaa2a4eb739c834db28efbd254f7b1fea06cb30586adf1147e3e038
+  fields:
+  - total_episode_wall_seconds
+  - variants.ungated.wall_seconds.total
+  - variants.vla_clean.wall_seconds.total
+  - variants.vla_moderate.wall_seconds.total
+  - variants.vla_strong.wall_seconds.total
+  observed_prior_total120_episode_seconds: 1383.5711230505258
+  prior_variant_total_seconds:
+    ungated: 347.3941311351955
+    clean: 409.7662587147206
+    moderate: 411.11593139730394
+    strong: 215.29480180330575
+  prior_hardware: NVIDIA_H100_NVL_MIG_3g.47gb_Linux_OSMesa_Python3.12.3_MuJoCo3.13.0_torch2.14.0_CUDA13.0
+  formula_same_stop_profile: five_times_sum_prior_three_gated_variant_totals_plus_one_prior_ungated_total
+  estimated450_factorial_minutes_same_profile: 86.34808265961085
+  estimated480_with_control_minutes_same_profile: 92.13798484519745
+  estimated480_all_gated_at_prior_moderate_mean_minutes: 108.56888503491258
+  booking_recommendation_wall_hours:
+  - 2
+  - 3
+  uncertainty: Different checkpoints may stop at other boundaries or reach7500steps; all-complete estimate is not
+    a worst-case bound. CPU/render load, model startup, persistence, audit and authorized sanity/analysis add overhead.
+  timing_scope: Prior_episode_wall_includes_creation_execution_render_inference_audit_selectedPNG_encoding_excludes_shared_model_scene_load_teardown_and_episodeJSON_persistence
+  resources: One comparable CUDA device, CPU MuJoCo/OSMesa rendering, sequential evaluation episodes; zero training
+    or new offline training-data collection. The prior47GB allocation is a provenance fact, not a measured minimum-memory
+    requirement.
+  storage: Budget1GB_for_new_JSON_logs_hashes_selected_nativePNGs_and_analysis_provisionally_verify_before_execution_no_full_video_or_all_tick_images
+  loading_addendum: Fresh worker and five lazy loads per environment add overhead not represented in prior episode-wall
+    estimate; actual elapsed collection and sum of episode wall times reported separately.
+stop_condition: 'After A3 and all480 ExperimentB episodes, frozen analysis, evidence report, integrity verification,
+  commit and private research push: STOP for author review. No ExperimentC or manuscript revision.'
+study_results_exist_at_freeze: false
+freeze_date: '2026-10-01'
+study_id: mise.vla-five-checkpoint-contrast.v1
+author_approval:
+  path: docs/research/phase11-author-approval.txt
+  sha256: fc81d597a5023e7c0d0d55e459c00f85dfadf06ba8075a7e3285a43df5b305ec
+  scope: PartA saved-data uncertainty and PartB contrast replication only; preserve ExperimentA; no ExperimentC
+    or manuscript revision
+draft_source:
+  path: eval/research/vla_five_checkpoint_contrast_protocol_draft.yaml
+  sha256: dfa931bb641baaa212cd7f4f6c2669bca9360b44344e8d32ac03b708be8b7ff8
+  preserved_unchanged: true
+execution_readiness:
+  pure_verification:
+    path: artifacts/research/vla_five_checkpoint_contrast_commissioning.json
+    sha256: 3fbed0f57b3aa72320cd1a0616d9f7095fe693c14e52df5150b65349ab7c7a11
+    tests_passed: 121
+  seed_audit:
+    path: artifacts/research/vla_five_checkpoint_contrast_seed_audit.json
+    sha256: d7317dc6298710e4fed6ebf337dac8218298ca894f09fe263fa90f061a0059bd
+  all_prerequisites_must_be_committed_and_pushed_before_environment: true
+  worker_independent_pushed_HEAD_check: true
+  new_output_namespaces_absent_at_freeze: true
+  no_separate_simulator_sanity: true
+variants:
+  ungated:
+    model_seed: null
+    severity: clean
+  model_42_clean:
+    model_seed: 42
+    severity: clean
+  model_42_moderate:
+    model_seed: 42
+    severity: moderate
+  model_42_strong:
+    model_seed: 42
+    severity: strong
+  model_123_clean:
+    model_seed: 123
+    severity: clean
+  model_123_moderate:
+    model_seed: 123
+    severity: moderate
+  model_123_strong:
+    model_seed: 123
+    severity: strong
+  model_2026_clean:
+    model_seed: 2026
+    severity: clean
+  model_2026_moderate:
+    model_seed: 2026
+    severity: moderate
+  model_2026_strong:
+    model_seed: 2026
+    severity: strong
+  model_3407_clean:
+    model_seed: 3407
+    severity: clean
+  model_3407_moderate:
+    model_seed: 3407
+    severity: moderate
+  model_3407_strong:
+    model_seed: 3407
+    severity: strong
+  model_7777_clean:
+    model_seed: 7777
+    severity: clean
+  model_7777_moderate:
+    model_seed: 7777
+    severity: moderate
+  model_7777_strong:
+    model_seed: 7777
+    severity: strong
+scene:
+  path: assets/generated/mise_full_task.xml
+  sha256: 311bc6e15851ac025edbf17e6ff4cb38923126ba95449822acb743fe38622a91
+  regeneration_forbidden: true
+  assets_sha256:
+    vendor/SO-ARM100/Simulation/SO101/assets/base_motor_holder_so101_v1.stl: 8cd2f241037ea377af1191fffe0dd9d9006beea6dcc48543660ed41647072424
+    vendor/SO-ARM100/Simulation/SO101/assets/base_so101_v2.stl: bb12b7026575e1f70ccc7240051f9d943553bf34e5128537de6cd86fae33924d
+    vendor/SO-ARM100/Simulation/SO101/assets/motor_holder_so101_base_v1.stl: 31242ae6fb59d8b15c66617b88ad8e9bded62d57c35d11c0c43a70d2f4caa95b
+    vendor/SO-ARM100/Simulation/SO101/assets/motor_holder_so101_wrist_v1.stl: 887f92e6013cb64ea3a1ab8675e92da1e0beacfd5e001f972523540545e08011
+    vendor/SO-ARM100/Simulation/SO101/assets/moving_jaw_so101_v1.stl: 785a9dded2f474bc1d869e0d3dae398a3dcd9c0c345640040472210d2861fa9d
+    vendor/SO-ARM100/Simulation/SO101/assets/rotation_pitch_so101_v1.stl: 9be900cc2a2bf718102841ef82ef8d2873842427648092c8ed2ca1e2ef4ffa34
+    vendor/SO-ARM100/Simulation/SO101/assets/sts3215_03a_no_horn_v1.stl: 75ef3781b752e4065891aea855e34dc161a38a549549cd0970cedd07eae6f887
+    vendor/SO-ARM100/Simulation/SO101/assets/sts3215_03a_v1.stl: a37c871fb502483ab96c256baf457d36f2e97afc9205313d9c5ab275ef941cd0
+    vendor/SO-ARM100/Simulation/SO101/assets/under_arm_so101_v1.stl: d01d1f2de365651dcad9d6669e94ff87ff7652b5bb2d10752a66a456a86dbc71
+    vendor/SO-ARM100/Simulation/SO101/assets/upper_arm_so101_v1.stl: 475056e03a17e71919b82fd88ab9a0b898ab50164f2a7943652a6b2941bb2d4f
+    vendor/SO-ARM100/Simulation/SO101/assets/waveshare_mounting_plate_so101_v2.stl: e197e24005a07d01bbc06a8c42311664eaeda415bf859f68fa247884d0f1a6e9
+    vendor/SO-ARM100/Simulation/SO101/assets/wrist_roll_follower_so101_v1.stl: 4b17b410a12d64ec39554abc3e8054d8a97384b2dc4a8d95a5ecb2a93670f5f4
+    vendor/SO-ARM100/Simulation/SO101/assets/wrist_roll_pitch_so101_v2.stl: 6c7ec5525b4d8b9e397a30ab4bb0037156a5d5f38a4adf2c7d943d6c56eda5ae
+  submodule:
+    path: vendor/SO-ARM100
+    commit: eecbe3e0a9ebb23e25ad7b2759b03884c6660903
+statistics:
+  independent_unit: environment_seed_30_matched_clusters
+  models: fixed_panel_of5separately_fitted_models_not150independent_environments
+  marginal_rates: Wilson95_per_model_condition_denominator30
+  planned_primary_family: ten_clean_vs_moderate_or_strong_comparisons_two_per_model
+  paired_table_order:
+  - both_succeed
+  - clean_only_succeeds
+  - contrast_only_succeeds
+  - neither_succeeds
+  paired_effect_sign: contrast_minus_clean_percentage_points
+  test: exact_two_sided_McNemar_twice_smaller_binomial_tail_capped_at1
+  zero_discordance_p: 1.0
+  multiplicity: Holm_adjustment_across_all10_primary_comparisons_report_raw_and_adjusted
+  paired_effect_interval: Tango1998_paired_score95_risk_difference_interval_by_test_inversion_NOT_exact_CI
+  paired_interval_readiness: Validated Tango1998 equations24-26,33-34 and published numerical cases; frozen scripts/paired_binary_uncertainty.py
+    and pure tests, nominal95 unadjusted interval.
+  across_model_summary: each_model_effect_and_equal_weight_mean_sample_SD_range_descriptive_no_best_model_selection
+  gate_metrics: descriptive_secondary_no_additional_unregistered_significance_family
+  shared_ungated_comparisons: matched_descriptive_diagnostic_report_full_transition_counts
+  replication_reporting: show_all5signed_strong_minus_clean_effects_and_rejection_locations_including_null_or_reversed_findings_no_vote_threshold_post_hoc
+  forbidden:
+  - pooling450or480as_independent_environments
+  - pooling_gate_calls
+  - claiming_no_significance_is_equivalence
+  - averaging_only_successful_models
+  - calling30stops30additional_failures_without_matched_counts
+  additional_environment_bootstrap: not_performed; per-model paired intervals plus descriptive fixed-panel summaries
+    only
+  offline_online_correlation: not_computed; descriptive same-checkpoint join only
+  cold_call_accounting: Use actual per-worker per-model call indices; nominal150 first calls if all30blocks run
+    once; valid between-cell resume may add calls marked as first. Never infer first calls from condition order
+    or discard them.
+visualization:
+  preregistered_environment_seed: 12001
+  model_seeds:
+  - 42
+  - 123
+  - 2026
+  - 3407
+  - 7777
+  gate_conditions:
+  - clean
+  - moderate
+  - strong
+  save: exact_lossless_raw256_and_gate256_images_at_all_reached_boundaries_with_metadata
+  max_gate_calls: 2700
+  max_visualization_PNGs: 180
+  no_new_high_resolution_render: true
+  no_replacement_or_fabricated_future_frames: true
+outputs:
+  operations: artifacts/research/vla_five_checkpoint_contrast_v1/operations
+  episodes: artifacts/research/vla_five_checkpoint_contrast_v1_episodes
+  study: artifacts/research/vla_five_checkpoint_contrast_study.json
+  analysis: artifacts/research/vla_five_checkpoint_contrast_analysis.json
+  publication_data: artifacts/research/vla_five_checkpoint_contrast_publication_data.json
+  visualization: artifacts/research/vla_five_checkpoint_contrast_v1_visualization/seed_12001
+  report: docs/research/vla-five-checkpoint-contrast-study.md
+  exclusive_creation: true
+  resume: skip_only_checksum_complete_claim_result_completion_sets_matching_frozen_authority; incompleteclaim STOP;
+    noautomaticretry
+operational_contract:
+  note: docs/research/vla-five-checkpoint-contrast-commissioning.md
+  process_lifecycle: one_fresh_native_worker_per_environment_at_most16sequentialepisodes
+  parallel_research_workload: forbidden_during_physical_collection
+  renderer: osmesa
+  prediction_device: cuda
+  pre_episode_claim: true
+  post_env_close_exclusive_result_and_checksum_completion: true
+  worker_exit_and_log_hash_recorded: true
+  interruption: retain_every_claim_and_output; noautomaticreexecution; noassigned_denominator_reduction
+  incomplete_population_primary: withhold_complete_study_analysis; report_and_request_author_direction
+  legacy_episode_id: Unchanged phase5 prefix is diagnostic only; new study_id and output namespace identify ExperimentB
+  prior_files: All base-tracked files must remain unchanged; six unrelated local files never read or staged
+offline_strong_reference:
+  path: artifacts/research/vla_ood_per_condition/contrast_strong.json
+  sha256: 7229360ba39bd30bb42b40034b7d3279203a218427a1837e186a213de73e703e
+  scope: saved24trajectories10080records_each_of5checkpoints; descriptivejoinonly; no new inference
+source_sha256:
+  artifacts/research/reviewer_a3_uncertainty.json: 7cf9e779fab0554edf4e96906768421f2980158cdf88302ff138a6f935d05322
+  artifacts/research/vla_five_checkpoint_contrast_commissioning.json: 3fbed0f57b3aa72320cd1a0616d9f7095fe693c14e52df5150b65349ab7c7a11
+  artifacts/research/vla_five_checkpoint_contrast_seed_audit.json: d7317dc6298710e4fed6ebf337dac8218298ca894f09fe263fa90f061a0059bd
+  artifacts/research/vla_ood_per_condition/contrast_strong.json: 7229360ba39bd30bb42b40034b7d3279203a218427a1837e186a213de73e703e
+  configs/full_evaluator.yaml: 1e285348fed15448a7a198da37e3b2690f0b21e2592325a57c91fe6f081de628
+  docs/research/paired-binary-interval-method.md: f6a0d15a80bcad0e5d1db19fcd0fcb0e8607b9f0b3972dd9be3ab335a44c9909
+  docs/research/phase11-author-approval.txt: fc81d597a5023e7c0d0d55e459c00f85dfadf06ba8075a7e3285a43df5b305ec
+  docs/research/reviewer-a3-uncertainty-analysis.md: 8bd86a0f72b1d61fbbde63fd692d002546a3988959d76f307dc5aa6764ccb91e
+  docs/research/vla-five-checkpoint-contrast-commissioning.md: 19845c088c9cf24ad2ade8c976e2a05ac525fd5decb1dfb7863f9ec4ac63e5cb
+  eval/research/vla_closed_loop_50_protocol.yaml: 01b2d04395c1acea511df340ad007049defb05c85e476375f261c83803345cc1
+  eval/research/vla_closed_loop_contrast_protocol.yaml: a18454f5437d0d70ae98e06e67fe1db528b55a6ec7d6384b99a7a6dd5b60903d
+  eval/research/vla_five_checkpoint_contrast_protocol_draft.yaml: dfa931bb641baaa212cd7f4f6c2669bca9360b44344e8d32ac03b708be8b7ff8
+  eval/research/vla_ood_protocol.yaml: a53e52353ffd3ca43e88e7e2965e23a1316ac9e86a01068a077e732bb6761179
+  scripts/analyze_reviewer_a3_uncertainty.py: 69d2b5dd90f99f2f6fbbf1a2d57460b75177e47cb9a751f1d806ca35177c60e7
+  scripts/analyze_vla_closed_loop_50.py: c66746398aea637a83a088247fa97d9ad96ece7e82ac423835e74ca506993b9e
+  scripts/analyze_vla_five_checkpoint_contrast.py: 430827bff79ce5508736d82fb27001d7c1b7b9a03b6e473256ee9353f29be4f6
+  scripts/build_contact_scene.py: 6b95b15d51cc8e42ca45a97d8d877421558553f35ae516efc45f1ea1099b982b
+  scripts/build_full_scene.py: 16bad244f5d39c6783419e95e5d22eeec2dd8c3070e3115b46e75c99bf25d75c
+  scripts/build_scene.py: a1f7aa60b29ce3717f4f6956cd7f0d2b83798ce29ca19220c588be43a1ab813d
+  scripts/paired_binary_uncertainty.py: 0c11c33a03072ba0e2e7bce9e0b102a14551ceac8ba3498e6015e5812a6ee8b9
+  scripts/run_vla_closed_loop_50.py: 4419156ac74c11ae97066a95fa234cf4cce4ecf3750940508343b8c28a15b790
+  scripts/run_vla_closed_loop_contrast.py: 264111c61e6ab4f99d9f5e550521e1000c654de1e688d55aa3361ae3a5f9c1bb
+  scripts/run_vla_five_checkpoint_contrast.py: aa3d593d0dc7b56313e3dd02d2f699d5d7d44f3219ab48be3204104d360b5c43
+  scripts/vla_closed_loop_contrast_support.py: 704ded0f84b785caf23601055f4de4c91a3baa1a246566a1366fe5bb7ebe0ce1
+  scripts/vla_closed_loop_support.py: 9758ef1719b3cda42778620521c7d226b13c55d6ed1d27b655b2ceaaa94ce9f7
+  scripts/vla_five_checkpoint_contrast_visual_audit.py: 5a7c29449ae21608871f8cf099e20617ed9c06334baf525e9daa861e115501f6
+  scripts/vla_ood_common.py: 8d00b938d48457583cceac922bc33e0e8e89158a79dfbb0ae7edc88ef4a6f4ed
+  src/mise/evaluation.py: 58bce5f644d24eaedf93ea3753410d3439c8ada47c6b5c00088abe39a7bd1d4b
+  src/mise/full_task.py: cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7
+  src/mise/full_vision.py: 6417e1d2d4f96d00f4acfa5cbce50beb765b2fb5fc7f91f167975d2276cdf08a
+  src/mise/kinematics.py: 92a3836d035061ccf2820f1c502d9cda84c19e00a477d1d8fbee22721f3d7945
+  src/mise/learning/vla_planner.py: 1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7
+  src/mise/learning/vla_runtime.py: 988ec3180f4b5565e1f828917b127ec6bf92976616238a3a6c4d5583464b4c27
+  src/mise/manipulation.py: 263b9ab1067d448c1a83e77ec926f713abaad8f5c3a7cc27b198ee4f9c09f3e1
+  src/mise/planner.py: 30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14
+  src/mise/recovery_memory.py: 7a9f47ca8457c26aeee75a9b589071feea23a01cbf96287bf2a938de3641f25b
+  src/mise/sim.py: c0a3fcfade98f0081811207104d6db3ed636a6244a8e761d409640aab07486d3
+  src/mise/supervisor.py: 65705131c47380ac7f80885c6fcc99b674e6990171bcc5e94b3906c189913d34
+  tests/test_paired_binary_uncertainty.py: aab030de78e07fca4ba334df1290577db70e2c74e03ca0bb78631c9320112f5b
+  tests/test_reviewer_a3_uncertainty.py: cf58aee7b303546dc229e8ea8ca7d5c606081e17122b83f29f25f45d47db67a3
+  tests/test_vla_closed_loop_analysis.py: 6486ef89573e00334a3ec8dd514c3860a2822804f0ff53f3f94e00802543492a
+  tests/test_vla_closed_loop_contrast_analysis.py: ab91a46c937d6977032fb038c878bd53d17318db3c954c8d4c1e45871aa958bb
+  tests/test_vla_closed_loop_contrast_support.py: 29ca6279dfc0e64deb07599de8be3b0d58389c01b79aae5fb65f1385e0a504ad
+  tests/test_vla_five_checkpoint_contrast_analysis.py: 5c86cbe8d347e330a3b24163497fc5222cff73ef830582cb06770680d7e858c6
+  tests/test_vla_five_checkpoint_contrast_runner.py: 52e440cfa20836231547aa8ef9f59d8101e84e1ad72a7abfc7ead152f3fbe88e
+  tests/test_vla_five_checkpoint_contrast_visual_audit.py: c0ebf08fc1b9587f536ee0e6f9f264c12d7493409bcc9e4cfcd4cf861eaef7ef
