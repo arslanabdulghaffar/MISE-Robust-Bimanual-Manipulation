@@ -1,0 +1,154 @@
+{
+  "schema_version": "mise.research.vla-five-checkpoint-contrast-full-path-commissioning.v2",
+  "classification": "NON_STUDY_DIAGNOSTIC",
+  "original_protocol_sha256": "f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2",
+  "original_protocol": {
+    "path": "eval/research/vla_five_checkpoint_contrast_protocol_final.yaml",
+    "sha256": "f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2"
+  },
+  "output_namespace": "artifacts/research/vla_five_checkpoint_contrast_recovery_v2_commission",
+  "author_approval": {
+    "path": "docs/research/experiment-b-recovery-v2-author-approval.txt",
+    "sha256": "75fe8f3d86e861b556c79e1c4930223c4dd0457b803a486517757b36be468683"
+  },
+  "reserved_seed_audit": {
+    "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v2_seed_audit.json",
+    "sha256": "fd8f9cdaea22456c5c361fa2ffc3e55176df260ef70639d9f888b11fb94baa84"
+  },
+  "preexecution_verification": {
+    "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v2_preexecution_verification.json",
+    "sha256": "d5660123ac4b05ae8e1e54a962495d936a46f7be1d753c4ce4db70a90fc7e003"
+  },
+  "pure_tests_passed": 183,
+  "implementation_sha256": {
+    "scripts/run_vla_five_checkpoint_contrast_recovery.py": "1b1052ecf2b052a2f4dd4ecedc2a750e8018b4881795f3d877b9ec04be04339f",
+    "scripts/reconcile_vla_five_checkpoint_contrast_recovery.py": "2cad1389bb6f3e0e4f39e67862bf888df573891b273c3ed34e824bfa561594af",
+    "scripts/run_vla_five_checkpoint_contrast_recovery_v2.py": "161071db79c9539e214c540364e9d811cc591b53e8ac5f83d80ebdfc24806caf",
+    "scripts/reconcile_vla_five_checkpoint_contrast_recovery_v2.py": "1e379af9ea17d46748a325d30086c6aec523dd800670b0602d29331dc5d2400d",
+    "scripts/vla_contrast_recovery_canonical.py": "f9ec55424128b7ef471a2d043ee91248183376338d4d2bc86c8e53e481e7faa9",
+    "scripts/vla_contrast_recovery_v2_visual_audit.py": "9e945688b7a96b1374f5ce37fa3515f70440597f5d29684c098fe380f775f570",
+    "scripts/verify_vla_contrast_recovery_v2.py": "ea950808699f7cc9893055e833e07c078cc35ac6314fbfd3f8b027d3f9aca848",
+    "tests/test_vla_five_checkpoint_contrast_recovery_v2.py": "a64d8a6ab0ab679e47852cdcec1e69c61c8ddcc1a55ae172b1efab3d2dd8c799",
+    "tests/test_vla_five_checkpoint_contrast_recovery_v2_reconciliation.py": "ac107bfc8c2fbe736f24a17c49f4b49b855e4393d78bdc4de80eabb092615374",
+    "tests/test_vla_contrast_recovery_canonical.py": "a175f7a2978d2cba4b91d6b972987e8b3c6a411b5fbd71aaf27ace833c7208b0",
+    "docs/research/experiment-b-recovery-v2-author-approval.txt": "75fe8f3d86e861b556c79e1c4930223c4dd0457b803a486517757b36be468683",
+    "docs/research/vla-five-checkpoint-contrast-recovery-v2.md": "f1156e7c8a844d1f5fed23a9bb9fc7c895f49e316eed813ff254e8afc9f0796f"
+  },
+  "cells": [
+    {
+      "seed": 992001,
+      "variant": "ungated"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_42_clean"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_42_moderate"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_42_strong"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_123_clean"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_123_moderate"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_123_strong"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_2026_clean"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_2026_moderate"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_2026_strong"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_3407_clean"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_3407_moderate"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_3407_strong"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_7777_clean"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_7777_moderate"
+    },
+    {
+      "seed": 992001,
+      "variant": "model_7777_strong"
+    },
+    {
+      "seed": 992002,
+      "variant": "ungated"
+    },
+    {
+      "seed": 992002,
+      "variant": "model_42_clean"
+    },
+    {
+      "seed": 992002,
+      "variant": "model_42_moderate"
+    },
+    {
+      "seed": 992002,
+      "variant": "model_42_strong"
+    }
+  ],
+  "design_frozen_before_execution": true,
+  "purpose": "Exercise the actual fresh-worker evaluation, prior-reference JSON reload, tuple/list comparison, asymmetric protocol-reference identity and independent byte verification, durable result validation, clean exit, and identical per-cell/final parent reconciliation.",
+  "coverage": {
+    "workers": 20,
+    "ungated_workers": 2,
+    "model_training_seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "conditions": [
+      "clean",
+      "moderate",
+      "strong"
+    ],
+    "expected_actual_tuple_list_reference_comparisons": 30,
+    "expected_asymmetric_protocol_identity_audits": 20
+  },
+  "pass_requires_all_twenty_clean_exits": true,
+  "physical_success_or_accuracy_is_not_a_pass_requirement": true,
+  "no_mode_specific_matched_comparison_skip": true,
+  "stop_at_first_native_termination": true,
+  "no_retry_or_replacement": true,
+  "no_study_seed": true,
+  "study_execution_authorized_by_this_manifest": false,
+  "scientific_factors_modified": false,
+  "native_crash_root_cause": "UNKNOWN; these representation fixes do not explain the earlier SIGSEGV",
+  "preserved_study_population": {
+    "assigned": 480,
+    "complete": 2,
+    "unstarted": 478,
+    "technical_missing": 0
+  }
+}

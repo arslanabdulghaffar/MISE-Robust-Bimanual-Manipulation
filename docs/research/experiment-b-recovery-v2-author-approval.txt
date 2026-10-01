@@ -1,0 +1,596 @@
+AUTHOR APPROVAL — EXPERIMENT B OPERATIONAL RECOVERY AMENDMENT V2
+
+Approved.
+
+Current verified research HEAD:
+
+774bcbf
+"Archive contrast recovery integrity stop and counts-only reconciliation"
+
+The scientific design remains frozen.
+
+This authorization permits ONLY:
+
+1. prospective correction of the two verified representation-level comparison
+   defects,
+2. commissioning of those exact comparison boundaries on NON-STUDY data,
+3. a versioned operational recovery amendment,
+4. execution of ONLY the 478 currently UNSTARTED Experiment-B cells.
+
+Do NOT rerun either completed study cell.
+Do NOT modify either completed result or its existing integrity record.
+Do NOT change any scientific factor.
+Do NOT start Experiment C.
+Do NOT revise the manuscript.
+
+============================================================
+1. PRESERVE BOTH COMPLETED CELLS
+============================================================
+
+Completed cell 1:
+
+seed 12001
+shared ungated control
+physical success
+result SHA256:
+7ac537f3ab55a197515ccf18bd39abb9a0ad2ad0055df253755fd6b7b7844d8d
+
+Completed cell 2:
+
+seed 12001
+model 42
+clean
+physical success
+six accepted authorizations
+zero gate rejections
+result SHA256:
+a712f171b97e4de56525030a63fc48dcbf3dcd9d3556a2f3089f2bc44c44eb70
+
+Do NOT rerun either one.
+
+The second cell's historical integrity-stop flag must also remain archived
+unchanged.
+
+Do not retroactively rewrite it to PASS.
+
+Instead, the V2 amendment may document that subsequent read-only diagnosis
+established a representation-only comparison defect.
+
+============================================================
+2. CURRENT ASSIGNED POPULATION
+============================================================
+
+Retain exactly:
+
+480 assigned cells
+2 completed
+478 unstarted
+0 technical missing
+
+Do NOT redefine the experiment as 478 cells.
+
+Do NOT replace or reorder based on observed outcomes.
+
+============================================================
+3. VERIFIED DEFECT 1 — TUPLE VS LIST
+============================================================
+
+The study stop was caused by a comparison such as:
+
+fresh runtime metadata:
+tuple-valued object-offset vectors
+
+versus
+
+JSON-loaded reference metadata:
+list-valued object-offset vectors
+
+Python equality therefore failed despite identical numeric content.
+
+The correction must be REPRESENTATION NORMALIZATION FOR COMPARISON ONLY.
+
+Do NOT modify:
+
+- simulator state
+- randomization values
+- saved scientific result
+- seed
+- controller
+- evaluator
+- rendering
+- action sequence
+
+Implement a canonical comparison representation.
+
+Preferred approach:
+
+normalize both operands into one canonical JSON-like immutable comparison
+structure before equality testing.
+
+For example conceptually:
+
+tuple → list
+numpy scalar → native scalar where already serialization-equivalent
+mapping keys preserved
+numeric values unchanged
+sequence order unchanged
+
+Do not introduce numeric tolerances where exact equality previously applied.
+
+After canonicalization:
+
+exact equality remains required.
+
+============================================================
+4. VERIFIED DEFECT 2 — INFORMATIONAL `bytes` FIELD
+============================================================
+
+The reconciliation code rejected matching protocol identities because one
+reference contained:
+
+path
+sha256
+bytes
+
+while the other contained:
+
+path
+sha256
+
+The `bytes` field is informational and does not change protocol identity.
+
+Define one canonical protocol-identity schema prospectively.
+
+For example:
+
+identity keys:
+- path
+- sha256
+
+verification keys:
+- actual byte length checked independently where available
+
+Do NOT simply drop byte verification.
+
+Instead:
+
+1. compare canonical identity using path + SHA256,
+2. independently verify actual current file byte length where a recorded
+   byte-length assertion exists,
+3. fail if path/hash or asserted byte length is genuinely inconsistent.
+
+This prevents metadata-schema differences from masquerading as scientific
+integrity failures.
+
+============================================================
+5. DO NOT CHANGE THE ORIGINAL RECORDS
+============================================================
+
+The following remain immutable:
+
+- original failed matched-isolation record
+- original prospective-stop record
+- original reconciliation failure
+- completed scientific results
+- prediction journal
+- telemetry
+- prior recovery amendment
+
+Create NEW V2 validation records.
+
+Never overwrite old evidence.
+
+============================================================
+6. ADD TESTS FOR THE EXACT MISSED BOUNDARIES
+============================================================
+
+Commissioning previously missed:
+
+A. JSON-loaded list reference
+   versus
+   fresh tuple-valued runtime metadata
+
+B. protocol reference with
+   path + SHA256 + bytes
+   versus
+   path + SHA256
+
+Add explicit tests that reproduce BOTH historical failures before correction.
+
+Then verify corrected canonical comparison passes only when:
+
+- numerical sequence values match exactly,
+- sequence ordering matches,
+- path matches,
+- SHA256 matches,
+- asserted byte length matches actual file bytes where applicable.
+
+Also test genuine failures:
+
+- changed randomization number
+- changed tuple/list element ordering
+- missing element
+- changed hash
+- wrong byte length
+- wrong path
+
+Those must still fail.
+
+============================================================
+7. STUDY-SPECIFIC COMMISSIONING
+============================================================
+
+Before resuming any study cell, use NON-STUDY commissioning seeds.
+
+The commissioning must exercise the actual full V2 path:
+
+fresh worker
+→ environment construction
+→ scientific execution
+→ JSON serialization
+→ reload prior reference
+→ tuple/list canonical comparison
+→ protocol identity comparison
+→ result validation
+→ worker exit
+→ parent reconciliation
+
+Not merely isolated unit tests.
+
+Minimum:
+
+20 successful fresh workers
+
+covering:
+
+- ungated path
+- all five VLA checkpoint load paths
+- clean
+- moderate
+- strong
+
+and the exact JSON round-trip comparison that failed in the study.
+
+No study seeds.
+
+============================================================
+8. NATIVE-RUNTIME STATUS
+============================================================
+
+The earlier SIGSEGV root cause remains UNKNOWN.
+
+Do not claim this metadata correction explains the native crash.
+
+Continue using:
+
+ONE SCIENTIFIC CELL PER FRESH WORKER PROCESS
+
+because that operational isolation already passed commissioning and avoids the
+previous between-cell native transition.
+
+Keep:
+
+- Python faulthandler
+- stderr capture
+- exit-code logging
+- process/resource telemetry
+
+============================================================
+9. CREATE RECOVERY AMENDMENT V2
+============================================================
+
+Create:
+
+eval/research/vla_five_checkpoint_contrast_recovery_amendment_v2.yaml
+
+Bind:
+
+- original frozen scientific protocol SHA256
+- first interruption commit
+- V1 recovery amendment commit 5675afe
+- current prospective-stop commit 774bcbf
+- the two completed study-cell identities and result hashes
+- original failed integrity record
+- canonical metadata-comparison implementation
+- canonical protocol-identity implementation
+- all new tests
+- full commissioning results
+- exact remaining 478-cell queue
+- fresh-worker policy
+- no-rerun rule
+- no-replacement rule
+- native-runtime missingness policy
+- systemic-stop policy
+- exact output namespace
+- reconciliation logic
+
+Explicitly state:
+
+THIS AMENDMENT CHANGES ONLY OPERATIONAL REPRESENTATION COMPARISON AND
+PROCESS ORCHESTRATION.
+
+IT DOES NOT CHANGE ANY SCIENTIFIC FACTOR, STATE VALUE, MODEL, CONDITION,
+SEED, ESTIMAND OR OUTCOME DEFINITION.
+
+============================================================
+10. VERIFY THE 478-CELL QUEUE
+============================================================
+
+Construct remaining execution queue from the original frozen 480-cell
+assignment registry.
+
+Exclude exactly:
+
+- completed ungated seed12001 cell
+- completed model42-clean-seed12001 cell
+
+Require:
+
+478 unique unstarted cells.
+
+Audit:
+
+- no duplicate cell IDs
+- no completed cell reappears
+- no replacement
+- no invented seed
+- all original condition/model assignments preserved
+- original scientific ordering preserved where defined
+
+============================================================
+11. COMMIT BEFORE RESUMING
+============================================================
+
+Commit and push:
+
+- comparison corrections
+- tests
+- commissioning
+- recovery amendment V2
+- remaining queue audit
+
+BEFORE any of the 478 cells execute.
+
+Suggested commit:
+
+"Correct contrast recovery metadata comparisons prospectively"
+
+Verify private remote HEAD.
+
+============================================================
+12. RESUME ONLY THE 478 UNSTARTED CELLS
+============================================================
+
+After all V2 commissioning gates pass:
+
+execute only the untouched queue.
+
+One cell per fresh process.
+
+For every cell:
+
+CLAIM
+→ initialize resources
+→ run exactly one scientific episode
+→ durable result
+→ checksum
+→ completion marker
+→ validation
+→ process exit
+
+No child executes a second scientific cell.
+
+============================================================
+13. IF A COMPARISON FAILS AGAIN
+============================================================
+
+If canonical comparison reports a mismatch:
+
+DO NOT normalize it away automatically.
+
+Save both canonical operands and raw operands.
+
+Determine whether the mismatch is:
+
+A. representation-only and already covered by frozen V2 rules
+
+or
+
+B. actual scientific-state/hash difference.
+
+For B:
+
+STOP immediately.
+
+No adaptation after study execution begins.
+
+============================================================
+14. IF A FRESH WORKER CRASHES
+============================================================
+
+Keep the previously frozen native-runtime rule.
+
+Claimed but incomplete cell:
+
+TECHNICAL_MISSING_NATIVE_RUNTIME
+
+No rerun.
+
+No replacement.
+
+Continue only if the prospective V2 systemic-stop rule permits.
+
+Do not relax that rule after outcomes are visible.
+
+============================================================
+15. SCIENTIFIC SETTINGS REMAIN FROZEN
+============================================================
+
+Do NOT change:
+
+Models:
+42
+123
+2026
+3407
+7777
+
+Conditions:
+clean
+moderate contrast ×0.5
+strong contrast ×0.25
+plus frozen shared ungated assignments
+
+Do NOT change:
+
+- model checkpoints
+- preprocessing
+- contrast transform
+- canonical text
+- controller input
+- evaluator
+- scene
+- randomization
+- legal phase sets
+- completed-progress route
+- confidence handling
+- recovery
+- physical scoring
+- seeds
+- paired tests
+- Holm family
+- offline comparison plan
+
+============================================================
+16. FINAL ANALYSIS
+============================================================
+
+Only after execution/reconciliation.
+
+If the frozen complete-population criteria are met:
+
+run the original registered analysis exactly.
+
+Report per model first:
+
+clean
+moderate
+strong
+
+including:
+
+- physical success
+- gate rejection
+- first rejected boundary
+- predicted phase
+- legal set
+- paired clean→moderate result
+- paired clean→strong result
+
+Then finite-panel summaries.
+
+If missingness blocks a registered aggregate:
+withhold it exactly as frozen.
+
+Do not introduce an available-case primary test.
+
+============================================================
+17. OFFLINE VS CLOSED-LOOP ANALYSIS
+============================================================
+
+Only if enough closed-loop observations exist under the frozen protocol.
+
+Join each frozen checkpoint's existing offline strong-contrast accuracy with
+its closed-loop strong-contrast result.
+
+Treat n=5 as descriptive.
+
+Do not infer a general correlation from five models.
+
+============================================================
+18. INTERPRETATION
+============================================================
+
+Do not presume the prior one-checkpoint failure will replicate.
+
+Possible outcomes all remain valid:
+
+- all five fail similarly
+- some fail
+- different first-rejection boundaries
+- some survive strong contrast
+- earlier model2026 result proves idiosyncratic
+- technical missingness prevents full inference
+
+Report what occurs.
+
+Do not tune.
+
+============================================================
+19. EXPERIMENT A AND A3
+============================================================
+
+Remain immutable.
+
+Do not reinterpret or rerun them.
+
+============================================================
+20. EXPERIMENT C
+============================================================
+
+Still unauthorized.
+
+Do not execute.
+
+============================================================
+21. FINAL GIT MILESTONE
+============================================================
+
+After Experiment B completes or prospectively stops:
+
+commit and push all verified results.
+
+Suggested successful-completion message:
+
+"Complete recovered five-checkpoint contrast replication"
+
+If stopped:
+
+use an interruption-specific message.
+
+Exact staging only.
+
+Never:
+git add .
+
+============================================================
+22. FINAL REPORT
+============================================================
+
+Report:
+
+FACT:
+- V2 amendment commit
+- exact metadata corrections
+- tests reproducing historical failures
+- 20-worker commissioning outcome
+- 478-cell queue verification
+- completed / missing / unstarted accounting out of 480
+- every model × condition result
+- gate-rejection totals
+- first-rejection boundaries
+- paired statistics
+- multiplicity correction
+- offline-vs-closed-loop descriptive comparison
+- native-worker failures if any
+- telemetry
+- provenance/integrity status
+
+INFERENCE:
+- whether W9 is materially addressed
+- whether strong-contrast failure replicates across frozen checkpoints
+- whether the previously proposed asymmetry is supported
+
+Then STOP.
+
+Do NOT revise the manuscript until author review.

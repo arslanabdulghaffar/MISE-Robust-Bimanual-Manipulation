@@ -1,0 +1,177 @@
+schema_version: mise.research.vla-five-checkpoint-contrast-operational-recovery.v2
+status: FROZEN_READY_FOR_EXECUTION
+declaration: |
+  THIS AMENDMENT CHANGES ONLY OPERATIONAL REPRESENTATION COMPARISON AND
+  PROCESS ORCHESTRATION.
+  IT DOES NOT CHANGE ANY SCIENTIFIC FACTOR, STATE VALUE, MODEL, CONDITION,
+  SEED, ESTIMAND OR OUTCOME DEFINITION.
+author_approval:
+  path: docs/research/experiment-b-recovery-v2-author-approval.txt
+  sha256: 75fe8f3d86e861b556c79e1c4930223c4dd0457b803a486517757b36be468683
+original_protocol:
+  path: eval/research/vla_five_checkpoint_contrast_protocol_final.yaml
+  sha256: f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2
+execution_freeze_commit: 600edc2e70bbaaf61289c8f28df04a848d02255c
+interruption_commit: 2a6466c7c28ae0358cfa7d62e26b0b59a52c6314
+v1_recovery_commit: 5675afe193e0f5661043caa5c9aa43666b41470c
+prospective_stop_commit: 774bcbf1836613581afc952908035406ce12556a
+prior_amendment:
+  path: eval/research/vla_five_checkpoint_contrast_recovery_amendment_v1.yaml
+  sha256: 81cf581479bda21446228c8e56fee23834a75883fd2b15b86c4c823ef9fbec31
+completed_cells:
+  - seed: 12001
+    variant: ungated
+    result:
+      path: artifacts/research/vla_five_checkpoint_contrast_v1_episodes/seed_12001_ungated.json
+      sha256: 7ac537f3ab55a197515ccf18bd39abb9a0ad2ad0055df253755fd6b7b7844d8d
+    rerun: forbidden
+  - seed: 12001
+    variant: model_42_clean
+    result:
+      path: artifacts/research/vla_five_checkpoint_contrast_recovery_v1/episodes/seed_12001_model_42_clean.json
+      sha256: a712f171b97e4de56525030a63fc48dcbf3dcd9d3556a2f3089f2bc44c44eb70
+    historical_failed_record: result.matched_isolation.shared_ungated
+    historical_passed_flag: false
+    rewrite_historical_flag: forbidden
+    rerun: forbidden
+historical_stop:
+  path: artifacts/research/vla_five_checkpoint_contrast_recovery_v1/terminal.json
+  sha256: 5a8cf0413c79a0e5f0c3691079907935ab425096b6dc97cae0b1555b916fc775
+historical_read_only_diagnosis:
+  path: artifacts/research/vla_five_checkpoint_contrast_recovery_v1/stop_metadata_audit.json
+  sha256: 2f778c97a084e195f920a97829906b8fae676b0c44af90565ab16a56c536be8a
+queue:
+  path: artifacts/research/vla_five_checkpoint_contrast_recovery_v2_queue.json
+  sha256: effc64cfe6fbeadb41561bd8022a9e87cfd2be77e825e4fb596b3d587be8af83
+population_accounting:
+  assigned_total: 480
+  completed_retained: 2
+  unstarted_eligible: 478
+  technical_missing_at_freeze: 0
+  remaining_order: exact_original_schedule_suffix_2_colon
+  first_new_cell: seed_12001_model_42_moderate
+  last_new_cell: seed_12030_model_7777_strong
+  no_rerun: true
+  no_replacement: true
+  no_outcome_based_reordering: true
+seed_audit:
+  path: artifacts/research/vla_five_checkpoint_contrast_recovery_v2_seed_audit.json
+  sha256: fd8f9cdaea22456c5c361fa2ffc3e55176df260ef70639d9f888b11fb94baa84
+implementation_sha256:
+  scripts/run_vla_five_checkpoint_contrast_recovery.py: 1b1052ecf2b052a2f4dd4ecedc2a750e8018b4881795f3d877b9ec04be04339f
+  scripts/reconcile_vla_five_checkpoint_contrast_recovery.py: 2cad1389bb6f3e0e4f39e67862bf888df573891b273c3ed34e824bfa561594af
+  scripts/run_vla_five_checkpoint_contrast_recovery_v2.py: 161071db79c9539e214c540364e9d811cc591b53e8ac5f83d80ebdfc24806caf
+  scripts/reconcile_vla_five_checkpoint_contrast_recovery_v2.py: 1e379af9ea17d46748a325d30086c6aec523dd800670b0602d29331dc5d2400d
+  scripts/vla_contrast_recovery_canonical.py: f9ec55424128b7ef471a2d043ee91248183376338d4d2bc86c8e53e481e7faa9
+  scripts/vla_contrast_recovery_v2_visual_audit.py: 9e945688b7a96b1374f5ce37fa3515f70440597f5d29684c098fe380f775f570
+  scripts/verify_vla_contrast_recovery_v2.py: ea950808699f7cc9893055e833e07c078cc35ac6314fbfd3f8b027d3f9aca848
+  tests/test_vla_five_checkpoint_contrast_recovery_v2.py: a64d8a6ab0ab679e47852cdcec1e69c61c8ddcc1a55ae172b1efab3d2dd8c799
+  tests/test_vla_five_checkpoint_contrast_recovery_v2_reconciliation.py: ac107bfc8c2fbe736f24a17c49f4b49b855e4393d78bdc4de80eabb092615374
+  tests/test_vla_contrast_recovery_canonical.py: a175f7a2978d2cba4b91d6b972987e8b3c6a411b5fbd71aaf27ace833c7208b0
+  docs/research/experiment-b-recovery-v2-author-approval.txt: 75fe8f3d86e861b556c79e1c4930223c4dd0457b803a486517757b36be468683
+  docs/research/vla-five-checkpoint-contrast-recovery-v2.md: f1156e7c8a844d1f5fed23a9bb9fc7c895f49e316eed813ff254e8afc9f0796f
+outputs:
+  namespace: artifacts/research/vla_five_checkpoint_contrast_recovery_v2
+  visualization: artifacts/research/vla_five_checkpoint_contrast_recovery_v2/visualization/seed_12001
+  study: artifacts/research/vla_five_checkpoint_contrast_recovery_v2/reconciled_study.json
+  analysis: artifacts/research/vla_five_checkpoint_contrast_recovery_v2/analysis.json
+  publication_data: artifacts/research/vla_five_checkpoint_contrast_recovery_v2/publication_data.json
+  reconciliation: artifacts/research/vla_five_checkpoint_contrast_recovery_v2/reconciliation_audit.json
+  canonical_validation_records: artifacts/research/vla_five_checkpoint_contrast_recovery_v2/canonical_validation_records.json
+  analysis_view: artifacts/research/vla_five_checkpoint_contrast_recovery_v2/comparison_only_analysis_view.json
+diagnostic_commissioning:
+  manifest_path: eval/research/vla_five_checkpoint_contrast_recovery_v2_commission.json
+  manifest_sha256: d431c806977cfb410cdf0cacc0e12a5d02f3dc8cffd73728e94120bd31b7045b
+  summary_path: artifacts/research/vla_five_checkpoint_contrast_recovery_v2_commission/summary.json
+  summary_sha256: 94ac085fb450eae5df93cd8ad9ea40a67f90726e4752c4fdc2dfe193a76418a6
+  parent_reconciliation_path: artifacts/research/vla_five_checkpoint_contrast_recovery_v2_commission/parent_reconciliation.json
+  parent_reconciliation_sha256: f6ecde5eedf2021ed75350a3db6875c1a02d72fb7a28b2a52bbb663b8a750c5c
+  workers_assigned: 20
+  clean_worker_exits: 20
+  native_terminations: 0
+  exact_runtime_tuple_vs_reloaded_JSON_list_comparisons: 30
+  bytes_present_vs_absent_protocol_identity_checks: 20
+  same_parent_cell_validator_as_study: true
+  same_final_population_loader_as_study: true
+  physical_success_or_class_accuracy_required: false
+  repeated_or_replaced_workers: 0
+  scientific_inference_from_commissioning: none
+  independent_audit:
+    path: artifacts/research/vla_five_checkpoint_contrast_recovery_v2_commission_audit.json
+    sha256: bb2a296744d4d1a0120ce09ec4dd0c4cd8d1ffaf6ddd0cbe3c8fcfb6b3639bad
+  resource_visibility_limit: GPU_process_memory_table_insufficient_permissions_for_all20_workers_not_independent_proof_of_GPU_memory_release
+pure_verification:
+  path: artifacts/research/vla_five_checkpoint_contrast_recovery_v2_preexecution_verification.json
+  sha256: d5660123ac4b05ae8e1e54a962495d936a46f7be1d753c4ce4db70a90fc7e003
+  total_tests_passed: 183
+  actual_retained_records_read_without_native_execution: true
+  historical_false_flag_preserved: true
+comparison_rules:
+  implementation: scripts/vla_contrast_recovery_canonical.py
+  metadata: immutable_tagged_JSON_like_comparison_tree_on_copies_only
+  permitted_normalization: [list_tuple_sequence_representation, serialization_equivalent_numpy_scalar_to_native]
+  preserved: [mapping_keys, exact_numeric_values, sequence_order, scalar_JSON_types]
+  numeric_tolerance: none
+  arrays_nonfinite_numbers_or_nonstring_mapping_keys: reject
+  protocol_identity_keys: [path, sha256]
+  byte_length: independently_verify_every_supplied_assertion_against_current_file_bytes
+  invalid_path_hash_or_length: fail
+  canonical_mismatch: persist_type_aware_raw_and_canonical_operands_then_STOP_no_adaptation
+  unsupported_or_disagreeing_comparison: preserve_failure_sidecar_and_returned_evaluation_evidence_then_STOP
+  old_records: immutable_no_retroactive_PASS_rewrite
+operational_execution:
+  implementation: scripts/run_vla_five_checkpoint_contrast_recovery_v2.py
+  native_body: unchanged_V1_one_cell_worker_via_explicit_exception_safe_restored_operational_hooks
+  evaluation: unchanged_original_frozen_evaluate_episode
+  per_process: exactly_one_scientific_cell_no_between_cell_native_transition
+  ordering: ready_PID_then_durable_CLAIM_then_GO_then_native_imports_then_assigned_model_then_sole_environment
+  completed: exclusive_fsynced_result_plus_bound_completion_marker_not_exit_code_alone
+  parent: same_post_exit_reload_provenance_and_canonical_validator_in_commission_and_study
+  predictions: journal_every_actual_reached_prediction_no_filtering_or_exclusion
+  historical_native_crash_root_cause: UNKNOWN
+  metadata_fix_explains_native_crash: false
+  preserved_diagnostics: [faulthandler, stderr, exit_code, PID, process_resource_telemetry, unavailable_metric_status]
+missingness:
+  claimed_incomplete_native_exit: TECHNICAL_MISSING_NATIVE_RUNTIME
+  other_claimed_incomplete: TECHNICAL_MISSING_OTHER
+  preclaim_failure: UNSTARTED_with_operational_evidence_and_stop
+  valid_completion_then_native_exit: retain_COMPLETE_and_count_native_termination
+  orphan_claim: STOP_never_retry
+  missing_scientific_outcome: null_not_task_failure_or_gate_rejection
+systemic_stop:
+  maximum_native_missing: 2
+  rule: second_new_study_worker_native_termination_regardless_signature_including_postcompletion_native_exits
+  first_native_event_continuation_requires: [healthy_parent, valid_frozen_hashes, reaped_child, no_scientific_integrity_failure, no_positive_systemic_resource_failure_evidence]
+  immediate_stop: [scientific_or_completion_hash_integrity_failure, non_native_worker_error, unverifiable_cleanup, parent_handshake_or_publication_error, positive_container_OOM_event_increase, reaped_worker_PID_still_listed_in_GPU_query, v2_parent_reconciliation_mismatch]
+  old_study_or_nonstudy_diagnostic_events_counted_as_new: false
+  terminal: durable_QUEUE_EXHAUSTED_or_PROSPECTIVE_STOP_no_automatic_restart
+  exceptional_authority_or_storage_guard_failure: STOP_preserve_bytes_no_next_claim_no_automatic_success_claim
+scientific_invariants:
+  original_source_checkpoint_scene_and_asset_hashes: unchanged
+  command: Set the table.
+  model_training_seeds: [42, 123, 2026, 3407, 7777]
+  environment_seeds: original12001_through12030_without_redraw
+  conditions: {clean: null, moderate: 0.5, strong: 0.25}
+  contrast_scope: independent_copy_of_native_gate_RGB_only
+  unchanged: [controller_RGB, evaluator_inputs, physics_state, randomization, preprocessing, normalization, tokenizer, logits, confidence_handling, legal_phase_sets, completed_progress_route, authorization, recovery, timeout, physical_success_definition, endpoint, estimator, paired_tests, Holm_family, offline_comparison_plan]
+reconciliation:
+  implementation: scripts/reconcile_vla_five_checkpoint_contrast_recovery_v2.py
+  population: two_retained_plus_new_complete_plus_native_missing_plus_other_missing_plus_unstarted_equals480
+  eligibility: all480_COMPLETE_and_all_original_integrity_criteria_pass_under_prospective_V2_comparisons
+  incomplete_or_integrity_blocked: counts_only_no_available_case_estimator_no_imputation
+  historical_comparison_projection: separately_provenanced_copy_changes_only_retained_model42_clean_matched_isolation_metadata_for_unchanged_analysis
+  original_historical_result_and_flag: unchanged
+  numerical_analysis: original_analyze_rows_unchanged
+  primary_family: original_ten_within_model_contrast_minus_clean_exact_McNemar_Holm10_unadjusted_Tango95_intervals
+  shared_control: thirty_shared_ungated_episodes_not_five_independent_control_samples
+  offline_join: existing_frozen_strong_contrast_artifact_only_n5_descriptive_no_general_correlation
+  visualization: original_hash_bound_validator_with_only_per_variant_namespace_lookup_and_union_inventory_routing
+  retained_visual_stream: V1_seed12001_model42_clean
+  new_visual_streams: remaining_fourteen_seed12001_streams_in_V2_namespace
+  no_image_rewrite_or_regeneration: true
+  compact_provenance: ordered_raw_result_refs_plus_explicit_comparison_override_and_view_digest_no_scientific_field_changes
+execution_gate:
+  require: [twenty_clean_fresh_nonstudy_workers, thirty_actual_tuple_list_reference_boundaries, twenty_asymmetric_protocol_reference_audits, same_full_parent_reconciliation_PASS, regression_tests_PASS, exact_478_queue, all_source_and_artifact_hash_bindings, committed_amendment_and_evidence, private_remote_HEAD_equals_execution_HEAD]
+  Experiment_A_A3_Phase5_manuscripts_figures: immutable
+  Experiment_C: unauthorized
+  final_action: reconcile_verify_commit_push_report_then_STOP_for_author_review
