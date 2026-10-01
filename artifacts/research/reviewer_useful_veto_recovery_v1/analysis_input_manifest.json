@@ -1,0 +1,160 @@
+{
+  "input_artifacts": {
+    "observability": {
+      "path": "artifacts/research/reviewer_useful_veto_recovery_v1/combined_annotations.json",
+      "sha256": "b408d4b46a22b6f513d34d5bb7508f0871e16f20ff37e564853a887b0559c998"
+    },
+    "predictions": {
+      "path": "artifacts/research/reviewer_useful_veto_recovery_v1/inference/predictions.json",
+      "sha256": "9b0ce004473baa6742681050ca34eaae8758b271cde0a7c0cfc2352dbb8a4574"
+    },
+    "study": {
+      "path": "artifacts/research/useful_veto_study.json",
+      "sha256": "6b8df5d72c893dfc62eccd6a972b93d146f34ff82cccb26dbf2a0a9f34420aae"
+    }
+  },
+  "model_panels": {
+    "image_only": [
+      "image_only_42",
+      "image_only_123",
+      "image_only_2026",
+      "image_only_3407",
+      "image_only_7777"
+    ],
+    "multimodal": [
+      "vla_42",
+      "vla_123",
+      "vla_2026",
+      "vla_3407",
+      "vla_7777"
+    ]
+  },
+  "models": {
+    "always_continue": {
+      "kind": "always_continue"
+    },
+    "canonical_text_constant_control": {
+      "kind": "canonical_text_constant_control"
+    },
+    "deterministic_drawer": {
+      "kind": "deterministic_drawer"
+    },
+    "image_only_123": {
+      "checkpoint_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_123/checkpoint.pt",
+      "checkpoint_sha256": "9dd3ccbe3d946d97393bd44416e2528fe4a2dfd5a2b48274124edce69e851042",
+      "fit_seed": 123,
+      "kind": "image_only"
+    },
+    "image_only_2026": {
+      "checkpoint_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_2026/checkpoint.pt",
+      "checkpoint_sha256": "6c647e4f2578e4c7232d91d774f5f5dfc9c403bfb04f8f6c8760a222d5571915",
+      "fit_seed": 2026,
+      "kind": "image_only"
+    },
+    "image_only_3407": {
+      "checkpoint_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_3407/checkpoint.pt",
+      "checkpoint_sha256": "2b286adb2c2ab33adce15951596971ae151aea201be9d2e82b45dff939ce0de3",
+      "fit_seed": 3407,
+      "kind": "image_only"
+    },
+    "image_only_42": {
+      "checkpoint_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_42/checkpoint.pt",
+      "checkpoint_sha256": "2008b84c084a67d9a6302333ae468a05f7641f15746f3d364ce3f935175687d3",
+      "fit_seed": 42,
+      "kind": "image_only"
+    },
+    "image_only_7777": {
+      "checkpoint_path": "artifacts/models/reviewer_useful_veto_v1/image_only/seed_7777/checkpoint.pt",
+      "checkpoint_sha256": "9d7a4380bb2a89560ca3494d86957942ecc0f4fb691d163d413b02ac5ab389ab",
+      "fit_seed": 7777,
+      "kind": "image_only"
+    },
+    "vla_123": {
+      "checkpoint_path": "artifacts/models/vla_planner_multiseed/seed_123/checkpoint.pt",
+      "checkpoint_sha256": "8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347",
+      "fit_seed": 123,
+      "kind": "multimodal"
+    },
+    "vla_2026": {
+      "checkpoint_path": "artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt",
+      "checkpoint_sha256": "6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98",
+      "fit_seed": 2026,
+      "kind": "multimodal"
+    },
+    "vla_3407": {
+      "checkpoint_path": "artifacts/models/vla_planner_multiseed/seed_3407/checkpoint.pt",
+      "checkpoint_sha256": "aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5",
+      "fit_seed": 3407,
+      "kind": "multimodal"
+    },
+    "vla_42": {
+      "checkpoint_path": "artifacts/models/vla_planner_multiseed/seed_42/checkpoint.pt",
+      "checkpoint_sha256": "0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6",
+      "fit_seed": 42,
+      "kind": "multimodal"
+    },
+    "vla_7777": {
+      "checkpoint_path": "artifacts/models/vla_planner_multiseed/seed_7777/checkpoint.pt",
+      "checkpoint_sha256": "1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22",
+      "fit_seed": 7777,
+      "kind": "multimodal"
+    }
+  },
+  "protocol": {
+    "path": "eval/research/useful_veto_protocol_final.yaml",
+    "sha256": "71573f574c54c526e21cabd07b7dcb5b522a4edc90f9a4ea9a256903cf86022f"
+  },
+  "schema_version": "mise.useful-veto.analysis-input.v1",
+  "source_seeds": [
+    11001,
+    11002,
+    11003,
+    11004,
+    11005,
+    11006,
+    11007,
+    11008,
+    11009,
+    11010,
+    11011,
+    11012,
+    11013,
+    11014,
+    11015,
+    11016,
+    11017,
+    11018,
+    11019,
+    11020,
+    11021,
+    11022,
+    11023,
+    11024,
+    11025,
+    11026,
+    11027,
+    11028,
+    11029,
+    11030,
+    11031,
+    11032,
+    11033,
+    11034,
+    11035,
+    11036,
+    11037,
+    11038,
+    11039,
+    11040,
+    11041,
+    11042,
+    11043,
+    11044,
+    11045,
+    11046,
+    11047,
+    11048,
+    11049,
+    11050
+  ]
+}
