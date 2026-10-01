@@ -1,0 +1,178 @@
+{
+  "both_saved_JSON_rows_comparison": {
+    "common_controller_render_count": 13,
+    "common_gate_phases": [],
+    "controller_trace_lengths": [
+      13,
+      13
+    ],
+    "controller_trace_mismatch_indices": [],
+    "gate_boundary_mismatches": [],
+    "initial_environment_mismatches": [],
+    "passed": true
+  },
+  "category_count_caveat": "The retained row has failure_category=success despite a failed matched-isolation flag. A zero mixed_other count does not mean zero integrity findings.",
+  "classification": "POSTHOC_READ_ONLY_METADATA_DIAGNOSIS_NOT_A_STUDY_EPISODE",
+  "commissioning_coverage_gap": "Non-study mode returns empty matched-isolation checks; the JSON-reference versus runtime-tuple boundary was not exercised. Synthetic fixtures did not cover this tuple/list round trip.",
+  "current_stop": {
+    "native_fault": false,
+    "reason": "scientific_integrity_failure",
+    "recorded_comparison": {
+      "common_controller_render_count": 13,
+      "common_gate_phases": [],
+      "controller_trace_lengths": [
+        13,
+        13
+      ],
+      "controller_trace_mismatch_indices": [],
+      "gate_boundary_mismatches": [],
+      "initial_environment_mismatches": [
+        "randomization"
+      ],
+      "passed": false
+    },
+    "recorded_integrity_failures": 1,
+    "valid_completion_retained": true,
+    "worker_returncode": 2
+  },
+  "model_or_simulator_execution": false,
+  "observed_new_gate_decisions": [
+    {
+      "accepted": true,
+      "decision_index": 0,
+      "expected_phase": 1,
+      "legal_set": [
+        1
+      ],
+      "predicted_phase": 1
+    },
+    {
+      "accepted": true,
+      "decision_index": 1,
+      "expected_phase": 2,
+      "legal_set": [
+        1,
+        2
+      ],
+      "predicted_phase": 1
+    },
+    {
+      "accepted": true,
+      "decision_index": 2,
+      "expected_phase": 3,
+      "legal_set": [
+        2,
+        3
+      ],
+      "predicted_phase": 2
+    },
+    {
+      "accepted": true,
+      "decision_index": 3,
+      "expected_phase": 4,
+      "legal_set": [
+        3,
+        4
+      ],
+      "predicted_phase": 3
+    },
+    {
+      "accepted": true,
+      "decision_index": 4,
+      "expected_phase": 5,
+      "legal_set": [
+        4,
+        5
+      ],
+      "predicted_phase": 5
+    },
+    {
+      "accepted": true,
+      "decision_index": 5,
+      "expected_phase": 6,
+      "legal_set": [
+        5,
+        6
+      ],
+      "predicted_phase": 5
+    }
+  ],
+  "original_failure_flag_modified": false,
+  "original_native_crash_root_cause": "UNKNOWN",
+  "reconstructed_comparison_exactly_equals_retained_flag": true,
+  "result_or_frozen_source_modified": false,
+  "resumption_authorized": false,
+  "runtime_type_reconstruction_scope": "Types follow the hash-bound executed constructor and evaluator; this is not another runtime observation or physical replay.",
+  "saved_json_field_equalities": {
+    "action_sha256": true,
+    "all_controller_render_records": true,
+    "completed_steps": true,
+    "control_steps": true,
+    "independent_full_task_success": true,
+    "initial_qpos_sha256": true,
+    "physics_qpos_sha256": true,
+    "randomization": true,
+    "recovery_attempts": true,
+    "simulation_seconds": true,
+    "success": true
+  },
+  "schema_version": "mise.research.vla-contrast-recovery-stop-metadata-audit.v1",
+  "scientific_rows_reevaluated": 0,
+  "scope": "The observed population remains 2 COMPLETE and 478 UNSTARTED out of480. Preserve the stop; no estimator, correction or rerun is authorized by this audit.",
+  "source_derived_diagnosis": "Fresh object_offsets_m values are tuples; JSON-loaded reference offsets are lists. Frozen direct dictionary inequality rejects those equal-number but different-type values.",
+  "source_derived_tuple_candidate_vs_JSON_reference_comparison": {
+    "common_controller_render_count": 13,
+    "common_gate_phases": [],
+    "controller_trace_lengths": [
+      13,
+      13
+    ],
+    "controller_trace_mismatch_indices": [],
+    "gate_boundary_mismatches": [],
+    "initial_environment_mismatches": [
+      "randomization"
+    ],
+    "passed": false
+  },
+  "sources": {
+    "audit_implementation": {
+      "path": "scripts/audit_vla_contrast_recovery_stop.py",
+      "sha256": "9d7a74715aeabf70e928243e593683901aeb3b6d5e1f2ac3ca150078e7967a84"
+    },
+    "frozen_environment_constructor": {
+      "path": "src/mise/full_task.py",
+      "sha256": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7"
+    },
+    "frozen_evaluator": {
+      "path": "scripts/run_vla_closed_loop_contrast.py",
+      "sha256": "264111c61e6ab4f99d9f5e550521e1000c654de1e688d55aa3361ae3a5f9c1bb"
+    },
+    "frozen_recovery_runner": {
+      "path": "scripts/run_vla_five_checkpoint_contrast_recovery.py",
+      "sha256": "1b1052ecf2b052a2f4dd4ecedc2a750e8018b4881795f3d877b9ec04be04339f"
+    },
+    "new_completed_cell": {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v1/episodes/seed_12001_model_42_clean.json",
+      "sha256": "a712f171b97e4de56525030a63fc48dcbf3dcd9d3556a2f3089f2bc44c44eb70"
+    },
+    "preserved_control": {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_v1_episodes/seed_12001_ungated.json",
+      "sha256": "7ac537f3ab55a197515ccf18bd39abb9a0ad2ad0055df253755fd6b7b7844d8d"
+    },
+    "terminal": {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v1/terminal.json",
+      "sha256": "5a8cf0413c79a0e5f0c3691079907935ab425096b6dc97cae0b1555b916fc775"
+    },
+    "worker_exit": {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v1/worker_exits/seed_12001_model_42_clean.json",
+      "sha256": "963bf6269bed9df15715e5869fa334aa17e22fb3e99b9ae430c9338bb1368705"
+    }
+  },
+  "status": "SOURCE_DERIVED_TYPE_MISMATCH_REPRODUCED_WITHOUT_NATIVE_EXECUTION",
+  "type_only_paths": [
+    "randomization.object_offsets_m.fork",
+    "randomization.object_offsets_m.mug",
+    "randomization.object_offsets_m.plate",
+    "randomization.object_offsets_m.spoon"
+  ]
+}
