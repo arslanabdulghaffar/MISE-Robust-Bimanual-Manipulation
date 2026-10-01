@@ -1,0 +1,146 @@
+schema_version: mise.research.vla-five-checkpoint-contrast-operational-recovery.v1
+status: FROZEN_READY_FOR_EXECUTION
+declaration: |
+  THIS IS AN OPERATIONAL RECOVERY AMENDMENT.
+  NO SCIENTIFIC FACTOR OR ESTIMAND HAS CHANGED.
+author_approval:
+  path: docs/research/experiment-b-recovery-author-approval.txt
+  sha256: 62f5fa288199a17d9f2ff82aaba8cdca9a08f32f74caef54dc914beb4efa428c
+original_protocol:
+  path: eval/research/vla_five_checkpoint_contrast_protocol_final.yaml
+  sha256: f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2
+execution_freeze_commit: 600edc2e70bbaaf61289c8f28df04a848d02255c
+interruption_commit: 2a6466c7c28ae0358cfa7d62e26b0b59a52c6314
+completed_cell:
+  seed: 12001
+  variant: ungated
+  cell_id: seed_12001_ungated
+  path: artifacts/research/vla_five_checkpoint_contrast_v1_episodes/seed_12001_ungated.json
+  sha256: 7ac537f3ab55a197515ccf18bd39abb9a0ad2ad0055df253755fd6b7b7844d8d
+  rerun: forbidden
+queue:
+  path: artifacts/research/vla_five_checkpoint_contrast_recovery_queue.json
+  sha256: a8a5d2e43fc42dc36c5586fca5cd304a5b7c98091da3646f5966871794e4124e
+  assigned_total: 480
+  completed_retained: 1
+  unstarted_eligible: 479
+  ordering: exact_original_schedule_suffix_without_first_completed_control
+  replacements: forbidden
+implementation_sha256:
+  scripts/run_vla_five_checkpoint_contrast_recovery.py: 1b1052ecf2b052a2f4dd4ecedc2a750e8018b4881795f3d877b9ec04be04339f
+  scripts/reconcile_vla_five_checkpoint_contrast_recovery.py: 2cad1389bb6f3e0e4f39e67862bf888df573891b273c3ed34e824bfa561594af
+  scripts/diagnose_vla_five_checkpoint_native.py: 18aee2d201cae1a8b04e430692ff56c59dcf45dc0c789e6e00e50337e82c009f
+  tests/test_vla_five_checkpoint_contrast_recovery.py: de70e5341c2b7c8e3b6ef540cc1c178bb718c75993769361bdd619c5007ad768
+  tests/test_vla_five_checkpoint_contrast_recovery_reconciliation.py: 76680b6ca3d151a5de8ae3062dc2ea71c30a75487cf42d5cabf5d9ff0fea230a
+  tests/test_vla_five_checkpoint_native_diagnostics.py: ca74863900d9cae157bb4e8242ddbb5f1410f69b8cba4782618486983c128eb1
+  docs/research/operational-source-snapshots/recovery-commission-v1.py.txt: c06d1f62703d00753186fb6edb5d66f7536c998b20d39d97b6f02a7d8db3e169
+outputs:
+  namespace: artifacts/research/vla_five_checkpoint_contrast_recovery_v1
+  visualization: artifacts/research/vla_five_checkpoint_contrast_recovery_v1/visualization/seed_12001
+diagnostic_commissioning:
+  manifest_path: eval/research/vla_five_checkpoint_contrast_recovery_commission_v2.json
+  manifest_sha256: 75185d67095186c510aeb1c2f39b1a9069bf9cbdd6f7b5067156a0340abd8139
+  summary_path: artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/summary.json
+  summary_sha256: 7514b75c2c0aa1eeb20e738f525431775bb82a3b9c8c3f6bd790035ba99c70db
+  final_source_workers_assigned: 10
+  final_source_clean_worker_exits: 10
+  final_source_native_terminations: 0
+  prior_round: preserved_v1_ten_clean_workers_exact_executed_source_snapshot_retained
+  all_rounds_unique_nonstudy_workers: 20
+  pass_criteria: structural_invariants_hashes_journal_equality_clean_exit_process_reaping_no_positive_resource_health_warning
+  task_success_or_class_accuracy_required: false
+  repeated_fixture_determinism: separate_A_B_C_E_state_pixel_and_synthetic_prediction_checks_not_repeated_episode_parity
+  initial_round_audit:
+    path: artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1_audit.json
+    sha256: 979f1ec4689bca673421c25e42e38c3f9663b7e8546f7a6a4469802cde2af470
+  final_round_audit:
+    path: artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2_audit.json
+    sha256: d04bbb16f1ff74cf7e8eb66552e00a69d83657418146459c0b8cac1d05248424
+native_diagnosis:
+  plan:
+    path: artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/diagnostic_plan.json
+    sha256: 4b84b5f36d8dd3534a6fa9047bcb2a881a0d519f622f43dc9d613d65c82e9d08
+  summary:
+    path: artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/summary.json
+    sha256: b8483f3fd9355f8a50971f7a26c2686741175cdc78859dae4d73b29e22137cf9
+  observations: A_B_C_E_clean_D_F_SIGSEGV_after_rendered_environment_close_before_first_model_constructor_return
+  captured_trace: truncated_Python_faulthandler_import_stack_not_native_C_backtrace
+  original_crash_root_cause: UNKNOWN
+  specific_dependency_cause: NOT_ESTABLISHED
+  mitigation: avoid_reproduced_transition_via_model_before_one_environment_in_fresh_child
+pure_verification:
+  total_tests_passed: 134
+  five_checkpoint_suite: 113
+  paired_binary_suite: 21
+  final_log:
+    path: artifacts/research/vla_five_checkpoint_contrast_recovery_verification_tests_final.log
+    sha256: c0f107a44e2dd9a76019b0af0153e1fa4a801572e15655f8ee4a4a48bad409a9
+  independent_reviews: final_worker_reconciler_queue_and_both_commissioning_rounds_passed
+  native_or_study_execution_in_pure_tests: false
+operational_changes:
+  architecture: exactly_one_assigned_episode_per_fresh_native_process
+  parent: lightweight_orchestrator_without_model_or_simulator_imports
+  child_order: ready_PID_then_durable_parent_CLAIM_then_GO_then_native_imports_then_model_if_gated_then_one_environment
+  evaluation_function: original_frozen_evaluate_episode_imported_byte_unchanged
+  environment_close: unchanged_evaluator_closes_environment_before_return_and_before_result_publication
+  completion_order: evaluation_return_then_exclusive_fsynced_result_then_bound_completion_marker_then_child_telemetry_then_normal_process_exit
+  exit: normal_interpreter_exit_no_os_exit_shortcut
+  per_prediction_journal: exclusive_fsynced_append_after_actual_prediction_before_frame_bookkeeping_no_filtering
+  checkpoint_lifecycle: load_only_assigned_checkpoint_before_environment_no_second_cell_or_second_environment
+  model_first_calls: one_actual_cold_first_call_per_reached_gated_cell_nominal450_not_original150
+  latency_scope: preserve_all_actual_calls_with_frozen_timing_no_warmup_no_deployment_comparison
+  visualization: unchanged_native256_gate_capture_only_original_prespecified_seed12001_fifteen_gated_streams
+claim_rules:
+  exclusive: true
+  durable_before_native_import_and_evaluation: true
+  fields: [cell_id, seed, variant, model_seed, checkpoint, condition, parent_commit, protocol_sha256, amendment_sha256, launch_sha256, recovery_authority, worker_pid, parent_pid, start_timestamp]
+  orphan_claim: stop_preserve_never_retry_never_invent_native_diagnosis
+  completed: valid_result_and_bound_completion_marker_not_process_exit_alone
+  valid_completion_followed_by_native_exit: retain_scientific_completion_count_native_event_for_stop_rule
+  native_exit_before_valid_completion: TECHNICAL_MISSING_NATIVE_RUNTIME
+  native_signals: [SIGSEGV, SIGABRT, SIGBUS, SIGILL, SIGFPE, SIGKILL]
+  native_signal_interpretation: termination_classification_only_not_a_causal_diagnosis_including_SIGKILL
+  other_claimed_incomplete: TECHNICAL_MISSING_OTHER
+  unclaimed_startup_failure: UNSTARTED_with_operational_failure_evidence_and_stop
+  missing_scientific_outcome: null_never_task_failure_or_gate_rejection
+  rerun_any_claimed_cell: forbidden
+  replacement_seed_or_checkpoint: forbidden
+resource_telemetry:
+  per_worker: [PID, cell, parent_start, child_start, end_time, wall_seconds, starting_RSS, observed_peak_RSS, last_alive_RSS_where_available, child_ending_RSS_where_available, container_memory_before_after, CUDA_device, GPU_memory_before_peak_after_where_available, return_code, completion_status]
+  native_crash_unavailable_end_metrics: explicitly_unavailable_never_imputed
+  external_GPU_process_visibility: permissions_or_MIG_unavailability_reported_not_inferred_as_zero
+  parent_peak_zero_sentinel: zero_means_no_RSS_sample_if_no_sample_was_observed_not_zero_actual_memory_child_peak_used_when_available
+  interpretation: operational_lifecycle_only_not_deployment_performance
+systemic_stop:
+  maximum_native_missing: 2
+  rule: stop_on_second_new_worker_native_termination_regardless_signature_including_postcompletion_native_exits
+  first_native_event_continuation_requires: [healthy_parent, valid_frozen_hashes, reaped_child, no_scientific_integrity_failure, no_positive_systemic_resource_failure_evidence]
+  immediate_stop: [scientific_or_completion_hash_integrity_failure, non_native_worker_error, unverifiable_worker_cleanup, parent_handshake_or_publication_error, positive_container_OOM_event_increase, reaped_worker_PID_still_listed_in_GPU_process_query]
+  original_interruption_and_nonstudy_diagnostic_faults: not_counted_as_new_recovery_study_worker_events
+  terminal: durable_QUEUE_EXHAUSTED_or_PROSPECTIVE_STOP_no_automatic_restart
+  exceptional_authority_or_storage_guard_failure: stop_before_next_claim_preserve_all_bytes_require_explicit_audit_no_automatic_terminal_or_reconciliation_success_is_claimed
+scientific_invariants:
+  all_original_source_checkpoint_scene_asset_hashes: unchanged
+  command: Set the table.
+  model_training_seeds: [42, 123, 2026, 3407, 7777]
+  environment_seeds: original12001_through12030_without_redraw
+  condition_factors: {clean: null, moderate: 0.5, strong: 0.25}
+  transform_scope: independent_copy_of_native_gate_RGB_only
+  unchanged: [controller_RGB, evaluator_inputs, physics_state, randomization, normalization, tokenizer, logits, confidence_handling, legal_phase_sets, authorization, recovery, timeout, physical_success_definition, ordering, endpoint, estimator]
+  matched_isolation: unchanged_frozen_crossrow_comparisons_using_original_or_new_durable_reference
+  missing_reference: explicitly_unavailable_never_imputed_never_claimed_pass
+reconciliation:
+  implementation: scripts/reconcile_vla_five_checkpoint_contrast_recovery.py
+  population: original_control_plus_new_completed_plus_native_missing_plus_other_missing_plus_unstarted_equals480
+  verify: [unique_cell_IDs, exact_assignment_order, no_duplicates, no_replacements, original_control_hash, source_and_checkpoint_hashes, claims, completion_markers, result_hashes, prediction_journals, worker_telemetry, prospective_stop_rule]
+  complete480: invoke_original_analyze_rows_unchanged_and_original_native_visual_validator_with_only_operational_output_root_redirected
+  any_incomplete_cell: withhold_frozen_complete_population_analysis_counts_only_no_available_case_rates_or_estimator
+  primary_family: original_ten_within_model_contrast_minus_clean_exact_McNemar_tests_Holm10_Tango95_unadjusted_intervals
+  shared_control: thirty_shared_ungated_episodes_not_five_independent_control_samples
+  offline_join: original_frozen_strong_contrast_offline_artifact_no_new_evaluation
+  canonical_outputs: original_study_analysis_publication_data_paths_exclusive_new_writes_only
+execution_gate:
+  require: [final_commissioning_pass, verified_tests, source_and_queue_bindings, committed_amendment_and_evidence, private_remote_HEAD_equals_execution_HEAD]
+  experiment_A_A3_Phase5_manuscripts_figures: remain_frozen
+  experiment_C: unauthorized
+  after_queue_exhaustion_or_stop: reconcile_verify_commit_push_report_then_STOP_for_author_review

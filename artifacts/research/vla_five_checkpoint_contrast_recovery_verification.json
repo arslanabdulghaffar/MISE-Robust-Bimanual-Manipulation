@@ -1,0 +1,985 @@
+{
+  "schema_version": "mise.research.vla-five-checkpoint-contrast-recovery-preexecution-verification.v1",
+  "status": "PASS_PENDING_COMMIT_AND_PRIVATE_REMOTE_AUTHORITY",
+  "base_research_commit": "2a6466c7c28ae0358cfa7d62e26b0b59a52c6314",
+  "original_execution_freeze": "600edc2e70bbaaf61289c8f28df04a848d02255c",
+  "original_protocol_sha256": "f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2",
+  "preserved_control_sha256": "7ac537f3ab55a197515ccf18bd39abb9a0ad2ad0055df253755fd6b7b7844d8d",
+  "assigned_total": 480,
+  "completed_study_cells": 1,
+  "unstarted_study_cells": 479,
+  "new_study_cells_executed": 0,
+  "native_diagnosis": {
+    "cases": 6,
+    "clean_exits": 4,
+    "SIGSEGV_cases": [
+      "D",
+      "F"
+    ],
+    "cause_of_original_fault": "UNKNOWN",
+    "captured_trace": "truncated Python faulthandler import stack, not a native C/C++ backtrace"
+  },
+  "commissioning": {
+    "initial_round": {
+      "assigned": 10,
+      "clean_exits": 10,
+      "native_terminations": 0
+    },
+    "final_source_round": {
+      "assigned": 10,
+      "clean_exits": 10,
+      "native_terminations": 0
+    },
+    "distinct_nonstudy_seeds": 20,
+    "no_reruns_or_replacements": true,
+    "passed": true
+  },
+  "pure_tests": {
+    "five_checkpoint_tests": 113,
+    "paired_binary_tests": 21,
+    "total_passed": 134,
+    "failures": 0,
+    "final_log": "artifacts/research/vla_five_checkpoint_contrast_recovery_verification_tests_final.log",
+    "no_model_or_simulator_execution": true
+  },
+  "independent_review": {
+    "worker_claim_completion_cleanup": "PASS",
+    "reconciliation_missingness_stop_and_frozen_analysis": "PASS",
+    "both_commissioning_namespaces": "PASS",
+    "exact_480_registry_and_479_suffix": "PASS"
+  },
+  "frozen_input_reverification": {
+    "original_bound_sources": 46,
+    "frozen_checkpoints": 5,
+    "scene": 1,
+    "scene_assets": 13,
+    "all_match": true,
+    "original_tracked_files_modified": false
+  },
+  "guard_validation_command": "python3 scripts/run_vla_five_checkpoint_contrast_recovery.py --validate-only",
+  "guard_validation_exit": 0,
+  "resource_qualification": "Process reaping verified; devicewide GPU process memory unavailable due permissions. No deployment-performance or root-cause inference.",
+  "staged_inventory_expected_count_including_this_file": 230,
+  "excluded_empty_lockfiles": 2,
+  "protected_unrelated_untracked_files": "Six pre-existing unrelated files excluded from reads, hashing and staging.",
+  "inventory": [
+    {
+      "sha256": "1354f562738958afa6fc889cd5f57951888938da4f12417fb5387e0bde5efa16",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/A/events.jsonl"
+    },
+    {
+      "sha256": "4cb4563d51ccf0495c0873c8fe50ff744fa578a61d73445024ba4bc4ecca0a04",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/A/returned.json"
+    },
+    {
+      "sha256": "4554f0a9457c598137eebb3ed58b3111d651a6aa514d921bdc0a5471d38be8c4",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/A_exit.json"
+    },
+    {
+      "sha256": "1354f562738958afa6fc889cd5f57951888938da4f12417fb5387e0bde5efa16",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/A_stderr_stdout.log"
+    },
+    {
+      "sha256": "fb0ed654e44baaa5681e374660825e26175ccba295274e9aba9a67230f92a597",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/B/events.jsonl"
+    },
+    {
+      "sha256": "b6edd14c7de076f51dbd2497225e7757cb256e47ca01ffe845df29789f2526a2",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/B/returned.json"
+    },
+    {
+      "sha256": "8f043cd55414d3401900728897ea33cc74e1794bdcc55599005605e3a2c7b344",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/B_exit.json"
+    },
+    {
+      "sha256": "fb0ed654e44baaa5681e374660825e26175ccba295274e9aba9a67230f92a597",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/B_stderr_stdout.log"
+    },
+    {
+      "sha256": "25387dc5f9af97f0c7ff782d75ac530a4c08b1653d4eb4b966ab5d6e41ab37ed",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/C/events.jsonl"
+    },
+    {
+      "sha256": "74055da51cb85fb72d3eb88d414fa15ec1a79ac88449438e2e91daedff5c6dc6",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/C/returned.json"
+    },
+    {
+      "sha256": "2de197437e8ddd36d43950fdba51f44529ea4c353238d6badfe6d252f4658953",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/C_exit.json"
+    },
+    {
+      "sha256": "25387dc5f9af97f0c7ff782d75ac530a4c08b1653d4eb4b966ab5d6e41ab37ed",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/C_stderr_stdout.log"
+    },
+    {
+      "sha256": "1aa88c8ab58bb58cf0cb46ae89b31e01ada3b17da3e4242ee5cb3e3a8512c5ef",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/D/events.jsonl"
+    },
+    {
+      "sha256": "51bf9aeccb0ba29311c76b00b578312793dbe9d803c6a17733ac4dda9d4165c4",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/D_exit.json"
+    },
+    {
+      "sha256": "bf1378c6d117d0b85d04df479aad31d62830cdc50243b835bb6be607462c170e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/D_stderr_stdout.log"
+    },
+    {
+      "sha256": "b988323c8d81f2431e6c3face129ffd88c63c231d91919d05679484cb738f5bd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/E/events.jsonl"
+    },
+    {
+      "sha256": "e80dfc81a3a3d19760372f9ef5ef84f8a5de417985b6606a9dabb58ae43523f4",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/E/returned.json"
+    },
+    {
+      "sha256": "55733dc8ddf0ec6f1b711288afc9d31e6d106f1a10fd662bcff445dd5ece305a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/E_exit.json"
+    },
+    {
+      "sha256": "b988323c8d81f2431e6c3face129ffd88c63c231d91919d05679484cb738f5bd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/E_stderr_stdout.log"
+    },
+    {
+      "sha256": "4d7d6384cdde12c4b00627b306b8fe331ece47c6ee3de83269a65f0122b99034",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/F/diagnostic_ungated_completion.json"
+    },
+    {
+      "sha256": "0b0784d43a5607a39a7b3d4824bda1ec674d132da7b9b8106eb3237e19bbe6ed",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/F/diagnostic_ungated_result.json"
+    },
+    {
+      "sha256": "8f7f40cd0cd56485b9f74cb296b090712a72390a9b9828b37cbc95bf778ae565",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/F/events.jsonl"
+    },
+    {
+      "sha256": "75028fb8bd8f6052dab0136b0412bd2c07c6970953fd6c91ae14501841e5bcb1",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/F_exit.json"
+    },
+    {
+      "sha256": "4ad704abe450e58fdb74c8e30bddb53db28d601cf007e6ae6fb29a68c77277e3",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/F_stderr_stdout.log"
+    },
+    {
+      "sha256": "4b84b5f36d8dd3534a6fa9047bcb2a881a0d519f622f43dc9d613d65c82e9d08",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/diagnostic_plan.json"
+    },
+    {
+      "sha256": "b8483f3fd9355f8a50971f7a26c2686741175cdc78859dae4d73b29e22137cf9",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_native_diagnostics_v1/summary.json"
+    },
+    {
+      "sha256": "df149fceae02f60baae88d07c3d1f54f3573c63f76fce20bdd886fc483e75e15",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990111_ungated.json"
+    },
+    {
+      "sha256": "17d83327460ef202c948f59af06fb548ccd128608cfa1127819c9f43043542fc",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990112_model_42_clean.json"
+    },
+    {
+      "sha256": "77115201426fc7dcf584e6bd80466b69e73735a82f9fcda114bd200fe6fb918f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990113_model_123_moderate.json"
+    },
+    {
+      "sha256": "5faf6abffedee6bc5891e3bec24cbc1d243c840ba6a2e1ea8d0344c516eb8400",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990114_model_2026_strong.json"
+    },
+    {
+      "sha256": "b0db0c487596f41c67d1e472584cd4fb95e733844f70e20e3d8747a26b3d0117",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990115_model_3407_clean.json"
+    },
+    {
+      "sha256": "d154a0f8b849bbfaae9b8a8df62b566ff2c30cb4dfacf626a6b2271caca908f9",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "a9dbad1ae2ae631a5f0e7d992e5b7a891b7d5a064870c3b5bd1822e9e929d2e7",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990117_ungated.json"
+    },
+    {
+      "sha256": "f0bda58ed8f190635aa3de9a0017a67fd8f7e4b4ac58fc4aa1583e9a1653b70e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990118_model_42_strong.json"
+    },
+    {
+      "sha256": "6d96df6d75e10dc47e855e128cf482b834e1ff4bb7ad39d3f6ad7c4914acaf34",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990119_model_123_clean.json"
+    },
+    {
+      "sha256": "efe4517bcafb39a1848d4607f6614830a271405be04a8b170ed67ee7398b506a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/child_telemetry/seed_990120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "f019e3cd39ae864915e4d64f8772ca9eadecb343d079213d5e7c5c64f529aa0b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990111_ungated.json"
+    },
+    {
+      "sha256": "7de0425a1ffca1dcb5c0ce252532d5ef7fe1c849c390e68075d4a203b75f87b1",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990112_model_42_clean.json"
+    },
+    {
+      "sha256": "21d5bc647a209c5f38879215c0b7699c1b727314e14653d04d2ff5e8885cb1d2",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990113_model_123_moderate.json"
+    },
+    {
+      "sha256": "5efe515b7c495e412ad4e5f1864de78d5d34eb6c236e27836d7837a8d7247e7a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990114_model_2026_strong.json"
+    },
+    {
+      "sha256": "9c81abc7b20fd176dfa86c5fea2baaa3cd642c251b931a385189a7001669be86",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990115_model_3407_clean.json"
+    },
+    {
+      "sha256": "45b09792ab6e272b60700a6f1a11f27546a71337733b7439bc0009d28ae88de1",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "5dcbda5c7b387fd3ada16b144f83846366d3d973d643e96c49f551e4280dba68",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990117_ungated.json"
+    },
+    {
+      "sha256": "3ebb15241d5c979c9135e36cdfebd4b2d58e985d565152bf6e54261ad6ef7495",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990118_model_42_strong.json"
+    },
+    {
+      "sha256": "2330422464b08318c59d75e21d333afea50010c9b89b5f3e5dd6bdcfcf0e20f6",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990119_model_123_clean.json"
+    },
+    {
+      "sha256": "9ea7ba7f9539b48fa37220c3535dd80c13e7e20654e9f230b1061faadfda8f6a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/claims/seed_990120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "ad9b1a424b6dc17a9d61d497d94430a702189332c901c1fd8b9dadce196eed90",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990111_ungated.json"
+    },
+    {
+      "sha256": "1c16b25d2bc7dd49b174f3af53a618974d41b42f6190843dc735577540b5145b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990112_model_42_clean.json"
+    },
+    {
+      "sha256": "e01737c5a917615b605167b2cd03054b9fbc798173f6bbd64363277e5fb007fc",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990113_model_123_moderate.json"
+    },
+    {
+      "sha256": "c82496212a8eb787f1cf1fb077eaaf5cffffbe5b89003b289abab77c5552221a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990114_model_2026_strong.json"
+    },
+    {
+      "sha256": "5bfb1afacfaffa23d1c3cda347abcbe2d36d0beef06e7800ae67d909471ccb1f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990115_model_3407_clean.json"
+    },
+    {
+      "sha256": "c8ef4dd359843ac1438064cfbeb0ee915a177a8a244439017065fa469ce0a6d1",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "ccd0ac171dbffd79966e11d1d3c250fcab7a8ec84ec113918d51dc405f8a064c",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990117_ungated.json"
+    },
+    {
+      "sha256": "9fced9a277954a1a242aac0cfd9a64e0123e2b998b28fae6c079f2a3a6529b2a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990118_model_42_strong.json"
+    },
+    {
+      "sha256": "228e5dadba0c4304f32c2f1e8a98b057789f602bb2e48b0a8317754a6043ed4f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990119_model_123_clean.json"
+    },
+    {
+      "sha256": "5268dce7ff097e90decf0771734044afee17f2dfeb05386942b2c2bb2518892f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/completed/seed_990120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "8ccd29f5c75f38dc14df5bbbded2cc7f4c163c7b74ab0879f0c080b9a9405bed",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990111_ungated.json"
+    },
+    {
+      "sha256": "eadc468db10be8d75033c133fa41790ae7abd6a897665e72c2457625b06b4807",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990112_model_42_clean.json"
+    },
+    {
+      "sha256": "c6858ceda6245eed318b681e558b59c86fba2eb6e42c118c7ba6cdb18929f368",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990113_model_123_moderate.json"
+    },
+    {
+      "sha256": "d6d61f05f3d7d5d5129e3bf7f2b671d3b1433dded647fa9eb80f20858bf5993b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990114_model_2026_strong.json"
+    },
+    {
+      "sha256": "e31bef7ac559b7f85591c548e521cf385e13b3fbb8b13299ffb79966e92d6cc7",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990115_model_3407_clean.json"
+    },
+    {
+      "sha256": "54f258a08cdded3a8ea1b2a0dc399640da148f829958718e29bee14363a68b96",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "6969f6a3c9310e82cf73c47253f1fbb525a20829438f5ac5146953d3bf2acf2f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990117_ungated.json"
+    },
+    {
+      "sha256": "6ab1c89f62c761d7e30fd81925df2f0ac62994b22d84396bd993473032ddde32",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990118_model_42_strong.json"
+    },
+    {
+      "sha256": "a9c0d1678e5f6e97fbdf80aedfe41c8245880c37566bae60e94e9851c150fd19",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990119_model_123_clean.json"
+    },
+    {
+      "sha256": "87e00b39f81ea5d5aaa03a54fa4aa8fa10b0643053f34ef0ec09274b1d5a3969",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/episodes/seed_990120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "b4896f7a61c6653bd974627377a8d1589979c423116a4d67d731f6f51e70364e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990111_ungated.json"
+    },
+    {
+      "sha256": "80f9166788d3e44b9e253375b051abd426fba0bcea52ea8544d38b8a27a9a6cd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990112_model_42_clean.json"
+    },
+    {
+      "sha256": "06a414804f2bfbad2668109b365f31544ff022918dc2c4030de09bbfea79af1e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990113_model_123_moderate.json"
+    },
+    {
+      "sha256": "722fd4805615900a467b550f9b042e989f1ce907ee0b053498361f035b6fdaf3",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990114_model_2026_strong.json"
+    },
+    {
+      "sha256": "d37e071ab2ae07ff3f53eb8dfbdb1eae112b2a2f7fd56404711aded4a7da8dc1",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990115_model_3407_clean.json"
+    },
+    {
+      "sha256": "3193d863b1e76edf8e20a1623590e05f6846f2da6ddbf561d56d5105c1d1088c",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "c8c7536ffc161756aa6e5617548c3b8d2c5cf451d8ad1c07ec28187705e2ed32",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990117_ungated.json"
+    },
+    {
+      "sha256": "a592bade84aa09ea1061d364148daf609380a40de1b322b2e7ceaac0e0ff8f91",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990118_model_42_strong.json"
+    },
+    {
+      "sha256": "c1a9b19c7ec82c068d9a8c7ec3e2812bd513d3359624742e9b0a5bed003d6caf",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990119_model_123_clean.json"
+    },
+    {
+      "sha256": "a3d1bc50edce6c26f294b21adcc083f9bacf4fc2139c2c1eda958ba6acaacde8",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/launches/seed_990120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "6a734318e297ebec429ebdf0bcec25df95d7a655b49ee7863345f104d14c25d9",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990111_ungated.log"
+    },
+    {
+      "sha256": "df8c498602853b001abf86b83934afee511a9d5dd07acefb345bb8737085cef8",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990112_model_42_clean.log"
+    },
+    {
+      "sha256": "e30bbcc4fe5bdd44146afbfa7fd208d80013ea80e2d7ae219422234218f55603",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990113_model_123_moderate.log"
+    },
+    {
+      "sha256": "8880d642fdffddda126ea39ec719088383ef60816201c015f06ebc755f81a081",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990114_model_2026_strong.log"
+    },
+    {
+      "sha256": "f803a83242d403cb6f01c026fda61ec3fcda51b97e151c6d0a9a75eaf25388fb",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990115_model_3407_clean.log"
+    },
+    {
+      "sha256": "732ae64e39eda0d976a10ca1c0fe9cc52efe47d537ba1980c58cc607d95ed2b6",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990116_model_7777_moderate.log"
+    },
+    {
+      "sha256": "002bb2386f43bca4b51aed799e2f093dd24c232258a85c59856a3543b2ef093b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990117_ungated.log"
+    },
+    {
+      "sha256": "885553e4189efde5ecf8bb47773428c961622451108020224603c401dd73d6bc",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990118_model_42_strong.log"
+    },
+    {
+      "sha256": "6bae34731be5dd493578d57034f481fcf633c4bc4435db4c02606a669fde4089",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990119_model_123_clean.log"
+    },
+    {
+      "sha256": "2dda418fc33437dc84755db9f9c1cd7b2d9949fb2df09b3f8c9f143f525164b0",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/logs/seed_990120_model_2026_moderate.log"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990111_ungated.jsonl"
+    },
+    {
+      "sha256": "f100c14eff89d62aaff4901195b03d9ef23c519025682351fb387b744ba0c107",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990112_model_42_clean.jsonl"
+    },
+    {
+      "sha256": "d37e1ac4b436a318c943767610328080094d7d8ebf70a79c755e1208e5e6c577",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990113_model_123_moderate.jsonl"
+    },
+    {
+      "sha256": "93846fee65ffbcb98f8afe7ad5a0b751416b487ecaefde240cc6ce3a1b4c50c3",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990114_model_2026_strong.jsonl"
+    },
+    {
+      "sha256": "908c72f42e9733ff5bcfeed8f185b63d1e7a44c11201792a6a8e7a69b3cac3ec",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990115_model_3407_clean.jsonl"
+    },
+    {
+      "sha256": "183b445464319ed321895841390ac6c3c85e243c2c4964d79768f1b4ab0ee5a7",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990116_model_7777_moderate.jsonl"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990117_ungated.jsonl"
+    },
+    {
+      "sha256": "7eabc06a5120a05728bba6495c2fef1e91c24f50ba9fdd3c796e56ef214d63c5",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990118_model_42_strong.jsonl"
+    },
+    {
+      "sha256": "598b35e482db184b942a0e6ff58dfa22449cae9c9e78da3a644cd69a0d3d1f38",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990119_model_123_clean.jsonl"
+    },
+    {
+      "sha256": "5a79e554aae357bf81bc185b156d9177c54ac784bdcc77498a90a0b98eb9f9f5",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/predictions/seed_990120_model_2026_moderate.jsonl"
+    },
+    {
+      "sha256": "39b9ea3c92a43f7e6aab82c4025ea48bf1fc459240013546b562b0a8d9480797",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990111_ungated.json"
+    },
+    {
+      "sha256": "5f351e6c60fd21dd9d0b6402fc60fc1764ccba7d54b5de18b23d81dbcf53a950",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990112_model_42_clean.json"
+    },
+    {
+      "sha256": "19a0b6fbddef7bdef66158343e07ab0fe0e5ec61f999770837aa682a1360242c",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990113_model_123_moderate.json"
+    },
+    {
+      "sha256": "c9a610c5b4d5f8c16ecea58d5543bbaea5c1b8cd9cb5c6404110977217dec8d6",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990114_model_2026_strong.json"
+    },
+    {
+      "sha256": "0ddc4a6f40fef949caf6c447c5fcb871a3fbfbaef66bcb5168cc07e75a13ec84",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990115_model_3407_clean.json"
+    },
+    {
+      "sha256": "2dc00e3c97896c9dc25de102c6e8e63584ad7757b4d44300eae387162c5c2c54",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "855907909c1512a73d9ee0d02ada832cb4d9f414c2fa5fa3935d60528c3bf663",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990117_ungated.json"
+    },
+    {
+      "sha256": "a4755c1cb39f0e96908a93e987f18dd140659e56782c142b56b1bb02908c76c9",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990118_model_42_strong.json"
+    },
+    {
+      "sha256": "4f898c2cd3af327c06ebefae6bef4f8de77ee67d97f2836bd8c0044e35d3828e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990119_model_123_clean.json"
+    },
+    {
+      "sha256": "2ad6970843b61a1b9b52e8aaf4c90db372c0c6b58358915883318f187533702f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/ready/seed_990120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "d92e8e5a58919e290f4225a01de8cbdd7750d5abf5f443aa9d8bdff089f99f6e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/summary.json"
+    },
+    {
+      "sha256": "a68ac17c9525efca0adabaffd4d026e40917753b9872c6237615e1ffc500fcfd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/terminal.json"
+    },
+    {
+      "sha256": "74ff7769ea649c15d25ee3706de1c3b4ba0cf12a597dd7e3afa4c44b181f2994",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990111_ungated.json"
+    },
+    {
+      "sha256": "7001a0e8e0addf4a6bddca9f46aeca368323f9e62530c590da0ac0795ddf7e59",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990112_model_42_clean.json"
+    },
+    {
+      "sha256": "4595f6f4ababc1b68304f3d9e9417c3b7a6f9621c51134fbb5c3904315ee3f75",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990113_model_123_moderate.json"
+    },
+    {
+      "sha256": "00e1d99ce642cc726bc636fa0e9c4c9efa8a785033b7b74a6c4f16802371156b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990114_model_2026_strong.json"
+    },
+    {
+      "sha256": "5dc9f56a62f85afdc8c46fe341ca9f227f689408be320ffaf833ba3531141449",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990115_model_3407_clean.json"
+    },
+    {
+      "sha256": "aaf8ce92efa2c2e2ad4798f148dc4b7823513df2023aabf75e4a258f5d4be0bc",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "c395de1e11821318b1f067dab7bd8b7970492e3e6ea6b7db27d3c0a8df10b29c",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990117_ungated.json"
+    },
+    {
+      "sha256": "9cbc49e506727da256536c80fe1d320df4adbaea6ce1779fda4af9c94bc24ee4",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990118_model_42_strong.json"
+    },
+    {
+      "sha256": "6a983e0850e9b8a48b6a06f66591284523c15b7d122816ec7ba7ab994fb9bc12",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990119_model_123_clean.json"
+    },
+    {
+      "sha256": "285bee44ca609558107efab202ac78ceefff1b1186bb3177f04b5ef50c274f47",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1/worker_exits/seed_990120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "979f1ec4689bca673421c25e42e38c3f9663b7e8546f7a6a4469802cde2af470",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v1_audit.json"
+    },
+    {
+      "sha256": "ed2e03607fabee0bcf03119426bb3808d6e862ff3c47a544834137c2a13ef77c",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991111_ungated.json"
+    },
+    {
+      "sha256": "80f7e19e79319140434009fd38ad01eda78b9babeb0ffc8fdb65b6f4d2ea7004",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991112_model_42_clean.json"
+    },
+    {
+      "sha256": "004fb7a9c137d60294ddb4df0a898716a2fcd571db2b3af59382a5f7b436209a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991113_model_123_moderate.json"
+    },
+    {
+      "sha256": "65160319e644b3c85dc53587297257233bb43e6b42eeea41d7aa1374bc948505",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991114_model_2026_strong.json"
+    },
+    {
+      "sha256": "10939c89af13bf5cc676e9fb8d6b770f0020ad87cffda41e8e5c52e96c164641",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991115_model_3407_clean.json"
+    },
+    {
+      "sha256": "b258da5630a762f84a2aed8d7541647475e4137f02738a37af2d604d8d66b944",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "32f1ba2266dc8de66653e4b72cf62de2c6cef19741cefb4352948e50b0022fd6",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991117_ungated.json"
+    },
+    {
+      "sha256": "4a80333d9ab4e82843b8b699ef13e61c633aa4734888938445e6d9bde3c38efd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991118_model_42_strong.json"
+    },
+    {
+      "sha256": "ff59edbba0d2c0c4c568764ad93aa6ce7535e732d6f054dd6778f175103067a9",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991119_model_123_clean.json"
+    },
+    {
+      "sha256": "aea28955184025d127d48ecb2726b1a7098ac0da037fd1a325996b1907101dc6",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/child_telemetry/seed_991120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "c63e9e8f65ea100aacc657dc41d5e7420647431b302d751488b8d5f8c9e1d302",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991111_ungated.json"
+    },
+    {
+      "sha256": "f3ef3355ef51e83c21ba74076d0a43d8e95c99e204d1626e1c6ac5da407679a2",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991112_model_42_clean.json"
+    },
+    {
+      "sha256": "95f001e0298361d1ba5653213d451379761ed3eee9b76edc8ce86c3753fc296c",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991113_model_123_moderate.json"
+    },
+    {
+      "sha256": "be1b36a1ed3ef9cf353a680452c98f74ae32daa0158e2200b0b5ffe7653f7b31",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991114_model_2026_strong.json"
+    },
+    {
+      "sha256": "9e3224c9740e3abde69d2b469a4355fd1755a5cc3a02ad7cb8d8729b529436ea",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991115_model_3407_clean.json"
+    },
+    {
+      "sha256": "365be73c6c72fa27127bb439abc64a15762041fcf15ed006467795dca56ef75a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "5bc3a696b4f9f718596384f65e1f641ba4ea6ee0f71c1d8b4fddb6fa22f41c63",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991117_ungated.json"
+    },
+    {
+      "sha256": "144e22a2b51fb4a946c1947e756afd10c237b2bf295c632fac03ef2de52f186d",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991118_model_42_strong.json"
+    },
+    {
+      "sha256": "d3736b82c6a23dc8bcd0ed56c2057f44a2be6ed0188fc4f4f36747f1f9593b21",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991119_model_123_clean.json"
+    },
+    {
+      "sha256": "f8a8b2bbf6eaf5e9543ce5b2dff44d7f6e0b9dda9fa9a89767ea3c435d8caa72",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/claims/seed_991120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "8455d861382d18d4175a2ee4a55d54ee04483c64129d0a7946b67f46aacfc86f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991111_ungated.json"
+    },
+    {
+      "sha256": "a0f74350fb59b5e2f11a7fa9fde9672197219e7f39c53fc114e87a9360066365",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991112_model_42_clean.json"
+    },
+    {
+      "sha256": "2bd269a1240c2bfab5dd0567c3f9b2477e2cb7db04f7b0b5bd7390ebbb527192",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991113_model_123_moderate.json"
+    },
+    {
+      "sha256": "d5a66b8f0ac73d8e1369df05006ba96e5aec5c4b9ef956df8b1f36c6ee28089b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991114_model_2026_strong.json"
+    },
+    {
+      "sha256": "1845fa4c36909db2b8a475e5139cbb2ee9e4669edac76801635dcad9ebab5a34",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991115_model_3407_clean.json"
+    },
+    {
+      "sha256": "dd7336c179046ab2efe09a75e077b1bc9a61d7bec4f7a21c06c2acabdd1d32c0",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "a042c4b28a055e22a11ba166d9b8310501bbef2ff00e9eb508b5143d453cd03b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991117_ungated.json"
+    },
+    {
+      "sha256": "1552a4b0140ba8bb745965ef1a814f4f0d64aa03ba1f997131f14e473ae163f5",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991118_model_42_strong.json"
+    },
+    {
+      "sha256": "f80954e93a0b618c2ca85224fcf380ec808c8ec3be34cf445de04a0cc20caf2b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991119_model_123_clean.json"
+    },
+    {
+      "sha256": "bdeaa5c9bf2b605085929f5717215064a413010e06cb0624d63f79668bbaf00c",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/completed/seed_991120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "c02c08c72b627af2dbfc6957a217fa861d9c64490d719806b9f2ae3ade2737a6",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991111_ungated.json"
+    },
+    {
+      "sha256": "3ef1c3196710b0d06bedc9b5081a5342017046efec9b27e35abcc56356883be1",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991112_model_42_clean.json"
+    },
+    {
+      "sha256": "0243b97c5b1616732f441e516f2d2c31f864f061dc7cc1fa5be995097af3c17f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991113_model_123_moderate.json"
+    },
+    {
+      "sha256": "fd64fc6aa347fed336451c3f10c6fcce7e26b48fb4b080ac036fef6178b4e345",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991114_model_2026_strong.json"
+    },
+    {
+      "sha256": "85a0d1652db01668396ba0450c2624ccd204e878519bc0f4d256dba07ae08118",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991115_model_3407_clean.json"
+    },
+    {
+      "sha256": "257d40c0efeb233b8b0fe10e8f1f868beccd8b859f3c3123ba5efb1cdd384f69",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "da936da050f70a61363d084992a10ea61310c777d68b5575eb56bcc363b77670",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991117_ungated.json"
+    },
+    {
+      "sha256": "26f100837d44641bc3f75876fd32971e79503eb31906491254fe914ad0819a4a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991118_model_42_strong.json"
+    },
+    {
+      "sha256": "2f2f00654839be8581837e0601b683aca6e9deae84680ccff7552038319e036e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991119_model_123_clean.json"
+    },
+    {
+      "sha256": "01452310498287dd6eb781b3f041fd99b0a05bbe3fae2530b9253ef4784ca94b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/episodes/seed_991120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "8799533a199b1ceb3a3d9e67d395e35c9d6a249775436fbdff44d8a4c95703aa",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991111_ungated.json"
+    },
+    {
+      "sha256": "2699c1c075d79a226dfe8654e31f3dab3c397a89bb20e5d749b68722571d2ff5",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991112_model_42_clean.json"
+    },
+    {
+      "sha256": "f9aac5e54711b14edefafb5fc3ac2f3a9420ba62e86537b9859a78f1f42bf692",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991113_model_123_moderate.json"
+    },
+    {
+      "sha256": "e16eb42ea0722fc738a9e5750c1b7ae6f10c721ef4470e951f69bfdf4bf9aff4",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991114_model_2026_strong.json"
+    },
+    {
+      "sha256": "928ca3e762c0a50b96bf72faed633226e6af1acfc565843c0e12c8a33cd7fd0e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991115_model_3407_clean.json"
+    },
+    {
+      "sha256": "d9af215eb01066951df6033764aea7a3d4358174492dfc9900c8e24c51a56a07",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "fb63f3dbff60a952a3fc46995c574b09ddd0905812d70e39b67e49d331c788bd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991117_ungated.json"
+    },
+    {
+      "sha256": "d7b04e7aeb792aba35279a9bc5ca330a7356f9b9a0c732f63e532409fa566967",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991118_model_42_strong.json"
+    },
+    {
+      "sha256": "9477e56074529b425c3f4b1e3d6138110dc589536944b4f0a18302883084e533",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991119_model_123_clean.json"
+    },
+    {
+      "sha256": "abac2f3b2a84dcf98f63b0695ec75c76f99b380bbcdf154635450d6a62bc5ea8",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/launches/seed_991120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "13a8cf7b9e9f7df1fc9dfafbb1434863426671001943fb2278f16ac26f16a934",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991111_ungated.log"
+    },
+    {
+      "sha256": "3dc95e95ac938380181bfd353f5d183caf673866e0cb2b59fe104e3abf977a7a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991112_model_42_clean.log"
+    },
+    {
+      "sha256": "b2852ebfd8a5475d09c0a9dbd1d57235955cb4b7e30fe35a78c6dcc07955159b",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991113_model_123_moderate.log"
+    },
+    {
+      "sha256": "b0cdbc6fd8e21ecf428115790f37c80b8c971b8b2747d81b75755e97312b4253",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991114_model_2026_strong.log"
+    },
+    {
+      "sha256": "427c91c438f0ea5e25566d842fd536ddcf1b18932912c37657de74cabb5e881f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991115_model_3407_clean.log"
+    },
+    {
+      "sha256": "db7aec0fcf3f040dbcc9412a482f45dce8313896a45a7e7afe35b3762a125b28",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991116_model_7777_moderate.log"
+    },
+    {
+      "sha256": "7c7dd5937225aeeef51befc7836425f7147c61c34d79a45aa54ea129361738d3",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991117_ungated.log"
+    },
+    {
+      "sha256": "927fd27ad228854f84c02f19963acc838a09f414fe50aa8a0715f7041ec06791",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991118_model_42_strong.log"
+    },
+    {
+      "sha256": "364016429c05fc9e3b06d59415f8157966c929063b860a099f51d7432c446ead",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991119_model_123_clean.log"
+    },
+    {
+      "sha256": "37d3b38611cc60cd37354a835e41cb7b39a282eea380f3f79d744af56ff2f4b2",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/logs/seed_991120_model_2026_moderate.log"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991111_ungated.jsonl"
+    },
+    {
+      "sha256": "000f61eefa54dfe71a0c9aa8da8f0236efe13b5b1fa79f88192333f45f8afa32",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991112_model_42_clean.jsonl"
+    },
+    {
+      "sha256": "11922566dd69d16963802cd94913ee3b53e4eb95bd8b0d6f899b7d4c75287c8a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991113_model_123_moderate.jsonl"
+    },
+    {
+      "sha256": "a74d1fdced47c776798abd8d5c33113ace92ba7463ed2208a6692cd02aa9cad6",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991114_model_2026_strong.jsonl"
+    },
+    {
+      "sha256": "3bdd77c633cada61dd564830d55e700a6f421147e2f89952d8f2e0a315a5c6d7",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991115_model_3407_clean.jsonl"
+    },
+    {
+      "sha256": "1b27f21aac80f5546e63333bc22af45fbefddb18f199ba5a6c2d0a1a87ce3d7a",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991116_model_7777_moderate.jsonl"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991117_ungated.jsonl"
+    },
+    {
+      "sha256": "33b1340d7808b736e12b194b2df99e5fc97bc303035aa51899d26b9d8f7aa7ee",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991118_model_42_strong.jsonl"
+    },
+    {
+      "sha256": "1fa827334188cb1919a1354026bd91ba9427059cdcf861f8ef2765e249ab818c",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991119_model_123_clean.jsonl"
+    },
+    {
+      "sha256": "92b03d732d54e33b5e0541aa48f2e43d5dc9aca3149f0dc299a692394aa700c3",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/predictions/seed_991120_model_2026_moderate.jsonl"
+    },
+    {
+      "sha256": "da7aab27e4e977bad15eb81f196150486b030ddcab399ade3345598040de64ca",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991111_ungated.json"
+    },
+    {
+      "sha256": "2cac76557ed47ac25b046ca7c27815932010f8f33a86133feeb812ccc3ee7eed",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991112_model_42_clean.json"
+    },
+    {
+      "sha256": "d70e2cbe6cada07cc405a82a53baa90a7caf7d11c7f465da455c317eca004fa2",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991113_model_123_moderate.json"
+    },
+    {
+      "sha256": "8e2046a194f21da47deef5ceb094b29e10df39e423c0532f243a509c8cbb42e8",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991114_model_2026_strong.json"
+    },
+    {
+      "sha256": "1ad44011bfcfe4a066b21f6979ca85ec18c4790d2e7df7357281047e989f724f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991115_model_3407_clean.json"
+    },
+    {
+      "sha256": "db2e3ad044509a597e3b11fde8da304f9aad5f771bcb40c0b701f3da7aa64152",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "dd5231831b06fdc4bc7b6a27d4c12584494cceb983c414e87db1dc5b90cddabd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991117_ungated.json"
+    },
+    {
+      "sha256": "37e903a4623ca88341b6c522c1f63555899c77b19bd6cad6c8332a0a6458a8fd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991118_model_42_strong.json"
+    },
+    {
+      "sha256": "8b553b8b25b73d13a4b02d12866e8331dd37109129bdeca43e745651dd36c4ed",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991119_model_123_clean.json"
+    },
+    {
+      "sha256": "a03b825201c56b5efbfd20d41def6d63bd34fa8c2d3fe84b99641c2a3480b4ac",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/ready/seed_991120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "7514b75c2c0aa1eeb20e738f525431775bb82a3b9c8c3f6bd790035ba99c70db",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/summary.json"
+    },
+    {
+      "sha256": "f60d2ad6b51f32349910822cc832dabf8c55b76a92928236bb2a104af089dca2",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/terminal.json"
+    },
+    {
+      "sha256": "4bf56d3e8d323f0edef0aff0aaf3b4f6b31fa5f5c18e1e5a1bcec8567a85caa8",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991111_ungated.json"
+    },
+    {
+      "sha256": "a7e21cf99d7dcf7f929a302e9258655b2d78df0246118db5f3793036aabf3ab4",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991112_model_42_clean.json"
+    },
+    {
+      "sha256": "f6af0533a31b110070ef4a0e405b5b12aa334139d230e41b84919dbcb76e7bb1",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991113_model_123_moderate.json"
+    },
+    {
+      "sha256": "ba276fc750b5e42ccd409e6f856fbc381433649a6697b301f5cfc2c40d12af56",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991114_model_2026_strong.json"
+    },
+    {
+      "sha256": "251a6c475672bf2b08d12dbefa08172e415e5c4311d1f21711f01cc800d63e64",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991115_model_3407_clean.json"
+    },
+    {
+      "sha256": "6f0ec96835d489a111744d94436b9e419611db01d380876de84a665cfad8aa53",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991116_model_7777_moderate.json"
+    },
+    {
+      "sha256": "9e6ce7847bc9ed8caf22fd1c9790a809b66f56e304f9a7c6ad4eeaf5278a59fd",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991117_ungated.json"
+    },
+    {
+      "sha256": "57fc73396fc1c5031100514f2e9c413bf0c5341b571939f1cd538b2daa37b9b9",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991118_model_42_strong.json"
+    },
+    {
+      "sha256": "0c373fc56808968783e7b785281783e85aee7d80f0d33ecee6dfedf88f44f653",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991119_model_123_clean.json"
+    },
+    {
+      "sha256": "6e69463c87ab482d59deca2032142dbe37c7b7804e6e35489222305635911b6e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2/worker_exits/seed_991120_model_2026_moderate.json"
+    },
+    {
+      "sha256": "d04bbb16f1ff74cf7e8eb66552e00a69d83657418146459c0b8cac1d05248424",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_commission_v2_audit.json"
+    },
+    {
+      "sha256": "a8a5d2e43fc42dc36c5586fca5cd304a5b7c98091da3646f5966871794e4124e",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_queue.json"
+    },
+    {
+      "sha256": "892b1a626be3815d6d6b3f02615d1bd9bd602c716e53cf8df514496c4912b7e2",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_seed_audit.json"
+    },
+    {
+      "sha256": "8523a42044beab210cbbc67aaf9fee5e3dfc4d658d483c5e98c69acce9414414",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_seed_audit_v2.json"
+    },
+    {
+      "sha256": "2b31a11916a0ce445f35801af7e48696d0131b4ad763e8f7b92575cfe31f687f",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_verification_tests.log"
+    },
+    {
+      "sha256": "c0f107a44e2dd9a76019b0af0153e1fa4a801572e15655f8ee4a4a48bad409a9",
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_verification_tests_final.log"
+    },
+    {
+      "sha256": "62f5fa288199a17d9f2ff82aaba8cdca9a08f32f74caef54dc914beb4efa428c",
+      "path": "docs/research/experiment-b-recovery-author-approval.txt"
+    },
+    {
+      "sha256": "c06d1f62703d00753186fb6edb5d66f7536c998b20d39d97b6f02a7d8db3e169",
+      "path": "docs/research/operational-source-snapshots/recovery-commission-v1.py.txt"
+    },
+    {
+      "sha256": "d9ded1bb98b34ad92c56b2cc754587d0ecfbda58ce48cdb96b4fbd1971b5ea48",
+      "path": "docs/research/vla-five-checkpoint-contrast-native-diagnosis.md"
+    },
+    {
+      "sha256": "81cf581479bda21446228c8e56fee23834a75883fd2b15b86c4c823ef9fbec31",
+      "path": "eval/research/vla_five_checkpoint_contrast_recovery_amendment_v1.yaml"
+    },
+    {
+      "sha256": "a9a108fbf9337f6089c53b6d9319b9b853f354953bb56b9b5cc9c7b042b72bc7",
+      "path": "eval/research/vla_five_checkpoint_contrast_recovery_commission_v1.json"
+    },
+    {
+      "sha256": "75185d67095186c510aeb1c2f39b1a9069bf9cbdd6f7b5067156a0340abd8139",
+      "path": "eval/research/vla_five_checkpoint_contrast_recovery_commission_v2.json"
+    },
+    {
+      "sha256": "18aee2d201cae1a8b04e430692ff56c59dcf45dc0c789e6e00e50337e82c009f",
+      "path": "scripts/diagnose_vla_five_checkpoint_native.py"
+    },
+    {
+      "sha256": "2cad1389bb6f3e0e4f39e67862bf888df573891b273c3ed34e824bfa561594af",
+      "path": "scripts/reconcile_vla_five_checkpoint_contrast_recovery.py"
+    },
+    {
+      "sha256": "1b1052ecf2b052a2f4dd4ecedc2a750e8018b4881795f3d877b9ec04be04339f",
+      "path": "scripts/run_vla_five_checkpoint_contrast_recovery.py"
+    },
+    {
+      "sha256": "de70e5341c2b7c8e3b6ef540cc1c178bb718c75993769361bdd619c5007ad768",
+      "path": "tests/test_vla_five_checkpoint_contrast_recovery.py"
+    },
+    {
+      "sha256": "76680b6ca3d151a5de8ae3062dc2ea71c30a75487cf42d5cabf5d9ff0fea230a",
+      "path": "tests/test_vla_five_checkpoint_contrast_recovery_reconciliation.py"
+    },
+    {
+      "sha256": "ca74863900d9cae157bb4e8242ddbb5f1410f69b8cba4782618486983c128eb1",
+      "path": "tests/test_vla_five_checkpoint_native_diagnostics.py"
+    }
+  ],
+  "resumption_gate": "This artifact is not sufficient by itself. Amendment, implementations, tests and diagnostic evidence must be committed and pushed; study CLI and each child independently verify private remote HEAD and committed bindings.",
+  "after_terminal": "Reconcile all480, invoke unchanged frozen analysis only if complete, commit/push verified evidence and STOP. No Experiment C or manuscript change."
+}

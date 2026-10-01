@@ -1,0 +1,601 @@
+AUTHOR APPROVAL — EXPERIMENT B NATIVE-RUNTIME DIAGNOSIS
+AND OPERATIONAL RECOVERY
+
+Approved.
+
+Current verified research HEAD:
+
+2a6466c
+"Archive contrast-study interruption after first completed control"
+
+Experiment B remains scientifically frozen.
+
+This authorization permits:
+
+1. native-runtime diagnosis using NON-STUDY diagnostic fixtures/seeds only,
+2. a versioned operational recovery amendment,
+3. execution of ONLY the 479 currently unstarted Experiment-B cells after
+   diagnosis and amendment verification.
+
+Do NOT rerun the already completed control.
+Do NOT modify scientific factors.
+Do NOT start Experiment C.
+Do NOT revise the manuscript.
+
+============================================================
+1. PRESERVE THE COMPLETED EPISODE
+============================================================
+
+The following observation is final and must remain unchanged:
+
+seed 12001
+shared ungated control
+successful independent physical outcome
+result SHA256:
+7ac537f3ab55a197515ccf18bd39abb9a0ad2ad0055df253755fd6b7b7844d8d
+
+Do NOT repeat this cell.
+
+The assigned population remains:
+
+480 total cells
+1 completed
+479 unstarted
+
+Do not redefine the experiment as 479 cells.
+
+============================================================
+2. DO NOT CLAIM A CRASH CAUSE
+============================================================
+
+Observed:
+
+worker return code -11 / SIGSEGV
+
+Timing:
+
+after the first cell's durable completion
+before the next cell was claimed
+
+No native stack trace exists.
+
+Therefore the cause is UNKNOWN.
+
+Do NOT state that it was caused by:
+
+- CUDA
+- OOM
+- Torch
+- MuJoCo
+- renderer teardown
+- checkpoint loading
+- memory fragmentation
+
+unless diagnostic evidence establishes that.
+
+============================================================
+3. NATIVE-RUNTIME DIAGNOSIS — NON-STUDY ONLY
+============================================================
+
+Before touching another Experiment-B cell, reproduce the operational sequence
+using reserved diagnostic / commissioning seeds or synthetic fixtures.
+
+No 12001–study population cell may be used for diagnosis.
+
+Test the native transitions that occur between cells.
+
+At minimum isolate:
+
+A. MuJoCo environment create → run → close → recreate
+
+B. renderer create → render → close → recreate
+
+C. Torch model create/load → CUDA transfer → inference → delete →
+   second model create/load
+
+D. environment close followed by checkpoint/model construction
+
+E. checkpoint/model destruction followed by next simulator creation
+
+F. exact sequence used by the interrupted worker between completed cell 1 and
+   intended cell 2
+
+Where practical enable diagnostic mechanisms such as:
+
+- Python faulthandler
+- subprocess stderr capture
+- native/core-dump metadata if permitted by the environment
+- CUDA synchronization before teardown boundaries
+- explicit process exit logging
+
+Do NOT attach a debugger to or mutate completed study evidence.
+
+If a native stack trace can be obtained from NON-STUDY diagnosis, preserve it.
+
+============================================================
+4. DO NOT "FIX" SCIENTIFIC CODE BASED ON SPECULATION
+============================================================
+
+A recovery solution may change process orchestration/resource lifecycle.
+
+It must NOT change:
+
+- model weights
+- preprocessing
+- contrast transform
+- controller
+- evaluator
+- scene randomization
+- seed assignment
+- recovery
+- authorization semantics
+- confidence handling
+- physical success definition
+- experimental ordering/factor definitions
+
+If diagnosis reveals a scientific-code defect rather than an operational
+lifecycle issue:
+
+STOP and report before resuming Experiment B.
+
+============================================================
+5. PREFERRED RECOVERY ARCHITECTURE
+============================================================
+
+Use:
+
+ONE EXPERIMENT CELL PER FRESH WORKER PROCESS
+
+Parent orchestrator:
+
+claim one unstarted cell
+→ launch fresh child
+→ child initializes simulator/model/resources
+→ execute exactly one assigned episode
+→ durable-write scientific result
+→ durable-write completion marker
+→ close environment/resources
+→ child exits
+→ parent validates result/hash/exit
+→ parent moves to next unstarted cell
+
+No child should execute a second scientific cell.
+
+This intentionally sacrifices some startup efficiency for isolation of native
+runtime state.
+
+Do not rely on repeated model/environment destruction and recreation inside one
+long-lived native worker.
+
+============================================================
+6. CLAIM / COMPLETION SEMANTICS
+============================================================
+
+Before each cell begins:
+
+write an exclusive CLAIM record containing:
+
+- cell ID
+- seed
+- model checkpoint
+- condition
+- parent commit
+- protocol hash
+- worker PID
+- start timestamp
+
+After successful evaluation returns:
+
+write:
+
+- result artifact
+- result SHA256
+- completion marker
+
+Only then is the cell COMPLETE.
+
+If a worker terminates after claim but before a valid completion marker:
+
+classify:
+
+TECHNICAL_MISSING_NATIVE_RUNTIME
+
+Do NOT silently rerun that cell.
+
+Do NOT convert it to task failure or gate rejection.
+
+This prospective rule must be frozen before resumed study execution.
+
+============================================================
+7. UNSTARTED CELLS ONLY
+============================================================
+
+The recovery scheduler must derive the execution queue from the frozen
+480-cell assignment registry and completed-cell log.
+
+Eligible queue:
+
+exactly the 479 cells whose status is currently UNSTARTED.
+
+Not eligible:
+
+- completed 12001 ungated control
+- any future completed cell
+- any future claimed-but-incomplete cell
+- replacement cells
+- newly invented seeds
+
+No seed replacement.
+
+No rerun-until-success.
+
+============================================================
+8. ORDERING
+============================================================
+
+Preserve the original frozen cell order if it was preregistered.
+
+If the old operational code's order is recoverable exactly:
+use it for the remaining cells.
+
+If process isolation requires only a mechanical scheduling representation
+change:
+preserve the same scientific assignment ordering and record the mapping.
+
+Do NOT reorder conditions/models based on expected robustness, speed or prior
+outcomes.
+
+============================================================
+9. RESOURCE TELEMETRY
+============================================================
+
+For every fresh worker record:
+
+- PID
+- assigned cell
+- parent/child start time
+- wall time
+- starting RSS
+- peak RSS if available
+- ending RSS
+- container memory before/after
+- CUDA device
+- GPU memory before/peak/after where available
+- exit code
+- result/completion status
+
+This is operational telemetry.
+
+Do not make deployment-performance claims from it.
+
+============================================================
+10. DIAGNOSTIC COMMISSIONING OF ONE-CELL WORKERS
+============================================================
+
+Before resumed study execution, validate the new orchestration with
+NON-STUDY seeds.
+
+Require multiple sequential one-cell worker launches.
+
+Suggested minimum:
+
+10 fresh worker executions
+
+covering:
+
+- ungated-like simulator-only path
+- each of the five frozen VLA checkpoint loading paths
+- clean/moderate/strong preprocessing paths where possible without study data
+
+Use diagnostic inputs/seeds only.
+
+Verify:
+
+- zero segfaults
+- clean exit
+- result atomicity
+- process/resource cleanup
+- deterministic expected fixture behavior
+- no output overwrite
+- no scientific study claims
+
+If commissioning reproduces SIGSEGV:
+continue diagnosis and STOP before study resume.
+
+============================================================
+11. OPERATIONAL AMENDMENT
+============================================================
+
+Create before execution:
+
+eval/research/vla_five_checkpoint_contrast_recovery_amendment_v1.yaml
+
+It must bind:
+
+- original final protocol SHA256
+- execution freeze commit 600edc2...
+- interruption commit 2a6466c
+- completed-cell identity/hash
+- exact 479-cell unstarted queue
+- one-cell-per-worker implementation
+- claim/completion rules
+- technical-missing-native-runtime rule
+- no-rerun rule
+- no-replacement rule
+- resource telemetry
+- diagnostic commissioning result
+- unchanged scientific settings
+- exact resumed output namespace
+- reconciliation procedure
+
+State explicitly:
+
+THIS IS AN OPERATIONAL RECOVERY AMENDMENT.
+NO SCIENTIFIC FACTOR OR ESTIMAND HAS CHANGED.
+
+============================================================
+12. COMMIT BEFORE RESUMPTION
+============================================================
+
+Commit and push the amendment, orchestration implementation, tests and
+diagnostic verification BEFORE executing the first remaining study cell.
+
+Suggested commit:
+
+"Amend contrast replication for isolated native workers"
+
+Verify remote HEAD.
+
+============================================================
+13. RESUME THE 479 UNSTARTED CELLS
+============================================================
+
+Only after all diagnostic gates pass.
+
+For each cell:
+
+fresh process
+one episode
+durable result
+completion validation
+exit
+
+No in-process transition to another scientific cell.
+
+============================================================
+14. SCIENTIFIC SETTINGS REMAIN EXACTLY FROZEN
+============================================================
+
+Conditions:
+
+- ungated where assigned by protocol
+- clean VLA
+- moderate contrast ×0.5
+- strong contrast ×0.25
+
+Models:
+
+42
+123
+2026
+3407
+7777
+
+Only gate RGB changes for contrast conditions.
+
+Do NOT modify:
+
+- controller RGB
+- evaluator input
+- simulator state
+- canonical command
+- legal phase sets
+- normalization
+- logits
+- confidence rule
+- contrast strength
+- model checkpoint
+- execution seed
+
+============================================================
+15. VLA PREDICTIONS
+============================================================
+
+After recovery begins, record predictions exactly as frozen:
+
+- predicted phase
+- expected phase
+- latest completed phase
+- legal set
+- accept/reject
+- first rejected boundary
+- confidence/logits if protocol specifies
+- latency
+
+No prediction may be discarded because it appears anomalous.
+
+============================================================
+16. IF ANOTHER CELL CRASHES
+============================================================
+
+If one fresh worker experiences SIGSEGV/native termination:
+
+preserve its CLAIM and diagnostics.
+
+Mark that cell:
+
+TECHNICAL_MISSING_NATIVE_RUNTIME
+
+Do not rerun it.
+
+Continue to the next previously unstarted cell only if:
+
+- parent orchestrator remains healthy,
+- frozen hashes remain valid,
+- diagnostics indicate isolated worker failure,
+- no evidence of systematic scientific corruption exists.
+
+If multiple fresh workers fail with the same native signature or failure rate
+becomes operationally material:
+
+STOP the study and report.
+
+Do not continue accumulating missing cells indefinitely.
+
+A reasonable prospective systemic-stop trigger should be specified in the
+amendment before resumption.
+
+============================================================
+17. FINAL ASSIGNED-POPULATION ACCOUNTING
+============================================================
+
+Always retain:
+
+480 assigned cells.
+
+Report separately:
+
+- completed
+- technical missing native-runtime
+- other technical missing
+- unstarted
+- scientific physical failure
+- gate rejection
+- success
+
+Never shrink the assigned denominator after crashes.
+
+============================================================
+18. FINAL RECONCILIATION
+============================================================
+
+After the queue is exhausted or a prospective stop rule triggers:
+
+reconcile:
+
+original completed control
++
+recovered completed cells
++
+all technical missing cells
++
+unstarted cells if any
+
+Verify:
+
+- unique cell IDs
+- no duplicate execution
+- no replacement
+- all checkpoint hashes
+- all seed assignments
+- all condition assignments
+- result hashes
+- prediction journals
+- worker telemetry
+- claim/completion markers
+
+============================================================
+19. ANALYSIS
+============================================================
+
+If sufficient protocol-defined population exists to run the frozen analysis:
+
+execute it exactly.
+
+If technical missingness triggers an existing inferential gate:
+
+withhold the affected aggregate exactly as specified.
+
+Do NOT invent an available-case primary estimator after the fact.
+
+Still report transparent per-model/per-condition count tables where permitted.
+
+============================================================
+20. EXPERIMENT A AND A3 REMAIN FROZEN
+============================================================
+
+Do not modify:
+
+Experiment A
+A3 uncertainty analysis
+previous manuscripts
+previous figures
+previous contrast Phase-5 result
+
+============================================================
+21. EXPERIMENT C REMAINS UNAUTHORIZED
+============================================================
+
+Do NOT run it.
+
+============================================================
+22. FINAL OUTPUTS
+============================================================
+
+After successful completion create/update:
+
+docs/research/vla-five-checkpoint-contrast-study.md
+
+artifacts/research/vla_five_checkpoint_contrast_study.json
+
+artifacts/research/vla_five_checkpoint_contrast_analysis.json
+
+plus:
+
+docs/research/vla-five-checkpoint-contrast-native-diagnosis.md
+
+and machine-readable operational recovery provenance.
+
+============================================================
+23. GIT
+============================================================
+
+Milestone 1:
+diagnosis + amendment + tested isolated-worker implementation
+
+Commit/push BEFORE resumed scientific execution.
+
+Milestone 2:
+completed recovered experiment + frozen analysis
+
+Commit/push after verification.
+
+Exact staging only.
+
+Never:
+git add .
+
+============================================================
+24. STOP
+============================================================
+
+After Experiment B is complete or prospectively stopped:
+
+STOP.
+
+Do NOT revise the manuscript.
+
+Report:
+
+FACT:
+- diagnostic findings
+- whether root cause was established or remains unknown
+- amendment commit
+- diagnostic worker pass count
+- remaining cells attempted/completed
+- any technical missing cells
+- total 480-cell accounting
+- per-model clean/moderate/strong outcomes
+- gate-rejection counts
+- first rejected boundaries
+- exact paired statistics
+- offline-vs-closed-loop comparison
+- worker resource telemetry
+- integrity/provenance
+
+INFERENCE:
+- whether W9 is materially addressed
+- whether the original one-checkpoint contrast failure replicated
+- whether the physical-invalidity vs visual-corruption asymmetry is supported
+
+Then STOP for author review.

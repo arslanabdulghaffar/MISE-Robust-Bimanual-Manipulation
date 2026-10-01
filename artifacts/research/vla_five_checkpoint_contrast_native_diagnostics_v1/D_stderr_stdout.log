@@ -1,0 +1,116 @@
+{"at": "2026-10-01T02:57:22.010820+00:00", "classification": "NON_STUDY_DIAGNOSTIC", "event": "before_native_imports", "pid": 524226, "rss": {"VmHWM_bytes": 22020096, "VmRSS_bytes": 22020096}, "seed": 990104}
+{"at": "2026-10-01T02:57:23.433653+00:00", "event": "native_imports_returned", "pid": 524226, "rss": {"VmHWM_bytes": 526647296, "VmRSS_bytes": 526647296}}
+{"at": "2026-10-01T02:57:23.641317+00:00", "event": "runtime_query_returned", "pid": 524226, "rss": {"VmHWM_bytes": 537657344, "VmRSS_bytes": 537657344}, "runtime": {"MUJOCO_GL": "osmesa", "cuda": "13.0", "device": "cuda", "gpu": "NVIDIA H100 NVL MIG 3g.47gb", "inference_latency_scope": "synchronized prediction call including preprocessing, excluding render and model loading", "packages": {"Pillow": "12.2.0", "mujoco": "3.13.0", "numpy": "2.4.4", "torch": "2.14.0", "torchvision": "0.29.0"}, "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39", "python": "3.12.3", "render_backend": "osmesa", "torch_num_threads": 112}}
+{"at": "2026-10-01T02:57:23.643287+00:00", "event": "close_then_model:before_environment_create", "pid": 524226, "rss": {"VmHWM_bytes": 537657344, "VmRSS_bytes": 537657344}}
+{"at": "2026-10-01T02:57:24.825051+00:00", "event": "close_then_model:environment_created", "initial_qpos_sha256": "f9c66e98d35add026b7108e5e12239c1ac947354b602591d698c9c58a323b4f8", "pid": 524226, "rss": {"VmHWM_bytes": 1289908224, "VmRSS_bytes": 1289908224}}
+{"at": "2026-10-01T02:57:24.830130+00:00", "event": "close_then_model:before_render", "pid": 524226, "rss": {"VmHWM_bytes": 1289908224, "VmRSS_bytes": 1289908224}}
+{"at": "2026-10-01T02:57:25.582317+00:00", "event": "close_then_model:render_returned", "pid": 524226, "pixels": "c587bcdf5f01e3e637577909f9c4a67c87ec4478f747cc487061d6015182d09a", "rss": {"VmHWM_bytes": 1622044672, "VmRSS_bytes": 1622044672}}
+{"at": "2026-10-01T02:57:25.584276+00:00", "event": "close_then_model:before_environment_close", "pid": 524226, "rss": {"VmHWM_bytes": 1622044672, "VmRSS_bytes": 1622044672}}
+{"at": "2026-10-01T02:57:25.591659+00:00", "event": "close_then_model:environment_close_returned", "pid": 524226, "rss": {"VmHWM_bytes": 1622044672, "VmRSS_bytes": 1556058112}}
+{"at": "2026-10-01T02:57:25.678343+00:00", "event": "after_environment_close:before_model_constructor", "model_seed": 42, "pid": 524226, "rss": {"VmHWM_bytes": 1622044672, "VmRSS_bytes": 1430888448}}
+Fatal Python error: Segmentation fault
+
+Current thread 0x00007fbeeaead080 (most recent call first):
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1289 in create_module
+  File "<frozen importlib._bootstrap>", line 813 in module_from_spec
+  File "<frozen importlib._bootstrap>", line 921 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/triton/knobs.py", line 15 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/autotuner.py", line 11 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/triton/runtime/__init__.py", line 1 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/triton/__init__.py", line 8 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_triton.py", line 39 in has_triton_package
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/utils.py", line 2932 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/exc.py", line 72 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/symbolic_convert.py", line 54 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/convert_frame.py", line 62 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/aot_compile.py", line 17 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/__init__.py", line 13 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1310 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torchvision/ops/roi_align.py", line 7 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torchvision/ops/poolers.py", line 10 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torchvision/ops/__init__.py", line 23 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1310 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "/usr/local/lib/python3.12/dist-packages/torchvision/models/convnext.py", line 9 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 995 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  ...
+
+Extension modules: yaml._yaml, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._internal.utils, cuda.bindings._internal.driver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._internal.runtime_ptds, cuda.bindings._internal.runtime, cuda.bindings.cyruntime, cuda.bindings.runtime, PIL._imaging, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, PIL._imagingft (total: 33)
