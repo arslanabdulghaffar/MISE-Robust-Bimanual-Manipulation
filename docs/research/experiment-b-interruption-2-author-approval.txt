@@ -1,0 +1,405 @@
+AUTHOR APPROVAL — EXPERIMENT B INTERRUPTION ARCHIVAL
+AND RECOVERY-AMENDMENT PREPARATION ONLY
+
+Current verified private remote HEAD:
+
+b3c070a8c31e52455bab77a18ca3ad83473af8cb
+"Correct contrast recovery metadata comparisons prospectively"
+
+Experiment B is INTERRUPTED and NOT COMPLETE.
+
+Current verified accounting:
+
+- Total assigned cells: 480
+- Validated completed cells: 208
+  - includes both previously preserved completed cells
+  - includes 206 newly completed cells
+- Claimed but incomplete: 1
+  - seed_12014_ungated
+- Unstarted: 271
+- Total: 480
+
+Additional facts:
+
+- all 206 newly recorded worker exits were clean
+- seed_12014_ungated has no exit record
+- therefore its termination cause is UNKNOWN
+- do NOT describe it as SIGSEGV, OOM, CUDA failure, or any other cause
+- the historical integrity-failure flag remains unchanged
+- both previously preserved results remain unchanged
+- final Experiment-B analysis has NOT run
+- no automatic retry/resumption is permitted under the frozen orphan-claim rule
+
+AUTHOR DECISION:
+
+1. Archive the interrupted execution exactly as it exists.
+2. Preserve all 208 validated completed cells.
+3. Preserve seed_12014_ungated as a claimed-but-incomplete orphan.
+4. Do NOT rerun seed_12014_ungated.
+5. Do NOT execute any of the 271 unstarted cells.
+6. Prepare a NEW VERSIONED recovery amendment for AUTHOR REVIEW ONLY.
+7. Do NOT mark the new amendment execution-ready.
+8. Do NOT run final scientific analysis.
+9. Do NOT run Experiment C.
+10. Do NOT revise the manuscript.
+
+============================================================
+1. FREEZE CURRENT LOCAL EVIDENCE
+============================================================
+
+Before changing anything:
+
+- capture git status
+- capture current local HEAD
+- capture current private-remote HEAD
+- enumerate every Experiment-B cell
+- verify exact state:
+  COMPLETE
+  CLAIMED_INCOMPLETE
+  UNSTARTED
+
+Require exact accounting:
+
+208 COMPLETE
+1 CLAIMED_INCOMPLETE
+271 UNSTARTED
+480 TOTAL
+
+If accounting differs:
+
+STOP and report.
+
+============================================================
+2. PRESERVE ALL 208 COMPLETED CELLS
+============================================================
+
+Do not modify, regenerate, recompute, or overwrite any completed scientific
+result.
+
+For every completed cell verify:
+
+- unique cell ID
+- assigned seed
+- model/checkpoint
+- condition
+- result artifact
+- completion marker
+- prediction journal where applicable
+- worker exit record
+- result SHA256
+- protocol identity
+- no duplicate execution
+
+The 206 newly completed cells must be archived exactly as generated.
+
+Do NOT perform final aggregate scientific analysis yet.
+
+Counts-only reconciliation is allowed.
+
+============================================================
+3. PRESERVE THE ORPHAN CLAIM
+============================================================
+
+Cell:
+
+seed_12014_ungated
+
+must remain:
+
+CLAIMED_INCOMPLETE
+
+or the existing canonical equivalent.
+
+Do NOT rerun it.
+
+Do NOT convert it into:
+
+- scientific failure
+- physical failure
+- gate rejection
+- completed control
+- unstarted
+- SIGSEGV
+- OOM
+
+Its termination cause is:
+
+UNKNOWN
+
+because no worker exit record exists.
+
+Preserve:
+
+- claim record
+- any partial telemetry
+- timestamps
+- process identifiers if recorded
+- any partial files
+- absence of completion marker
+- absence of worker exit record
+
+Do not fabricate missing telemetry.
+
+============================================================
+4. VERIFY THE 271 UNSTARTED CELLS
+============================================================
+
+Derive the unstarted set from the ORIGINAL frozen 480-cell assignment registry.
+
+Require:
+
+271 unique UNSTARTED cells.
+
+Verify:
+
+- none has a claim marker
+- none has a completion marker
+- none has prediction output
+- none has scientific result output
+- none duplicates the 208 completed cells
+- seed_12014_ungated is NOT included in the unstarted set
+
+Save the exact ordered list.
+
+============================================================
+5. INTERRUPTION ARCHIVE
+============================================================
+
+Create:
+
+docs/research/vla-five-checkpoint-contrast-interruption-2.md
+
+or, if repository naming requires chronological numbering, use the next
+unambiguous interruption filename.
+
+The report must contain:
+
+FACT:
+- original assigned population = 480
+- completed = 208
+- claimed incomplete = 1
+- unstarted = 271
+- 206 newly completed worker exits were clean
+- incomplete cell has no exit record
+- cause unknown
+- no scientific analysis run
+- no rerun/replacement
+- no Experiment C
+- no manuscript revision
+
+Also include:
+
+- execution segment start/end timestamps
+- current/local commit provenance
+- previous recovery-amendment identity
+- original frozen protocol hash
+- completed-cell manifest hash
+- unstarted-queue hash
+- orphan-claim artifact/hash
+- integrity checks
+
+Do NOT add an inferred crash mechanism.
+
+============================================================
+6. MACHINE-READABLE INTERRUPTION RECORD
+============================================================
+
+Create a machine-readable archive such as:
+
+artifacts/research/vla_five_checkpoint_contrast_interruption_2.json
+
+Include:
+
+assigned_total: 480
+completed: 208
+claimed_incomplete: 1
+unstarted: 271
+
+and exact arrays for:
+
+completed_cell_ids
+claimed_incomplete_cell_ids
+unstarted_cell_ids
+
+For the orphan cell record:
+
+termination_cause: unknown
+worker_exit_record_present: false
+rerun_allowed: false
+
+Use the repository's existing schema where possible.
+
+============================================================
+7. INTEGRITY AUDIT
+============================================================
+
+Before committing, verify:
+
+- no completed result changed
+- both original preserved results unchanged
+- historical integrity-failure flag unchanged
+- scientific protocol unchanged
+- model checkpoint hashes unchanged
+- condition definitions unchanged
+- contrast factors unchanged
+- seeds unchanged
+- authorization logic unchanged
+- controller/evaluator unchanged
+- no result duplicated
+- no completed cell omitted
+- no unstarted cell accidentally executed
+- final analysis artifacts not generated
+
+If any scientific artifact changed unexpectedly:
+
+STOP.
+
+============================================================
+8. PREPARE RECOVERY AMENDMENT V3
+============================================================
+
+Create a NEW amendment, for example:
+
+eval/research/vla_five_checkpoint_contrast_recovery_amendment_v3.yaml
+
+STATUS MUST BE:
+
+DRAFT_NOT_EXECUTION_READY
+
+and:
+
+execution_authorized: false
+
+This amendment is for AUTHOR REVIEW ONLY.
+
+Do not run it.
+
+Bind:
+
+- original frozen Experiment-B protocol
+- original protocol SHA256
+- previous recovery amendments
+- current interruption archive
+- 208 completed-cell IDs/hashes
+- orphan cell seed_12014_ungated
+- exact 271-cell untouched queue
+- no-rerun rule
+- no-replacement rule
+- one-cell-per-fresh-worker rule
+- claim-before-execution rule
+- completion-marker rule
+- native-runtime telemetry rule
+- systemic-stop rule
+- representation canonicalization from V2
+- reconciliation rules
+- final-analysis gate
+
+Explicitly state:
+
+THE 208 COMPLETED CELLS ARE FINAL AND MUST NOT BE REPEATED.
+
+THE CLAIMED-INCOMPLETE CELL seed_12014_ungated IS AN ORPHAN CLAIM AND MUST
+NOT BE REPEATED.
+
+ONLY THE 271 UNSTARTED CELLS COULD BECOME ELIGIBLE IN A FUTURE AUTHOR-APPROVED
+RESUMPTION.
+
+NO EXECUTION IS AUTHORIZED BY THIS AMENDMENT DRAFT.
+
+============================================================
+9. REVIEW THE CAUSE WITHOUT SPECULATION
+============================================================
+
+You may perform READ-ONLY examination of existing logs and telemetry.
+
+Do NOT execute study cells or diagnostic simulation.
+
+Determine only whether saved evidence can establish:
+
+- parent process termination
+- child process termination
+- external shell/session loss
+- scheduler/job termination
+- OS/container event
+- no available evidence
+
+If evidence is insufficient:
+
+write:
+
+ROOT CAUSE UNRESOLVED
+
+Do not speculate.
+
+============================================================
+10. DO NOT RUN FINAL SCIENTIFIC ANALYSIS
+============================================================
+
+Do NOT calculate the planned Experiment-B primary result from 208/480 cells.
+
+Do NOT compute:
+
+- clean/moderate/strong aggregate effects
+- paired inferential tests
+- Holm corrections
+- all-five-checkpoint replication conclusion
+- offline-versus-closed-loop relationship
+- asymmetry conclusion
+
+Counts and integrity summaries are allowed.
+
+W9 remains unresolved.
+
+============================================================
+11. GIT
+============================================================
+
+After archival and draft-amendment verification:
+
+stage exact files only.
+
+Never:
+
+git add .
+
+Commit the archive + draft amendment.
+
+Suggested commit message:
+
+"Archive second contrast interruption and draft recovery amendment"
+
+Push to the private research remote.
+
+Verify remote HEAD.
+
+Do NOT execute any study cell after this commit.
+
+============================================================
+12. FINAL RESPONSE
+============================================================
+
+STOP after push.
+
+Report:
+
+FACT:
+- new commit SHA
+- remote HEAD verification
+- 480-cell accounting
+- 208 completed
+- 1 claimed incomplete
+- 271 unstarted
+- orphan cell ID
+- whether root cause remains unknown
+- completed-cell manifest hash
+- unstarted-queue hash
+- interruption report path
+- machine-readable interruption record path
+- recovery-amendment-v3 path
+- amendment status
+- execution_authorized value
+- confirmation that no final analysis ran
+- confirmation that no study cell was executed
+- confirmation that Experiment C/manuscript revision did not occur
+
+Then STOP for author review.

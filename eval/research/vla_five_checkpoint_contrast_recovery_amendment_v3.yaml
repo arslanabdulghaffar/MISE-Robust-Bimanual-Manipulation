@@ -1,0 +1,243 @@
+schema_version: mise.research.vla-five-checkpoint-contrast-operational-recovery.v3
+status: DRAFT_NOT_EXECUTION_READY
+execution_authorized: false
+purpose: AUTHOR_REVIEW_ONLY_INTERRUPTION_ARCHIVAL_AND_FUTURE_OPERATIONAL_RECOVERY_DESIGN
+declaration: |
+  THE 208 COMPLETED CELLS ARE FINAL AND MUST NOT BE REPEATED.
+
+  THE CLAIMED-INCOMPLETE CELL seed_12014_ungated IS AN ORPHAN CLAIM AND MUST
+  NOT BE REPEATED.
+
+  ONLY THE 271 UNSTARTED CELLS COULD BECOME ELIGIBLE IN A FUTURE AUTHOR-APPROVED
+  RESUMPTION.
+
+  NO EXECUTION IS AUTHORIZED BY THIS AMENDMENT DRAFT.
+authorization_scope:
+  current: archive_existing_evidence_and_prepare_this_draft_only
+  future_study_execution: requires_separate_explicit_author_approval
+  operational_implementation: not_implemented_or_authorized_by_this_draft
+  diagnostic_simulation: unauthorized
+  final_scientific_analysis: unauthorized
+  Experiment_C: unauthorized
+  manuscript_revision: unauthorized
+  W9: unresolved
+author_approval:
+  path: docs/research/experiment-b-interruption-2-author-approval.txt
+  sha256: d784a2069190c90ecb2947b9dc505c85373c777bd3afc1b04baad62e19171362
+  binding_status: VERIFIED_ARCHIVAL_BINDING_NOT_EXECUTION_AUTHORITY
+original_protocol:
+  path: eval/research/vla_five_checkpoint_contrast_protocol_final.yaml
+  sha256: f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2
+  bytes: 29088
+execution_freeze_commit: 600edc2e70bbaaf61289c8f28df04a848d02255c
+original_interruption_commit: 2a6466c7c28ae0358cfa7d62e26b0b59a52c6314
+v1_recovery_commit: 5675afe193e0f5661043caa5c9aa43666b41470c
+v1_prospective_stop_commit: 774bcbf1836613581afc952908035406ce12556a
+interrupted_v2_execution_commit: b3c070a8c31e52455bab77a18ca3ad83473af8cb
+prior_amendments:
+  - path: eval/research/vla_five_checkpoint_contrast_recovery_amendment_v1.yaml
+    sha256: 81cf581479bda21446228c8e56fee23834a75883fd2b15b86c4c823ef9fbec31
+  - path: eval/research/vla_five_checkpoint_contrast_recovery_amendment_v2.yaml
+    sha256: 352d216effc42cc33ddeecd5a6e7065a382dc5c0f90906d7d4fcba0515bca121
+original_assignment_registry:
+  path: artifacts/research/vla_five_checkpoint_contrast_recovery_v2_queue.json
+  sha256: effc64cfe6fbeadb41561bd8022a9e87cfd2be77e825e4fb596b3d587be8af83
+  field: assigned_cells
+  assigned_total: 480
+  definition: original_frozen_schedule_not_a_redrawn_or_replacement_population
+current_interruption_archive:
+  path: artifacts/research/vla_five_checkpoint_contrast_interruption_2.json
+  sha256: 44576bc32e277a10538c916832e8e848e032a3b6cb2de0292864bda32ce1793b
+  binding_status: VERIFIED_ARCHIVAL_BINDING_NOT_EXECUTION_AUTHORITY
+completed_cell_manifest:
+  path: artifacts/research/vla_five_checkpoint_contrast_interruption_2_completed_manifest.json
+  sha256: ef9e348a839c7396962772e0de6d3d2e9ab7c92404fc5d05aac9c7d20b47578d
+  binding_status: VERIFIED_ARCHIVAL_BINDING_NOT_EXECUTION_AUTHORITY
+  required_cells: 208
+  required_identity: every_completed_cell_ID_assignment_and_immutable_result_SHA256
+  completed_results: immutable_as_generated_no_recompute_regeneration_or_overwrite
+unstarted_queue:
+  path: artifacts/research/vla_five_checkpoint_contrast_interruption_2_unstarted_queue.json
+  sha256: a3f263793c33495771b073786cab810bfcfb9180695201c86e9277d3fc6ec89e
+  binding_status: VERIFIED_ARCHIVAL_BINDING_NOT_EXECUTION_AUTHORITY
+  required_cells: 271
+  original_assignment_indices: [209, 479]
+  order: exact_original_assigned_cells_209_colon
+  first_cell: seed_12014_model_42_clean
+  last_cell: seed_12030_model_7777_strong
+  eligibility_now: NONE_EXECUTION_UNAUTHORIZED
+  eligibility_after_future_approval: only_if_still_untouched_and_all_prospective_authorized_guards_pass
+  orphan_in_queue: false
+evidence_inventory:
+  path: artifacts/research/vla_five_checkpoint_contrast_interruption_2_evidence_inventory.json
+  sha256: aedd9a9cf70b1b351108d00b03e51b59a21faf5fee0cf607bc3d34e0e78887de
+  binding_status: VERIFIED_ARCHIVAL_BINDING_NOT_EXECUTION_AUTHORITY
+independent_integrity_audit:
+  path: artifacts/research/vla_five_checkpoint_contrast_interruption_2_integrity_audit.json
+  sha256: 11c93a27a8f51e49317795e6ae6c1b65854666cd80bac859ffc5b557f27c7b64
+  status: PASS_COUNTS_AND_INTEGRITY_ONLY
+  does_not_authorize_execution_or_scientific_analysis: true
+binding_rule:
+  pending_sha256: must_be_bound_to_verified_new_archival_files_before_this_draft_is_committed
+  archive_bindings_do_not_authorize_execution: true
+  archive_commit_does_not_authorize_execution: true
+population_accounting:
+  assigned_total: 480
+  complete: 208
+  retained_pre_v2_complete: 2
+  newly_complete_v2: 206
+  claimed_incomplete: 1
+  unstarted: 271
+  partition: complete_plus_claimed_incomplete_plus_unstarted_equals480
+  no_rerun: true
+  no_replacement: true
+  no_outcome_based_reordering: true
+  no_duplicate_execution: true
+orphan_claim:
+  cell_id: seed_12014_ungated
+  assignment_index: 208
+  seed: 12014
+  variant: ungated
+  model_seed: null
+  checkpoint: null
+  condition: clean
+  status: CLAIMED_INCOMPLETE
+  termination_cause: unknown
+  root_cause: ROOT_CAUSE_UNRESOLVED
+  scientific_outcome: null
+  worker_exit_record_present: false
+  completion_marker_present: false
+  rerun_allowed: false
+  replacement_allowed: false
+  claim:
+    path: artifacts/research/vla_five_checkpoint_contrast_recovery_v2/claims/seed_12014_ungated.json
+    sha256: fccdf9174c2fa88e8487934d7cf3a8e4240a9ea7b43223fae344e5436004a23a
+    binding_status: VERIFIED_ARCHIVAL_BINDING_NOT_EXECUTION_AUTHORITY
+  preserve: [claim_record, launch_record, ready_record, partial_telemetry, recorded_timestamps, recorded_process_identifiers, all_partial_files, missing_completion_marker, missing_worker_exit_record]
+  forbidden_reclassification: [scientific_failure, physical_failure, gate_rejection, completed_control, unstarted, SIGSEGV, OOM, CUDA_failure]
+  fabricated_exit_terminal_completion_or_telemetry: forbidden
+  unknown_exit_is_not_a_native_event: true
+preserved_original_results:
+  - cell_id: seed_12001_ungated
+    result:
+      path: artifacts/research/vla_five_checkpoint_contrast_v1_episodes/seed_12001_ungated.json
+      sha256: 7ac537f3ab55a197515ccf18bd39abb9a0ad2ad0055df253755fd6b7b7844d8d
+    rerun: forbidden
+    legacy_worker_exit_scope: original_seed_level_multi_cell_worker_after_durable_completion_not_modern_per_cell_exit
+    legacy_prediction_journal: not_applicable_under_original_ungated_schema_do_not_fabricate
+  - cell_id: seed_12001_model_42_clean
+    result:
+      path: artifacts/research/vla_five_checkpoint_contrast_recovery_v1/episodes/seed_12001_model_42_clean.json
+      sha256: a712f171b97e4de56525030a63fc48dcbf3dcd9d3556a2f3089f2bc44c44eb70
+    historical_failed_record: result.matched_isolation.shared_ungated
+    historical_passed_flag: false
+    rewrite_historical_flag: forbidden
+    rerun: forbidden
+frozen_v2_implementation_sha256:
+  scripts/run_vla_five_checkpoint_contrast_recovery.py: 1b1052ecf2b052a2f4dd4ecedc2a750e8018b4881795f3d877b9ec04be04339f
+  scripts/reconcile_vla_five_checkpoint_contrast_recovery.py: 2cad1389bb6f3e0e4f39e67862bf888df573891b273c3ed34e824bfa561594af
+  scripts/run_vla_five_checkpoint_contrast_recovery_v2.py: 161071db79c9539e214c540364e9d811cc591b53e8ac5f83d80ebdfc24806caf
+  scripts/reconcile_vla_five_checkpoint_contrast_recovery_v2.py: 1e379af9ea17d46748a325d30086c6aec523dd800670b0602d29331dc5d2400d
+  scripts/vla_contrast_recovery_canonical.py: f9ec55424128b7ef471a2d043ee91248183376338d4d2bc86c8e53e481e7faa9
+  scripts/vla_contrast_recovery_v2_visual_audit.py: 9e945688b7a96b1374f5ce37fa3515f70440597f5d29684c098fe380f775f570
+  scripts/verify_vla_contrast_recovery_v2.py: ea950808699f7cc9893055e833e07c078cc35ac6314fbfd3f8b027d3f9aca848
+  tests/test_vla_five_checkpoint_contrast_recovery_v2.py: a64d8a6ab0ab679e47852cdcec1e69c61c8ddcc1a55ae172b1efab3d2dd8c799
+  tests/test_vla_five_checkpoint_contrast_recovery_v2_reconciliation.py: ac107bfc8c2fbe736f24a17c49f4b49b855e4393d78bdc4de80eabb092615374
+  tests/test_vla_contrast_recovery_canonical.py: a175f7a2978d2cba4b91d6b972987e8b3c6a411b5fbd71aaf27ace833c7208b0
+  docs/research/experiment-b-recovery-v2-author-approval.txt: 75fe8f3d86e861b556c79e1c4930223c4dd0457b803a486517757b36be468683
+  docs/research/vla-five-checkpoint-contrast-recovery-v2.md: f1156e7c8a844d1f5fed23a9bb9fc7c895f49e316eed813ff254e8afc9f0796f
+scientific_invariants:
+  original_protocol_source_scene_asset_and_checkpoint_bindings: unchanged
+  checkpoint_identity_source: original_protocol.models.checkpoints
+  model_training_seeds: [42, 123, 2026, 3407, 7777]
+  environment_seeds: original12001_through12030_without_redraw
+  command: Set the table.
+  conditions: {clean: null, moderate: 0.5, strong: 0.25}
+  contrast_scope: independent_copy_of_native_gate_RGB_only
+  unchanged: [controller_RGB, evaluator_inputs, physics_state, randomization, preprocessing, normalization, tokenizer, logits, confidence_handling, legal_phase_sets, completed_progress_route, authorization, recovery, timeout, physical_success_definition, endpoint, estimator, paired_tests, Holm_family, offline_comparison_plan]
+representation_canonicalization:
+  inherited_from: frozen_V2_comparison_rules_and_bound_implementation
+  implementation: scripts/vla_contrast_recovery_canonical.py
+  permitted_normalization: [list_tuple_sequence_representation, serialization_equivalent_numpy_scalar_to_native]
+  preserved: [mapping_keys, exact_numeric_values, sequence_order, scalar_JSON_types]
+  numeric_tolerance: none
+  arrays_nonfinite_numbers_or_nonstring_mapping_keys: reject
+  protocol_identity_keys: [path, sha256]
+  byte_length: independently_verify_every_supplied_assertion_against_current_file_bytes
+  invalid_path_hash_or_length: fail
+  canonical_mismatch: preserve_type_aware_raw_and_canonical_operands_then_STOP_no_adaptation
+  old_records: immutable_no_retroactive_PASS_rewrite
+future_operational_requirements_not_execution_authority:
+  implementation_status: NO_V3_RUNNER_IMPLEMENTED
+  existing_V2_orphan_guard: unchanged_not_bypassed
+  fresh_worker: exactly_one_scientific_cell_per_fresh_process
+  ordering: ready_PID_then_durable_CLAIM_then_GO_then_native_imports_then_assigned_model_then_sole_environment
+  completion: exclusive_fsynced_result_plus_bound_completion_marker_not_exit_code_alone
+  prediction_journal: every_actual_reached_prediction_no_filtering_or_exclusion
+  telemetry: preserve_faulthandler_stderr_exit_code_PID_process_resource_telemetry_and_unavailable_metric_status
+  no_fabricated_exit: absence_remains_absence
+  root_cause: ROOT_CAUSE_UNRESOLVED
+  metadata_corrections_explain_termination: false
+inherited_systemic_stop_requirements:
+  source: frozen_V2_systemic_stop
+  maximum_native_missing: 2
+  rule: second_new_study_worker_native_termination_regardless_signature_including_postcompletion_native_exits
+  first_native_event_continuation_requires: [healthy_parent, valid_frozen_hashes, reaped_child, no_scientific_integrity_failure, no_positive_systemic_resource_failure_evidence]
+  immediate_stop: [scientific_or_completion_hash_integrity_failure, non_native_worker_error, unverifiable_cleanup, parent_handshake_or_publication_error, positive_container_OOM_event_increase, reaped_worker_PID_still_listed_in_GPU_query, v2_parent_reconciliation_mismatch]
+  valid_completion_then_native_exit: retain_COMPLETE_and_count_native_termination
+  known_new_V2_native_events_in206_recorded_exits: 0
+  orphan_native_classification: forbidden_without_exit_evidence
+  old_study_or_nonstudy_diagnostic_events_counted_as_new: false
+  future_segment_event_counter_baseline: UNRESOLVED_REQUIRES_EXPLICIT_AUTHOR_REVIEW_NO_NUMERIC_THRESHOLD_RELAXATION
+  terminal: durable_actual_QUEUE_EXHAUSTED_or_PROSPECTIVE_STOP_no_automatic_restart
+  historical_missing_terminal: preserve_absence_no_synthetic_execution_terminal
+  exceptional_authority_or_storage_guard_failure: STOP_preserve_bytes_no_next_claim_no_automatic_success_claim
+reconciliation_boundaries:
+  current_authorized_output: counts_and_integrity_only_interruption_archive
+  current_status_vocabulary: [COMPLETE, CLAIMED_INCOMPLETE, UNSTARTED]
+  original_assigned_population: all480_cells_retained_with_original_order_and_identities
+  scientific_endpoint_for_orphan_or_unstarted: null
+  available_case_estimator: forbidden
+  outcome_imputation: forbidden
+  partial_result_promotion: forbidden
+  completed_result_rewrite: forbidden
+  historical_false_flag_rewrite: forbidden
+  frozen_V2_final_loader: not_claimed_to_support_orphan_without_exit_or_terminal
+  frozen_V2_final_reconcile_invocation: not_authorized_or_performed_by_this_draft
+  future_orphan_aware_loader: unresolved_requires_separately_approved_operational_implementation_and_verification
+  immutable_namespace_routing: preserve_original_V1_V2_artifact_paths_and_hashes_no_copy_that_implies_new_execution
+  missing_seed12014_shared_control: unavailable_not_PASS_not_substitute_not_imputed
+  future_seed12014_gated_reference_handling: unresolved_requires_author_review_before_any_execution
+final_analysis_gate:
+  execution_authorized_now: false
+  eligibility: all480_COMPLETE_and_all_original_integrity_criteria_pass_under_frozen_V2_representation_comparisons
+  incomplete_or_integrity_blocked: counts_only_no_available_case_estimator_no_imputation
+  maximum_completions_if_all271_future_cells_complete: 479
+  unrepeated_orphan_remains: 1
+  implication: unchanged_all480_gate_would_still_withhold_primary_scientific_analysis
+  gate_relaxation: neither_proposed_nor_authorized
+  numerical_analysis: original_analyze_rows_unchanged_and_not_invoked
+  forbidden_now: [clean_moderate_strong_aggregate_effects, paired_inferential_tests, Holm_corrections, all_five_checkpoint_replication_conclusion, offline_versus_closed_loop_relationship, asymmetry_conclusion]
+  W9: unresolved
+open_author_review_items:
+  - id: ORPHAN_STATE_AND_ROUTING
+    concern: Frozen_V2_classification_stops_on_orphan_and_final_loader_requires_real_worker_exit_and_terminal_records.
+    requirement: Review_separate_prospective_operational_support_without_fabricating_exit_terminal_missingness_cause_or_scientific_outcome.
+    resolved_by_this_draft: false
+  - id: UNAVAILABLE_SHARED_CONTROL
+    concern: Fifteen_unstarted_seed12014_gated_cells_lack_their_orphaned_shared_ungated_reference.
+    requirement: Review_explicit_unavailable_reference_metadata_handling_without_substitution_imputation_or_false_integrity_PASS.
+    resolved_by_this_draft: false
+  - id: FINAL_ANALYSIS_GATE
+    concern: No_rerun_of_the_orphan_limits_possible_valid_completions_to479_so_the_frozen_all480_gate_remains_unsatisfied.
+    requirement: Acknowledge_that_future_execution_of271_cells_cannot_alone_enable_the_frozen_primary_analysis_no_gate_relaxation_is_requested_here.
+    resolved_by_this_draft: false
+  - id: FUTURE_SEGMENT_AUTHORITY_AND_STOP_ACCOUNTING
+    concern: Current_approval_is_archival_only_and_does_not_define_a_new_execution_commit_runtime_or_reviewed_native_event_counter_baseline.
+    requirement: Separate_explicit_author_approval_and_prospective_verified_operational_bindings_are_required_preserving_V2_stop_thresholds_and_unknown_orphan_cause.
+    resolved_by_this_draft: false
+  - id: IMPLEMENTATION_AND_VERIFICATION
+    concern: No_V3_runner_or_orphan_aware_final_loader_has_been_implemented_and_V2_commissioning_does_not_validate_hypothetical_new_code.
+    requirement: Any_future_implementation_validation_or_diagnostic_simulation_requires_appropriate_separate_authorization_no_study_cell_is_a_diagnostic_seed.
+    resolved_by_this_draft: false
+final_action: commit_and_push_archive_plus_non_executable_draft_verify_private_remote_HEAD_then_STOP_for_author_review

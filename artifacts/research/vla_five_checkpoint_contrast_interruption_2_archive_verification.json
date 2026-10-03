@@ -1,0 +1,71 @@
+{
+  "schema_version": "mise.research.contrast-interruption-2-archive-verification.v1",
+  "scope": "Pure archival regression tests and counts/provenance archival generation; no scientific analysis or execution.",
+  "source_references": [
+    {
+      "bytes": 1710,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2_initial_state.json",
+      "sha256": "5ecc440fa12bf227d441b89b6b4151b76945aa5810d5a7bf93ee1ca3206dcacc"
+    },
+    {
+      "bytes": 9722,
+      "path": "docs/research/experiment-b-interruption-2-author-approval.txt",
+      "sha256": "d784a2069190c90ecb2947b9dc505c85373c777bd3afc1b04baad62e19171362"
+    },
+    {
+      "bytes": 30626,
+      "path": "scripts/archive_vla_contrast_interruption_2.py",
+      "sha256": "4e1e9d034a5a5161c4b42113555febe41d975a08c89579bcc59695d10e94f094"
+    },
+    {
+      "bytes": 9360,
+      "path": "tests/test_vla_contrast_interruption_2.py",
+      "sha256": "e354d747739a45422da86662656afcfb1c6f1e702ff796b66a91543e83e1d797"
+    }
+  ],
+  "pure_tests": {
+    "command": "python3 -B -m unittest discover -s tests -p test_vla_contrast_interruption_2.py -v",
+    "exit_code": 0,
+    "tests_passed": 24,
+    "output": "test_exclusive_new_output_roundtrip_and_repeat_forbidden (test_vla_contrast_interruption_2.EvidenceTests.test_exclusive_new_output_roundtrip_and_repeat_forbidden) ... ok\ntest_hash_and_byte_reference (test_vla_contrast_interruption_2.EvidenceTests.test_hash_and_byte_reference) ... ok\ntest_hash_mutation_rejected (test_vla_contrast_interruption_2.EvidenceTests.test_hash_mutation_rejected) ... ok\ntest_nested_reference_checked (test_vla_contrast_interruption_2.EvidenceTests.test_nested_reference_checked) ... ok\ntest_no_overwrite_checks_all_outputs_before_writing (test_vla_contrast_interruption_2.EvidenceTests.test_no_overwrite_checks_all_outputs_before_writing) ... ok\ntest_protected_file_cannot_be_opened (test_vla_contrast_interruption_2.EvidenceTests.test_protected_file_cannot_be_opened) ... ok\ntest_symlink_rejected (test_vla_contrast_interruption_2.EvidenceTests.test_symlink_rejected) ... ok\ntest_wrong_byte_count_rejected (test_vla_contrast_interruption_2.EvidenceTests.test_wrong_byte_count_rejected) ... ok\ntest_orphan_preserved_with_unknown_cause (test_vla_contrast_interruption_2.OrphanTests.test_orphan_preserved_with_unknown_cause) ... ok\ntest_pid_substitution_rejected (test_vla_contrast_interruption_2.OrphanTests.test_pid_substitution_rejected) ... ok\ntest_removed_orphan_claim_rejected (test_vla_contrast_interruption_2.OrphanTests.test_removed_orphan_claim_rejected) ... ok\ntest_synthetic_completion_rejected (test_vla_contrast_interruption_2.OrphanTests.test_synthetic_completion_rejected) ... ok\ntest_synthetic_exit_rejected (test_vla_contrast_interruption_2.OrphanTests.test_synthetic_exit_rejected) ... ok\ntest_completed_orphan_paths_not_unstarted (test_vla_contrast_interruption_2.RegistryTests.test_completed_orphan_paths_not_unstarted) ... ok\ntest_duplicate_registry_rejected (test_vla_contrast_interruption_2.RegistryTests.test_duplicate_registry_rejected) ... ok\ntest_exact_registry_and_partition (test_vla_contrast_interruption_2.RegistryTests.test_exact_registry_and_partition) ... ok\ntest_orphan_not_promoted_to_complete (test_vla_contrast_interruption_2.RegistryTests.test_orphan_not_promoted_to_complete) ... ok\ntest_orphan_not_replaced_with_an_unstarted_cell (test_vla_contrast_interruption_2.RegistryTests.test_orphan_not_replaced_with_an_unstarted_cell) ... ok\ntest_reordered_registry_rejected (test_vla_contrast_interruption_2.RegistryTests.test_reordered_registry_rejected) ... ok\ntest_reordered_suffix_rejected (test_vla_contrast_interruption_2.RegistryTests.test_reordered_suffix_rejected) ... ok\ntest_unstarted_file_in_every_namespace_rejected (test_vla_contrast_interruption_2.RegistryTests.test_unstarted_file_in_every_namespace_rejected) ... ok\ntest_unstarted_prediction_or_result_rejected (test_vla_contrast_interruption_2.RegistryTests.test_unstarted_prediction_or_result_rejected) ... ok\ntest_wrong_partition_counts (test_vla_contrast_interruption_2.RegistryTests.test_wrong_partition_counts) ... ok\ntest_wrong_queue_accounting (test_vla_contrast_interruption_2.RegistryTests.test_wrong_queue_accounting) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 0.120s\n\nOK\n"
+  },
+  "archive_generation": {
+    "command": "python3 -B scripts/archive_vla_contrast_interruption_2.py --initial-observation artifacts/research/vla_five_checkpoint_contrast_interruption_2_initial_state.json --archive",
+    "exit_code": 0,
+    "status": "ARCHIVED",
+    "outputs": [
+      {
+        "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2_completed_manifest.json",
+        "sha256": "ef9e348a839c7396962772e0de6d3d2e9ab7c92404fc5d05aac9c7d20b47578d",
+        "bytes": 744666
+      },
+      {
+        "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2_unstarted_queue.json",
+        "sha256": "a3f263793c33495771b073786cab810bfcfb9180695201c86e9277d3fc6ec89e",
+        "bytes": 150011
+      },
+      {
+        "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2_evidence_inventory.json",
+        "sha256": "aedd9a9cf70b1b351108d00b03e51b59a21faf5fee0cf607bc3d34e0e78887de",
+        "bytes": 1340496
+      },
+      {
+        "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2.json",
+        "sha256": "44576bc32e277a10538c916832e8e848e032a3b6cb2de0292864bda32ce1793b",
+        "bytes": 26147
+      }
+    ]
+  },
+  "assigned_total": 480,
+  "completed": 208,
+  "claimed_incomplete": 1,
+  "unstarted": 271,
+  "study_cells_executed": 0,
+  "diagnostic_simulations_executed": 0,
+  "scientific_analysis_run": false,
+  "execution_authorized": false,
+  "old_artifact_overwrites": 0,
+  "orphan_retries": 0,
+  "manuscript_revised": false,
+  "experiment_c_executed": false
+}
