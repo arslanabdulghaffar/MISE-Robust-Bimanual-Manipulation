@@ -1,0 +1,476 @@
+{
+  "schema_version": "mise.research.contrast-recovery-v4-input-audit.v1",
+  "status": "PASS_STRUCTURAL_AND_IDENTITY_HASH_ONLY",
+  "scope": "Pre-edit protocol-only scientific-design verification and read-only identity/completeness/hash verification of frozen inputs. This is not a scientific outcome analysis, execution authorization, or validation of unfinished V4 implementation.",
+  "execution_authorized": false,
+  "root_cause": "UNKNOWN",
+  "initial_repository": {
+    "local_head": "9f89e84aad97af243644e86243f7c69f169593dc",
+    "private_research_main": "9f89e84aad97af243644e86243f7c69f169593dc",
+    "independently_verified_head_equals_remote": true,
+    "independently_checked_commands": [
+      "git rev-parse HEAD",
+      "git ls-remote research refs/heads/main"
+    ],
+    "observed_at": null,
+    "initial_status_source": "Root-reported initial status before structural-design edits; not a later working-tree snapshot taken by this auditor.",
+    "initial_status_porcelain": [
+      "?? p3_llama_result.tar.gz",
+      "?? scripts/benchmark_vla_openvino.py",
+      "?? scripts/research_perception_ceiling.py",
+      "?? src/mise/server.py.bak-final-gui",
+      "?? update_final_gui.py",
+      "?? web/src/App.tsx.bak-final-gui"
+    ],
+    "initial_tracked_changes_reported_by_root": false,
+    "protected_untracked_contents_opened_hashed_or_modified": false
+  },
+  "protocol_structure": {
+    "source": {
+      "path": "eval/research/vla_five_checkpoint_contrast_protocol_final.yaml",
+      "sha256": "f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2"
+    },
+    "verification_basis": "The entire original frozen protocol was read before authoring this audit. Primary-family interpretation uses protocol fields only, not current outcomes or predictions.",
+    "field_anchors": {
+      "population": [
+        "population.independent_environment_units",
+        "population.fitted_model_units",
+        "population.gate_conditions_per_model",
+        "population.factorial_episodes",
+        "population.shared_ungated_episodes",
+        "population.planned_total_episodes",
+        "population.seeds",
+        "models.training_seeds",
+        "variants"
+      ],
+      "endpoints": [
+        "endpoints.primary_task_success",
+        "endpoints.primary_effect"
+      ],
+      "primary_statistics": [
+        "statistics.across_model_summary",
+        "statistics.additional_environment_bootstrap",
+        "statistics.cold_call_accounting",
+        "statistics.forbidden",
+        "statistics.gate_metrics",
+        "statistics.independent_unit",
+        "statistics.marginal_rates",
+        "statistics.models",
+        "statistics.multiplicity",
+        "statistics.offline_online_correlation",
+        "statistics.paired_effect_interval",
+        "statistics.paired_effect_sign",
+        "statistics.paired_interval_readiness",
+        "statistics.paired_table_order",
+        "statistics.planned_primary_family",
+        "statistics.replication_reporting",
+        "statistics.shared_ungated_comparisons",
+        "statistics.test",
+        "statistics.zero_discordance_p"
+      ],
+      "ungated_role": [
+        "shared_ungated_control",
+        "statistics.shared_ungated_comparisons"
+      ],
+      "integrity_limitation": [
+        "integrity.matched_initialization",
+        "integrity.prefix_checks"
+      ],
+      "prior_completeness_gate": [
+        "operational_contract.incomplete_population_primary",
+        "stop_condition"
+      ]
+    },
+    "planned_environment_seeds": [
+      12001,
+      12002,
+      12003,
+      12004,
+      12005,
+      12006,
+      12007,
+      12008,
+      12009,
+      12010,
+      12011,
+      12012,
+      12013,
+      12014,
+      12015,
+      12016,
+      12017,
+      12018,
+      12019,
+      12020,
+      12021,
+      12022,
+      12023,
+      12024,
+      12025,
+      12026,
+      12027,
+      12028,
+      12029,
+      12030
+    ],
+    "frozen_model_seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "gated_conditions": [
+      "clean",
+      "moderate",
+      "strong"
+    ],
+    "assigned_total": 480,
+    "gated_assigned": 450,
+    "shared_ungated_assigned": 30,
+    "ten_primary_comparisons": [
+      {
+        "model_seed": 42,
+        "reference": "clean",
+        "candidate": "moderate",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 42,
+        "reference": "clean",
+        "candidate": "strong",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 123,
+        "reference": "clean",
+        "candidate": "moderate",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 123,
+        "reference": "clean",
+        "candidate": "strong",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 2026,
+        "reference": "clean",
+        "candidate": "moderate",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 2026,
+        "reference": "clean",
+        "candidate": "strong",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 3407,
+        "reference": "clean",
+        "candidate": "moderate",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 3407,
+        "reference": "clean",
+        "candidate": "strong",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 7777,
+        "reference": "clean",
+        "candidate": "moderate",
+        "matched_environment_denominator": 30
+      },
+      {
+        "model_seed": 7777,
+        "reference": "clean",
+        "candidate": "strong",
+        "matched_environment_denominator": 30
+      }
+    ],
+    "ungated_in_primary_test_family": false,
+    "original_primary_endpoint_definition": "controller_done_AND_independent_physical_success_AND_no_controller_failure_AND_no_direct_object_write_AND_no_runner_exception",
+    "original_primary_effect_definition": "within_model_condition_minus_clean_success_rate",
+    "original_statistics_fields": {
+      "across_model_summary": "each_model_effect_and_equal_weight_mean_sample_SD_range_descriptive_no_best_model_selection",
+      "additional_environment_bootstrap": "not_performed; per-model paired intervals plus descriptive fixed-panel summaries only",
+      "cold_call_accounting": "Use actual per-worker per-model call indices; nominal150 first calls if all30blocks run once; valid between-cell resume may add calls marked as first. Never infer first calls from condition order or discard them.",
+      "forbidden": [
+        "pooling450or480as_independent_environments",
+        "pooling_gate_calls",
+        "claiming_no_significance_is_equivalence",
+        "averaging_only_successful_models",
+        "calling30stops30additional_failures_without_matched_counts"
+      ],
+      "gate_metrics": "descriptive_secondary_no_additional_unregistered_significance_family",
+      "independent_unit": "environment_seed_30_matched_clusters",
+      "marginal_rates": "Wilson95_per_model_condition_denominator30",
+      "models": "fixed_panel_of5separately_fitted_models_not150independent_environments",
+      "multiplicity": "Holm_adjustment_across_all10_primary_comparisons_report_raw_and_adjusted",
+      "offline_online_correlation": "not_computed; descriptive same-checkpoint join only",
+      "paired_effect_interval": "Tango1998_paired_score95_risk_difference_interval_by_test_inversion_NOT_exact_CI",
+      "paired_effect_sign": "contrast_minus_clean_percentage_points",
+      "paired_interval_readiness": "Validated Tango1998 equations24-26,33-34 and published numerical cases; frozen scripts/paired_binary_uncertainty.py and pure tests, nominal95 unadjusted interval.",
+      "paired_table_order": [
+        "both_succeed",
+        "clean_only_succeeds",
+        "contrast_only_succeeds",
+        "neither_succeeds"
+      ],
+      "planned_primary_family": "ten_clean_vs_moderate_or_strong_comparisons_two_per_model",
+      "replication_reporting": "show_all5signed_strong_minus_clean_effects_and_rejection_locations_including_null_or_reversed_findings_no_vote_threshold_post_hoc",
+      "shared_ungated_comparisons": "matched_descriptive_diagnostic_report_full_transition_counts",
+      "test": "exact_two_sided_McNemar_twice_smaller_binomial_tail_capped_at1",
+      "zero_discordance_p": 1
+    },
+    "original_shared_ungated_control_fields": {
+      "definition": "unchanged_FullTaskController_without_step_authorizer_once_per_environment",
+      "independent_ungated_count": 30,
+      "justification": "Establish fresh-block executable outcomes and a common controller/action/render prefix without redundantly repeating the identical structural control five times.",
+      "prohibited_interpretation": "Five comparisons reuse one control outcome; they do not create150independent controls. A clean-only physical failure does not prove the stopped condition would have succeeded.",
+      "reused_across_models": true,
+      "structural_oracle_arm": "not_added_existing_Phase4_proves_callback_parity_only_for_its_block"
+    },
+    "interpretation": "All ten primary paired tests concern gated clean-versus-contrast outcomes within one checkpoint. The shared ungated outcomes are not operands of those tests or members of Holm-10. The statistical methods, effect direction, complete matched denominator30, and fixed-five-model descriptive rules remain frozen."
+  },
+  "identity_accounting": {
+    "assigned_total": 480,
+    "complete": 208,
+    "claimed_incomplete": 1,
+    "unstarted": 271,
+    "original_order_preserved": true,
+    "complete_assignment_indices_inclusive": [
+      0,
+      207
+    ],
+    "orphan_assignment_index": 208,
+    "unstarted_assignment_indices_inclusive": [
+      209,
+      479
+    ],
+    "gated": {
+      "assigned": 450,
+      "complete": 195,
+      "claimed_incomplete": 0,
+      "unstarted": 255
+    },
+    "ungated": {
+      "assigned": 30,
+      "complete": 13,
+      "claimed_incomplete": 1,
+      "unstarted": 16
+    },
+    "last_completed": "seed_12013_model_7777_strong",
+    "first_future_cell": "seed_12014_model_42_clean",
+    "last_future_cell": "seed_12030_model_7777_strong",
+    "future_queue_length": 271,
+    "future_queue_exact_field": "artifacts/research/vla_five_checkpoint_contrast_recovery_v2_queue.json::assigned_cells[209:]",
+    "future_queue_checkpoint_and_condition_identities_verified": true,
+    "orphan_cell_id": "seed_12014_ungated",
+    "orphan_status": "CLAIMED_INCOMPLETE",
+    "orphan_in_future_queue": false,
+    "orphan_rerun_allowed": false,
+    "orphan_replacement_allowed": false,
+    "orphan_imputation_allowed": false,
+    "orphan_result_completion_exit_and_prediction_artifacts_absent": true,
+    "terminal_and_six_final_v2_outputs_absent": true,
+    "maximum_future_complete_if_every_untouched_cell_completes": 479,
+    "denominator_redefined_as479": false,
+    "basis": "Assignment registry, committed completed-manifest identity/completeness records, untouched queue, bound orphan claim, and file-presence checks only."
+  },
+  "hash_verification_counts": {
+    "completed_manifest_artifact_reference_occurrences": 2074,
+    "unique_completed_artifact_paths": 2074,
+    "unique_checkpoint_paths": 5,
+    "unique_statistical_method_source_paths": 3,
+    "unique_frozen_operational_source_paths": 12,
+    "referenced_dictionary_unique_paths_checked": 2094,
+    "committed_metadata_unique_paths_checked": 11,
+    "overlap_between_the_two_path_sets": 0,
+    "union_unique_paths": 2105,
+    "meaning": "2094 unique referenced working paths were SHA256-checked:2074 completed-manifest artifact paths +5 checkpoints +3 frozen statistical source/test paths +12 frozen operational paths. Separately11 metadata paths were checked against working bytes and Git blobs at the initial HEAD. The sets do not overlap, giving2105 unique paths. This counts distinct verified paths, not repeated hashing invocations or scientific samples.",
+    "metadata_git_blob_bindings_checked": 11
+  },
+  "frozen_metadata_bindings": [
+    {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2.json",
+      "sha256": "44576bc32e277a10538c916832e8e848e032a3b6cb2de0292864bda32ce1793b",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2_completed_manifest.json",
+      "sha256": "ef9e348a839c7396962772e0de6d3d2e9ab7c92404fc5d05aac9c7d20b47578d",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2_evidence_inventory.json",
+      "sha256": "aedd9a9cf70b1b351108d00b03e51b59a21faf5fee0cf607bc3d34e0e78887de",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2_integrity_audit.json",
+      "sha256": "11c93a27a8f51e49317795e6ae6c1b65854666cd80bac859ffc5b557f27c7b64",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_interruption_2_unstarted_queue.json",
+      "sha256": "a3f263793c33495771b073786cab810bfcfb9180695201c86e9277d3fc6ec89e",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v2/claims/seed_12014_ungated.json",
+      "sha256": "fccdf9174c2fa88e8487934d7cf3a8e4240a9ea7b43223fae344e5436004a23a",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v2_queue.json",
+      "sha256": "effc64cfe6fbeadb41561bd8022a9e87cfd2be77e825e4fb596b3d587be8af83",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "eval/research/vla_five_checkpoint_contrast_protocol_final.yaml",
+      "sha256": "f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "eval/research/vla_five_checkpoint_contrast_recovery_amendment_v1.yaml",
+      "sha256": "81cf581479bda21446228c8e56fee23834a75883fd2b15b86c4c823ef9fbec31",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "eval/research/vla_five_checkpoint_contrast_recovery_amendment_v2.yaml",
+      "sha256": "352d216effc42cc33ddeecd5a6e7065a382dc5c0f90906d7d4fcba0515bca121",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    },
+    {
+      "path": "eval/research/vla_five_checkpoint_contrast_recovery_amendment_v3.yaml",
+      "sha256": "541aa3ddc566fa3240d1a62d8f6ef84664bbf5ab45d653a8e226e0b56bd24ed5",
+      "working_bytes_verified": true,
+      "git_blob_at_initial_head_verified": true
+    }
+  ],
+  "frozen_statistical_method_sources": [
+    {
+      "path": "scripts/analyze_vla_five_checkpoint_contrast.py",
+      "sha256": "430827bff79ce5508736d82fb27001d7c1b7b9a03b6e473256ee9353f29be4f6",
+      "binding_source": "original_protocol.source_sha256",
+      "working_sha256_verified": true,
+      "executed_or_imported": false
+    },
+    {
+      "path": "scripts/paired_binary_uncertainty.py",
+      "sha256": "0c11c33a03072ba0e2e7bce9e0b102a14551ceac8ba3498e6015e5812a6ee8b9",
+      "binding_source": "original_protocol.source_sha256",
+      "working_sha256_verified": true,
+      "executed_or_imported": false
+    },
+    {
+      "path": "tests/test_paired_binary_uncertainty.py",
+      "sha256": "aab030de78e07fca4ba334df1290577db70e2c74e03ca0bb78631c9320112f5b",
+      "binding_source": "original_protocol.source_sha256",
+      "working_sha256_verified": true,
+      "executed_or_imported": false
+    }
+  ],
+  "frozen_checkpoint_bindings": {
+    "42": {
+      "path": "artifacts/models/vla_planner_multiseed/seed_42/checkpoint.pt",
+      "sha256": "0d5a00a54a34c73baa373ac8a491be65e588c3ef61e09336182a87f4c5ed79c6"
+    },
+    "123": {
+      "path": "artifacts/models/vla_planner_multiseed/seed_123/checkpoint.pt",
+      "sha256": "8a47a38b9619edcfbe1738d28d64a458766846740a0b141a550f880a33526347"
+    },
+    "2026": {
+      "path": "artifacts/models/vla_planner_multiseed/seed_2026/checkpoint.pt",
+      "sha256": "6fede8cb30588298448a30ed8f59c2d2c83d78039247492b4682a5d1c3647b98"
+    },
+    "3407": {
+      "path": "artifacts/models/vla_planner_multiseed/seed_3407/checkpoint.pt",
+      "sha256": "aacf7df501dbdc81e8308caf47fdf8a71f4d1ee63dac56800fb9805bbe67f5e5"
+    },
+    "7777": {
+      "path": "artifacts/models/vla_planner_multiseed/seed_7777/checkpoint.pt",
+      "sha256": "1ca7f944a5de83d89455aec0a09f9dbca40562ffa192935adcff7bfbf1934e22"
+    }
+  },
+  "frozen_operational_source_bindings": {
+    "docs/research/experiment-b-recovery-v2-author-approval.txt": "75fe8f3d86e861b556c79e1c4930223c4dd0457b803a486517757b36be468683",
+    "docs/research/vla-five-checkpoint-contrast-recovery-v2.md": "f1156e7c8a844d1f5fed23a9bb9fc7c895f49e316eed813ff254e8afc9f0796f",
+    "scripts/reconcile_vla_five_checkpoint_contrast_recovery.py": "2cad1389bb6f3e0e4f39e67862bf888df573891b273c3ed34e824bfa561594af",
+    "scripts/reconcile_vla_five_checkpoint_contrast_recovery_v2.py": "1e379af9ea17d46748a325d30086c6aec523dd800670b0602d29331dc5d2400d",
+    "scripts/run_vla_five_checkpoint_contrast_recovery.py": "1b1052ecf2b052a2f4dd4ecedc2a750e8018b4881795f3d877b9ec04be04339f",
+    "scripts/run_vla_five_checkpoint_contrast_recovery_v2.py": "161071db79c9539e214c540364e9d811cc591b53e8ac5f83d80ebdfc24806caf",
+    "scripts/verify_vla_contrast_recovery_v2.py": "ea950808699f7cc9893055e833e07c078cc35ac6314fbfd3f8b027d3f9aca848",
+    "scripts/vla_contrast_recovery_canonical.py": "f9ec55424128b7ef471a2d043ee91248183376338d4d2bc86c8e53e481e7faa9",
+    "scripts/vla_contrast_recovery_v2_visual_audit.py": "9e945688b7a96b1374f5ce37fa3515f70440597f5d29684c098fe380f775f570",
+    "tests/test_vla_contrast_recovery_canonical.py": "a175f7a2978d2cba4b91d6b972987e8b3c6a411b5fbd71aaf27ace833c7208b0",
+    "tests/test_vla_five_checkpoint_contrast_recovery_v2.py": "a64d8a6ab0ab679e47852cdcec1e69c61c8ddcc1a55ae172b1efab3d2dd8c799",
+    "tests/test_vla_five_checkpoint_contrast_recovery_v2_reconciliation.py": "ac107bfc8c2fbe736f24a17c49f4b49b855e4393d78bdc4de80eabb092615374"
+  },
+  "immutable_history": {
+    "v1_v2_v3_amendment_bytes_unchanged": true,
+    "v3_status": "DRAFT_NOT_EXECUTION_READY",
+    "v3_execution_authorized": false,
+    "preserved_original_result_sha256": [
+      {
+        "cell_id": "seed_12001_ungated",
+        "sha256": "7ac537f3ab55a197515ccf18bd39abb9a0ad2ad0055df253755fd6b7b7844d8d"
+      },
+      {
+        "cell_id": "seed_12001_model_42_clean",
+        "sha256": "a712f171b97e4de56525030a63fc48dcbf3dcd9d3556a2f3089f2bc44c44eb70"
+      }
+    ],
+    "historical_false_comparison_flag_preservation_basis": "Whole preserved result bytes match the frozen SHA256; no current result JSON was decoded to reread values or relabel the historical record.",
+    "no_existing_artifacts_modified": true
+  },
+  "seed12014_integrity_caveat": {
+    "affected_gated_assignments": 15,
+    "missing_reference": "seed_12014_ungated",
+    "frozen_matched_initialization_rule": "same_scene_randomization_and_initial_qpos_hash_all16episodes_per_seed",
+    "frozen_prefix_rule": "Common controller-render prefixes versus shared ungated and same-model clean; direct action/physics/raw-image boundary prefixes versus same-model clean; full action/physics/endpoints versus ungated for every nonrejected gated run. Ungated has no authorization-boundary records; do not invent them.",
+    "shared_control_check_status": "UNAVAILABLE_NOT_PASS",
+    "no_shared_control_substitution_or_imputation": true,
+    "requires_explicit_prospective_disclosure": true,
+    "interpretation": "The orphan is outside the primary statistical operands, but it is also a missing reference for original shared-control initialization/render/full-execution checks. A future gate must require every applicable observable integrity check and explicitly preserve this authorized unavailable reference; it must not claim that all originally specified shared-control comparisons passed. Same-model clean/contrast checks remain required when their gated records are complete."
+  },
+  "method": {
+    "file_reads": "JSON/YAML parsing was restricted to frozen protocol/amendment structure, assignment registry, completed identity/completeness manifest, untouched queue and orphan claim. Episode/result files and prediction journals were read only as bytes for SHA256; their scientific fields were not decoded.",
+    "current_scientific_results_json_decoded": false,
+    "current_prediction_values_decoded": false,
+    "current_endpoint_or_predicate_values_read": false,
+    "scientific_outcome_statistics_computed": false,
+    "checkpoint_deserialization": false,
+    "simulator_model_policy_or_analyzer_imports": false,
+    "study_or_diagnostic_execution": false,
+    "statistical_source_execution": false,
+    "no_existing_scientific_audit_rerun_to_create_this_file": true,
+    "artifact_count_clarification": "Reference occurrence/unique-path counts were enumerated from the same committed identity/completeness manifest and frozen source maps; this did not rerun analysis or decode raw outcomes.",
+    "only_new_file_written": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4_input_audit.json"
+  },
+  "unbound_unfinished_work": [
+    "new V4 amendment",
+    "new orphan-aware loader/reconciler",
+    "new tests",
+    "new review report"
+  ],
+  "limitations": [
+    "This structural/input PASS does not authorize execution, establish current scientific results, or validate unfinished new code.",
+    "No complete/partial contrast effect, paired test, Holm value, replication conclusion, rejection rate, asymmetry or offline/online association was computed.",
+    "A future complete450-gated primary family still requires genuine completed observations for all30 seeds per model/condition and applicable integrity validation; no seed12014 gated record may be excluded merely because its ungated control is missing.",
+    "The missing ungated control remains permanently claimed incomplete with unknown cause. A future29-observed/30-assigned diagnostic population must be disclosed as incomplete, never treated as30 observations."
+  ]
+}

@@ -1,0 +1,387 @@
+AUTHOR APPROVAL — EXPERIMENT B STRUCTURAL RECOVERY DESIGN ONLY
+
+Current verified research HEAD:
+
+9f89e84aad97af243644e86243f7c69f169593dc
+"Archive second contrast interruption and draft recovery amendment"
+
+DO NOT resume Experiment B yet.
+
+This phase is ONLY to prepare a scientifically valid orphan-aware recovery
+design and implementation for author review.
+
+============================================================
+SCIENTIFIC DECISION
+============================================================
+
+The missing cell is:
+
+seed_12014_ungated
+
+It is permanently CLAIMED_INCOMPLETE and must NOT be rerun.
+
+However, inspect the ORIGINAL frozen Experiment-B protocol carefully.
+
+The registered PRIMARY statistical family is:
+
+10 comparisons total
+
+for each of five frozen VLA checkpoints:
+
+clean vs moderate
+clean vs strong
+
+These comparisons use the gated factorial population:
+
+5 models × 3 conditions × 30 environment seeds
+= 450 gated episodes
+
+The shared ungated control:
+
+30 episodes
+
+is a SECONDARY / DESCRIPTIVE diagnostic and is NOT required to compute the
+registered clean-vs-moderate/strong primary family.
+
+Therefore the existing all-480-complete final-analysis gate is operationally
+stricter than necessary for the registered W9 estimand.
+
+Do NOT change the scientific estimand.
+
+Do NOT introduce a new available-case estimator.
+
+Do NOT rerun the orphan.
+
+Instead, prepare a prospective estimand-specific completeness amendment.
+
+============================================================
+1. VERIFY THIS STRUCTURAL INTERPRETATION
+============================================================
+
+Before modifying anything, verify from the frozen protocol:
+
+- primary family = ten clean-vs-moderate/strong comparisons
+- each gated model/condition cell has 30 assigned environment seeds
+- ungated is reused only as shared descriptive diagnostic
+- ungated is not part of the registered paired clean-vs-moderate/strong tests
+- Holm multiplicity family contains only those ten comparisons
+
+Do this using protocol structure ONLY.
+
+Do NOT inspect current scientific result values beyond identity/completeness.
+
+If any of these statements is false:
+
+STOP and report.
+
+============================================================
+2. PRESERVE ORIGINAL POPULATION
+============================================================
+
+The study remains:
+
+480 assigned cells
+
+with eventual maximum:
+
+479 observable completed cells
+1 permanent orphan
+
+Never redefine the assigned population as 479.
+
+The permanent orphan remains:
+
+seed_12014_ungated
+status: CLAIMED_INCOMPLETE
+termination cause: unknown
+rerun: forbidden
+replacement: forbidden
+imputation: forbidden
+
+============================================================
+3. PRIMARY W9 ANALYSIS ELIGIBILITY
+============================================================
+
+Define prospective primary-analysis eligibility as:
+
+ALL 450 GATED CELLS COMPLETE
+AND
+all frozen integrity requirements for those 450 cells pass.
+
+The 450 gated cells are:
+
+5 checkpoints
+× 3 gate conditions
+× 30 environment seeds
+
+If all 450 gated cells complete, the originally registered ten primary paired
+comparisons can be computed with denominator 30 per model/contrast.
+
+Do NOT exclude seed 12014 from gated analyses merely because its ungated control
+is missing.
+
+For each checkpoint:
+
+clean vs moderate
+clean vs strong
+
+remain matched on all 30 environment seeds.
+
+Use the originally frozen:
+
+- McNemar exact test
+- Tango paired risk-difference interval
+- Holm correction across all ten comparisons
+- effect direction
+- reporting rules
+- five-model descriptive summary
+
+No statistical method changes are allowed.
+
+============================================================
+4. UNGATED CONTROL HANDLING
+============================================================
+
+The ungated population remains:
+
+30 assigned
+29 potentially observed/completed
+1 permanent missing
+
+Do NOT impute seed12014 ungated.
+
+Do NOT substitute another environment.
+
+Do NOT call 29/30 a complete control population.
+
+Safest primary manuscript handling:
+
+- report ungated completion accounting descriptively
+- explicitly state 1/30 technical/orphan missing
+- do not use the missing cell in any claim requiring complete matched ungated
+  comparison
+- do not use ungated data to alter the primary W9 conclusion
+
+If an existing frozen descriptive table can legitimately report the 29 observed
+controls without inferential testing, retain the denominator explicitly as
+29 observed / 30 assigned.
+
+Do NOT add a new inferential available-case ungated comparison unless separately
+authorized.
+
+============================================================
+5. DO NOT CHANGE W9 QUESTION
+============================================================
+
+Scientific question remains:
+
+Does the previously observed one-checkpoint gate-only contrast failure replicate
+across all five frozen checkpoints on fresh matched environments?
+
+This is answered by the gated clean/moderate/strong factorial.
+
+Do not redefine the experiment around the missing ungated cell.
+
+============================================================
+6. PREPARE RECOVERY AMENDMENT V4
+============================================================
+
+Do not mutate V3.
+
+Create:
+
+eval/research/vla_five_checkpoint_contrast_recovery_amendment_v4.yaml
+
+Status:
+
+DRAFT_NOT_EXECUTION_READY
+
+execution_authorized: false
+
+Bind:
+
+- original frozen protocol SHA256
+- V1/V2/V3 amendments
+- interruption commit 9f89e84...
+- 208 completed manifest
+- permanent orphan claim
+- exact 271 untouched queue
+- original 480 assigned population
+- 450 gated-cell primary population
+- 30 ungated assigned diagnostic population
+- primary W9 eligibility rule
+- ungated missingness rule
+- no-rerun/no-replacement rules
+- existing fresh-worker isolation
+- existing systemic-stop rules
+- original ten-test Holm family
+- original interval method
+- original endpoints
+- original checkpoint hashes
+- exact future queue
+
+Explicitly state:
+
+THIS AMENDMENT DOES NOT CHANGE THE REGISTERED PRIMARY SCIENTIFIC ESTIMAND.
+
+IT CHANGES ONLY THE FINAL ANALYSIS COMPLETENESS GATE SO THAT A PERMANENTLY
+MISSING SECONDARY UNGATED CONTROL DOES NOT BLOCK THE FULLY OBSERVED REGISTERED
+GATED FACTORIAL.
+
+============================================================
+7. IMPLEMENT ORPHAN-AWARE RECONCILIATION
+============================================================
+
+You may implement the required loader/reconciler now, but DO NOT run study
+cells.
+
+Requirements:
+
+- preserve all historical V1/V2/V3 artifacts
+- never fabricate orphan exit/completion records
+- accept permanent CLAIMED_INCOMPLETE only for the specifically bound orphan ID
+- require all other assigned gated cells to be genuinely COMPLETE before primary
+  analysis eligibility
+- keep 480 assigned in accounting
+- expose:
+    assigned_total = 480
+    gated_assigned = 450
+    ungated_assigned = 30
+    orphan_count = 1
+- refuse primary analysis if any gated cell is incomplete
+- allow primary W9 analysis only when gated_complete = 450
+- prevent ungated missingness from entering the ten primary paired tables
+- never silently reduce primary gated denominators below 30
+
+============================================================
+8. PURE TESTS ONLY
+============================================================
+
+Add synthetic/pure tests.
+
+NO MuJoCo.
+NO CUDA inference.
+NO study models.
+NO study cells.
+
+Test at minimum:
+
+A. 450 gated complete + 29 ungated complete + bound orphan
+   -> primary W9 eligible
+   -> ungated diagnostic marked incomplete
+
+B. any one gated cell incomplete
+   -> primary W9 analysis blocked
+
+C. orphan appears under any different cell ID
+   -> fail
+
+D. orphan has fabricated exit/completion
+   -> fail
+
+E. duplicate cell
+   -> fail
+
+F. replacement seed
+   -> fail
+
+G. gated denominator 29
+   -> fail primary analysis
+
+H. all ten primary contrasts retain 30 matched seeds when 450 gated complete
+
+I. Holm family remains exactly ten tests
+
+J. old completed hashes remain immutable
+
+============================================================
+9. DO NOT RUN SCIENTIFIC ANALYSIS
+============================================================
+
+Do NOT analyze the existing 208 results.
+
+Do NOT calculate partial:
+
+- clean vs moderate
+- clean vs strong
+- checkpoint replication
+- rejection rates
+- asymmetry
+- offline/online relationship
+
+This phase is structural only.
+
+============================================================
+10. FUTURE EXECUTION QUEUE
+============================================================
+
+Verify the future eligible queue is still exactly:
+
+271 untouched cells
+
+including:
+
+seed12014 model42 clean
+...
+seed12030 model7777 strong
+
+The orphan ungated cell must NOT appear.
+
+Do not execute any queue item.
+
+============================================================
+11. DOCUMENTATION
+============================================================
+
+Create:
+
+docs/research/vla-five-checkpoint-contrast-recovery-v4-review.md
+
+Explain clearly:
+
+- why all480 completion is now impossible
+- why the orphan affects secondary ungated evidence
+- why the registered primary W9 family remains structurally recoverable
+- why this does not change the scientific estimand
+- exact disclosure required in the final paper
+- timing of this amendment: after 208 completions and before remaining execution
+- that no current result values were used to design the amendment
+
+============================================================
+12. COMMIT AND PUSH
+============================================================
+
+Stage exact files only.
+
+Never:
+git add .
+
+Suggested commit:
+
+"Prepare orphan-aware contrast recovery analysis gate"
+
+Push to private research remote.
+
+Verify remote HEAD.
+
+============================================================
+13. STOP
+============================================================
+
+Do NOT resume the 271 cells.
+
+Report:
+
+FACT:
+- structural verification of primary family
+- whether ungated is truly secondary
+- V4 amendment path/status
+- orphan-aware reconciler path
+- pure tests passed
+- exact primary eligibility rule
+- exact ungated missingness rule
+- remaining queue count
+- confirmation no study execution/inference occurred
+- new commit SHA
+
+Then STOP for author review.

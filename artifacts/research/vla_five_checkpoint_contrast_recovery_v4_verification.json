@@ -1,0 +1,122 @@
+{
+  "schema_version": "mise.research.contrast-recovery-v4-verification.v1",
+  "status": "PASS_STRUCTURAL_AND_SYNTHETIC_ONLY",
+  "baseline_commit": "9f89e84aad97af243644e86243f7c69f169593dc",
+  "phase": "AUTHOR_REVIEW_ONLY_NO_EXECUTION",
+  "execution_authorized": false,
+  "scientific_analysis_authorized": false,
+  "tests": {
+    "command": "python3 -B -m unittest discover -s tests -p test_vla_five_checkpoint_contrast_recovery_v4.py -v",
+    "exit_code": 0,
+    "test_count": 39,
+    "result": "PASS",
+    "evidence_scope": "SYNTHETIC_ONLY",
+    "log": "test_A_full_gated_and_29_controls_with_orphan_is_structurally_eligible (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_A_full_gated_and_29_controls_with_orphan_is_structurally_eligible) ... ok\ntest_B_any_one_gated_incomplete_blocks (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_B_any_one_gated_incomplete_blocks) ... ok\ntest_C_orphan_under_any_other_ID_fails (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_C_orphan_under_any_other_ID_fails) ... ok\ntest_D_fabricated_orphan_exit_or_completion_fails (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_D_fabricated_orphan_exit_or_completion_fails) ... ok\ntest_E_duplicate_cell_fails (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_E_duplicate_cell_fails) ... ok\ntest_F_replacement_seed_fails (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_F_replacement_seed_fails) ... ok\ntest_G_gated_denominator29_cannot_be_promoted (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_G_gated_denominator29_cannot_be_promoted) ... ok\ntest_H_every_primary_contrast_retains30_matched_seeds (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_H_every_primary_contrast_retains30_matched_seeds) ... ok\ntest_I_Holm_family_exactly_ten (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_I_Holm_family_exactly_ten) ... ok\ntest_J_old_completed_hashes_immutable (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_J_old_completed_hashes_immutable) ... ok\ntest_J_raw_result_hash_rejects_changed_bytes_without_decoding (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_J_raw_result_hash_rejects_changed_bytes_without_decoding) ... ok\ntest_another_missing_control_does_not_receive_orphan_exception (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_another_missing_control_does_not_receive_orphan_exception) ... ok\ntest_available_full_execution_failure_blocks (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_available_full_execution_failure_blocks) ... ok\ntest_conditional_full_execution_unavailable_only_when_applicable (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_conditional_full_execution_unavailable_only_when_applicable) ... ok\ntest_evidence_symlink_escape_and_wrong_byte_count_rejected (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_evidence_symlink_escape_and_wrong_byte_count_rejected) ... ok\ntest_exact271_queue_preserved (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_exact271_queue_preserved) ... ok\ntest_fabricated_orphan_result_forbidden (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_fabricated_orphan_result_forbidden) ... ok\ntest_false_intrinsic_proof_blocks (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_false_intrinsic_proof_blocks) ... ok\ntest_future_namespace_adapter_not_implemented (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_future_namespace_adapter_not_implemented) ... ok\ntest_missing_completion_proof_rejected (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_missing_completion_proof_rejected) ... ok\ntest_missing_intrinsic_proof_rejected (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_missing_intrinsic_proof_rejected) ... ok\ntest_module_imports_standard_library_only (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_module_imports_standard_library_only) ... ok\ntest_no_inference_authority_or_analysis_for_synthetic_eligible_case (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_no_inference_authority_or_analysis_for_synthetic_eligible_case) ... ok\ntest_original_population_not_renamed479 (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_original_population_not_renamed479) ... ok\ntest_orphan_reclassification_forbidden (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_orphan_reclassification_forbidden) ... ok\ntest_orphan_unknown_cause_not_invented (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_orphan_unknown_cause_not_invented) ... ok\ntest_other_seed_shared_control_unavailable_rejected (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_other_seed_shared_control_unavailable_rejected) ... ok\ntest_prospective15_unavailable_assignments_not_executed_checks (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_prospective15_unavailable_assignments_not_executed_checks) ... ok\ntest_queue_excludes_orphan_and_rejects_replacement (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_queue_excludes_orphan_and_rejects_replacement) ... ok\ntest_seed12014_clean_comparison_not_waived (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_seed12014_clean_comparison_not_waived) ... ok\ntest_seed12014_fake_shared_control_PASS_rejected (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_seed12014_fake_shared_control_PASS_rejected) ... ok\ntest_synthetic_conditional_audit_boolean_rejected (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_synthetic_conditional_audit_boolean_rejected) ... ok\ntest_synthetic_scope_cannot_impersonate_historical_proof (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_synthetic_scope_cannot_impersonate_historical_proof) ... ok\ntest_unknown_future_outputs_rejected_not_loaded_from_booleans (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_unknown_future_outputs_rejected_not_loaded_from_booleans) ... ok\ntest_unstarted_cannot_carry_completed_proof (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_unstarted_cannot_carry_completed_proof) ... ok\ntest_unstarted_cannot_carry_worker_exit (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_unstarted_cannot_carry_worker_exit) ... ok\ntest_wrong_checkpoint_rejected (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_wrong_checkpoint_rejected) ... ok\ntest_wrong_condition_rejected (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_wrong_condition_rejected) ... ok\ntest_wrong_seed_rejected_even_with_unchanged_ID (test_vla_five_checkpoint_contrast_recovery_v4.StructuralRecoveryTests.test_wrong_seed_rejected_even_with_unchanged_ID) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 0.442s\n\nOK\n"
+  },
+  "source_bindings": [
+    {
+      "path": "scripts/reconcile_vla_five_checkpoint_contrast_recovery_v4.py",
+      "sha256": "da63a328f73002f073acfa55968561e8615b3cf2c74b147283bb20d8b7c37bd9"
+    },
+    {
+      "path": "tests/test_vla_five_checkpoint_contrast_recovery_v4.py",
+      "sha256": "55782dd53e7eaa43e83d1e72b6e1bd467672686ecc3d0f469aeeab5831ef1440"
+    },
+    {
+      "path": "docs/research/vla-five-checkpoint-contrast-recovery-v4-review.md",
+      "sha256": "42a1ad76d18c664ba0ee91cd6f4ca7340c0fac99685c116633182755d70dbb1c"
+    },
+    {
+      "path": "docs/research/experiment-b-recovery-v4-author-approval.txt",
+      "sha256": "e176025ceb3ec0b9e1fc781fa482b0f01f4311e80460a2d458251cef4f4f1408"
+    }
+  ],
+  "completed_checks": {
+    "protocol_pre_edit_verdict": "PASS_PRIMARY_FAMILY_TEN_GATED_CONTRASTS_SHARED_UNGATED_DESCRIPTIVE",
+    "original_tracked_files_check": {
+      "command": "git diff --name-only HEAD; git diff --cached --name-status",
+      "exit_code": 0,
+      "output": "",
+      "interpretation": "No existing tracked-file changes or staged changes before exact staging of new V4 files."
+    },
+    "frozen_method_and_binding_check": {
+      "exit_code": 0,
+      "result": "PASS: draft/no-authority, exact frozen methods and endpoints, 450+30=480, prior amendment/protocol/manifest/orphan/queue/approval hashes"
+    },
+    "remote_before_commit": "9f89e84aad97af243644e86243f7c69f169593dc",
+    "independent_source_review": {
+      "result": "NO_MUST_FIX",
+      "scope": "new source, tests, amendment and review only; no current outcome parsing"
+    },
+    "prohibited_activities": {
+      "study_execution": false,
+      "diagnostic_simulation": false,
+      "model_loading": false,
+      "CUDA_inference": false,
+      "scientific_analysis": false,
+      "scientific_result_values_decoded": false,
+      "experiment_C": false,
+      "manuscript_changes": false
+    },
+    "pre_stage_status": {
+      "tracked_changes": false,
+      "new_nonignored_task_files": 5,
+      "protected_untracked_files": 6,
+      "protected_untracked_contents_opened_hashed_or_modified": false
+    }
+  },
+  "implementation_limit": "Historical admission only; future actual completion/integrity/authority adapter and numerical integration remain NOT_IMPLEMENTED_NOT_APPROVED_FAIL_CLOSED.",
+  "primary_rule": "All 450 original gated assignments COMPLETE with all required valid frozen integrity proof; all ten original 30-seed pairings including12014; no available-case primary estimator.",
+  "integrity_caveat": "Only bound seed12014 control-dependent comparisons are unavailable (passed:null), never PASS. Intrinsic checks, cross-all15 gated initialization equality, same-model-clean checks and available shared-control checks remain required.",
+  "secondary_rule": "30 ungated assigned; at most29 completed;1 permanent orphan with unknown cause. No rerun/replacement/imputation. Complete matched control tables withheld; no inferential available-case control comparison.",
+  "terminal_action": "Commit exact new V4 files, push private research remote, verify remote HEAD, STOP for author review; no271cell execution.",
+  "input_audit": {
+    "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4_input_audit.json",
+    "sha256": "566bdc44ccc936db704d42973b7a45c891bc3b41347825db7b02b1504e5abfd9"
+  },
+  "verified_at_utc": "2026-10-03 11:48:01 UTC",
+  "current_structural_validation": {
+    "command": "python3 -B scripts/reconcile_vla_five_checkpoint_contrast_recovery_v4.py --repo-root /root/project/mise --validate-current",
+    "exit_code": 0,
+    "result": "PASS",
+    "artifact": {
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4_structure.json",
+      "sha256": "e243df938d38a10c7d22a3820492567609098b23775537c32878d14cd6dcde3d"
+    },
+    "hashed_evidence_file_count": 2331,
+    "hashed_count_scope": "Distinct paths admitted from the frozen inventory, its verified input refs, completed manifest and orphan refs; separate from the narrower independent input audit's2094 referenced paths.",
+    "assigned_total": 480,
+    "gated_assigned": 450,
+    "ungated_assigned": 30,
+    "complete": 208,
+    "gated_complete": 195,
+    "ungated_complete": 13,
+    "orphan_count": 1,
+    "unstarted": 271,
+    "repository_primary_analysis_eligible": false,
+    "required_integrity_failures_for_admitted_completed_gated_cells": [],
+    "current_gated_incomplete_count": 255,
+    "holm_family_size": 10,
+    "primary_pairing_manifest_count": 10,
+    "all_primary_manifests_have30original_matched_seeds_including12014": true,
+    "unavailable_secondary_reference_assignment_count": 15,
+    "unavailable_secondary_reference_scope": "PROSPECTIVE_ASSIGNMENT_LEVEL_AVAILABILITY_NOT_AN_EXECUTED_CHECK",
+    "queue_first": "seed_12014_model_42_clean",
+    "queue_last": "seed_12030_model_7777_strong",
+    "orphan_excluded_from_queue": true,
+    "no_unknown_V2_execution_files": true,
+    "no_new_future_recovery_execution_namespace": true,
+    "historical_result_and_journal_bytes_hashed_not_decoded": true,
+    "scientific_analysis_performed": false
+  },
+  "exact_new_files_to_commit": [
+    "artifacts/research/vla_five_checkpoint_contrast_recovery_v4_input_audit.json",
+    "artifacts/research/vla_five_checkpoint_contrast_recovery_v4_structure.json",
+    "artifacts/research/vla_five_checkpoint_contrast_recovery_v4_verification.json",
+    "docs/research/experiment-b-recovery-v4-author-approval.txt",
+    "docs/research/vla-five-checkpoint-contrast-recovery-v4-review.md",
+    "eval/research/vla_five_checkpoint_contrast_recovery_amendment_v4.yaml",
+    "scripts/reconcile_vla_five_checkpoint_contrast_recovery_v4.py",
+    "tests/test_vla_five_checkpoint_contrast_recovery_v4.py"
+  ]
+}
