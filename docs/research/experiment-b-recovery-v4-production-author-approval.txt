@@ -1,0 +1,501 @@
+AUTHOR APPROVAL — EXPERIMENT B V4 PRODUCTION RECOVERY PREPARATION
+
+Current verified private research HEAD:
+
+5409abdfe775d84707371bc7ed78fc71571ed1b4
+"Prepare orphan-aware contrast recovery analysis gate"
+
+AUTHOR DECISION:
+
+The V4 structural interpretation is approved.
+
+The registered W9 primary family remains scientifically recoverable because:
+
+- 450 gated assignments form the registered primary factorial,
+- the ten primary tests are clean-vs-moderate/strong within each frozen model,
+- each primary comparison retains all 30 seeds including seed 12014,
+- the permanent orphan seed_12014_ungated is outside the primary statistical
+  family,
+- the original 480-assignment population remains unchanged,
+- no rerun, replacement, imputation or reduced gated denominator is permitted.
+
+However:
+
+DO NOT execute study cells yet.
+
+This phase is to implement, verify and freeze the production recovery machinery
+needed to admit FUTURE REAL COMPLETIONS under V4.
+
+============================================================
+1. PRESERVE ALL CURRENT EVIDENCE
+============================================================
+
+Current accounting:
+
+480 assigned
+208 COMPLETE
+1 permanent CLAIMED_INCOMPLETE orphan
+271 UNSTARTED
+
+Breakdown:
+
+450 gated assigned
+195 gated complete
+255 gated unstarted
+
+30 ungated assigned
+13 ungated complete
+1 permanent orphan
+16 ungated unstarted
+
+Permanent orphan:
+
+seed_12014_ungated
+
+Do NOT:
+
+- rerun it
+- replace it
+- synthesize an exit
+- synthesize a result
+- synthesize a completion marker
+- classify its unknown termination as SIGSEGV/OOM/CUDA/native failure
+- move it back to UNSTARTED
+
+All historical V1/V2/V3/V4 artifacts remain immutable.
+
+============================================================
+2. IMPLEMENT THE REAL V4 COMPLETION ADAPTER
+============================================================
+
+The existing V4 reconciler currently handles historical evidence and synthetic
+structural fixtures.
+
+Implement a source-bound production adapter capable of validating future REAL
+completion bundles.
+
+Suggested new file:
+
+scripts/run_vla_five_checkpoint_contrast_recovery_v4.py
+
+and/or a narrowly scoped integration module if cleaner.
+
+The implementation must preserve:
+
+ONE SCIENTIFIC CELL PER FRESH WORKER PROCESS.
+
+For every future cell require:
+
+READY
+→ durable CLAIM
+→ GO
+→ native initialization
+→ exactly one assigned scientific episode
+→ result write
+→ fsync/hash
+→ completion marker
+→ environment close
+→ worker-exit record
+→ child telemetry
+→ parent validation
+→ process termination
+
+No worker may execute two scientific cells.
+
+============================================================
+3. REAL COMPLETION ADMISSION CONTRACT
+============================================================
+
+A future cell may become COMPLETE only if all required evidence exists and
+validates.
+
+At minimum require:
+
+- exact original cell ID
+- exact assignment index
+- exact environment seed
+- exact model seed/checkpoint where applicable
+- exact condition
+- frozen protocol SHA256
+- V4 authority binding
+- READY record
+- CLAIM record
+- launch record
+- result record
+- result SHA256
+- completion record
+- prediction journal where applicable
+- worker exit record
+- child telemetry
+- parent validation
+- frozen source/model/scene bindings
+- endpoint validation
+- no direct object write
+- trace consistency
+- gate-input isolation
+- action/physics hashes
+- required matched-prefix comparisons
+
+No evidence may be inferred from process exit code alone.
+
+============================================================
+4. SEED-12014 ORPHAN-AWARE INTEGRITY
+============================================================
+
+For the 15 gated assignments at seed 12014:
+
+shared ungated reference is permanently unavailable.
+
+Record:
+
+shared_ungated.status = UNAVAILABLE_BOUND_SECONDARY_ORPHAN
+shared_ungated.passed = null
+
+Never:
+
+passed = true
+
+Do not fabricate a control.
+
+Still require ALL intrinsic gated checks.
+
+Still require all same-model clean/moderate/strong matched checks.
+
+Still require exact all-15 gated initialization consistency where frozen V4
+requires it.
+
+The missing ungated reference must not weaken any independent gated integrity
+requirement.
+
+============================================================
+5. FUTURE EXECUTION QUEUE
+============================================================
+
+Bind exactly the existing untouched queue:
+
+271 cells
+
+starting:
+
+seed_12014_model_42_clean
+
+ending:
+
+seed_12030_model_7777_strong
+
+The queue contains:
+
+255 gated cells
+16 ungated cells
+
+The permanent orphan is NOT in the queue.
+
+Require:
+
+- exact original ordering
+- no duplicate
+- no replacement
+- no skipped cell
+- no new seed
+- no condition reordering
+- no model reordering
+
+Do NOT execute the queue in this phase.
+
+============================================================
+6. NATIVE-RUNTIME POLICY
+============================================================
+
+Continue one-cell-per-fresh-process isolation.
+
+The root cause of the prior orphan remains:
+
+ROOT_CAUSE_UNRESOLVED
+
+Do not claim V4 fixes that unknown termination.
+
+Enable/preserve:
+
+- Python faulthandler
+- stderr capture
+- worker PID
+- parent PID
+- exit code
+- timestamps
+- starting/peak/ending RSS where available
+- CUDA device
+- GPU memory telemetry where available
+- renderer/environment lifecycle
+- process cleanup verification
+
+============================================================
+7. PROSPECTIVE NATIVE EVENT COUNTER
+============================================================
+
+Resolve the V4 open item explicitly.
+
+Historical facts:
+
+- 206 recorded V2 worker exits were clean
+- the orphan has NO exit record
+- therefore the orphan is not evidence of a native termination
+- old pre-V2 diagnostic/native events are not new V2 study-worker events
+
+For the future resumed V4 segment:
+
+initialize:
+
+new_native_termination_count = 0
+
+This does NOT reinterpret the orphan.
+
+Retain the unchanged systemic stop threshold:
+
+second NEW study-worker native termination
+→ STOP
+
+First new native termination permits continuation only if all previously frozen
+health/integrity conditions pass.
+
+Do NOT relax the threshold.
+
+Document this decision prospectively before execution.
+
+============================================================
+8. OTHER STOP RULES REMAIN
+============================================================
+
+Immediate STOP on:
+
+- scientific integrity failure
+- completion/hash mismatch
+- non-native worker error
+- unverifiable cleanup
+- parent handshake/publication error
+- positive container OOM evidence
+- reaped worker still visible in GPU process query
+- parent reconciliation mismatch
+- unexpected orphan/claim state
+- frozen protocol/checkpoint/source hash mismatch
+
+No automatic restart after such a STOP.
+
+============================================================
+9. COMMISSION THE REAL PRODUCTION PATH
+============================================================
+
+Before any study cell:
+
+commission the exact production execution/admission path using NON-STUDY
+commissioning seeds only.
+
+Use reserved commissioning identities, never 12001–12030.
+
+Minimum:
+
+20 fresh one-cell workers.
+
+Coverage must include:
+
+- ungated path
+- model 42
+- model 123
+- model 2026
+- model 3407
+- model 7777
+- clean
+- moderate
+- strong
+- JSON round trip
+- completion admission
+- worker exit validation
+- process cleanup
+- prediction journal validation
+- matched-prefix validation
+- orphan-aware UNAVAILABLE reference behavior using a synthetic/mock binding,
+  not a study seed
+
+Do not inspect scientific study outcomes.
+
+============================================================
+10. FAILURE-INJECTION TESTS
+============================================================
+
+Add pure/mock tests for:
+
+- missing READY
+- missing CLAIM
+- missing result
+- missing completion
+- missing exit
+- bad result hash
+- wrong checkpoint
+- wrong seed
+- duplicate cell
+- replacement cell
+- fabricated orphan completion
+- wrong condition
+- prefix mismatch
+- stale GPU process
+- parent validation failure
+- journal/result disagreement
+- false shared-control PASS at seed12014
+- 29-seed primary gated contrast
+- 11th Holm-family comparison
+- mutated completed historical result
+
+Every case must fail closed.
+
+============================================================
+11. FINAL ANALYSIS ADAPTER — STRUCTURE ONLY
+============================================================
+
+Prepare the eventual numerical-analysis adapter, but DO NOT invoke it on study
+outcomes.
+
+It must:
+
+- require gated_complete == 450
+- require exactly 30 matched seeds for every one of ten primary comparisons
+- preserve seed12014 in every gated primary comparison
+- use unchanged frozen paired-analysis functions
+- preserve exact McNemar test
+- preserve Tango paired interval
+- preserve Holm correction over exactly 10 tests
+- preserve per-model-first reporting
+- preserve finite five-model descriptive summary
+
+Ungated:
+
+- assigned = 30
+- maximum observed = 29
+- permanent missing = 1
+
+Do not pass 29 controls through any code assuming denominator 30.
+
+Do not create a new ungated inferential estimator.
+
+============================================================
+12. DO NOT ANALYZE THE CURRENT 208 RESULTS
+============================================================
+
+Forbidden in this phase:
+
+- success-rate summaries
+- clean/moderate/strong effects
+- gate rejection rates
+- first rejection boundary distribution
+- McNemar tests
+- Tango intervals
+- Holm correction
+- five-checkpoint replication conclusion
+- offline-vs-online comparison
+- asymmetry conclusion
+
+Only identity/completeness/integrity may be inspected.
+
+============================================================
+13. FREEZE AN EXECUTION-READY V5 AMENDMENT
+============================================================
+
+After production implementation and commissioning pass, create:
+
+eval/research/vla_five_checkpoint_contrast_recovery_amendment_v5.yaml
+
+V5 should bind:
+
+- original frozen protocol
+- V1/V2/V3/V4
+- permanent orphan
+- 208 immutable completions
+- exact 271 untouched queue
+- production runner SHA256
+- production completion adapter SHA256
+- analysis adapter SHA256
+- commissioning record SHA256
+- test record SHA256
+- new-native-event counter baseline = 0
+- unchanged native termination threshold = 2
+- exact systemic stop rules
+- exact future output namespace
+- exact queue order
+- final primary eligibility rule
+
+At the end of this preparation phase use:
+
+status: READY_FOR_AUTHOR_EXECUTION_REVIEW
+execution_authorized: false
+
+Do NOT set execution_authorized true.
+
+============================================================
+14. DOCUMENTATION
+============================================================
+
+Create:
+
+docs/research/vla-five-checkpoint-contrast-recovery-v5-readiness.md
+
+Report:
+
+- production implementation
+- commissioning
+- native-runtime policy
+- future event-counter decision
+- orphan handling
+- 271-cell queue
+- primary eligibility rule
+- final analysis structure
+- all remaining known risks
+
+============================================================
+15. GIT
+============================================================
+
+Stage exact files only.
+
+Never:
+
+git add .
+
+Commit after all tests and commissioning pass.
+
+Suggested message:
+
+"Prepare V4 contrast recovery for controlled execution"
+
+Push to private research remote.
+
+Verify remote HEAD.
+
+============================================================
+16. STOP
+============================================================
+
+DO NOT execute any of the 271 study cells.
+
+Report:
+
+FACT:
+- new commit SHA
+- production runner path/hash
+- completion adapter path/hash
+- analysis adapter path/hash
+- number of pure/mock tests passed
+- 20-worker commissioning result
+- native event counter baseline
+- systemic stop threshold
+- queue count
+- gated remaining count
+- ungated remaining count
+- V5 status
+- execution_authorized value
+- confirmation that no study cell/model inference/scientific analysis ran
+
+Then STOP for final author execution approval.
+
+AUTHOR FOLLOW-UP — LIFECYCLE ORDERING
+
+Question: The frozen worker closes the environment before publishing the result and completion marker, then the parent records the exit after reaping the process. Your approval lists those events in a different order. Should V4 preserve the existing close-before-completion ordering? I recommend preserving it so an unclosed environment cannot be marked complete.
+
+Author response: Preserve the frozen close-before-completion ordering
