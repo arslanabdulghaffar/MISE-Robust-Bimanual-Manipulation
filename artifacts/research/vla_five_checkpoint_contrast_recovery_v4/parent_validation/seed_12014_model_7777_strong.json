@@ -1,0 +1,3387 @@
+{
+  "adapter_source": {
+    "path": "scripts/vla_contrast_recovery_v4_admission.py",
+    "sha256": "6103b69cf38c79ba44a23fe141b4e4a9111d67eb6c9127394292f50608f593c1"
+  },
+  "artifacts": {
+    "child_telemetry": {
+      "bytes": 1341,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/child_telemetry/seed_12014_model_7777_strong.json",
+      "sha256": "494edfed4f4e86d60664e81357ab5c3e1250cd27068086a7c8d22ecdc86128aa"
+    },
+    "claim": {
+      "bytes": 1239,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/claims/seed_12014_model_7777_strong.json",
+      "sha256": "324bc7619dc955f9a6ae614ebe07422765e9f1101911561e1ac695ef1d4c14bb"
+    },
+    "completion": {
+      "bytes": 532,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/completed/seed_12014_model_7777_strong.json",
+      "sha256": "696b3eeb84f90017f2497b8182b7911970e0b7231876b636ac51cbb04130bca2"
+    },
+    "launch": {
+      "bytes": 643,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/launches/seed_12014_model_7777_strong.json",
+      "sha256": "4b35502758d8ccd80d7d9558991abcf135c1002bc3cf54878d8a5fb543e0d4f4"
+    },
+    "log": {
+      "bytes": 141,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/logs/seed_12014_model_7777_strong.log",
+      "sha256": "ddf899f0c5bd73b1aec121951491b3e6dc9a03bb16fc579135181cdd808ab09e"
+    },
+    "predictions": {
+      "bytes": 6048,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/predictions/seed_12014_model_7777_strong.jsonl",
+      "sha256": "0bf3abf782f9f849026e56840b730e575d516d51dff6fcf89dd24d0248ead9e3"
+    },
+    "ready": {
+      "bytes": 593,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/ready/seed_12014_model_7777_strong.json",
+      "sha256": "d488d4f9b638f4a18596cc9d87469936354ef9960a805aff2b59238944d3f5a4"
+    },
+    "result": {
+      "bytes": 156154,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/episodes/seed_12014_model_7777_strong.json",
+      "sha256": "646a072b7ac350048e1f8508bb63728985e7a515a9d1024f0888d4881e09012b"
+    },
+    "worker_exit": {
+      "bytes": 2384,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/worker_exits/seed_12014_model_7777_strong.json",
+      "sha256": "b33c738998457e80e2102adce33f03c4ba6ba81644f93f6d5e9a9651b7b2fab3"
+    }
+  },
+  "assignment_index": 223,
+  "cell_id": "seed_12014_model_7777_strong",
+  "no_rerun": true,
+  "partial_json_parse_errors": {},
+  "passed": true,
+  "raw_evidence_retained": true,
+  "recovery_authority": {
+    "amendment_sha256": "47905af03631e73527df8670be81684343d5e5c326f83a5c7a6f33aa7bae09a2",
+    "diagnostic_manifest_sha256": null,
+    "execution_authority_sha256": "f62299e93e081cf492e19762a6ffd6c157a83f38237ef7e4dbb6958152f1bda6",
+    "mode": "study",
+    "original_protocol_sha256": "f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2",
+    "parent_commit": "8571dc5e241c6ae781744df818b10427c0afde0b"
+  },
+  "schema_version": "mise.research.vla-contrast-v4-parent-cell.v1",
+  "scientific_endpoint_available": true,
+  "scientific_statistics_computed": false,
+  "status": "COMPLETE",
+  "validation": {
+    "cell_id": "seed_12014_model_7777_strong",
+    "cross_gated_initialization": {
+      "anchor_cell_id": "seed_12014_model_42_clean",
+      "anchor_ref": {
+        "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/episodes/seed_12014_model_42_clean.json",
+        "sha256": "9ea6487756c5d93611216595706c86292c1faf54b4e26b3c628590fe9abef8b4"
+      },
+      "comparison": {
+        "canonical_left": [
+          "mapping",
+          [
+            [
+              "initial_qpos_sha256",
+              [
+                "string",
+                "463ba3c0956bb2f697660cc3825995efffeccce055ea0264565b2af82da78fc2"
+              ]
+            ],
+            [
+              "randomization",
+              [
+                "mapping",
+                [
+                  [
+                    "friction_scale",
+                    [
+                      "float",
+                      1.002056024771837
+                    ]
+                  ],
+                  [
+                    "mass_scale",
+                    [
+                      "float",
+                      0.9991091816520712
+                    ]
+                  ],
+                  [
+                    "object_offsets_m",
+                    [
+                      "mapping",
+                      [
+                        [
+                          "fork",
+                          [
+                            "sequence",
+                            [
+                              [
+                                "float",
+                                0.0027772104129769907
+                              ],
+                              [
+                                "float",
+                                0.0016626719026271337
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "mug",
+                          [
+                            "sequence",
+                            [
+                              [
+                                "float",
+                                -0.0015465228117659347
+                              ],
+                              [
+                                "float",
+                                0.004656908813657231
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "plate",
+                          [
+                            "sequence",
+                            [
+                              [
+                                "float",
+                                0.0026837852203763692
+                              ],
+                              [
+                                "float",
+                                0.0036261169714287295
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "spoon",
+                          [
+                            "sequence",
+                            [
+                              [
+                                "float",
+                                0.002510195197799235
+                              ],
+                              [
+                                "float",
+                                0.0016584146132651162
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "canonical_right": [
+          "mapping",
+          [
+            [
+              "initial_qpos_sha256",
+              [
+                "string",
+                "463ba3c0956bb2f697660cc3825995efffeccce055ea0264565b2af82da78fc2"
+              ]
+            ],
+            [
+              "randomization",
+              [
+                "mapping",
+                [
+                  [
+                    "friction_scale",
+                    [
+                      "float",
+                      1.002056024771837
+                    ]
+                  ],
+                  [
+                    "mass_scale",
+                    [
+                      "float",
+                      0.9991091816520712
+                    ]
+                  ],
+                  [
+                    "object_offsets_m",
+                    [
+                      "mapping",
+                      [
+                        [
+                          "fork",
+                          [
+                            "sequence",
+                            [
+                              [
+                                "float",
+                                0.0027772104129769907
+                              ],
+                              [
+                                "float",
+                                0.0016626719026271337
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "mug",
+                          [
+                            "sequence",
+                            [
+                              [
+                                "float",
+                                -0.0015465228117659347
+                              ],
+                              [
+                                "float",
+                                0.004656908813657231
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "plate",
+                          [
+                            "sequence",
+                            [
+                              [
+                                "float",
+                                0.0026837852203763692
+                              ],
+                              [
+                                "float",
+                                0.0036261169714287295
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "spoon",
+                          [
+                            "sequence",
+                            [
+                              [
+                                "float",
+                                0.002510195197799235
+                              ],
+                              [
+                                "float",
+                                0.0016584146132651162
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        "no_numeric_tolerance": true,
+        "normalization": "list/tuple sequences and serialization-equivalent numpy scalars only; mapping keys sorted; exact JSON scalar types and values",
+        "passed": true,
+        "raw_left": {
+          "items": [
+            [
+              "initial_qpos_sha256",
+              {
+                "type": "builtins.str",
+                "value": "463ba3c0956bb2f697660cc3825995efffeccce055ea0264565b2af82da78fc2"
+              }
+            ],
+            [
+              "randomization",
+              {
+                "items": [
+                  [
+                    "friction_scale",
+                    {
+                      "type": "builtins.float",
+                      "value": 1.002056024771837
+                    }
+                  ],
+                  [
+                    "mass_scale",
+                    {
+                      "type": "builtins.float",
+                      "value": 0.9991091816520712
+                    }
+                  ],
+                  [
+                    "object_offsets_m",
+                    {
+                      "items": [
+                        [
+                          "fork",
+                          {
+                            "items": [
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0027772104129769907
+                              },
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0016626719026271337
+                              }
+                            ],
+                            "type": "builtins.list"
+                          }
+                        ],
+                        [
+                          "mug",
+                          {
+                            "items": [
+                              {
+                                "type": "builtins.float",
+                                "value": -0.0015465228117659347
+                              },
+                              {
+                                "type": "builtins.float",
+                                "value": 0.004656908813657231
+                              }
+                            ],
+                            "type": "builtins.list"
+                          }
+                        ],
+                        [
+                          "plate",
+                          {
+                            "items": [
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0026837852203763692
+                              },
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0036261169714287295
+                              }
+                            ],
+                            "type": "builtins.list"
+                          }
+                        ],
+                        [
+                          "spoon",
+                          {
+                            "items": [
+                              {
+                                "type": "builtins.float",
+                                "value": 0.002510195197799235
+                              },
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0016584146132651162
+                              }
+                            ],
+                            "type": "builtins.list"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    }
+                  ]
+                ],
+                "type": "builtins.dict"
+              }
+            ]
+          ],
+          "type": "builtins.dict"
+        },
+        "raw_right": {
+          "items": [
+            [
+              "initial_qpos_sha256",
+              {
+                "type": "builtins.str",
+                "value": "463ba3c0956bb2f697660cc3825995efffeccce055ea0264565b2af82da78fc2"
+              }
+            ],
+            [
+              "randomization",
+              {
+                "items": [
+                  [
+                    "friction_scale",
+                    {
+                      "type": "builtins.float",
+                      "value": 1.002056024771837
+                    }
+                  ],
+                  [
+                    "mass_scale",
+                    {
+                      "type": "builtins.float",
+                      "value": 0.9991091816520712
+                    }
+                  ],
+                  [
+                    "object_offsets_m",
+                    {
+                      "items": [
+                        [
+                          "fork",
+                          {
+                            "items": [
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0027772104129769907
+                              },
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0016626719026271337
+                              }
+                            ],
+                            "type": "builtins.list"
+                          }
+                        ],
+                        [
+                          "mug",
+                          {
+                            "items": [
+                              {
+                                "type": "builtins.float",
+                                "value": -0.0015465228117659347
+                              },
+                              {
+                                "type": "builtins.float",
+                                "value": 0.004656908813657231
+                              }
+                            ],
+                            "type": "builtins.list"
+                          }
+                        ],
+                        [
+                          "plate",
+                          {
+                            "items": [
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0026837852203763692
+                              },
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0036261169714287295
+                              }
+                            ],
+                            "type": "builtins.list"
+                          }
+                        ],
+                        [
+                          "spoon",
+                          {
+                            "items": [
+                              {
+                                "type": "builtins.float",
+                                "value": 0.002510195197799235
+                              },
+                              {
+                                "type": "builtins.float",
+                                "value": 0.0016584146132651162
+                              }
+                            ],
+                            "type": "builtins.list"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    }
+                  ]
+                ],
+                "type": "builtins.dict"
+              }
+            ]
+          ],
+          "type": "builtins.dict"
+        }
+      },
+      "passed": true,
+      "status": "COMPARED_TO_GATED_ANCHOR"
+    },
+    "derived_matched_isolation": {
+      "same_model_clean": {
+        "common_controller_render_count": 6,
+        "common_gate_phases": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "controller_trace_lengths": [
+          13,
+          6
+        ],
+        "controller_trace_mismatch_indices": [],
+        "gate_boundary_mismatches": [],
+        "initial_environment_mismatches": [],
+        "passed": true
+      },
+      "shared_ungated": {
+        "passed": null,
+        "reference_cell_id": "seed_12014_ungated",
+        "status": "UNAVAILABLE_BOUND_SECONDARY_ORPHAN"
+      }
+    },
+    "intrinsic_extraction": {
+      "frozen_module_definitions_imported": true,
+      "function": "validate_rows",
+      "numerical_estimator_called": false,
+      "selected_ast_sha256": "cab649b4fe30ea625e8e7168a5f129b5959858317ee869013e76cb2427d44ef5",
+      "selected_prefix_statements": 14,
+      "selected_statements_unchanged": true,
+      "selection_ends_before": "references",
+      "source": {
+        "path": "scripts/analyze_vla_five_checkpoint_contrast.py",
+        "sha256": "430827bff79ce5508736d82fb27001d7c1b7b9a03b6e473256ee9353f29be4f6"
+      }
+    },
+    "intrinsic_passed": true,
+    "matched_references": {
+      "same_model_clean": {
+        "comparison": {
+          "canonical_left": [
+            "mapping",
+            [
+              [
+                "common_controller_render_prefix",
+                [
+                  "sequence",
+                  [
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            0
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            0
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "a8f7446e89e58eca5e5806e7377e5ddc716cce223877bdbbe8b2845e8ac71469"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            0.6000000000000004
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            627
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            1
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            21.499999999998963
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            627
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            2
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            21.499999999998963
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            1197
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            3
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            40.50000000000353
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            1197
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            4
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            40.50000000000353
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            2037
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            5
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "8aac98aba7be416c3ca669c08c3202d10eb447045c26741c5677bd71bc22cf73"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            68.50000000002176
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "common_gate_boundaries",
+                [
+                  "sequence",
+                  [
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            0
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            1
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "a8f7446e89e58eca5e5806e7377e5ddc716cce223877bdbbe8b2845e8ac71469"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            0.6000000000000004
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            627
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  2
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "e19353a67aa4d1ecd4e02228094db1b3760b88e55c527104d60ce5916b459334"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "31d811cbd573e08b015d5e510d6a01476c946f41cea741e952fdeeff44c84fe2"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  627
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "7bf92b9c7c609aa3bdf92663d2220960a0117e0cebe0d10296d242449472b50a"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            2
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            21.499999999998963
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            1197
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  4
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "9f27d3df6cf9a8955b2c59d406455b3d54b11ccd49f6dfbbafcbd1d197fc4bdb"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "75efd2da185127ee34594353c7fe992ff8473a187f6504bebd2f15bc1c2e11b4"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  1197
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "5d2aaf7829cae6f52a6903e1713307431630b1eb69ecfe0f649c15d00251a09d"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            3
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            40.50000000000353
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            2037
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  6
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "a57ebfcd535f0a5b1a6d479485fd2bf14514227a3341cc76c9354a0318294dd8"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "efc30ce7b3a444dcbb4dd6576072824c9a00dc49cf0a61d19a13d7e98821c3c0"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  2037
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "0ce2e0695ebd946cea8b56a231323dbfa757a917cae144e94144f4d9da5c6b3e"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            4
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "8aac98aba7be416c3ca669c08c3202d10eb447045c26741c5677bd71bc22cf73"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            68.50000000002176
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "initial_qpos_sha256",
+                [
+                  "string",
+                  "463ba3c0956bb2f697660cc3825995efffeccce055ea0264565b2af82da78fc2"
+                ]
+              ],
+              [
+                "randomization",
+                [
+                  "mapping",
+                  [
+                    [
+                      "friction_scale",
+                      [
+                        "float",
+                        1.002056024771837
+                      ]
+                    ],
+                    [
+                      "mass_scale",
+                      [
+                        "float",
+                        0.9991091816520712
+                      ]
+                    ],
+                    [
+                      "object_offsets_m",
+                      [
+                        "mapping",
+                        [
+                          [
+                            "fork",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0027772104129769907
+                                ],
+                                [
+                                  "float",
+                                  0.0016626719026271337
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "mug",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  -0.0015465228117659347
+                                ],
+                                [
+                                  "float",
+                                  0.004656908813657231
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "plate",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0026837852203763692
+                                ],
+                                [
+                                  "float",
+                                  0.0036261169714287295
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "spoon",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.002510195197799235
+                                ],
+                                [
+                                  "float",
+                                  0.0016584146132651162
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "canonical_right": [
+            "mapping",
+            [
+              [
+                "common_controller_render_prefix",
+                [
+                  "sequence",
+                  [
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            0
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            0
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "a8f7446e89e58eca5e5806e7377e5ddc716cce223877bdbbe8b2845e8ac71469"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            0.6000000000000004
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            627
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            1
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            21.499999999998963
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            627
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            2
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            21.499999999998963
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            1197
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            3
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            40.50000000000353
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            1197
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            4
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            40.50000000000353
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "camera",
+                          [
+                            "string",
+                            "top"
+                          ]
+                        ],
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            2037
+                          ]
+                        ],
+                        [
+                          "index",
+                          [
+                            "int",
+                            5
+                          ]
+                        ],
+                        [
+                          "rgb_sha256",
+                          [
+                            "string",
+                            "8aac98aba7be416c3ca669c08c3202d10eb447045c26741c5677bd71bc22cf73"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            68.50000000002176
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "common_gate_boundaries",
+                [
+                  "sequence",
+                  [
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            0
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            1
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "a8f7446e89e58eca5e5806e7377e5ddc716cce223877bdbbe8b2845e8ac71469"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            0.6000000000000004
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            627
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  2
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "e19353a67aa4d1ecd4e02228094db1b3760b88e55c527104d60ce5916b459334"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "31d811cbd573e08b015d5e510d6a01476c946f41cea741e952fdeeff44c84fe2"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  627
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "7bf92b9c7c609aa3bdf92663d2220960a0117e0cebe0d10296d242449472b50a"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            2
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            21.499999999998963
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            1197
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  4
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "9f27d3df6cf9a8955b2c59d406455b3d54b11ccd49f6dfbbafcbd1d197fc4bdb"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "75efd2da185127ee34594353c7fe992ff8473a187f6504bebd2f15bc1c2e11b4"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  1197
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "5d2aaf7829cae6f52a6903e1713307431630b1eb69ecfe0f649c15d00251a09d"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            3
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            40.50000000000353
+                          ]
+                        ]
+                      ]
+                    ],
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            2037
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  6
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "a57ebfcd535f0a5b1a6d479485fd2bf14514227a3341cc76c9354a0318294dd8"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "efc30ce7b3a444dcbb4dd6576072824c9a00dc49cf0a61d19a13d7e98821c3c0"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  2037
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "0ce2e0695ebd946cea8b56a231323dbfa757a917cae144e94144f4d9da5c6b3e"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            4
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "8aac98aba7be416c3ca669c08c3202d10eb447045c26741c5677bd71bc22cf73"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            68.50000000002176
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "initial_qpos_sha256",
+                [
+                  "string",
+                  "463ba3c0956bb2f697660cc3825995efffeccce055ea0264565b2af82da78fc2"
+                ]
+              ],
+              [
+                "randomization",
+                [
+                  "mapping",
+                  [
+                    [
+                      "friction_scale",
+                      [
+                        "float",
+                        1.002056024771837
+                      ]
+                    ],
+                    [
+                      "mass_scale",
+                      [
+                        "float",
+                        0.9991091816520712
+                      ]
+                    ],
+                    [
+                      "object_offsets_m",
+                      [
+                        "mapping",
+                        [
+                          [
+                            "fork",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0027772104129769907
+                                ],
+                                [
+                                  "float",
+                                  0.0016626719026271337
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "mug",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  -0.0015465228117659347
+                                ],
+                                [
+                                  "float",
+                                  0.004656908813657231
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "plate",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0026837852203763692
+                                ],
+                                [
+                                  "float",
+                                  0.0036261169714287295
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "spoon",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.002510195197799235
+                                ],
+                                [
+                                  "float",
+                                  0.0016584146132651162
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "no_numeric_tolerance": true,
+          "normalization": "list/tuple sequences and serialization-equivalent numpy scalars only; mapping keys sorted; exact JSON scalar types and values",
+          "passed": true,
+          "raw_left": {
+            "items": [
+              [
+                "initial_qpos_sha256",
+                {
+                  "type": "builtins.str",
+                  "value": "463ba3c0956bb2f697660cc3825995efffeccce055ea0264565b2af82da78fc2"
+                }
+              ],
+              [
+                "randomization",
+                {
+                  "items": [
+                    [
+                      "friction_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.002056024771837
+                      }
+                    ],
+                    [
+                      "mass_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 0.9991091816520712
+                      }
+                    ],
+                    [
+                      "object_offsets_m",
+                      {
+                        "items": [
+                          [
+                            "fork",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0027772104129769907
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0016626719026271337
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "mug",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0015465228117659347
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.004656908813657231
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "plate",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0026837852203763692
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0036261169714287295
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "spoon",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.002510195197799235
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0016584146132651162
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ]
+                        ],
+                        "type": "builtins.dict"
+                      }
+                    ]
+                  ],
+                  "type": "builtins.dict"
+                }
+              ],
+              [
+                "common_controller_render_prefix",
+                {
+                  "items": [
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 0
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 0
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "a8f7446e89e58eca5e5806e7377e5ddc716cce223877bdbbe8b2845e8ac71469"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 0.6000000000000004
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 627
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 1
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 21.499999999998963
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 627
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 2
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 21.499999999998963
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 1197
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 3
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 40.50000000000353
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 1197
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 4
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 40.50000000000353
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 2037
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 5
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "8aac98aba7be416c3ca669c08c3202d10eb447045c26741c5677bd71bc22cf73"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 68.50000000002176
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    }
+                  ],
+                  "type": "builtins.list"
+                }
+              ],
+              [
+                "common_gate_boundaries",
+                {
+                  "items": [
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 1
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 0
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 0.6000000000000004
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 0
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 0
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "a8f7446e89e58eca5e5806e7377e5ddc716cce223877bdbbe8b2845e8ac71469"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 2
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 627
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 21.499999999998963
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 2
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e19353a67aa4d1ecd4e02228094db1b3760b88e55c527104d60ce5916b459334"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "31d811cbd573e08b015d5e510d6a01476c946f41cea741e952fdeeff44c84fe2"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 627
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "7bf92b9c7c609aa3bdf92663d2220960a0117e0cebe0d10296d242449472b50a"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 3
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 1197
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 40.50000000000353
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 4
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "9f27d3df6cf9a8955b2c59d406455b3d54b11ccd49f6dfbbafcbd1d197fc4bdb"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "75efd2da185127ee34594353c7fe992ff8473a187f6504bebd2f15bc1c2e11b4"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 1197
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "5d2aaf7829cae6f52a6903e1713307431630b1eb69ecfe0f649c15d00251a09d"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 4
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 2037
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 68.50000000002176
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 6
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "a57ebfcd535f0a5b1a6d479485fd2bf14514227a3341cc76c9354a0318294dd8"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "efc30ce7b3a444dcbb4dd6576072824c9a00dc49cf0a61d19a13d7e98821c3c0"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 2037
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "0ce2e0695ebd946cea8b56a231323dbfa757a917cae144e94144f4d9da5c6b3e"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "8aac98aba7be416c3ca669c08c3202d10eb447045c26741c5677bd71bc22cf73"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    }
+                  ],
+                  "type": "builtins.list"
+                }
+              ]
+            ],
+            "type": "builtins.dict"
+          },
+          "raw_right": {
+            "items": [
+              [
+                "initial_qpos_sha256",
+                {
+                  "type": "builtins.str",
+                  "value": "463ba3c0956bb2f697660cc3825995efffeccce055ea0264565b2af82da78fc2"
+                }
+              ],
+              [
+                "randomization",
+                {
+                  "items": [
+                    [
+                      "friction_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.002056024771837
+                      }
+                    ],
+                    [
+                      "mass_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 0.9991091816520712
+                      }
+                    ],
+                    [
+                      "object_offsets_m",
+                      {
+                        "items": [
+                          [
+                            "fork",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0027772104129769907
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0016626719026271337
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "mug",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0015465228117659347
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.004656908813657231
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "plate",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0026837852203763692
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0036261169714287295
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "spoon",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.002510195197799235
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0016584146132651162
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ]
+                        ],
+                        "type": "builtins.dict"
+                      }
+                    ]
+                  ],
+                  "type": "builtins.dict"
+                }
+              ],
+              [
+                "common_controller_render_prefix",
+                {
+                  "items": [
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 0
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 0
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "a8f7446e89e58eca5e5806e7377e5ddc716cce223877bdbbe8b2845e8ac71469"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 0.6000000000000004
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 627
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 1
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 21.499999999998963
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 627
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 2
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 21.499999999998963
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 1197
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 3
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 40.50000000000353
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 1197
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 4
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 40.50000000000353
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "camera",
+                          {
+                            "type": "builtins.str",
+                            "value": "top"
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 2037
+                          }
+                        ],
+                        [
+                          "index",
+                          {
+                            "type": "builtins.int",
+                            "value": 5
+                          }
+                        ],
+                        [
+                          "rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "8aac98aba7be416c3ca669c08c3202d10eb447045c26741c5677bd71bc22cf73"
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 68.50000000002176
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    }
+                  ],
+                  "type": "builtins.list"
+                }
+              ],
+              [
+                "common_gate_boundaries",
+                {
+                  "items": [
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 1
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 0
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 0.6000000000000004
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 0
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 0
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "a8f7446e89e58eca5e5806e7377e5ddc716cce223877bdbbe8b2845e8ac71469"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 2
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 627
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 21.499999999998963
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 2
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e19353a67aa4d1ecd4e02228094db1b3760b88e55c527104d60ce5916b459334"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "31d811cbd573e08b015d5e510d6a01476c946f41cea741e952fdeeff44c84fe2"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 627
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "7bf92b9c7c609aa3bdf92663d2220960a0117e0cebe0d10296d242449472b50a"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "732cc76874c429fc6703a1654512a99b1b70a66f3fdaf9bf01560e63bf18c767"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 3
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 1197
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 40.50000000000353
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 4
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "9f27d3df6cf9a8955b2c59d406455b3d54b11ccd49f6dfbbafcbd1d197fc4bdb"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "75efd2da185127ee34594353c7fe992ff8473a187f6504bebd2f15bc1c2e11b4"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 1197
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "5d2aaf7829cae6f52a6903e1713307431630b1eb69ecfe0f649c15d00251a09d"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "0f59c68a6998c39a785de11919df3ead308641e2575d21af8d6b920da3338406"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    },
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 4
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 2037
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 68.50000000002176
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 6
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "a57ebfcd535f0a5b1a6d479485fd2bf14514227a3341cc76c9354a0318294dd8"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "efc30ce7b3a444dcbb4dd6576072824c9a00dc49cf0a61d19a13d7e98821c3c0"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 2037
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "0ce2e0695ebd946cea8b56a231323dbfa757a917cae144e94144f4d9da5c6b3e"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "8aac98aba7be416c3ca669c08c3202d10eb447045c26741c5677bd71bc22cf73"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    }
+                  ],
+                  "type": "builtins.list"
+                }
+              ]
+            ],
+            "type": "builtins.dict"
+          }
+        },
+        "isolation": {
+          "common_controller_render_count": 6,
+          "common_gate_phases": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "controller_trace_lengths": [
+            13,
+            6
+          ],
+          "controller_trace_mismatch_indices": [],
+          "gate_boundary_mismatches": [],
+          "initial_environment_mismatches": [],
+          "passed": true
+        },
+        "reference": {
+          "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/episodes/seed_12014_model_7777_clean.json",
+          "sha256": "ce8adfdc95011289082eb8223359b514db35de66c630aa08c2cf9c87bb216dd5"
+        }
+      }
+    },
+    "passed": true,
+    "raw_record_modified": false,
+    "schema_version": "mise.research.contrast-v4-parent-comparison-validation.v1",
+    "unavailable_references": [
+      {
+        "binding": {
+          "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v2/claims/seed_12014_ungated.json",
+          "sha256": "fccdf9174c2fa88e8487934d7cf3a8e4240a9ea7b43223fae344e5436004a23a"
+        },
+        "cell_id": "seed_12014_ungated",
+        "passed": null,
+        "reference": "shared_ungated",
+        "status": "UNAVAILABLE_BOUND_SECONDARY_ORPHAN"
+      }
+    ]
+  }
+}

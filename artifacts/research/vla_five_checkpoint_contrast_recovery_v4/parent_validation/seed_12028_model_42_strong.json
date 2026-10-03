@@ -1,0 +1,1471 @@
+{
+  "adapter_source": {
+    "path": "scripts/vla_contrast_recovery_v4_admission.py",
+    "sha256": "6103b69cf38c79ba44a23fe141b4e4a9111d67eb6c9127394292f50608f593c1"
+  },
+  "artifacts": {
+    "child_telemetry": {
+      "bytes": 1339,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/child_telemetry/seed_12028_model_42_strong.json",
+      "sha256": "7b3f8b5790241c2401b3807b526162f4dcc14964349efb8bd927d9af9085f6e3"
+    },
+    "claim": {
+      "bytes": 1231,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/claims/seed_12028_model_42_strong.json",
+      "sha256": "cd83b0f4ca9324114459a1516891d5b431eb2c50c13677ac9b734a5828e581b9"
+    },
+    "completion": {
+      "bytes": 528,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/completed/seed_12028_model_42_strong.json",
+      "sha256": "417d5c19f62abecc2efe064ed82311fd54c2675a778693747184c9d9359f0fd7"
+    },
+    "launch": {
+      "bytes": 641,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/launches/seed_12028_model_42_strong.json",
+      "sha256": "bf7013d00fa896d0e36d3144d4d0e8b8174c260e26ec2f537cb7694d320e8631"
+    },
+    "log": {
+      "bytes": 139,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/logs/seed_12028_model_42_strong.log",
+      "sha256": "54c011b94267585a86294dd79dc46a468741122143e0f782bc01ccc472e47e98"
+    },
+    "predictions": {
+      "bytes": 1501,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/predictions/seed_12028_model_42_strong.jsonl",
+      "sha256": "cffe55eab1c175b38c62944c235f578ba66eff79a40cc5abeb1269a4fc768d39"
+    },
+    "ready": {
+      "bytes": 591,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/ready/seed_12028_model_42_strong.json",
+      "sha256": "a799a50ca92d5ad942b919f139fd767ba67feb3be505d7e6082d4fe0a7d0a009"
+    },
+    "result": {
+      "bytes": 68317,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/episodes/seed_12028_model_42_strong.json",
+      "sha256": "b03e068b9e66dd3817f45b38ed240285daac4477f41103887875e4a47984a31f"
+    },
+    "worker_exit": {
+      "bytes": 2375,
+      "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/worker_exits/seed_12028_model_42_strong.json",
+      "sha256": "2d4a6427a34047cf6c622ce247a03c06f07885e44513b6194a9c0646d6a37e90"
+    }
+  },
+  "assignment_index": 435,
+  "cell_id": "seed_12028_model_42_strong",
+  "no_rerun": true,
+  "partial_json_parse_errors": {},
+  "passed": true,
+  "raw_evidence_retained": true,
+  "recovery_authority": {
+    "amendment_sha256": "47905af03631e73527df8670be81684343d5e5c326f83a5c7a6f33aa7bae09a2",
+    "diagnostic_manifest_sha256": null,
+    "execution_authority_sha256": "f62299e93e081cf492e19762a6ffd6c157a83f38237ef7e4dbb6958152f1bda6",
+    "mode": "study",
+    "original_protocol_sha256": "f4e3d996d1e1ff29682885ec3d74204e630650b3e9a02ca6c0fdc6ad44958af2",
+    "parent_commit": "8571dc5e241c6ae781744df818b10427c0afde0b"
+  },
+  "schema_version": "mise.research.vla-contrast-v4-parent-cell.v1",
+  "scientific_endpoint_available": true,
+  "scientific_statistics_computed": false,
+  "status": "COMPLETE",
+  "validation": {
+    "cell_id": "seed_12028_model_42_strong",
+    "cross_gated_initialization": null,
+    "derived_matched_isolation": {
+      "same_model_clean": {
+        "common_controller_render_count": 0,
+        "common_gate_phases": [
+          1
+        ],
+        "controller_trace_lengths": [
+          13,
+          0
+        ],
+        "controller_trace_mismatch_indices": [],
+        "gate_boundary_mismatches": [],
+        "initial_environment_mismatches": [],
+        "passed": true
+      },
+      "shared_ungated": {
+        "common_controller_render_count": 0,
+        "common_gate_phases": [],
+        "controller_trace_lengths": [
+          13,
+          0
+        ],
+        "controller_trace_mismatch_indices": [],
+        "gate_boundary_mismatches": [],
+        "initial_environment_mismatches": [],
+        "passed": true
+      }
+    },
+    "intrinsic_extraction": {
+      "frozen_module_definitions_imported": true,
+      "function": "validate_rows",
+      "numerical_estimator_called": false,
+      "selected_ast_sha256": "cab649b4fe30ea625e8e7168a5f129b5959858317ee869013e76cb2427d44ef5",
+      "selected_prefix_statements": 14,
+      "selected_statements_unchanged": true,
+      "selection_ends_before": "references",
+      "source": {
+        "path": "scripts/analyze_vla_five_checkpoint_contrast.py",
+        "sha256": "430827bff79ce5508736d82fb27001d7c1b7b9a03b6e473256ee9353f29be4f6"
+      }
+    },
+    "intrinsic_passed": true,
+    "matched_references": {
+      "same_model_clean": {
+        "comparison": {
+          "canonical_left": [
+            "mapping",
+            [
+              [
+                "common_controller_render_prefix",
+                [
+                  "sequence",
+                  []
+                ]
+              ],
+              [
+                "common_gate_boundaries",
+                [
+                  "sequence",
+                  [
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            0
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            1
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "a7bcba37bea6f5c75350ecd1795a38bb004f552adacaf6d330817bda56d160a8"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            0.6000000000000004
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "initial_qpos_sha256",
+                [
+                  "string",
+                  "6d47c7fba44080ca403a14a0ccdf03cca86e447e075eddf60413d8819259eb98"
+                ]
+              ],
+              [
+                "randomization",
+                [
+                  "mapping",
+                  [
+                    [
+                      "friction_scale",
+                      [
+                        "float",
+                        1.0464112856577428
+                      ]
+                    ],
+                    [
+                      "mass_scale",
+                      [
+                        "float",
+                        1.0057062692142795
+                      ]
+                    ],
+                    [
+                      "object_offsets_m",
+                      [
+                        "mapping",
+                        [
+                          [
+                            "fork",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.001552040906796637
+                                ],
+                                [
+                                  "float",
+                                  3.140160958826389e-05
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "mug",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0007759520557741092
+                                ],
+                                [
+                                  "float",
+                                  0.004254447705898173
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "plate",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  -0.0026903031985653168
+                                ],
+                                [
+                                  "float",
+                                  -0.0027270723045989265
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "spoon",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0003281453576178795
+                                ],
+                                [
+                                  "float",
+                                  0.0007652430228070532
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "canonical_right": [
+            "mapping",
+            [
+              [
+                "common_controller_render_prefix",
+                [
+                  "sequence",
+                  []
+                ]
+              ],
+              [
+                "common_gate_boundaries",
+                [
+                  "sequence",
+                  [
+                    [
+                      "mapping",
+                      [
+                        [
+                          "control_step_index",
+                          [
+                            "int",
+                            0
+                          ]
+                        ],
+                        [
+                          "controller_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "count",
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ],
+                              [
+                                "trace_sha256",
+                                [
+                                  "string",
+                                  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "execution_prefix",
+                          [
+                            "mapping",
+                            [
+                              [
+                                "action_sha256",
+                                [
+                                  "string",
+                                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                ]
+                              ],
+                              [
+                                "control_steps",
+                                [
+                                  "int",
+                                  0
+                                ]
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                [
+                                  "string",
+                                  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                ]
+                              ]
+                            ]
+                          ]
+                        ],
+                        [
+                          "expected_phase",
+                          [
+                            "int",
+                            1
+                          ]
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          [
+                            "string",
+                            "a7bcba37bea6f5c75350ecd1795a38bb004f552adacaf6d330817bda56d160a8"
+                          ]
+                        ],
+                        [
+                          "simulation_seconds",
+                          [
+                            "float",
+                            0.6000000000000004
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "initial_qpos_sha256",
+                [
+                  "string",
+                  "6d47c7fba44080ca403a14a0ccdf03cca86e447e075eddf60413d8819259eb98"
+                ]
+              ],
+              [
+                "randomization",
+                [
+                  "mapping",
+                  [
+                    [
+                      "friction_scale",
+                      [
+                        "float",
+                        1.0464112856577428
+                      ]
+                    ],
+                    [
+                      "mass_scale",
+                      [
+                        "float",
+                        1.0057062692142795
+                      ]
+                    ],
+                    [
+                      "object_offsets_m",
+                      [
+                        "mapping",
+                        [
+                          [
+                            "fork",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.001552040906796637
+                                ],
+                                [
+                                  "float",
+                                  3.140160958826389e-05
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "mug",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0007759520557741092
+                                ],
+                                [
+                                  "float",
+                                  0.004254447705898173
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "plate",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  -0.0026903031985653168
+                                ],
+                                [
+                                  "float",
+                                  -0.0027270723045989265
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "spoon",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0003281453576178795
+                                ],
+                                [
+                                  "float",
+                                  0.0007652430228070532
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "no_numeric_tolerance": true,
+          "normalization": "list/tuple sequences and serialization-equivalent numpy scalars only; mapping keys sorted; exact JSON scalar types and values",
+          "passed": true,
+          "raw_left": {
+            "items": [
+              [
+                "initial_qpos_sha256",
+                {
+                  "type": "builtins.str",
+                  "value": "6d47c7fba44080ca403a14a0ccdf03cca86e447e075eddf60413d8819259eb98"
+                }
+              ],
+              [
+                "randomization",
+                {
+                  "items": [
+                    [
+                      "friction_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.0464112856577428
+                      }
+                    ],
+                    [
+                      "mass_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.0057062692142795
+                      }
+                    ],
+                    [
+                      "object_offsets_m",
+                      {
+                        "items": [
+                          [
+                            "fork",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.001552040906796637
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 3.140160958826389e-05
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "mug",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0007759520557741092
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.004254447705898173
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "plate",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0026903031985653168
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0027270723045989265
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "spoon",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0003281453576178795
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0007652430228070532
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ]
+                        ],
+                        "type": "builtins.dict"
+                      }
+                    ]
+                  ],
+                  "type": "builtins.dict"
+                }
+              ],
+              [
+                "common_controller_render_prefix",
+                {
+                  "items": [],
+                  "type": "builtins.list"
+                }
+              ],
+              [
+                "common_gate_boundaries",
+                {
+                  "items": [
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 1
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 0
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 0.6000000000000004
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 0
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 0
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "a7bcba37bea6f5c75350ecd1795a38bb004f552adacaf6d330817bda56d160a8"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    }
+                  ],
+                  "type": "builtins.list"
+                }
+              ]
+            ],
+            "type": "builtins.dict"
+          },
+          "raw_right": {
+            "items": [
+              [
+                "initial_qpos_sha256",
+                {
+                  "type": "builtins.str",
+                  "value": "6d47c7fba44080ca403a14a0ccdf03cca86e447e075eddf60413d8819259eb98"
+                }
+              ],
+              [
+                "randomization",
+                {
+                  "items": [
+                    [
+                      "friction_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.0464112856577428
+                      }
+                    ],
+                    [
+                      "mass_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.0057062692142795
+                      }
+                    ],
+                    [
+                      "object_offsets_m",
+                      {
+                        "items": [
+                          [
+                            "fork",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.001552040906796637
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 3.140160958826389e-05
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "mug",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0007759520557741092
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.004254447705898173
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "plate",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0026903031985653168
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0027270723045989265
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "spoon",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0003281453576178795
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0007652430228070532
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ]
+                        ],
+                        "type": "builtins.dict"
+                      }
+                    ]
+                  ],
+                  "type": "builtins.dict"
+                }
+              ],
+              [
+                "common_controller_render_prefix",
+                {
+                  "items": [],
+                  "type": "builtins.list"
+                }
+              ],
+              [
+                "common_gate_boundaries",
+                {
+                  "items": [
+                    {
+                      "items": [
+                        [
+                          "expected_phase",
+                          {
+                            "type": "builtins.int",
+                            "value": 1
+                          }
+                        ],
+                        [
+                          "control_step_index",
+                          {
+                            "type": "builtins.int",
+                            "value": 0
+                          }
+                        ],
+                        [
+                          "simulation_seconds",
+                          {
+                            "type": "builtins.float",
+                            "value": 0.6000000000000004
+                          }
+                        ],
+                        [
+                          "controller_prefix",
+                          {
+                            "items": [
+                              [
+                                "count",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 0
+                                }
+                              ],
+                              [
+                                "trace_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "execution_prefix",
+                          {
+                            "items": [
+                              [
+                                "action_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                }
+                              ],
+                              [
+                                "control_steps",
+                                {
+                                  "type": "builtins.int",
+                                  "value": 0
+                                }
+                              ],
+                              [
+                                "physics_qpos_sha256",
+                                {
+                                  "type": "builtins.str",
+                                  "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                }
+                              ]
+                            ],
+                            "type": "builtins.dict"
+                          }
+                        ],
+                        [
+                          "raw_rgb_sha256",
+                          {
+                            "type": "builtins.str",
+                            "value": "a7bcba37bea6f5c75350ecd1795a38bb004f552adacaf6d330817bda56d160a8"
+                          }
+                        ]
+                      ],
+                      "type": "builtins.dict"
+                    }
+                  ],
+                  "type": "builtins.list"
+                }
+              ]
+            ],
+            "type": "builtins.dict"
+          }
+        },
+        "isolation": {
+          "common_controller_render_count": 0,
+          "common_gate_phases": [
+            1
+          ],
+          "controller_trace_lengths": [
+            13,
+            0
+          ],
+          "controller_trace_mismatch_indices": [],
+          "gate_boundary_mismatches": [],
+          "initial_environment_mismatches": [],
+          "passed": true
+        },
+        "reference": {
+          "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/episodes/seed_12028_model_42_clean.json",
+          "sha256": "161260e6e17d26418bc557fc364dda66bfbb247adf704b8451db42eead71743a"
+        }
+      },
+      "shared_ungated": {
+        "comparison": {
+          "canonical_left": [
+            "mapping",
+            [
+              [
+                "common_controller_render_prefix",
+                [
+                  "sequence",
+                  []
+                ]
+              ],
+              [
+                "common_gate_boundaries",
+                [
+                  "sequence",
+                  []
+                ]
+              ],
+              [
+                "initial_qpos_sha256",
+                [
+                  "string",
+                  "6d47c7fba44080ca403a14a0ccdf03cca86e447e075eddf60413d8819259eb98"
+                ]
+              ],
+              [
+                "randomization",
+                [
+                  "mapping",
+                  [
+                    [
+                      "friction_scale",
+                      [
+                        "float",
+                        1.0464112856577428
+                      ]
+                    ],
+                    [
+                      "mass_scale",
+                      [
+                        "float",
+                        1.0057062692142795
+                      ]
+                    ],
+                    [
+                      "object_offsets_m",
+                      [
+                        "mapping",
+                        [
+                          [
+                            "fork",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.001552040906796637
+                                ],
+                                [
+                                  "float",
+                                  3.140160958826389e-05
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "mug",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0007759520557741092
+                                ],
+                                [
+                                  "float",
+                                  0.004254447705898173
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "plate",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  -0.0026903031985653168
+                                ],
+                                [
+                                  "float",
+                                  -0.0027270723045989265
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "spoon",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0003281453576178795
+                                ],
+                                [
+                                  "float",
+                                  0.0007652430228070532
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "canonical_right": [
+            "mapping",
+            [
+              [
+                "common_controller_render_prefix",
+                [
+                  "sequence",
+                  []
+                ]
+              ],
+              [
+                "common_gate_boundaries",
+                [
+                  "sequence",
+                  []
+                ]
+              ],
+              [
+                "initial_qpos_sha256",
+                [
+                  "string",
+                  "6d47c7fba44080ca403a14a0ccdf03cca86e447e075eddf60413d8819259eb98"
+                ]
+              ],
+              [
+                "randomization",
+                [
+                  "mapping",
+                  [
+                    [
+                      "friction_scale",
+                      [
+                        "float",
+                        1.0464112856577428
+                      ]
+                    ],
+                    [
+                      "mass_scale",
+                      [
+                        "float",
+                        1.0057062692142795
+                      ]
+                    ],
+                    [
+                      "object_offsets_m",
+                      [
+                        "mapping",
+                        [
+                          [
+                            "fork",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.001552040906796637
+                                ],
+                                [
+                                  "float",
+                                  3.140160958826389e-05
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "mug",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0007759520557741092
+                                ],
+                                [
+                                  "float",
+                                  0.004254447705898173
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "plate",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  -0.0026903031985653168
+                                ],
+                                [
+                                  "float",
+                                  -0.0027270723045989265
+                                ]
+                              ]
+                            ]
+                          ],
+                          [
+                            "spoon",
+                            [
+                              "sequence",
+                              [
+                                [
+                                  "float",
+                                  0.0003281453576178795
+                                ],
+                                [
+                                  "float",
+                                  0.0007652430228070532
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "no_numeric_tolerance": true,
+          "normalization": "list/tuple sequences and serialization-equivalent numpy scalars only; mapping keys sorted; exact JSON scalar types and values",
+          "passed": true,
+          "raw_left": {
+            "items": [
+              [
+                "initial_qpos_sha256",
+                {
+                  "type": "builtins.str",
+                  "value": "6d47c7fba44080ca403a14a0ccdf03cca86e447e075eddf60413d8819259eb98"
+                }
+              ],
+              [
+                "randomization",
+                {
+                  "items": [
+                    [
+                      "friction_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.0464112856577428
+                      }
+                    ],
+                    [
+                      "mass_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.0057062692142795
+                      }
+                    ],
+                    [
+                      "object_offsets_m",
+                      {
+                        "items": [
+                          [
+                            "fork",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.001552040906796637
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 3.140160958826389e-05
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "mug",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0007759520557741092
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.004254447705898173
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "plate",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0026903031985653168
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0027270723045989265
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "spoon",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0003281453576178795
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0007652430228070532
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ]
+                        ],
+                        "type": "builtins.dict"
+                      }
+                    ]
+                  ],
+                  "type": "builtins.dict"
+                }
+              ],
+              [
+                "common_controller_render_prefix",
+                {
+                  "items": [],
+                  "type": "builtins.list"
+                }
+              ],
+              [
+                "common_gate_boundaries",
+                {
+                  "items": [],
+                  "type": "builtins.list"
+                }
+              ]
+            ],
+            "type": "builtins.dict"
+          },
+          "raw_right": {
+            "items": [
+              [
+                "initial_qpos_sha256",
+                {
+                  "type": "builtins.str",
+                  "value": "6d47c7fba44080ca403a14a0ccdf03cca86e447e075eddf60413d8819259eb98"
+                }
+              ],
+              [
+                "randomization",
+                {
+                  "items": [
+                    [
+                      "friction_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.0464112856577428
+                      }
+                    ],
+                    [
+                      "mass_scale",
+                      {
+                        "type": "builtins.float",
+                        "value": 1.0057062692142795
+                      }
+                    ],
+                    [
+                      "object_offsets_m",
+                      {
+                        "items": [
+                          [
+                            "fork",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.001552040906796637
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 3.140160958826389e-05
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "mug",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0007759520557741092
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.004254447705898173
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "plate",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0026903031985653168
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": -0.0027270723045989265
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ],
+                          [
+                            "spoon",
+                            {
+                              "items": [
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0003281453576178795
+                                },
+                                {
+                                  "type": "builtins.float",
+                                  "value": 0.0007652430228070532
+                                }
+                              ],
+                              "type": "builtins.list"
+                            }
+                          ]
+                        ],
+                        "type": "builtins.dict"
+                      }
+                    ]
+                  ],
+                  "type": "builtins.dict"
+                }
+              ],
+              [
+                "common_controller_render_prefix",
+                {
+                  "items": [],
+                  "type": "builtins.list"
+                }
+              ],
+              [
+                "common_gate_boundaries",
+                {
+                  "items": [],
+                  "type": "builtins.list"
+                }
+              ]
+            ],
+            "type": "builtins.dict"
+          }
+        },
+        "isolation": {
+          "common_controller_render_count": 0,
+          "common_gate_phases": [],
+          "controller_trace_lengths": [
+            13,
+            0
+          ],
+          "controller_trace_mismatch_indices": [],
+          "gate_boundary_mismatches": [],
+          "initial_environment_mismatches": [],
+          "passed": true
+        },
+        "reference": {
+          "path": "artifacts/research/vla_five_checkpoint_contrast_recovery_v4/episodes/seed_12028_ungated.json",
+          "sha256": "aabbf718e2e7aa87913fdbddde1f5e3b35c3805d2459f77ea18c86535616c6d5"
+        }
+      }
+    },
+    "passed": true,
+    "raw_record_modified": false,
+    "schema_version": "mise.research.contrast-v4-parent-comparison-validation.v1",
+    "unavailable_references": []
+  }
+}
