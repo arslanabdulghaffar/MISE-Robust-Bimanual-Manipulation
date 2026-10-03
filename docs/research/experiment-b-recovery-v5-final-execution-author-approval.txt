@@ -1,0 +1,629 @@
+FINAL AUTHOR APPROVAL — EXPERIMENT B V5 EXECUTION
+AND CONDITIONAL REGISTERED FINAL ANALYSIS
+
+Current verified private research HEAD:
+
+df1ccf483868a351dc649c8f28a03cc71cb38d41
+"Prepare V4 contrast recovery for controlled execution"
+
+I have reviewed and APPROVE the V5 execution-readiness package.
+
+Verified pre-execution state:
+
+- 480 original assigned cells
+- 208 COMPLETE
+  - 195 gated
+  - 13 ungated
+- 1 permanent CLAIMED_INCOMPLETE orphan:
+  seed_12014_ungated
+- 271 untouched cells remain
+  - 255 gated
+  - 16 ungated
+
+V5 readiness:
+
+status: READY_FOR_AUTHOR_EXECUTION_REVIEW
+execution_authorized: false
+
+Production sources already frozen:
+
+Production runner:
+scripts/run_vla_five_checkpoint_contrast_recovery_v4.py
+SHA256:
+60ada832f032c271e2b498fba2d51c1f5c2ec234a648051010b22bc0eb34424c
+
+Completion adapter:
+scripts/vla_contrast_recovery_v4_admission.py
+SHA256:
+6103b69cf38c79ba44a23fe141b4e4a9111d67eb6c9127394292f50608f593c1
+
+Analysis adapter:
+scripts/analyze_vla_five_checkpoint_contrast_recovery_v4.py
+SHA256:
+47aa58f8a03d7a5c4f99d59bd3a59bceeec8725d4503884fa9fa131932569009
+
+Preparation verification:
+
+- 145 pure/mock tests passed
+- 20/20 commissioning workers passed
+- 20/20 clean exits
+- zero commissioning native terminations
+- close-before-completion ordering preserved
+- future native termination counter baseline = 0
+- systemic stop threshold = 2
+
+AUTHOR DECISION:
+
+AUTHORIZE execution of the exact remaining 271 frozen study cells.
+
+Also AUTHORIZE the frozen registered final Experiment-B analysis ONLY IF:
+
+1. all 450 original gated assignments become COMPLETE,
+2. all required gated integrity checks pass,
+3. every one of the ten primary comparisons retains exactly 30 matched
+   environment seeds,
+4. no prohibited rerun/replacement/imputation occurred,
+5. the final production reconciler declares primary W9 eligibility.
+
+No analysis is authorized before those conditions are met.
+
+============================================================
+1. FIRST CREATE EXPLICIT EXECUTION AUTHORITY
+============================================================
+
+Before running any study cell, create a separate execution-authority record.
+
+Suggested path:
+
+eval/research/vla_five_checkpoint_contrast_recovery_v5_execution_authority.yaml
+
+Bind exactly:
+
+- this author approval
+- current HEAD:
+  df1ccf483868a351dc649c8f28a03cc71cb38d41
+- original frozen Experiment-B protocol
+- V1
+- V2
+- V3
+- V4
+- V5
+- permanent orphan identity
+- 208 immutable existing completions
+- exact 271 untouched queue
+- production runner SHA256
+- completion adapter SHA256
+- analysis adapter SHA256
+- commissioning record SHA256
+- test record SHA256
+- new native-event counter baseline = 0
+- native-event stop threshold = 2
+- exact frozen systemic stop conditions
+
+Set:
+
+execution_authorized: true
+
+and separately:
+
+conditional_final_analysis_authorized: true
+
+with the exact gating conditions above.
+
+Do NOT modify the V5 readiness artifact itself merely to flip a boolean.
+
+Use a separate authority sidecar so provenance remains clear.
+
+============================================================
+2. COMMIT AND PUSH AUTHORITY BEFORE EXECUTION
+============================================================
+
+Stage only:
+
+- author approval text
+- execution-authority sidecar
+- any tiny provenance record needed to bind them
+
+Never:
+
+git add .
+
+Commit before launching the first remaining study cell.
+
+Suggested commit:
+
+"Authorize final Experiment B recovery execution"
+
+Push to private research remote.
+
+Verify remote HEAD.
+
+The worker must validate that pushed authority before every study launch.
+
+============================================================
+3. EXECUTE ONLY THE EXACT 271 UNTOUCHED CELLS
+============================================================
+
+Use the existing bound queue:
+
+artifacts/research/vla_five_checkpoint_contrast_interruption_2_unstarted_queue.json
+
+Queue size must equal:
+
+271
+
+First cell:
+
+seed_12014_model_42_clean
+
+Last cell:
+
+seed_12030_model_7777_strong
+
+Do NOT execute:
+
+seed_12014_ungated
+
+Do NOT execute any already completed cell.
+
+Do NOT reorder the queue.
+
+Do NOT redraw seeds.
+
+Do NOT replace any cell.
+
+Do NOT retry an incomplete claim.
+
+Do NOT run another scientific workload concurrently.
+
+============================================================
+4. FROZEN WORKER LIFECYCLE
+============================================================
+
+Preserve the commissioned ordering exactly:
+
+READY
+→ durable CLAIM
+→ GO
+→ native/model/environment initialization
+→ exactly one assigned evaluation
+→ environment close
+→ exclusive result write/fsync/hash
+→ completion marker
+→ child ending telemetry
+→ process exit
+→ parent reaping
+→ worker-exit record
+→ parent validation/admission
+
+Environment close MUST occur before result/completion publication.
+
+Exactly one scientific cell per fresh process.
+
+============================================================
+5. PERMANENT ORPHAN
+============================================================
+
+seed_12014_ungated remains:
+
+CLAIMED_INCOMPLETE
+
+termination cause:
+
+UNKNOWN
+
+Do NOT:
+
+- rerun
+- replace
+- impute
+- fabricate exit
+- fabricate result
+- fabricate completion
+- reclassify as failure
+- reclassify as unstarted
+- count as native termination
+
+Its control-dependent evidence remains:
+
+UNAVAILABLE_BOUND_SECONDARY_ORPHAN
+
+passed: null
+
+never:
+
+passed: true
+
+============================================================
+6. NATIVE EVENT POLICY
+============================================================
+
+Start future-segment counter:
+
+new_native_termination_count = 0
+
+The historical orphan is NOT counted.
+
+The 206 prior recorded V2 exits were clean.
+
+If FIRST new study-worker native termination occurs:
+
+retain any valid durable completion if the frozen policy allows it.
+
+Continue ONLY IF all inherited requirements pass:
+
+- parent healthy
+- child reaped
+- source/checkpoint/protocol hashes valid
+- no scientific integrity failure
+- no resource-health failure
+- no positive OOM evidence
+- no stale GPU process
+- cleanup verifiable
+
+Record the event.
+
+If SECOND new study-worker native termination occurs:
+
+STOP IMMEDIATELY.
+
+No automatic restart.
+
+No retry.
+
+No replacement.
+
+============================================================
+7. IMMEDIATE STOP CONDITIONS
+============================================================
+
+Immediately stop before claiming another cell on:
+
+- result/completion hash mismatch
+- scientific integrity failure
+- frozen source mismatch
+- checkpoint mismatch
+- scene mismatch
+- protocol mismatch
+- non-native worker error
+- parent handshake/publication failure
+- unverifiable cleanup
+- positive container OOM evidence
+- reaped PID still visible in GPU process query
+- reconciliation mismatch
+- unexpected orphan state
+- unexpected duplicate/gap in queue
+- invalid prediction journal
+- matched-prefix failure
+- admission failure
+- authority binding failure
+
+Preserve all evidence.
+
+Do NOT automatically restart.
+
+Return for author review if a systemic stop occurs.
+
+============================================================
+8. DO NOT PERFORM PARTIAL SCIENTIFIC ANALYSIS
+============================================================
+
+While cells remain unexecuted or primary eligibility is false, do NOT calculate:
+
+- clean-vs-moderate effects
+- clean-vs-strong effects
+- checkpoint success-rate comparisons
+- McNemar p-values
+- Tango intervals
+- Holm-adjusted values
+- replication verdict
+- rejection-location summary
+- offline-vs-online relationship
+- cross-model asymmetry conclusion
+
+Operational progress counts are allowed.
+
+Scientific outcome summaries are not.
+
+============================================================
+9. SUCCESSFUL QUEUE EXHAUSTION TARGET
+============================================================
+
+If all remaining cells complete cleanly, expected final accounting is:
+
+480 assigned
+
+479 COMPLETE
+1 permanent CLAIMED_INCOMPLETE
+
+Gated:
+
+450 / 450 COMPLETE
+
+Ungated:
+
+29 / 30 COMPLETE
+1 / 30 permanent orphan
+
+The assigned population remains 480.
+
+Do NOT report the study as "479 total".
+
+Report:
+
+479 observed completed / 480 assigned
+with one permanent secondary ungated orphan.
+
+============================================================
+10. FINAL RECONCILIATION
+============================================================
+
+After queue exhaustion:
+
+run the production V4/V5 final reconciler.
+
+Require:
+
+gated_complete == 450
+
+and:
+
+all 450 gated integrity checks valid.
+
+Require exactly:
+
+5 checkpoints
+× 3 conditions
+× 30 environment seeds
+
+Require each of the ten primary paired comparisons to contain exactly:
+
+30 matched seeds
+
+including seed:
+
+12014
+
+If ANY gated primary cell is incomplete:
+
+DO NOT run registered primary analysis.
+
+STOP and report ineligible.
+
+============================================================
+11. CONDITIONAL FINAL SCIENTIFIC ANALYSIS
+============================================================
+
+ONLY IF primary eligibility passes:
+
+run the already frozen analysis adapter:
+
+scripts/analyze_vla_five_checkpoint_contrast_recovery_v4.py
+
+Use ONLY the pre-registered primary family:
+
+For each checkpoint:
+
+clean vs moderate
+clean vs strong
+
+Total primary comparisons:
+
+10
+
+Use unchanged:
+
+- exact two-sided McNemar test
+- Tango 1998 paired-score 95% risk-difference interval
+- effect sign:
+  contrast minus clean percentage points
+- Holm adjustment across exactly 10 tests
+- per-model-first reporting
+- equal-weight five-model finite-panel mean / sample SD / range
+- no best-model selection
+
+No new statistical test.
+
+No new bootstrap.
+
+No new threshold.
+
+No exploratory significance family.
+
+============================================================
+12. FINAL SECONDARY ANALYSIS
+============================================================
+
+After primary analysis, produce the already registered descriptive secondary
+outputs only.
+
+Include:
+
+- gate rejection rate
+- first rejected-boundary distribution
+- eligible-vs-completed progress acceptance
+- predicted-by-expected-class table
+- executed-phase masks
+- physical failure reasons
+- recovery counts
+- same-checkpoint offline strong-contrast descriptive join
+
+Do NOT compute an offline-online correlation if the frozen protocol says it was
+not planned.
+
+Do NOT introduce new hypothesis tests for secondary metrics.
+
+============================================================
+13. UNGATED REPORTING
+============================================================
+
+Ungated remains secondary.
+
+Final expected status:
+
+29 observed / 30 assigned
+
+with:
+
+seed_12014_ungated permanently missing.
+
+Do NOT impute.
+
+Do NOT create complete 30-control outcome tables.
+
+Do NOT pass 29 rows through code assuming denominator 30.
+
+Do NOT create a new inferential available-case comparison.
+
+Report completion/missingness and only already-valid descriptive information.
+
+============================================================
+14. REQUIRED FINAL INTERPRETATION
+============================================================
+
+After analysis, answer the frozen scientific question:
+
+Does the earlier one-checkpoint contrast failure replicate across the complete
+finite panel of five frozen VLA checkpoints?
+
+Report ALL FIVE checkpoint results.
+
+Do not use a post-hoc majority-vote rule.
+
+Do not select only checkpoints that support the prior result.
+
+Possible final interpretation must follow the actual evidence:
+
+- replicated consistently
+- heterogeneous
+- partially replicated
+- reversed for some checkpoints
+- not replicated
+
+Use whichever is supported.
+
+Do not force the expected result.
+
+============================================================
+15. REQUIRED DISCLOSURE
+============================================================
+
+Final report must disclose:
+
+- original assigned population = 480
+- one permanent ungated orphan
+- orphan cause unresolved
+- no retry/replacement/imputation
+- V4/V5 post-interruption estimand-specific completeness amendment
+- amendment timing after 208 completions and before remaining execution
+- primary gated factorial remained complete at 450/450 if achieved
+- every primary comparison retained 30 original matched seeds
+- missing ungated reference at seed12014
+- unavailable control-dependent integrity checks at that seed
+- primary analysis unaffected because ungated is outside the registered primary
+  family
+- ungated diagnostic incomplete at 29/30
+
+Do not describe this as if the amended gate were the original preregistration.
+
+============================================================
+16. FINAL ARTIFACTS
+============================================================
+
+Create/update only after eligible analysis:
+
+artifacts/research/vla_five_checkpoint_contrast_study.json
+
+artifacts/research/vla_five_checkpoint_contrast_analysis.json
+
+artifacts/research/vla_five_checkpoint_contrast_publication_data.json
+
+docs/research/vla-five-checkpoint-contrast-study.md
+
+plus exact operational/final reconciliation records required by V5.
+
+Do not overwrite incompatible historical evidence.
+
+If existing paths are historical placeholders incompatible with recovery,
+preserve them and use explicit recovered-final filenames instead.
+
+============================================================
+17. FINAL INTEGRITY AUDIT
+============================================================
+
+Before commit:
+
+verify:
+
+- all 450 gated assigned cells accounted COMPLETE
+- exactly 29 ungated COMPLETE
+- exactly one permanent orphan
+- no reruns
+- no replacements
+- no duplicate assignments
+- no omitted gated cell
+- all frozen checkpoint hashes unchanged
+- all source hashes unchanged
+- original protocol unchanged
+- all 10 primary comparisons have n=30
+- Holm family size exactly 10
+- no unauthorized estimator
+- no Experiment C
+- no manuscript revision
+
+============================================================
+18. COMMIT AND PUSH FINAL EXPERIMENT B
+============================================================
+
+After eligible analysis and final audit:
+
+stage exact files only.
+
+Never:
+
+git add .
+
+Suggested commit:
+
+"Complete five-checkpoint contrast replication"
+
+Push to private research remote.
+
+Verify remote HEAD.
+
+============================================================
+19. STOP
+============================================================
+
+Do NOT start Experiment C.
+
+Do NOT revise the manuscript.
+
+Return:
+
+FACT:
+
+- final commit SHA
+- 480 assigned accounting
+- gated completion count
+- ungated observed/assigned
+- orphan identity
+- native termination count
+- whether systemic stop occurred
+- five checkpoint clean success rates
+- five checkpoint moderate success rates
+- five checkpoint strong success rates
+- ten primary paired effects
+- ten raw McNemar p-values
+- ten Holm-adjusted p-values
+- ten Tango intervals
+- all-five strong-vs-clean signed effects
+- rejection-boundary summary
+- final W9 status
+- whether the earlier one-checkpoint phenomenon replicated
+- exact final report path
+- exact analysis artifact path
+- exact publication-data path
+- confirmation Experiment C/manuscript were untouched
+
+Then STOP for scientific review.
