@@ -1,0 +1,334 @@
+schema_version: mise.research.reviewer-round2-experiment-d.draft.v1
+study_id: reviewer_round2_experiment_d_v1
+status: DRAFT_NOT_EXECUTION_READY
+execution_authorized: false
+training_authorized: false
+study_collection_authorized: false
+model_inference_authorized: false
+scientific_analysis_authorized: false
+baseline_repository_head: 000e0356926a20afac124aafaa574efbb5c46c91
+completed_scientific_evidence_cutoff: 16166b661d4d593e43d005cb24e2e7f35fc6487f
+authority_scope: Design plus read-only static audit and synthetic validation only.
+author_correction:
+  b5_action_index: 11
+  absolute_target_rad: 0.22
+  additive_offset: false
+  hold_all_ticks: 15
+  historical_files_modified: false
+historical_protection:
+  experiment_a: immutable; three missing states and withheld primary remain untouched
+  experiment_b: immutable; orphan cause/outcome remain unknown
+  original_checkpoints_and_datasets: unchanged
+  manuscript_changes: prohibited
+  experiment_c: not_authorized
+  second_task: DEFERRED_PENDING_EXPERIMENT_D_RESULTS
+namespaces_proposed_not_created:
+  collection: data/reviewer_round2_experiment_d_v1
+  training_d1: artifacts/models/reviewer_round2_experiment_d_v1/d1/{cell}/seed_{seed}
+  training_d2: artifacts/models/reviewer_round2_experiment_d_v1/d2_augmented/seed_{seed}
+  results: artifacts/research/reviewer_round2_experiment_d_v1
+  implementation: new_D_specific_adapters_only; do_not_modify_A_allowlist
+population:
+  reservation_status: CANDIDATE_DRAFT_ONLY_REQUIRES_REFRESH_BEFORE_FREEZE
+  historical_scan: artifacts/research/reviewer_round2_experiment_d_seed_audit.json
+  no_source_replacement: true
+  d1:
+    assigned_sources_recommended: 180
+    candidate_capacity_range: [14001, 14200]
+    splits:
+      train: [14001,14002,14003,14004,14005,14006,14007,14008,14009,14010,14011,14012,14013,14014,14015,14016,14017,14018,14019,14020,14021,14022,14023,14024,14025,14026,14027,14028,14029,14030,14031,14032,14033,14034,14035,14036,14037,14038,14039,14040,14041,14042,14043,14044,14045,14046,14047,14048,14049,14050,14051,14052,14053,14054,14055,14056,14057,14058,14059,14060,14061,14062,14063,14064,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14089,14090,14091,14092,14093,14094,14095,14096,14097,14098,14099,14100]
+      validation: [14101,14102,14103,14104,14105,14106,14107,14108,14109,14110,14111,14112,14113,14114,14115,14116,14117,14118,14119,14120,14121,14122,14123,14124,14125,14126,14127,14128,14129,14130]
+      final_test: [14131,14132,14133,14134,14135,14136,14137,14138,14139,14140,14141,14142,14143,14144,14145,14146,14147,14148,14149,14150,14151,14152,14153,14154,14155,14156,14157,14158,14159,14160,14161,14162,14163,14164,14165,14166,14167,14168,14169,14170,14171,14172,14173,14174,14175,14176,14177,14178,14179,14180]
+    unassigned_capacity_not_replacements: [14181,14182,14183,14184,14185,14186,14187,14188,14189,14190,14191,14192,14193,14194,14195,14196,14197,14198,14199,14200]
+    alternative_allocations:
+      - {total: 120, train: 70, validation: 20, final_test: 30}
+      - {total: 150, train: 80, validation: 30, final_test: 40}
+      - {total: 180, train: 100, validation: 30, final_test: 50}
+      - {total: 200, train: 110, validation: 30, final_test: 60}
+    max_branch_states: 720
+    max_source_images_audit_only: 360
+  d2:
+    independent_unit: matched_environment_seed
+    environment_seeds: [15001,15002,15003,15004,15005,15006,15007,15008,15009,15010,15011,15012,15013,15014,15015,15016,15017,15018,15019,15020,15021,15022,15023,15024,15025,15026,15027,15028,15029,15030]
+    candidate_capacity_range: [15001, 15050]
+    unassigned_capacity_not_replacements: [15031,15032,15033,15034,15035,15036,15037,15038,15039,15040,15041,15042,15043,15044,15045,15046,15047,15048,15049,15050]
+    final_test_only: true
+    overlap_with_d1_or_historical_seeds_allowed: false
+  forbidden_reserved_other_study: [13001, 13100]
+source_collection_design:
+  boundaries: [3, 5]
+  assignments: [sham, disturbance]
+  source_images_used_as_extra_training_examples: false
+  source_success_conditioned: false
+  shared_snapshot_state: complete_trusted_state_aliases_rng_evaluator_controller_recovery_physics_credit
+  source_snapshots_retained: two_per_source_at_most
+  original_source_progression: unperturbed_source_to_B3_then_B5
+  branch_clock_and_budget_reset: prohibited
+  boundary3:
+    threshold_open_fraction: 0.80
+    threshold_drawer_q_m: 0.144
+    force_N: -1.0
+    force_control_ticks: 30
+    settle_control_ticks: 15
+    sham_control_ticks: 45
+    sham_force_N: 0.0
+  boundary5:
+    absolute_action_index_11_rad: 0.22
+    force_control_ticks: 6
+    settle_control_ticks: 9
+    total_hold_ticks: 15
+    reclose_during_settling: false
+    sham: original_saved_targets_for_same15ticks
+  controller_hz: 30
+  physics_hz: 500
+  control_step_budget_absolute: 7500
+  truth_scorer: scripts/useful_veto_harness.py:prerequisite_state
+  assignment_is_truth: false
+  future_outcome_used_as_validity_label: false
+  train_validation_continuations: none_required
+  final_test_continuations: once_per_generated_branch_during_collection; sealed_inaccessible_to_training
+  max_final_test_continuations: 200
+  snapshot_model_execution_validation: NOT_PERFORMED_IN_THIS_PHASE
+observability:
+  scientific_categories: [CURRENT_IMAGE_OBSERVABLE, TEMPORAL_HISTORY_DEPENDENT, PRIVILEGED_NOT_VISUALLY_OBSERVABLE]
+  unresolved_annotation_status: OBSERVABILITY_UNDETERMINED
+  additional_fields: [cue_present_absent_uncertain, target_visibility, component_flags, rationale, annotator_ids, adjudication]
+  annotators_proposed: two_independent_humans_plus_blinded_adjudication_if_needed
+  staffing_confirmed: false
+  annotation_inputs: [opaque_id, native_RGB, boundary_definition]
+  annotator_forbidden_inputs: [assignment, physical_truth, model_predictions, future_outcomes]
+  final_mapping: combine_blind_cue_annotations_with_prefrozen_physical_component_rules
+  b5_scope: separately_reported_temporal_or_privileged_stratum; no_obvious_image_cue_assumption
+  labels_and_rubric_sealed_before_inference: true
+held_out_disturbance:
+  status: NO_CLEAN_HELD_OUT_DISTURBANCE_CURRENTLY_AVAILABLE
+  reason: existing_alternatives_are_screened_duration_variants_or_change_boundary_observability; no_new_kernel_invented
+d1:
+  structure: matched_boundary_2x2_supervision_by_augmentation
+  cells:
+    P0: {target: active_phase_7_logits, augmentation: false}
+    P1: {target: active_phase_7_logits, augmentation: true}
+    V0: {target: binary_physical_validity, augmentation: false}
+    V1: {target: binary_physical_validity, augmentation: true}
+  fit_seeds: [42, 123, 2026, 3407, 7777]
+  planned_fits: 20
+  runtime_command: Set the table.
+  allowed_network_inputs: [RGB, canonical_text]
+  forbidden_network_inputs: [eligible_phase, completed_ids, truth, object_poses, contacts, source_id, assignment, intervention_id, future_outcome, recovery_outcome]
+  architecture:
+    visual_encoder: ResNet18_IMAGENET1K_V1
+    image_size: 128
+    visual_projection_dim: 256
+    text_dim: 96
+    fusion_dim: 256
+    dropout: 0.1
+    normalization_mean: [0.485, 0.456, 0.406]
+    normalization_std: [0.229, 0.224, 0.225]
+    shared_parameter_count: 11413824
+    progress_parameter_count: 11415623
+    validity_parameter_count: 11414338
+    final_layer_parameter_difference: 1285
+    initialization: copy_identical_per_seed_shared_tensors; same_heads_within_target_family; independent_named_RNG_streams
+  progress_labels:
+    representation: frozen_active_phase
+    positive_support: [3, 5]
+    classes_without_positive_support: [0, 1, 2, 4, 6]
+    logits_masked: false
+    physical_failure_relabeling: prohibited
+  validity_labels: {0: INVALID_CONTINUATION, 1: VALID_CONTINUATION}
+  progress_readout: eligible_or_latest_completed_ID1to6; class0_rejects
+  validity_readout: argmax_VALID_only; tie_lowest_index0_rejects
+  scope: controlled_target_plus_required_head_and_readout_bundle; not_pure_supervision_only_causal_effect
+  historical_deployed_gate: external_frozen_reference_not_P0
+  training:
+    epochs: 12
+    batch_size: 32
+    final_partial_batch: retain
+    maximum_train_records: 400
+    maximum_updates_per_fit: 156
+    optimizer: AdamW
+    learning_rate: 0.0002
+    weight_decay: 0.0001
+    scheduler: cosine_12epochs
+    loss: unweighted_cross_entropy
+    resampling_or_class_weights: none
+    common_record_mask_across_cells: true
+    target_class_support_required_in_train_and_validation: true
+    checkpoint_selection: earliest_strict_minimum_clean_validation_mean_unweighted_cross_entropy
+    checkpoint_opportunities: 12
+    test_selection_or_tuning: prohibited
+    tuning_or_extra_fits: not_proposed
+augmentation:
+  policy_id: mise-D-photo-v1
+  application_probability: 0.8
+  conditional_independent_uniform_ranges:
+    brightness: [0.8, 1.2]
+    contrast: [0.7, 1.3]
+    saturation: [0.8, 1.2]
+  operators: [PIL_ImageEnhance_Brightness, PIL_ImageEnhance_Contrast, PIL_ImageEnhance_Color]
+  order: uniform_random_permutation_of_three_operators
+  stage: decoded_native_RGB_before_bilinear_resize128_before_ImageNet_normalization
+  geometry_changes: prohibited
+  rng: Python_random_Random_from_first8_big_endian_SHA256_bytes
+  rng_key: mise-D-photo-v1|fit_seed|epoch|sealed_decoded_image_sha256
+  draw_order: apply_flag_then_three_factors_then_permutation_even_if_identity
+  common_draws: P1_V1_same_image_epoch_seed; D2_command_variants_share_image_draw
+  other_RNG_streams_consumed: false
+  validation_augmentation: false
+  exact_strong_evaluation_factor_in_training_range: false
+  future_library_version_freeze_required: true
+d2:
+  augmented_fits: 5
+  fit_seeds: [42, 123, 2026, 3407, 7777]
+  original_panel: unchanged_five_frozen_checkpoints
+  original_nonaugmented_refitting: prohibited
+  dataset: data/vla_planner_v1
+  training_records: 8382
+  original_train_validation_split: unchanged
+  architecture_and_train_only_weights: unchanged
+  training: {epochs: 12, batch_size: 128, updates_per_fit: 792, optimizer: AdamW, learning_rate: 0.0002, weight_decay: 0.0001, scheduler: cosine}
+  checkpoint_selection: earliest_strict_best_validation_macro_recall
+  only_intended_training_change: isolated_prespecified_photometric_augmentation
+  closed_loop_panels: [original_nonaugmented, new_augmented]
+  contrast_factors: [1.0, 0.5, 0.25]
+  assigned_episodes: 900
+  gate_RGB_only: true
+  controller_RGB_unchanged: true
+  controller_recovery_DAG_authorization_evaluator_timeout_success_definition: unchanged
+  execution_order: environment_ascending_then_fit_seed_list_order_then_original_augmented_then_contrast_list_order
+  deployment_adapter_validation: pending_separate_authorization
+  quantitative_comparison:
+    estimand: per_contrast_equal_five_fit_mean_paired_task_success_difference_augmented_minus_original_over_all30assigned_environments
+    contrasts: [clean, moderate, strong]
+    independent_unit: environment_seed
+    paired_transitions: report_for_every_fit_and_condition
+    uncertainty: joint_assigned_environment_cluster10000draws_seed271828_nominal95_percentile_linear
+    missingness: any_required_unknown_outcome_withholds_that_conditions_paired_effect_and_interval; no_available_case_replacement
+    undefined_or_degenerate_draws: same_withholding_policy_as_D1
+    inferential_status: secondary_pointwise_effects_not_equivalence_or_familywise_confirmatory
+contrast_response:
+  population: D1_final_test_boundary_images_only
+  factors: [1.0, 0.8, 0.5, 0.375, 0.25]
+  transform: frozen_PIL_ImageEnhance_Contrast_native_RGB_before_resize
+  panels: [all20_D1_models, all10_D2_models]
+  optional_diagnostic: all5_frozen_image_only_models_if_separately_approved
+  max_model_image_conditions_core: 30000
+  max_model_image_conditions_with_optional_reference: 35000
+  exact_failure_threshold_claim: prohibited
+deployment_aligned_metrics:
+  truth_class_rates:
+    valid_acceptance_specificity: accepted_VALID_over_known_VALID_with_predictions
+    false_veto: rejected_VALID_over_known_VALID_with_predictions
+    invalid_rejection_sensitivity: rejected_INVALID_over_known_INVALID_with_predictions
+    inappropriate_continuation: accepted_INVALID_over_known_INVALID_with_predictions
+    balanced_monitoring_accuracy: half_of_valid_acceptance_plus_invalid_rejection; undefined_if_either_class_absent
+  progress_metrics: [exact_saved_phase_target_accuracy, legal_set_acceptance, eligible_phase_route, completed_phase_route, WAIT_class0_rejection, other_illegal_phase_rejection]
+  progress_denominator: all_known_progress_targets_with_predictions_in_declared_boundary_stratum; route_counts_and_rates_use_all_decisions
+  conditional_route_denominator_if_reported: accepted_predictions_only_explicitly_labeled_secondary
+  binary_phase_routes: NOT_APPLICABLE
+  report_by: [boundary, observability_category, physical_truth_category, contrast_factor, fitting_seed]
+  fixed_panel: equal_five_fit_mean_and_range; never_pool_models_as_independent_sources
+  population_uncertainty: assigned_source_cluster_resampling_not_model_seed_resampling
+  missingness: report_assigned_generated_known_truth_complete_prediction_and_unknown_denominators_separately; primary_gate_takes_precedence
+primary_analysis:
+  endpoint: fixed_five_fit_mean_B3_visible_pair_balanced_monitoring_accuracy_V0_minus_P0_on_clean_images
+  positive_truth: INVALID
+  positive_decision: REJECT
+  source_estimand: conditional_on_prespecified_visible_valid_sham_isolated_drawer_loss_pair
+  eligibility:
+    sham_truth: VALID
+    disturbance_truth: invalid_target_loss
+    failed_target: drawer_current_open
+    invalidity_observability: CURRENT_IMAGE_OBSERVABLE
+    labels_and_annotations_complete_before_predictions: true
+  required_complete_accounting: all50_assigned_B3_sources_both_branches_generated_known_truth_complete_observability_annotations_and20model_panel
+  minimum_qualifying_pairs_proposed: 30
+  missing_or_unreached_B3: withhold_primary_no_available_case_redefinition
+  B5_missingness: does_not_block_B3_only_endpoint_unless_integrity_failure
+  per_source_per_fit_BMA: half_of_accept_valid_sham_plus_reject_invalid_disturbance
+  aggregation: equal_fixed_fit_mean_within_source_then_equal_qualifying_source_mean
+  effects:
+    primary: V0_minus_P0
+    secondary_clean: [V1_minus_P1, P1_minus_P0, V1_minus_V0, interaction]
+    secondary_nonclean: all5_effects_at4_nonclean_factors
+  interaction: (V1_minus_P1)_minus_(V0_minus_P0)
+  uncertainty:
+    unit: assigned_source_cluster
+    draws: 10000
+    seed: 271828
+    retain_jointly: [both_boundaries, both_branches, all_fits, all_cells, contrast_versions, frozen_eligibility]
+    interval: nominal95_percentile_linear_pointwise
+    undefined_replicate: report_count_and_withhold_interval; never_drop_or_impute
+    constant_replicates: retain_empirical_percentiles_but_withhold_population_CI
+    model_seed_bootstrap: prohibited
+  formal_hypothesis_tests: none_proposed
+  multiple_secondary_intervals: descriptive_pointwise_not_familywise_confirmatory
+  clean_acceptance_material_loss_reference_pp: 5
+  equivalence_or_noninferiority_claim: not_authorized_by_current_plan
+d3:
+  population: all_generated_D1_final_test_B3_B5_sham_disturbance_states
+  forced_continuations_max: 200
+  scheduled_continuation_once_only: true
+  model_stop_comparison: descriptive_policy_accounting_projection_not_extra_executed_rollouts
+  decision_scope: ONE_SHOT_at_this_boundary_then_schedule_only_suffix_without_later_learned_gate_calls
+  panels: all20_D1_and_all10_D2_models; optional5frozen_image_only_if_approved
+  contrast_scope: clean_primary_descriptive_table; all5response_grid_factors_separate_secondary_projections
+  accepted_outcome_reuse_requires_future_identical_trajectory_validation: true
+  rejected_branch_task_completion: false_by_registered_terminate_only_endpoint
+  rejected_branch_future_physical_state: UNOBSERVED
+  fields: [physical_validity_at_decision, monitor_decision, eventual_task_success, independent_evaluator_result, recovery_activated, recovery_attempt_increment, control_step_increment, simulation_time_increment, inference_wall_time, worker_wall_time, termination_reason]
+  descriptive_consequences: [invalid_continuation, valid_false_veto, schedule_success_forgone_on_reject, recovery_demand, mechanical_execution_avoided, execution_time_avoided]
+  detection_equals_benefit: false
+  safety_benefit_or_scalar_utility: not_defined_or_claimed
+accounting:
+  lifecycle: [ASSIGNED, GENERATED, BOUNDARY_UNREACHED, TECHNICAL_MISSING, INTEGRITY_FAILURE]
+  physical_truth: [VALID, INVALID, INDETERMINATE]
+  no_replacement_no_implicit_retry: true
+  worker_order: close_before_result_and_completion_publication; parent_records_reaped_exit
+  orphan: TECHNICAL_MISSING_with_unknown_cause_unless_evidence_establishes_otherwise
+  integrity_failure: global_STOP
+leakage_controls:
+  split_before_collection: true
+  identities: [environment_seed, source_trajectory, snapshot_identity, intervention_descendant, raw_image_sha256, decoded_RGB_sha256, resized_RGB_sha256, augmentation_parent]
+  augmentation_descendants_same_split: true
+  final_test_cannot_influence: [augmentation, architecture, checkpoint_selection, thresholds, disturbance, early_stopping]
+  missing_train_validation_mask: common_across4cells_sealed_before_fitting
+  physical_test_collection: after_model_selection_freeze; seeds_already_assigned
+image_only:
+  new_training_fits: 0
+  reusable_saved: [original_555image_test_predictions, original_test_metrics, Experiment_A_predictions_authorizations]
+  fresh_and_exact_paired_canonical_comparison: requires_later_authorized_inference_or_analysis
+  language_recommendation: B_no_demonstrated_deployment_value_narrow_framing
+  canonical_text_constant_is_trained_model: false
+resources:
+  detailed_audit: docs/research/reviewer-round2-experiment-d-resource-audit.md
+  serial_hours_low_expected_high:
+    source_collection: [4.16, 6.05, 10.60]
+    D3_test_continuations: [0.29, 0.49, 1.65]
+    training25_allocated: [0.5, 1.0, 2.5]
+    boundary_inference_allowance: [0.1, 0.4, 1.0]
+    D2_closed_loop900: [5.20, 8.37, 33.67]
+    later_analysis_allowance: [0.05, 0.25, 1.0]
+    total_approximate: [10.30, 16.56, 50.42]
+  primary_storage_GB_decimal_low_expected_high: [85, 95, 110]
+  additional_backup: comparable_offhost_capacity
+  serial_default: one_native_worker_OR_one_GPU_fit_at_a_time_no_unvalidated_overlap
+  parallelism_requires_operational_validation: true
+  estimates_exclude: [implementation, commissioning, human_annotation, author_wait, transfers, outages]
+pure_validation:
+  helper: scripts/reviewer_round2_experiment_d_design_checks.py
+  tests: tests/test_reviewer_round2_experiment_d_design.py
+  scientific_data_loaded_by_statistical_prototypes: false
+  model_simulator_imports: prohibited
+  passing_tests_is_execution_authorization: false
+author_review_required:
+  - population_and_seed_capacity
+  - target_plus_head_readout_interpretation
+  - augmentation_policy
+  - minimum30_qualifying_pairs_and_missingness_gates
+  - material_loss_reference_not_noninferiority_claim
+  - human_annotation_staffing_and_adjudication
+  - snapshot_backup_and_improving_checkpoint_retention
+  - D3_projection_not_executed_gate_rollout_interpretation
+  - implementation_then_separate_scientific_commissioning_authorization
+stop_after_design_commit_push: true
