@@ -1,0 +1,35 @@
+{
+  "schema": "mise.D.protocol-serialization-check.v3",
+  "purpose": "STATIC_METADATA_VALIDATION",
+  "status": "REJECTED_JSON_KEY_TYPE_LOSS",
+  "rejected_candidate": {
+    "path": "artifacts/research/reviewer_round2_d_protocol_candidate_rejected_v3.json",
+    "sha256": "b76e2cfaa7204d3cec5135befac5436b5863cc658ac37e5f36731ebe703e8a3e"
+  },
+  "failed_command": [
+    "python3",
+    "-B",
+    "scripts/verify_reviewer_round2_d_preexecution_v3.py",
+    "--protocol",
+    "eval/research/reviewer_round2_experiment_d_protocol_v1.yaml",
+    "--output",
+    "artifacts/research/reviewer_round2_experiment_d_preexecution_verification_v3.json"
+  ],
+  "exit_code": 1,
+  "error": "PREEXECUTION_VERIFICATION_FAILED: Approved training/model/deployment contract changed: d1",
+  "field": "d1.validity_labels",
+  "expected_key_types": [
+    "int",
+    "int"
+  ],
+  "rejected_key_types": [
+    "str",
+    "str"
+  ],
+  "diagnosis": "The validated in-memory mapping has integer keys 0 and 1. JSON encoding coerced those keys to strings; reading that JSON through the YAML loader did not restore the approved types. The serialized candidate is rejected and is not an accepted READY protocol despite its proposed status field.",
+  "authorized_correction": "Serialize the same in-memory assembler output as YAML and require yaml.safe_load(output) == original_document before saving the final protocol. Do not change scientific values, the checker, frozen source hashes, test evidence, or commissioning.",
+  "scientific_design_changed": false,
+  "frozen_source_changed": false,
+  "commissioning_rerun": false,
+  "scientific_execution": false
+}

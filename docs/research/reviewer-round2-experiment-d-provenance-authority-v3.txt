@@ -1,0 +1,519 @@
+AUTHOR APPROVAL — EXPERIMENT D FINAL PROVENANCE-CHECKER REPAIR
+AND READY-PROTOCOL PREPARATION ONLY
+
+Current verified private research HEAD:
+
+4ba2a2ab6e75afa82e33a7a5b138693d2d3746e8
+"Resolve Experiment D commissioning blocker"
+
+I reviewed the preserved recovery report.
+
+Operational commissioning is accepted:
+
+- pure/synthetic tests: 223/223 PASS
+- collection commissioning: accepted existing 12/12 PASS, not rerun
+- model V2 commissioning: PASS
+- five synthetic fits completed
+- 200 synthetic inference calls completed
+- shared initialization durably attested for all five fitting seeds
+- live P1/V1 augmentation checks PASS
+- live D2 command-variant augmentation checks PASS
+- D2 commissioning: 6/6 PASS
+- controller-RGB isolation PASS
+- scientific seed refresh PASS
+- no scientific Experiment-D work ran
+
+The only remaining operational blocker is the frozen metadata provenance checker.
+
+APPROVED:
+
+1. preserve the existing failed provenance-checker attempt,
+2. create a NEW versioned metadata-only provenance checker,
+3. repair only the AST recognition of the already-existing
+   render("top").tobytes() serialization chain,
+4. add exact positive and negative regression tests,
+5. regenerate the metadata/provenance package only,
+6. prepare READY Experiment-D protocol V1 only if the repaired checker and all
+   final validation gates pass.
+
+NOT APPROVED:
+
+- scientific D1 collection
+- scientific D1 training
+- scientific D2 training
+- scientific inference
+- scientific D2 closed-loop execution
+- scientific D3 analysis
+- manuscript revision
+- Experiment C
+- second-task execution
+
+All five scientific authorization flags MUST remain false.
+
+============================================================
+1. PRESERVE ALL EXISTING EVIDENCE
+============================================================
+
+Do NOT modify, overwrite, delete, or reinterpret:
+
+- the original frozen provenance checker
+- the failed provenance-preparation record
+- the model V1 failure archive
+- model V2 commissioning evidence
+- D2 commissioning evidence
+- collection commissioning evidence
+- historical Experiment A/B artifacts
+
+In particular preserve:
+
+recovery_v2/provenance_preparation_failure_v2.json
+
+and the exact source hashes bound there.
+
+The historical failed checker remains a genuine failed attempt.
+
+Do NOT retroactively mark it PASS.
+
+============================================================
+2. AUTHORITATIVE BLOCKER
+============================================================
+
+The current blocker is:
+
+scripts/useful_veto_harness.py contains:
+
+digest(self.env.render("top").tobytes())
+
+The existing metadata checker AST traversal sees both:
+
+self.env.render
+
+and:
+
+self.env.render("top").tobytes
+
+The frozen allowlist recognizes only the first call.
+
+The exact nested serialization chain is therefore rejected.
+
+This is a checker-coverage defect.
+
+It is NOT authorization to alter:
+
+scripts/useful_veto_harness.py
+
+Do NOT modify the frozen authorizer.
+
+============================================================
+3. CREATE A VERSIONED CHECKER
+============================================================
+
+Preserve the existing checker unchanged.
+
+Create a NEW versioned checker, for example:
+
+scripts/prepare_reviewer_round2_d_provenance_v2.py
+
+Do not silently replace the original file.
+
+The V2 checker should recognize the exact existing audited call chain:
+
+self.env.render("top").tobytes()
+
+only under the intended provenance-rendering context.
+
+Do NOT broadly allow arbitrary:
+
+.tobytes()
+
+calls.
+
+Do NOT broadly allow arbitrary nested method calls.
+
+Do NOT weaken the learned-model or future-state exclusion logic.
+
+============================================================
+4. EXACT POSITIVE ALLOWLIST BEHAVIOR
+============================================================
+
+The V2 AST checker may accept:
+
+self.env.render("top")
+
+followed immediately by:
+
+.tobytes()
+
+when used in the already-audited digest/provenance operation.
+
+Prefer structural validation rather than string substring matching.
+
+Verify:
+
+- receiver is exactly the expected render call
+- camera argument is exactly the existing "top" literal where required
+- outer method is exactly `tobytes`
+- call chain occurs in the expected function / provenance context
+- no additional transformation or model call appears between render and bytes
+
+The repair must recognize the frozen source AS IT EXISTS.
+
+Do not modify source to satisfy the checker.
+
+============================================================
+5. NEGATIVE SECURITY / PROVENANCE TESTS
+============================================================
+
+Add regression tests proving that the checker still rejects malformed or
+scientifically unsafe variants.
+
+At minimum test:
+
+PASS:
+A. exact immutable:
+   self.env.render("top").tobytes()
+
+PASS:
+B. full exact current frozen authorizer source
+
+FAIL:
+C. self.env.render("other").tobytes()
+   if camera identity is contractually fixed to "top"
+
+FAIL:
+D. model(self.env.render("top")).tobytes()
+
+FAIL:
+E. self.model(self.env.render("top"))
+
+FAIL:
+F. self.env.render("top").some_transform().tobytes()
+
+FAIL:
+G. arbitrary_tensor.tobytes()
+
+FAIL:
+H. future_state.render(...)
+
+FAIL:
+I. learned_model(...) anywhere in the no-later-model protected region
+
+FAIL:
+J. malformed nested call preserving method names but changing receiver structure
+
+FAIL:
+K. unknown call inserted between render and digest
+
+The exact negative set may be extended.
+
+Do NOT weaken existing tests.
+
+============================================================
+6. REAL-SOURCE REGRESSION TEST
+============================================================
+
+Add a test that runs the checker against the ACTUAL immutable:
+
+scripts/useful_veto_harness.py
+
+at its bound SHA256.
+
+Do not use only a simplified fixture.
+
+This test must verify that the real authorizer source passes the V2 checker.
+
+Also prove that:
+
+the immutable source file hash is unchanged.
+
+============================================================
+7. METADATA-ONLY SCOPE
+============================================================
+
+This phase is CPU/static only.
+
+Do NOT:
+
+- instantiate MuJoCo
+- load scientific checkpoints
+- run CUDA scientific inference
+- train a model
+- create scientific environment states
+- execute D2 episodes
+- rerun collection commissioning
+- rerun model commissioning
+
+Existing successful commissioning evidence is reused.
+
+Only metadata/provenance generation and pure validation are authorized.
+
+============================================================
+8. REGENERATE TRAJECTORY / NO-LATER-MODEL PROOF
+============================================================
+
+If the V2 checker passes:
+
+generate the previously blocked metadata artifact using the new checker.
+
+Use a NEW filename/version.
+
+Do not overwrite the failed attempt.
+
+Suggested:
+
+artifacts/research/
+reviewer_round2_d_commissioning_v1/recovery_v2/
+trajectory_equivalence_v3.json
+
+or a similarly explicit next-version path.
+
+Bind:
+
+- immutable authorizer SHA256
+- V2 checker SHA256
+- checker test-report SHA256
+- source freeze SHA256
+- collection commissioning SHA256
+- model V2 commissioning SHA256
+- D2 commissioning SHA256
+- seed-audit SHA256
+- all relevant config/asset hashes
+
+Do not fabricate runtime evidence.
+
+This artifact is a metadata/static provenance proof only.
+
+============================================================
+9. FULL FINAL PRE-EXECUTION RECONCILIATION
+============================================================
+
+After the metadata proof succeeds, verify together:
+
+COLLECTION:
+12/12 accepted commissioning workers PASS
+
+MODEL:
+V2 commissioning PASS
+
+D2:
+6/6 commissioning PASS
+
+TESTS:
+all original + new checker tests PASS
+
+SEEDS:
+scientific seed audit PASS
+
+A/B:
+historical artifacts unchanged
+
+B5:
+absolute +0.22-rad intervention contract unchanged
+
+AUGMENTATION:
+mise-D-photo-v1 unchanged
+
+PROVENANCE:
+V2 static checker PASS on actual immutable source
+
+SCIENTIFIC OUTPUT:
+no D scientific outputs exist
+
+HUMAN STAFFING:
+retain exact current status:
+OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+
+Do NOT silently treat staffing as solved.
+
+============================================================
+10. CREATE FINAL READY PROTOCOL
+============================================================
+
+ONLY IF all operational/static gates above pass:
+
+create:
+
+eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+
+Status:
+
+READY_FOR_AUTHOR_EXECUTION_REVIEW
+
+This status means:
+
+the implementation is prepared for author decision.
+
+It does NOT mean scientific execution is authorized.
+
+All five flags MUST remain:
+
+execution_authorized: false
+training_authorized: false
+study_collection_authorized: false
+model_inference_authorized: false
+scientific_analysis_authorized: false
+
+============================================================
+11. FINAL PROTOCOL MUST BIND
+============================================================
+
+Bind exact:
+
+- final repository HEAD
+- D1 population:
+  180 assigned sources
+
+- D1 split:
+  train 14001–14100
+  validation 14101–14130
+  final test 14131–14180
+
+- unused D1 capacity:
+  14181–14200
+  NOT replacement seeds
+
+- D2 scientific environments:
+  15001–15030
+
+- unused D2 capacity:
+  15031–15050
+  NOT replacement seeds
+
+- D1 cells:
+  P0, P1, V0, V1
+
+- fit seeds:
+  42, 123, 2026, 3407, 7777
+
+- future scientific fits:
+  25 total
+
+- augmentation policy:
+  probability 0.8
+  brightness [0.8,1.2]
+  contrast [0.7,1.3]
+  saturation [0.8,1.2]
+  random PIL operation order
+  before resize/normalization
+
+- D1 primary endpoint
+- B3 visible-invalidity requirement
+- >=30 qualifying-pair primary gate
+- B5 secondary/observability treatment
+- D2 900-episode factorial
+- D3 operational consequences
+- missingness policy
+- no replacement rule
+- source-cluster bootstrap
+- human annotation blocker
+- all implementation SHA256 values
+- all commissioning reports
+- all static proof reports
+- final seed audit
+
+============================================================
+12. READY PROTOCOL HUMAN-STAFFING LANGUAGE
+============================================================
+
+The final READY protocol must explicitly state:
+
+OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+
+and distinguish:
+
+IMPLEMENTATION / OPERATIONAL READINESS
+
+from:
+
+OBSERVABILITY-DEPENDENT PRIMARY SCIENTIFIC READINESS
+
+Do NOT block creation of READY_FOR_AUTHOR_EXECUTION_REVIEW merely because
+staffing is unresolved, unless the protocol itself requires staffing before
+any scientific collection.
+
+Instead encode the exact stage gate:
+
+- collection/training may or may not later be authorized separately,
+  according to the final author decision
+- observability-dependent final primary analysis cannot be claimed complete
+  without the required human annotation process
+
+Do not invent annotators.
+
+============================================================
+13. FINAL VERIFICATION ARTIFACT
+============================================================
+
+Create a new final verification artifact, e.g.:
+
+artifacts/research/
+reviewer_round2_experiment_d_preexecution_verification_v3.json
+
+It must separately report:
+
+- preserved failed V1 model attempt
+- successful model V2 commissioning
+- successful D2 commissioning
+- reused collection commissioning
+- V2 provenance-checker result
+- exact test count
+- seed audit
+- source freeze
+- human staffing
+- READY protocol creation
+- all scientific authorization flags
+- confirmation scientific outputs remain absent
+
+============================================================
+14. GIT
+============================================================
+
+Stage exact files only.
+
+Never:
+
+git add .
+
+Suggested commit:
+
+"Finalize Experiment D preexecution provenance"
+
+Push to private research/main.
+
+Verify remote HEAD.
+
+============================================================
+15. FINAL RESPONSE
+============================================================
+
+Then STOP.
+
+Report:
+
+FACT:
+
+- new commit SHA
+- remote HEAD verification
+- original checker preserved unchanged
+- new V2 checker path/hash
+- immutable authorizer path/hash
+- exact AST defect repaired
+- old failure evidence preserved
+- total pure/static test count and PASS status
+- real-source checker regression PASS/FAIL
+- metadata provenance proof PASS/FAIL
+- collection commissioning reused status
+- model V2 commissioning reused status
+- D2 commissioning reused status
+- refreshed seed audit status
+- final D1 population and split
+- D2 scientific environment count
+- planned scientific fit count
+- READY protocol created yes/no
+- READY protocol path/status
+- human staffing status
+- all five scientific authorization flags
+- explicit confirmation that no scientific collection, training, inference,
+  D2 execution, or scientific analysis ran
+
+STOP for FINAL AUTHOR EXECUTION REVIEW.
