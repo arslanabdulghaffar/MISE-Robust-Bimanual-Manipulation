@@ -1,0 +1,130 @@
+{
+  "assignment": "sham",
+  "boundary": 3,
+  "control_step_increment": 3045,
+  "controller_done": false,
+  "failed_predicates": [],
+  "independent_success": false,
+  "initial_validity": "VALID",
+  "outcome": {
+    "completed_steps": [
+      1,
+      7,
+      2,
+      3,
+      4,
+      5
+    ],
+    "control_steps": 4287,
+    "done": false,
+    "evaluation": {
+      "drawer_open": true,
+      "elapsed_s": 142.86799999995708,
+      "evidence": {
+        "certification_limit": null,
+        "collision_geometry_validated": true,
+        "drawer_arm_A_contact_observed": true,
+        "drawer_open_fraction": 0.999909035174871,
+        "geometry_validated": true,
+        "gripper_contacts_validated": true,
+        "handoff_phase": "B_retains",
+        "objects": {
+          "fork": {
+            "angular_speed_rad_s": 2.4447794581035267e-10,
+            "axis_error_degrees": 7.799039693252883,
+            "center_error_m": 0.05030011144126408,
+            "height_m": 0.7858167066845164,
+            "held_by": [],
+            "linear_speed_m_s": 1.7118938069259628e-11,
+            "region": "fork_left",
+            "released": true,
+            "stable_duration_s": 0,
+            "table_supported": true,
+            "tilt_degrees": 179.92628160808965
+          },
+          "mug": {
+            "angular_speed_rad_s": 0.010226839507196595,
+            "axis_error_degrees": null,
+            "center_error_m": 0.005148750402761999,
+            "height_m": 0.8147318349251392,
+            "held_by": [],
+            "linear_speed_m_s": 0.00033786040520460993,
+            "region": "mug_upper_right",
+            "released": true,
+            "stable_duration_s": 127.4339999999551,
+            "table_supported": true,
+            "tilt_degrees": 0.07295545912695148
+          },
+          "plate": {
+            "angular_speed_rad_s": 0.0031271843179142265,
+            "axis_error_degrees": null,
+            "center_error_m": 0.0072426362100426874,
+            "height_m": 0.783810673737713,
+            "held_by": [],
+            "linear_speed_m_s": 2.4837057120403364e-05,
+            "region": "plate_center",
+            "released": true,
+            "stable_duration_s": 108.5999999999604,
+            "table_supported": true,
+            "tilt_degrees": 0.013576317285109834
+          },
+          "spoon": {
+            "angular_speed_rad_s": 6.442943981665486e-09,
+            "axis_error_degrees": 5.75478837282518,
+            "center_error_m": 0.018402937713848308,
+            "height_m": 0.7858159670436987,
+            "held_by": [],
+            "linear_speed_m_s": 1.439870101683091e-10,
+            "region": "spoon_right",
+            "released": true,
+            "stable_duration_s": 54.76799999998248,
+            "table_supported": true,
+            "tilt_degrees": 0.06648233371220798
+          }
+        },
+        "role": "privileged_evaluator",
+        "utensils_retrieved_from_drawer": [
+          "fork",
+          "spoon"
+        ]
+      },
+      "forbidden_collision_count": 2,
+      "full_task_success": false,
+      "handoff_complete": true,
+      "objects_in_goal": {
+        "fork": false,
+        "mug": true,
+        "plate": true,
+        "spoon": true
+      },
+      "violations": [
+        "forbidden_collision"
+      ]
+    },
+    "failure": "No untried feasible fork correction fits the instruction and episode budgets.",
+    "independent_success": false,
+    "recovery_attempts": 1,
+    "success": false,
+    "time": 143.49999999995708
+  },
+  "protocol_sha256": "a073b39b6c941cfc7dcf99a548927bc5cccd772f79009f9f4820d62854eef836",
+  "purpose": "NON_STUDY_COMMISSIONING",
+  "record_id": "905c4d573ab42785aa6b322c",
+  "recovery_activated": true,
+  "recovery_attempt_increment": 1,
+  "simulation_time_increment": 101.49999999995171,
+  "source_seed": 1000006,
+  "status": "OBSERVED",
+  "success": false,
+  "termination_reason": "No untried feasible fork correction fits the instruction and episode budgets.",
+  "trace_artifact": {
+    "bytes": 3582517,
+    "path": "artifacts/research/reviewer_round2_d_commissioning_v1/collection/source_1000006/sealed_outcomes/905c4d573ab42785aa6b322c_trace.json",
+    "sha256": "7d88f31edbac9974599d713f4525b8ed87bb1c84753b4c8f2d8fe80bac660796"
+  },
+  "trace_sha256": "8e2e4803eb3efc8ae667b389aafa4199f2c6ffde80e78dfe34c970888ffefafe",
+  "used_for_validity_label": false,
+  "wall_seconds": 13.233190570026636,
+  "wall_time_scope": "continuation_only_not_worker_lifecycle",
+  "worker_wall_time": null
+}

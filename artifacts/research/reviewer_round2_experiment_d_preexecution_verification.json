@@ -1,0 +1,129 @@
+{
+  "archival_payloads_verified": 250,
+  "archival_verification": "PASS_HASHES_LIFECYCLE_AND_PRESERVATION_ONLY_NOT_ALL_STAGE_COMMISSIONING",
+  "artifact_inventory": {
+    "path": "artifacts/research/reviewer_round2_d_commissioning_v1/artifact_inventory.json",
+    "sha256": "2ae3d8da2461b64beb76a171878ad22066f77662bc1cb4a5fcc09e469e4f8760"
+  },
+  "asset_file_count": 13,
+  "author_direction_required": "Normalize authorized fixture output path, add regression test, preserve failed attempt and freeze a new non-study attempt; do not rerun completed collection. Only after model and D2 commissioning pass prepare READY V1 with all scientific flags false.",
+  "authorization_flags": {
+    "execution_authorized": false,
+    "model_inference_authorized": false,
+    "scientific_analysis_authorized": false,
+    "study_collection_authorized": false,
+    "training_authorized": false
+  },
+  "base_commit": "0fe3dedf446e3175a6bf484730be5427989383be",
+  "collection": {
+    "closed_sessions": 56,
+    "deliberately_unreached_branch_slots": 8,
+    "generated_branch_slots": 40,
+    "restore_RGB_tick_checks": 40,
+    "status": "PASS",
+    "twin_continuation_checks": 4,
+    "wall_seconds": 825.9206894338131,
+    "workers": 12
+  },
+  "d2": {
+    "commissioning_episodes": 0,
+    "status": "NOT_STARTED"
+  },
+  "final_protocol_expected_path": "eval/research/reviewer_round2_experiment_d_protocol_v1.yaml",
+  "further_commissioning_halted": true,
+  "historical_changes": [],
+  "human_staffing": "OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED",
+  "models": {
+    "fits_completed": 0,
+    "fits_started": 0,
+    "inference_calls": 0,
+    "matched_augmentation_draws": "PURE_TEST_PASS_ONLY",
+    "repair_or_retry_performed": false,
+    "shared_initialization": "NOT_DURABLY_ATTESTED",
+    "status": "FAILED_BEFORE_FIT_OR_INFERENCE"
+  },
+  "preparation_complete": false,
+  "protected_unrelated_files_opened_or_hashed": false,
+  "pure_tests": {
+    "path": "artifacts/research/reviewer_round2_d_commissioning_v1/pure_tests_final.json",
+    "sha256": "10b54429290edece0f485babcf57989f2cab041a5008a58a075068aec454c4f5"
+  },
+  "ready_protocol_created": false,
+  "schema": "mise.D.preexecution-verification.v1",
+  "scientific_D_collection_training_inference_outcome_analysis_ran": false,
+  "scientific_output_roots_absent": [
+    "data/reviewer_round2_experiment_d_v1",
+    "artifacts/models/reviewer_round2_experiment_d_v1",
+    "artifacts/research/reviewer_round2_experiment_d_v1"
+  ],
+  "seed_audit": {
+    "path": "artifacts/research/reviewer_round2_experiment_d_preexecution_seed_audit.json",
+    "sha256": "f7ffd3f3e464b91d850fd09cfd20d7750b0c8475c502131eea6d66c50301131a"
+  },
+  "seed_audit_reconstruction": "PASS",
+  "seed_audit_reconstruction_command": "python3 -B scripts/audit_reviewer_round2_d_preexecution_seeds.py --check",
+  "source_components": {
+    "analysis": {
+      "path": "scripts/analyze_reviewer_round2_d.py",
+      "sha256": "5ca7c52be18211e9f1e5bb681ffd4a73ccc91907386cbeee7c161444fd9fd647"
+    },
+    "boundary_inference": {
+      "path": "scripts/infer_reviewer_round2_d_boundary.py",
+      "sha256": "ee3b85eee00ee8b8c049e68ee6a8b3a7421bb15973f3e32382f450906b8d2b7f"
+    },
+    "d1_collector": {
+      "path": "scripts/collect_reviewer_round2_d1.py",
+      "sha256": "8262a4b0034c8e3878caa4721915a0db6d9d8b5ea0a96c10ba7661b207efb62c"
+    },
+    "d1_training": {
+      "path": "scripts/train_reviewer_round2_d1.py",
+      "sha256": "0c5e1db8b503ad539c301ac7b2999ba97fd942e89a71208cf7430c9dae00ec35"
+    },
+    "d2_augmented_training": {
+      "path": "scripts/train_reviewer_round2_d2_augmented.py",
+      "sha256": "e7438bd539df8b99bd8d20a4b9cbdbb2a92e085f505c11708a96e8542f7b9140"
+    },
+    "d2_runner": {
+      "path": "scripts/run_reviewer_round2_d2_closed_loop.py",
+      "sha256": "3baf66444500d355828a636879e1378c66975af614587560f19b40a72d3c0235"
+    }
+  },
+  "source_file_count": 191,
+  "source_freeze": {
+    "path": "eval/research/reviewer_round2_d_blocked_source_freeze_v1.json",
+    "sha256": "0cbae2384da9036366647d1a156f7b5d705a55b98ca3a4ec274fd81dbcc43b47"
+  },
+  "stage_evidence": {
+    "collection": {
+      "authority": {
+        "path": "eval/research/reviewer_round2_d_collection_commissioning_v1.yaml",
+        "sha256": "a073b39b6c941cfc7dcf99a548927bc5cccd772f79009f9f4820d62854eef836"
+      },
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/collection_commissioning.json",
+      "sha256": "32f3e4124daaed4beeeb1c9a031c7ac17021e16f3c1fc59217c59055d2d965da"
+    },
+    "models": {
+      "authority": {
+        "path": "eval/research/reviewer_round2_d_models_commissioning_v1.yaml",
+        "sha256": "40f0ee85d4aeb57584731698ac8492438a4009abb8f35ea9b4090ba5fe0b3fff"
+      },
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/model_commissioning_failure_v1.json",
+      "sha256": "075a903778a7e5166844285c224efc295c60af7c7491a8d8c5802d38dc04f2d1"
+    },
+    "static_audit": {
+      "authority": {
+        "path": "eval/research/reviewer_round2_d_static_audit_commissioning_v1.yaml",
+        "sha256": "d43113be3f58316fa0359983198de3b1ece4a66ecfe81c3bbd16204d61c58e17"
+      },
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/static_audit/clean_9001_boundary_audit.json",
+      "sha256": "441d774378b344352aad916bc52ac85bcab669b45a7e3aea73f3b830539ce0c6"
+    }
+  },
+  "status": "BLOCKED_COMMISSIONING_NOT_EXECUTION_READY",
+  "storage": {
+    "binary_bytes": 4441596966,
+    "offhost_backup": "NOT_VERIFIED",
+    "total_bytes": 4499593935
+  },
+  "test_count": 169
+}

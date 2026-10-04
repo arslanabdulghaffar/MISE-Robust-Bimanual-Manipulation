@@ -1,0 +1,84 @@
+{
+  "schema": "mise.D.model-commissioning-failure.v1",
+  "purpose": "NON_STUDY_COMMISSIONING",
+  "status": "STOP_OPERATIONAL_BLOCKER",
+  "scientific_result": false,
+  "archived_at_utc": "2026-10-04 17:36:04 UTC",
+  "repository_head": "0fe3dedf446e3175a6bf484730be5427989383be",
+  "working_directory": "/root/project/mise",
+  "command": "PYTHONPATH=src python3 -B scripts/commission_reviewer_round2_d_models.py --protocol eval/research/reviewer_round2_d_models_commissioning_v1.yaml --output artifacts/research/reviewer_round2_d_commissioning_v1/training_smoke --pretrained-weights /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth --device cuda",
+  "process": {
+    "exec_session_id": 5237,
+    "observed_pid": 930386,
+    "exit_code": 1,
+    "completion_observed": true,
+    "hardware_slot_released_after_process_exit": true,
+    "wall_seconds": null,
+    "wall_seconds_missing_reason": "The orchestrator publishes wall time only on successful completion; no complete wall-time measurement was durably recorded for this failed attempt."
+  },
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/root/project/mise/scripts/commission_reviewer_round2_d_models.py\", line 114, in <module>\n    main()\n  File \"/root/project/mise/scripts/commission_reviewer_round2_d_models.py\", line 90, in main\n    bpath, ppath = fixture_images(a.output / \"synthetic_fixtures\", permit)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/project/mise/scripts/commission_reviewer_round2_d_models.py\", line 39, in fixture_images\n    \"native_image\": str(path.relative_to(d.ROOT)), \"native_image_sha256\": d.file_sha256(path),\n                        ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 682, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: 'artifacts/research/reviewer_round2_d_commissioning_v1/training_smoke/synthetic_fixtures/synthetic-1000019-3-sham.png' is not in the subpath of '/root/project/mise'\n",
+  "failure": {
+    "stage": "synthetic_fixture_manifest_construction",
+    "type": "ValueError",
+    "cause": "The CLI output remained a relative Path while the fixture exporter attempted path.relative_to(absolute ROOT). The first PNG was written before this path conversion failed.",
+    "source_mutation": false,
+    "repair_performed": false,
+    "retry_performed": false,
+    "attempt_overwritten": false,
+    "next_action": "STOP and request author operational-repair direction; no source repair, protocol replacement or second attempt authorized by this archive."
+  },
+  "protocol": {
+    "path": "eval/research/reviewer_round2_d_models_commissioning_v1.yaml",
+    "sha256": "40f0ee85d4aeb57584731698ac8492438a4009abb8f35ea9b4090ba5fe0b3fff",
+    "commissioning_authorized": true,
+    "execution_authorized": false,
+    "training_authorized": false,
+    "study_collection_authorized": false,
+    "model_inference_authorized": false,
+    "scientific_analysis_authorized": false
+  },
+  "source_sha256": {
+    "scripts/commission_reviewer_round2_d_models.py": "ec857d08fcefd7e3ac928749d1605c2a9f9389c567742bfca619b4494a4eb75a",
+    "src/mise/learning/reviewer_round2_d_models.py": "55a20cf24c04f9598d7a7dc61db5486419ef71bf2a57991c9c53b5a8ac38d8be",
+    "scripts/train_reviewer_round2_d1.py": "0c5e1db8b503ad539c301ac7b2999ba97fd942e89a71208cf7430c9dae00ec35",
+    "scripts/train_reviewer_round2_d2_augmented.py": "e7438bd539df8b99bd8d20a4b9cbdbb2a92e085f505c11708a96e8542f7b9140",
+    "scripts/infer_reviewer_round2_d_boundary.py": "ee3b85eee00ee8b8c049e68ee6a8b3a7421bb15973f3e32382f450906b8d2b7f",
+    "src/mise/reviewer_round2_d_authority.py": "bb7b54034d87d5431686e6178012a625eb712831cf60116cff1721550b1bf3a2"
+  },
+  "pretrained_weights": {
+    "path": "/root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth",
+    "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "attempt_inventory": {
+    "root": "artifacts/research/reviewer_round2_d_commissioning_v1/training_smoke",
+    "complete_file_inventory": true,
+    "files": [
+      {
+        "path": "artifacts/research/reviewer_round2_d_commissioning_v1/training_smoke/synthetic_fixtures/synthetic-1000019-3-sham.png",
+        "sha256": "6041695a8b2e6d8071ca87ba4f1f05d867706f71cdf6efaed6957fb10bbc067d",
+        "bytes": 197173,
+        "modification_time_utc": "2026-10-04 17:34:12.361669982 +0000",
+        "content_kind": "random_rgb_synthetic_fixture_not_robot_state"
+      }
+    ],
+    "manifest_files": 0,
+    "selected_checkpoints": 0,
+    "training_provenance_files": 0,
+    "inference_files": 0
+  },
+  "execution_accounting": {
+    "torch_imported": true,
+    "cpu_model_initialization_executed": true,
+    "initialization_status": "NOT_DURABLY_ATTESTED",
+    "initialization_note": "Control flow reached fixture construction after the five-seed initialization loop, but initialization hashes existed only in process memory. No initialization report was published; this archive does not assert a durably verified initialization PASS.",
+    "nonstudy_training_fits_started": 0,
+    "nonstudy_training_fits_completed": 0,
+    "nonstudy_optimizer_updates": 0,
+    "nonstudy_inference_calls": 0,
+    "scientific_collection_calls": 0,
+    "scientific_training_fits": 0,
+    "scientific_inference_calls": 0,
+    "scientific_outcome_analysis_calls": 0
+  }
+}

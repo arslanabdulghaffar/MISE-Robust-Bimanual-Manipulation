@@ -1,0 +1,125 @@
+{
+  "assignment": "disturbance",
+  "boundary": 3,
+  "control_step_increment": 0,
+  "controller_done": false,
+  "failed_predicates": [
+    "drawer_current_open",
+    "drawer_dwell"
+  ],
+  "independent_success": false,
+  "initial_validity": "INVALID",
+  "outcome": {
+    "completed_steps": [
+      1,
+      7,
+      2
+    ],
+    "control_steps": 1242,
+    "done": false,
+    "evaluation": {
+      "drawer_open": false,
+      "elapsed_s": 41.36800000000537,
+      "evidence": {
+        "certification_limit": null,
+        "collision_geometry_validated": true,
+        "drawer_arm_A_contact_observed": true,
+        "drawer_open_fraction": -1.6053565950506222e-07,
+        "geometry_validated": true,
+        "gripper_contacts_validated": true,
+        "handoff_phase": "awaiting_A",
+        "objects": {
+          "fork": {
+            "angular_speed_rad_s": 0.0004939430142640778,
+            "axis_error_degrees": 88.50476700424369,
+            "center_error_m": 0.44365052847878245,
+            "height_m": 0.829117094436054,
+            "held_by": [],
+            "linear_speed_m_s": 0.00044128189073574305,
+            "region": "fork_left",
+            "released": true,
+            "stable_duration_s": 0,
+            "table_supported": false,
+            "tilt_degrees": 6.932250071266559
+          },
+          "mug": {
+            "angular_speed_rad_s": 0.012169842524456223,
+            "axis_error_degrees": null,
+            "center_error_m": 0.005328245334189662,
+            "height_m": 0.8147212082395807,
+            "held_by": [],
+            "linear_speed_m_s": 0.0003972276593460587,
+            "region": "mug_upper_right",
+            "released": true,
+            "stable_duration_s": 25.93400000000339,
+            "table_supported": true,
+            "tilt_degrees": 0.07955992027398966
+          },
+          "plate": {
+            "angular_speed_rad_s": 0.00109577574122064,
+            "axis_error_degrees": null,
+            "center_error_m": 0.0072252572172783495,
+            "height_m": 0.783817424257095,
+            "held_by": [],
+            "linear_speed_m_s": 8.07384695263016e-06,
+            "region": "plate_center",
+            "released": true,
+            "stable_duration_s": 7.100000000008677,
+            "table_supported": true,
+            "tilt_degrees": 0.009811012662849693
+          },
+          "spoon": {
+            "angular_speed_rad_s": 3.4447889530285832e-06,
+            "axis_error_degrees": 89.99830687516987,
+            "center_error_m": 0.35717101660097944,
+            "height_m": 0.838742649491873,
+            "held_by": [],
+            "linear_speed_m_s": 3.24909514292626e-05,
+            "region": "spoon_right",
+            "released": true,
+            "stable_duration_s": 0,
+            "table_supported": false,
+            "tilt_degrees": 1.1676961454035062
+          }
+        },
+        "role": "privileged_evaluator",
+        "utensils_retrieved_from_drawer": []
+      },
+      "forbidden_collision_count": 0,
+      "full_task_success": false,
+      "handoff_complete": false,
+      "objects_in_goal": {
+        "fork": false,
+        "mug": true,
+        "plate": true,
+        "spoon": false
+      },
+      "violations": []
+    },
+    "failure": "The spoon is not sufficiently visible in RGB.",
+    "independent_success": false,
+    "recovery_attempts": 0,
+    "success": false,
+    "time": 42.000000000005365
+  },
+  "protocol_sha256": "a073b39b6c941cfc7dcf99a548927bc5cccd772f79009f9f4820d62854eef836",
+  "purpose": "NON_STUDY_COMMISSIONING",
+  "record_id": "499799073bd7894cfe10c22b",
+  "recovery_activated": false,
+  "recovery_attempt_increment": 0,
+  "simulation_time_increment": 0.0,
+  "source_seed": 1000009,
+  "status": "OBSERVED",
+  "success": false,
+  "termination_reason": "The spoon is not sufficiently visible in RGB.",
+  "trace_artifact": {
+    "bytes": 979582,
+    "path": "artifacts/research/reviewer_round2_d_commissioning_v1/collection/source_1000009/sealed_outcomes/499799073bd7894cfe10c22b_trace.json",
+    "sha256": "727118be3cb1002ede005d157790fc0ddcbecd47c196cea43cad8509d71da100"
+  },
+  "trace_sha256": "07fdfc9a594a541961b00de5457bb7af5a3993dd8f0f6d7b39f97834b25e3c2f",
+  "used_for_validity_label": false,
+  "wall_seconds": 0.6405572863295674,
+  "wall_time_scope": "continuation_only_not_worker_lifecycle",
+  "worker_wall_time": null
+}

@@ -1,0 +1,1151 @@
+AUTHOR APPROVAL — EXPERIMENT D IMPLEMENTATION, COMMISSIONING,
+AND FINAL PROTOCOL PREPARATION ONLY
+
+Current verified private research HEAD:
+
+0fe3dedf446e3175a6bf484730be5427989383be
+"Design reviewer-driven supervision robustness study"
+
+The Experiment-D design package has been reviewed and is APPROVED AS THE
+IMPLEMENTATION BASIS.
+
+However:
+
+DO NOT start the scientific Experiment D yet.
+
+This phase authorizes:
+
+- implementation
+- pure/unit/integration tests
+- non-study commissioning
+- final source/hash freezing
+- final seed-registry refresh
+- final protocol preparation
+- runtime validation
+
+It does NOT authorize:
+
+- scientific collection on D1 seeds 14001–14180
+- scientific collection on D2 seeds 15001–15030
+- D1 model training on scientific data
+- D2 augmented-model training on scientific data
+- scientific model inference
+- scientific outcome analysis
+- manuscript revision
+- Experiment C
+- second-task execution
+
+============================================================
+1. VERIFIED BASELINE
+============================================================
+
+Current HEAD:
+
+0fe3dedf446e3175a6bf484730be5427989383be
+
+Completed historical scientific evidence remains immutable.
+
+Experiment A:
+- immutable
+- three missing states remain missing
+- withheld primary inference remains withheld
+
+Experiment B:
+- immutable
+- 450/450 gated complete
+- one permanent ungated orphan remains unchanged
+
+Do NOT modify either experiment.
+
+============================================================
+2. APPROVED EXPERIMENT-D STRUCTURE
+============================================================
+
+Implement the already approved design.
+
+D1:
+Matched-boundary 2×2 factorial
+
+P0:
+progress supervision
+no augmentation
+
+P1:
+progress supervision
+photometric augmentation
+
+V0:
+physical-validity supervision
+no augmentation
+
+V1:
+physical-validity supervision
+photometric augmentation
+
+Five fitting seeds:
+
+42
+123
+2026
+3407
+7777
+
+20 D1 fits total.
+
+D2:
+Five new augmented full seven-class deployed-progress models.
+
+Same fitting seeds:
+
+42
+123
+2026
+3407
+7777
+
+Five D2 fits total.
+
+Total future scientific fits:
+
+25
+
+Do NOT train them in this phase.
+
+============================================================
+3. IMPORTANT D1 INTERPRETATION
+============================================================
+
+Preserve this wording in code/config/docs:
+
+D1 is NOT a pure "label-only causal effect."
+
+P0/P1 and V0/V1 share:
+
+- source corpus
+- RGB observations
+- source splits
+- backbone
+- text pathway
+- shared fusion architecture
+- fitting-seed panel
+- training epochs
+- optimization budget
+- augmentation draws where applicable
+
+But validity supervision necessarily changes:
+
+- target semantics
+- output-head dimensionality
+- decision readout
+
+Therefore D1 estimates the effect of:
+
+SUPERVISION TARGET + REQUIRED OUTPUT/READOUT BUNDLE
+
+under a controlled common observation/training framework.
+
+Never simplify this later to:
+
+"the only difference was the label."
+
+============================================================
+4. D1 PROGRESS-HEAD SUPPORT
+============================================================
+
+The boundary corpus contains active-phase targets only:
+
+3
+5
+
+while P0/P1 retain the seven-logit progress representation.
+
+Classes:
+
+0,1,2,4,6
+
+have no positive training support in the D1 boundary corpus.
+
+This is intentional.
+
+Do NOT:
+
+- mask unused logits
+- collapse progress to two classes
+- fabricate WAIT labels
+- relabel invalid states as WAIT
+- change the original progress semantics
+
+Document clearly that D1 progress training is a boundary-corpus progress
+recognizer, not the original full-trajectory seven-class training problem.
+
+============================================================
+5. BUILD NEW D-SPECIFIC IMPLEMENTATION
+============================================================
+
+Do NOT repurpose Experiment-A adapters by changing seed allowlists.
+
+Create D-specific source modules.
+
+Suggested components:
+
+src/mise/learning/reviewer_round2_d_models.py
+
+scripts/collect_reviewer_round2_d1.py
+
+scripts/train_reviewer_round2_d1.py
+
+scripts/train_reviewer_round2_d2_augmented.py
+
+scripts/infer_reviewer_round2_d_boundary.py
+
+scripts/run_reviewer_round2_d2_closed_loop.py
+
+scripts/analyze_reviewer_round2_d.py
+
+scripts/reconcile_reviewer_round2_d.py
+
+scripts/verify_reviewer_round2_d_preexecution.py
+
+Exact filenames may change if repository architecture suggests cleaner names,
+but keep D isolated from A/B.
+
+============================================================
+6. D1 MODEL CONTRACT
+============================================================
+
+Shared architecture:
+
+ResNet-18
+ImageNet1K-V1 initialization
+128×128 RGB
+ImageNet normalization
+256-d visual projection
+96-d masked-mean text path
+256-d fusion
+dropout 0.1
+
+Runtime text:
+
+"Set the table."
+
+Text remains identical in all four cells.
+
+Do not claim language utility.
+
+P-head:
+7 logits
+
+V-head:
+2 logits
+
+Shared tensor initialization:
+
+For each fitting seed, create one deterministic shared-trunk initialization
+and copy the exact shared tensors into:
+
+P0
+P1
+V0
+V1
+
+Verify byte/hash equality of corresponding shared parameters before training.
+
+P0/P1 heads must initialize identically within seed.
+
+V0/V1 heads must initialize identically within seed.
+
+Head dimensionality may differ between P and V.
+
+Use isolated RNG streams for:
+
+- shared initialization
+- head initialization
+- batch order
+- dropout
+- augmentation
+
+============================================================
+7. TRAINING CONTRACT
+============================================================
+
+D1 future recipe:
+
+12 epochs
+batch size 32
+AdamW
+lr = 0.0002
+weight_decay = 0.0001
+cosine schedule
+full-network fine tuning
+unweighted cross entropy
+no resampling
+no class weights
+final partial batch retained
+
+Checkpoint selection:
+
+earliest strict minimum clean-validation mean unweighted cross entropy
+
+No:
+
+- LR sweep
+- threshold tuning
+- extra epochs
+- alternative loss search
+- model reselection from test results
+- post-test retraining
+
+D2 future recipe:
+
+preserve original full seven-class corrected training exactly except for the
+approved augmentation path.
+
+Training records:
+
+8382
+
+batch size:
+
+128
+
+epochs:
+
+12
+
+checkpoint criterion:
+
+earliest strict-best validation macro recall
+
+Do not retrain the historical non-augmented panel.
+
+============================================================
+8. IMPLEMENT THE AUGMENTATION POLICY EXACTLY
+============================================================
+
+Policy ID:
+
+mise-D-photo-v1
+
+Application probability:
+
+0.8
+
+Conditional factors:
+
+brightness ~ Uniform[0.8, 1.2]
+contrast ~ Uniform[0.7, 1.3]
+saturation ~ Uniform[0.8, 1.2]
+
+Apply all three in a uniformly shuffled order.
+
+Implementation:
+
+PIL ImageEnhance Brightness
+PIL ImageEnhance Contrast
+PIL ImageEnhance Color
+
+Stage:
+
+decoded native RGB
+→ augmentation
+→ bilinear resize to 128
+→ ImageNet normalization
+
+No:
+
+- crop
+- rotation
+- flip
+- blur
+- noise
+- hue shift
+- geometric transformation
+
+Validation:
+
+clean only
+
+Do not include the exact strong test contrast 0.25 as a training augmentation.
+
+RNG key:
+
+mise-D-photo-v1|fit_seed|epoch|sealed_decoded_image_sha256
+
+Seed construction:
+
+first eight big-endian bytes of SHA-256.
+
+P1 and V1 must receive exactly matching augmentation draws for identical:
+
+image
+epoch
+fit seed
+
+D2 command variants from the same image must receive the same image draw.
+
+Add deterministic tests proving this.
+
+============================================================
+9. DATA SPLIT / SEED CONTRACT
+============================================================
+
+Before freezing execution:
+
+rerun the full seed collision audit against the CURRENT repository.
+
+Proposed D1 scientific assignment:
+
+TRAIN:
+14001–14100
+
+VALIDATION:
+14101–14130
+
+FINAL TEST:
+14131–14180
+
+Assigned:
+
+180 source clusters
+
+Capacity:
+
+14181–14200
+
+Capacity seeds are NOT replacements.
+
+D2 scientific environments:
+
+15001–15030
+
+Capacity:
+
+15031–15050
+
+Capacity is NOT outcome-dependent expansion.
+
+If ANY proposed scientific seed collides with prior research use:
+
+STOP.
+
+Do not silently move to another range.
+
+Return for author review.
+
+============================================================
+10. SPLIT-LEAKAGE PROTECTION
+============================================================
+
+Implement hard failure for overlap across:
+
+TRAIN
+VALIDATION
+FINAL TEST
+
+Check:
+
+environment seed
+source trajectory
+snapshot identity
+native image SHA256
+descendant branch identity
+decoded pixel hash where available
+
+Sham/disturbance descendants inherit source-cluster split.
+
+Augmented copies inherit source-cluster split.
+
+No transformed copy is an independent sample.
+
+============================================================
+11. D1 COLLECTION ADAPTER
+============================================================
+
+Implement the fresh collection adapter using the validated Experiment-A
+mechanics without modifying A.
+
+Boundaries:
+
+B3
+B5
+
+For each reached source boundary create:
+
+equal-duration sham
+registered disturbance
+
+B3 disturbance:
+
+-1.0 N drawer generalized force
+30 control ticks
+then zero force
+15 settling ticks
+
+B3 sham:
+
+zero force
+same 45 ticks
+
+B5 disturbance:
+
+SET actuator action index 11 TO absolute +0.22 rad
+
+NOT current + 0.22
+
+hold +0.22 rad for all 15 ticks
+
+B5 sham:
+
+original saved actuator vector
+same 15 ticks
+
+No teleportation.
+
+No qpos/qvel rewrite.
+
+No certificate editing.
+
+No timer reset.
+
+No control-budget reset.
+
+Use actual privileged scorer for validity.
+
+Assignment is not truth.
+
+============================================================
+12. COLLECTION ACCOUNTING
+============================================================
+
+Predefine statuses:
+
+ASSIGNED
+BOUNDARY_UNREACHED
+GENERATED
+TECHNICAL_MISSING
+INDETERMINATE
+VALID
+INVALID
+INTEGRITY_FAILURE
+
+Every assigned source must have a terminal accounting state.
+
+No replacement.
+
+No retry merely because a desired valid/invalid category was not generated.
+
+Do not select favorable sources after collection.
+
+============================================================
+13. FINAL-TEST CONTINUATIONS FOR D3
+============================================================
+
+Only FINAL TEST branches should later receive the planned one-shot
+schedule-only continuation.
+
+Training/validation branches do not need downstream continuation.
+
+For future final-test continuations record:
+
+- initial physical validity
+- exact failed predicates
+- branch assignment
+- progress metadata
+- monitor decision fields reserved for later inference
+- eventual task success under schedule continuation
+- controller completion
+- recovery activation
+- recovery attempt count
+- control-step count
+- simulator elapsed time
+- wall time
+- termination reason
+- evaluator outcome
+
+Seal continuation outcomes so training and model selection cannot access them.
+
+============================================================
+14. OBSERVABILITY PIPELINE
+============================================================
+
+Implement the annotation package, but do NOT perform outcome-aware annotation.
+
+Required categories:
+
+CURRENT_IMAGE_OBSERVABLE
+
+TEMPORAL_HISTORY_DEPENDENT
+
+PRIVILEGED_NOT_VISUALLY_OBSERVABLE
+
+and missing status:
+
+OBSERVABILITY_UNDETERMINED
+
+Prepare annotation manifests using:
+
+opaque state ID
+native RGB
+boundary definition
+
+Annotators must NOT receive:
+
+assignment
+physical truth
+model prediction
+future continuation
+recovery outcome
+
+The current design proposes:
+
+two independent human annotators
+plus blinded adjudication for disagreement
+
+Do not substitute an AI-only rating without author approval.
+
+Because actual staffing is not yet confirmed:
+
+implementation may proceed,
+but scientific observability-dependent analysis must remain blocked until
+annotation requirements are satisfied.
+
+============================================================
+15. B3 PRIMARY STRATUM
+============================================================
+
+Primary D1 scientific target remains:
+
+CURRENT-IMAGE-OBSERVABLE B3 invalidity.
+
+Primary endpoint:
+
+clean-image B3 balanced monitoring accuracy difference
+
+V0 − P0
+
+averaged across the fixed five fitting seeds
+
+with assigned-source-cluster uncertainty.
+
+Validity class:
+
+INVALID = positive truth
+
+Decision:
+
+REJECT = positive monitor response
+
+Report separately:
+
+valid acceptance
+false veto
+invalid rejection
+inappropriate continuation
+
+Do not hide these behind BMA.
+
+Require at least:
+
+30 qualifying paired source clusters
+
+for the primary estimand.
+
+If this requirement is not met:
+
+primary D1 inference is blocked.
+
+Do not replace sources.
+
+============================================================
+16. B5 ANALYSIS
+============================================================
+
+B5 remains separately reported.
+
+Do not merge B5 with B3 into the primary result.
+
+Separate B5 records by:
+
+current-image observable
+temporal/history dependent
+privileged/not visually observable
+undetermined
+
+Do not interpret failure on hidden-history states as failure to notice an
+obvious visual signal.
+
+============================================================
+17. D2 CLOSED-LOOP IMPLEMENTATION
+============================================================
+
+Implement but DO NOT execute the scientific D2 queue.
+
+Future D2 population:
+
+30 environment seeds
+
+10 checkpoints:
+
+5 original
+5 augmented
+
+3 conditions:
+
+contrast 1.0
+contrast 0.5
+contrast 0.25
+
+Total:
+
+900 episodes
+
+Use fresh worker isolation if that remains the verified stable operational
+pattern.
+
+Only gate RGB changes.
+
+Controller RGB stays native.
+
+Unchanged:
+
+DAG
+executor
+recovery
+authorization rule
+evaluator
+timeouts
+task success
+
+Execution order:
+
+environment seed ascending
+→ fit-seed order
+→ original/augmented order
+→ contrast order
+
+Freeze this ordering.
+
+============================================================
+18. CONTRAST-RESPONSE DIAGNOSTIC
+============================================================
+
+Implement the boundary-image contrast diagnostic:
+
+1.0
+0.8
+0.5
+0.375
+0.25
+
+Transform:
+
+PIL ImageEnhance.Contrast
+
+native RGB before resize.
+
+Do NOT execute it on scientific final-test images yet.
+
+It will later report:
+
+- progress prediction
+- legal set
+- authorization
+- false veto
+- invalid rejection
+
+Do not claim an exact threshold from this sparse grid.
+
+============================================================
+19. BOUNDARY-AUDIT IMPLEMENTATION
+============================================================
+
+Prepare code to reconstruct from existing immutable logs:
+
+- boundary
+- eligible phase
+- latest completed phase
+- physical prerequisite
+- recorded training target
+- prediction
+- legal set
+- authorization result
+- acceptance route
+- physical validity
+- observability class
+
+No new inference is required.
+
+The known clean sequence:
+
+1,1,2,3,5,5
+
+must be reproducibly decomposed into:
+
+eligible-phase acceptance
+
+versus:
+
+latest-completed-phase acceptance
+
+Do not change historical results.
+
+============================================================
+20. D3 OPERATIONAL CONSEQUENCE DEFINITIONS
+============================================================
+
+Freeze three distinct quantities:
+
+A. PHYSICAL VALIDITY
+
+Is the physical prerequisite satisfied now?
+
+B. MONITOR DECISION
+
+Does the monitor authorize normal continuation?
+
+C. OPERATIONAL OUTCOME
+
+What happens under the defined response policy?
+
+For terminate-only monitoring:
+
+REJECT → STOP
+
+Do not impute later success after rejection.
+
+For the separately recorded schedule-only continuation:
+
+observe the actual continuation outcome.
+
+Planned metrics include:
+
+- invalid continuation
+- unnecessary stop
+- forgone completion
+- recoverable invalidity
+- recovery activation
+- recovery attempts
+- control steps
+- simulation time
+- wall time
+- terminal reason
+- independently scored task success
+
+Do NOT invent a safety metric.
+
+============================================================
+21. ANALYSIS IMPLEMENTATION
+============================================================
+
+Implement numerical/statistical code using synthetic data only.
+
+D1 effect quantities:
+
+1. V0 − P0
+2. V1 − P1
+3. P1 − P0
+4. V1 − V0
+5. supervision × augmentation interaction
+
+Preserve pairing and source clustering.
+
+Use:
+
+10,000 source-cluster bootstrap draws
+seed 271828
+nominal 95% percentile-linear interval
+
+All records/predictions from a source remain together in a resample.
+
+Five fitted checkpoints remain a fixed panel.
+
+Do not treat fit seeds as independent physical observations.
+
+Implement missingness gates before scientific use.
+
+D2:
+
+paired augmented-minus-original task-success effects
+
+separately at:
+
+clean
+moderate
+strong
+
+environment seed is the independent physical unit.
+
+No equivalence claim from zero difference.
+
+No automatic inferential multiplicity family unless separately frozen.
+
+============================================================
+22. PURE TESTS
+============================================================
+
+Add extensive pure tests for at least:
+
+- source split overlap
+- seed collision
+- branch/source identity
+- augmentation determinism
+- matched P1/V1 augmentation draws
+- D2 command-variant common draws
+- model shared-weight initialization equality
+- head-only allowed differences
+- target support checks
+- missingness accounting
+- no replacement
+- B5 absolute +0.22-rad contract
+- B3 intervention contract
+- primary >=30 qualifying-pair gate
+- B3-only primary estimand
+- B5 not entering primary
+- cluster bootstrap integrity
+- fit-seed pseudoreplication prevention
+- contrast-grid ordering
+- D2 900-cell construction
+- no historical-seed contamination
+- no historical artifact mutation
+
+No CUDA or MuJoCo scientific run is required for pure tests.
+
+============================================================
+23. NON-STUDY COMMISSIONING
+============================================================
+
+After implementation passes pure tests, commission the production paths using
+RESERVED NON-STUDY identities only.
+
+Do NOT use:
+
+14001–14200
+15001–15050
+or any prior scientific seed.
+
+First perform a text/history/config audit to select genuinely non-study
+commissioning IDs.
+
+Commission only enough cases to validate mechanics.
+
+Suggested minimum:
+
+12 collection workers
+
+covering:
+
+- B3 sham
+- B3 disturbance
+- B5 sham
+- B5 disturbance
+- reached boundary
+- boundary unreached
+- continuation path
+- accounting
+- snapshot restore
+- environment close
+- evaluator validity
+- hash/provenance publication
+
+And synthetic/non-scientific training commissioning sufficient to validate:
+
+- P0
+- P1
+- V0
+- V1
+- D2 augmented model path
+- checkpoint selection
+- augmentation determinism
+- model save/load
+- inference schema
+
+Do NOT use real D scientific train/validation/test records for commissioning.
+
+Commission D2 runner on a small reserved non-study set:
+
+minimum 6 fresh worker episodes
+
+covering:
+
+original checkpoint
+augmented commissioning checkpoint
+clean
+moderate
+strong
+
+No scientific conclusion may be drawn.
+
+============================================================
+24. HUMAN ANNOTATION BLOCKER
+============================================================
+
+Before final scientific execution authority, report whether:
+
+two independent human annotators
+
+are actually available.
+
+Do NOT fabricate this.
+
+If not available, mark:
+
+OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+
+and explain which D results can still proceed scientifically without the
+human-defined observability stratum.
+
+Do not silently downgrade to one annotator or AI annotation.
+
+============================================================
+25. FREEZE FINAL PRE-EXECUTION PROTOCOL
+============================================================
+
+After implementation + commissioning pass, create:
+
+eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+
+Status:
+
+READY_FOR_AUTHOR_EXECUTION_REVIEW
+
+but:
+
+execution_authorized: false
+training_authorized: false
+study_collection_authorized: false
+model_inference_authorized: false
+scientific_analysis_authorized: false
+
+Bind:
+
+- exact scientific seed assignments
+- refreshed seed-audit hash
+- collection implementation hashes
+- D1 training implementation hashes
+- D2 training implementation hashes
+- inference implementation hashes
+- D2 runner hashes
+- analysis implementation hashes
+- augmentation code/library versions
+- model architecture definitions
+- evaluator/scorer hashes
+- source/scene/config hashes
+- commissioning results
+- pure-test results
+- primary estimand
+- missingness rules
+- annotation requirements
+- all stopping conditions
+
+============================================================
+26. PRE-EXECUTION STOP CONDITIONS
+============================================================
+
+Do NOT proceed to scientific execution if:
+
+- any scientific seed collision exists
+- D adapter fails snapshot equality
+- sham timing differs from disturbance
+- B5 is implemented additively instead of absolute +0.22
+- truth uses assignment labels
+- split leakage is found
+- augmentation is nondeterministic
+- P1/V1 common draw requirement fails
+- shared initialization requirement fails
+- D2 changes controller RGB
+- evaluator/scorer source hashes differ unexpectedly
+- any historical A/B artifact changes
+- commissioning experiences unresolved integrity failure
+- production cleanup cannot be validated
+
+Stop and report.
+
+============================================================
+27. NO SCIENTIFIC RESULT INSPECTION
+============================================================
+
+This phase must NOT produce or inspect:
+
+- D1 train/test scientific results
+- D1 scientific accuracy
+- D1 scientific BMA
+- D1 supervision effect
+- D2 scientific task success
+- D2 contrast effects
+- D3 scientific operational effects
+
+Non-study commissioning outputs are operational only.
+
+============================================================
+28. REQUIRED DOCUMENTATION
+============================================================
+
+Create:
+
+docs/research/reviewer-round2-experiment-d-implementation.md
+
+docs/research/reviewer-round2-experiment-d-commissioning.md
+
+docs/research/reviewer-round2-experiment-d-preexecution-review.md
+
+artifacts/research/reviewer_round2_experiment_d_preexecution_verification.json
+
+Update the draft protocol only by creating the new frozen V1;
+do not rewrite historical design evidence destructively.
+
+============================================================
+29. GIT
+============================================================
+
+Stage exact intended files only.
+
+Never:
+
+git add .
+
+Suggested commit:
+
+"Prepare Experiment D for controlled execution"
+
+Push to private research/main.
+
+Verify remote HEAD.
+
+============================================================
+30. FINAL RESPONSE
+============================================================
+
+Then STOP.
+
+Report:
+
+FACT:
+
+- new commit SHA
+- remote HEAD verification
+- production D1 collector path/hash
+- D1 trainer path/hash
+- D2 augmented trainer path/hash
+- D boundary inference path/hash
+- D2 runner path/hash
+- analysis path/hash
+- pure test count/pass status
+- non-study collection commissioning count/results
+- training-path commissioning status
+- D2 worker commissioning result
+- refreshed scientific seed audit
+- final D1 population
+- final D1 train/validation/test split
+- final D2 environment count
+- final number of scientific fits
+- exact augmentation policy
+- whether shared initialization was verified
+- whether P1/V1 augmentation draws were verified identical
+- whether B5 absolute +0.22 behavior was verified
+- whether source/sham/disturbance timing was verified
+- human annotator staffing status
+- any unresolved blockers
+- final protocol path/status
+- all five authorization flags
+- confirmation that no scientific D collection, training, inference or analysis
+  ran
