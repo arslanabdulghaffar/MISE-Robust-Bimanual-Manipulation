@@ -1,0 +1,59 @@
+{
+  "schema": "mise.D.provenance-preparation-blocker.v2",
+  "purpose": "NON_STUDY_COMMISSIONING",
+  "status": "BLOCKED_FROZEN_STATIC_CALL_ALLOWLIST",
+  "checked_at_utc": "2026-10-04T18:05:45.258026+00:00",
+  "failed_command": [
+    "python3",
+    "-B",
+    "scripts/prepare_reviewer_round2_d_provenance.py",
+    "--stage",
+    "proof",
+    "--source-freeze",
+    "eval/research/reviewer_round2_d_source_freeze_v2.json",
+    "--output",
+    "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/trajectory_equivalence_v2.json"
+  ],
+  "exit_code": 1,
+  "exception": "ValueError: PROVENANCE_PREPARATION_FAILED: Frozen authorizer has an unaudited call; no-later-model claim cannot be issued",
+  "helper": {
+    "path": "scripts/prepare_reviewer_round2_d_provenance.py",
+    "sha256": "4330db1c83779bca73d176858ee2c3a2fac75499f5d0a2d2d4834f97624f4fa5"
+  },
+  "harness": {
+    "path": "scripts/useful_veto_harness.py",
+    "sha256": "766fd390bc81c6bad7c48473a87a9bd3a0552d649f5177d5cb5e5a4bec89172e"
+  },
+  "both_sources_byte_identical_to_recovery_baseline": "eb409ac1fd7b27116512f2ca32d2883b9d1cde5c",
+  "authorize_line": 145,
+  "actual_calls": [
+    "BoundaryPause",
+    "digest",
+    "int",
+    "self.boundaries.append",
+    "self.env.render",
+    "self.env.render('top').tobytes",
+    "self.pause_targets.remove",
+    "state_record",
+    "str"
+  ],
+  "frozen_allowed_calls": [
+    "BoundaryPause",
+    "digest",
+    "int",
+    "self.boundaries.append",
+    "self.env.render",
+    "self.pause_targets.remove",
+    "state_record",
+    "str"
+  ],
+  "unrecognized_calls": [
+    "self.env.render('top').tobytes"
+  ],
+  "diagnosis": "The pre-existing checker includes self.env.render but omits the chained ndarray byte-serialization call already present in the frozen authorizer. The strict actual-calls subset assertion fails before saved twin-continuation metadata are processed.",
+  "trajectory_equivalence_v2_created": false,
+  "ready_v1_created": false,
+  "historical_sources_changed_to_bypass_check": false,
+  "scientific_execution": false,
+  "requested_next_authority": "Review and narrowly authorize a metadata-only static-checker repair with regression against the real frozen authorizer. Preserve both commissioning attempts and all successful commissioning; no collection, model, or D2 rerun is needed to repair this metadata gate."
+}

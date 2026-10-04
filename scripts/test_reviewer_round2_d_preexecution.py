@@ -22,6 +22,10 @@ TESTS = (
     "test_reviewer_round2_d_registry.py",
     "test_verify_reviewer_round2_d_preexecution.py",
     "test_prepare_reviewer_round2_d_provenance.py",
+    "test_reviewer_round2_d_commissioning_path_repair.py",
+    "test_reviewer_round2_d_preexecution_seeds_v2.py",
+    "test_reviewer_round2_d_models_v2_witness.py",
+    "test_verify_reviewer_round2_d_preexecution_v2.py",
 )
 
 

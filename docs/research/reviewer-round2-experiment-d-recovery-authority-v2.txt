@@ -1,0 +1,586 @@
+AUTHOR APPROVAL — EXPERIMENT D COMMISSIONING BLOCKER REPAIR
+AND NEW NON-STUDY COMMISSIONING ATTEMPT
+
+Current verified private research HEAD:
+
+eb409ac1fd7b27116512f2ca32d2883b9d1cde5c
+"Archive Experiment D implementation and commissioning blocker"
+
+I reviewed the preserved commissioning failure.
+
+APPROVED:
+
+1. minimal normalization of the authorized model-commissioning output path,
+2. regression test for absolute/relative output-path handling,
+3. preservation of the failed V1 attempt,
+4. a NEW frozen non-study model commissioning attempt,
+5. D2 non-study commissioning ONLY IF model commissioning passes,
+6. preparation of the final READY-for-author-review V1 Experiment-D protocol
+   ONLY IF all required commissioning gates pass.
+
+NOT APPROVED:
+
+- scientific D1 collection
+- scientific D1 training
+- scientific D2 training
+- scientific model inference
+- scientific D2 closed-loop execution
+- scientific analysis
+- manuscript modification
+- Experiment C
+- second-task execution
+
+All five scientific authorization flags must remain FALSE.
+
+============================================================
+1. PRESERVE THE FAILED ATTEMPT
+============================================================
+
+Do NOT modify, delete, overwrite, rename, or reinterpret:
+
+artifacts/research/reviewer_round2_d_commissioning_v1/
+model_commissioning_failure_v1.json
+
+or any associated V1 commissioning evidence.
+
+The failed attempt remains historical evidence.
+
+Its status remains:
+
+FAILED_BEFORE_FIT_OR_INFERENCE
+
+Shared initialization remains for that attempt:
+
+NOT_DURABLY_ATTESTED
+
+Do NOT retroactively upgrade it after the repair.
+
+============================================================
+2. DO NOT RERUN COLLECTION COMMISSIONING
+============================================================
+
+The completed collection commissioning is accepted:
+
+12/12 workers PASS
+
+825.920689 s aggregate wall time
+
+40 generated branch records
+8 deliberate BOUNDARY_UNREACHED branch slots
+40 restore/RGB/intervention verification checks
+4 twin-continuation comparisons
+56 closed sessions
+
+Do NOT rerun:
+
+1000001–1000012
+
+Do NOT create replacement collection identities.
+
+Bind the existing successful collection commissioning into the eventual
+pre-execution package.
+
+============================================================
+3. AUTHORIZED REPAIR SCOPE
+============================================================
+
+The only approved scientific-source-code repair is the model-commissioning
+fixture output-path normalization needed to remove the relative-path failure.
+
+Current failure:
+
+the CLI receives a relative --output path.
+
+Fixture PNG creation later calls path.relative_to(absolute ROOT).
+
+This raises ValueError before fitting/inference.
+
+Required correction:
+
+normalize the authorized commissioning output path to the already-authorized
+absolute permit.output / repository-resolved absolute path BEFORE fixture path
+construction and provenance-relative-path handling.
+
+The repair must NOT change:
+
+- scientific D1 model architecture
+- D1 labels
+- D1 training recipe
+- D2 training recipe
+- augmentation policy
+- augmentation RNG
+- scientific seed assignments
+- checkpoint selection
+- loss
+- batch size
+- epochs
+- optimizer
+- inference semantics
+- authorization semantics
+- Experiment-A/B code
+- simulator behavior
+- evaluator behavior
+
+No opportunistic refactoring.
+
+No cleanup unrelated to the failure.
+
+============================================================
+4. PATH CONTRACT
+============================================================
+
+Implement one canonical output-path contract.
+
+Requirements:
+
+- relative CLI output is resolved deterministically against the repository root
+  or the frozen authority-defined base
+- absolute authorized output remains unchanged
+- resolved output must equal the authority's permitted output
+- path traversal outside the permitted root must fail
+- symlink/path-alias escape must not silently bypass the authority check
+- all artifact-relative provenance paths are computed only after
+  canonicalization
+- no hardcoded /root/project/mise dependence when a repository-root helper is
+  already available
+- scientific output roots remain inaccessible during commissioning
+
+If the existing authority explicitly stores an absolute permitted output,
+prefer resolving the CLI path and comparing canonical absolute paths.
+
+Do NOT broaden permissible output locations.
+
+============================================================
+5. REGRESSION TESTS
+============================================================
+
+Add pure regression tests covering at least:
+
+A. authorized relative output path → PASS
+
+B. equivalent authorized absolute output path → PASS
+
+C. relative nested path inside authorized output → PASS where expected
+
+D. `..` escape outside authorized root → FAIL
+
+E. unrelated absolute path → FAIL
+
+F. provenance-relative path generation after canonicalization → PASS
+
+G. exact reproduction of the previously failing invocation → no ValueError
+
+H. historical V1 evidence remains byte/hash unchanged
+
+Integrate these with the existing Experiment-D pure test supervisor.
+
+Require all existing tests plus the new tests to pass.
+
+Do NOT weaken an existing assertion merely to make the test suite green.
+
+============================================================
+6. FREEZE A NEW MODEL COMMISSIONING ATTEMPT
+============================================================
+
+After tests pass:
+
+create a NEW immutable authority.
+
+Suggested:
+
+eval/research/reviewer_round2_d_models_commissioning_v2.yaml
+
+Do not modify the V1 authority.
+
+Bind:
+
+- current starting commit
+- repaired source SHA256
+- all model/trainer/inference SHA256
+- augmentation implementation SHA256
+- local ImageNet weight SHA256
+- fixture-generation source hash
+- regression-test report hash
+- scientific seed exclusion list
+- non-study fixture identities
+- exact authorized absolute output root
+- package/runtime versions
+
+Set only:
+
+commissioning_authorized: true
+
+Scientific flags remain false.
+
+============================================================
+7. NEW MODEL COMMISSIONING
+============================================================
+
+Use NEW non-study commissioning artifacts.
+
+Do not overwrite V1.
+
+Suggested root:
+
+artifacts/research/reviewer_round2_d_commissioning_v2/
+
+Use only generated random RGB fixture images.
+
+No:
+
+- historical robot images
+- Experiment-A states
+- Experiment-B states
+- D1 scientific sources
+- D2 scientific environments
+
+Exercise all five fitting seeds:
+
+42
+123
+2026
+3407
+7777
+
+for initialization attestation.
+
+For every fitting seed, verify and durably publish:
+
+P0/P1/V0/V1 shared tensors are byte-identical where required.
+
+P0/P1 heads are identical within target family before training.
+
+V0/V1 heads are identical within target family before training.
+
+P and V retain the required seven-vs-two-logit difference.
+
+Report hashes, not only Boolean PASS.
+
+============================================================
+8. TINY NON-SCIENTIFIC TRAINING COMMISSIONING
+============================================================
+
+Run only synthetic fixture commissioning.
+
+Exercise:
+
+P0
+P1
+V0
+V1
+D2 augmented progress path
+
+Use the already planned tiny commissioning fits.
+
+These are NOT any of the future 25 scientific fits.
+
+Verify:
+
+- 12-epoch control path
+- DataLoader/order behavior
+- augmentation path
+- clean validation path
+- checkpoint-selection rule
+- checkpoint writing
+- checkpoint reloading
+- schema/provenance
+- no scientific dataset access
+
+Do not interpret fixture losses, predictions, selected epochs, or accuracy.
+
+============================================================
+9. LIVE AUGMENTATION CHECKS
+============================================================
+
+In addition to pure tests, durably verify in the real commissioning path:
+
+- P1/V1 receive identical augmentation parameters for the same
+  image/epoch/fit seed
+- D2 command variants of the same image share the same augmentation draw
+- augmentation does not consume initialization/dropout/DataLoader RNG
+- identity branch works
+- operator order and factors match the frozen policy
+- augmentation occurs before resize/normalization
+
+Frozen policy remains:
+
+application probability = 0.8
+
+brightness = Uniform[0.8, 1.2]
+
+contrast = Uniform[0.7, 1.3]
+
+saturation = Uniform[0.8, 1.2]
+
+all three applied in uniformly random order using PIL ImageEnhance
+
+No policy change is authorized.
+
+============================================================
+10. MODEL COMMISSIONING PASS GATE
+============================================================
+
+Model commissioning passes ONLY IF:
+
+- process exits normally
+- all output-path authority checks pass
+- shared initialization is durably attested for all five seeds
+- synthetic P0/P1/V0/V1/D2 fits complete
+- checkpoint selection completes
+- checkpoints reload successfully
+- boundary inference schema completes
+- five-factor synthetic contrast grid completes
+- augmentation-draw assertions pass
+- all hashes/provenance reconcile
+- scientific data roots remain absent/unread
+- no CUDA/runtime integrity error occurs
+
+If ANY item fails:
+
+STOP.
+
+Do not start D2 commissioning.
+
+Preserve the failed V2 evidence.
+
+Return for author review.
+
+============================================================
+11. D2 COMMISSIONING — CONDITIONAL AUTHORITY
+============================================================
+
+ONLY IF model commissioning passes fully:
+
+freeze a new D2 commissioning authority.
+
+Do not reuse or mutate a prior authority.
+
+Use the six already reserved non-study D2 identities:
+
+1000013–1000018
+
+Do NOT use:
+
+14001–14200
+15001–15050
+
+or historical scientific seeds.
+
+Run exactly six fresh worker episodes covering:
+
+original frozen seed-42 model:
+- contrast 1.0
+- contrast 0.5
+- contrast 0.25
+
+synthetic augmented commissioning checkpoint:
+- contrast 1.0
+- contrast 0.5
+- contrast 0.25
+
+These six runs are operational only.
+
+Do NOT calculate an augmentation effect.
+
+============================================================
+12. D2 COMMISSIONING MUST VERIFY
+============================================================
+
+Require:
+
+- one fresh worker per episode
+- native gate input preserved before transform
+- contrast applied only to a copy used by the gate
+- controller RGB remains native
+- no controller-state transformation
+- original/augmented checkpoint binding correct
+- DAG unchanged
+- authorization unchanged
+- recovery unchanged
+- evaluator unchanged
+- environment closes before durable completion publication
+- worker exits
+- parent reaps worker
+- parent records exit
+- no stale GPU worker
+- exact protocol/source/checkpoint hashes
+- complete accounting for all six episodes
+
+If any check fails:
+
+STOP.
+
+Do not prepare READY V1.
+
+============================================================
+13. HUMAN-ANNOTATOR BLOCKER
+============================================================
+
+Do NOT pretend this is resolved.
+
+Retain:
+
+OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+
+unless the author separately confirms two independent human annotators plus a
+blinded adjudication process.
+
+Do not use AI-only annotations as a silent substitute.
+
+The final pre-execution report must distinguish:
+
+OPERATIONAL READINESS
+
+from
+
+OBSERVABILITY-PRIMARY SCIENTIFIC READINESS.
+
+If commissioning passes but staffing remains unresolved, state this clearly.
+
+============================================================
+14. REFRESH SCIENTIFIC SEED AUDIT
+============================================================
+
+Before preparing the final protocol:
+
+rerun the complete seed collision audit against the NEW repository state.
+
+Scientific assignments remain:
+
+D1:
+
+train 14001–14100
+validation 14101–14130
+test 14131–14180
+
+capacity 14181–14200
+NOT replacements
+
+D2:
+
+15001–15030
+
+capacity 15031–15050
+NOT replacements
+
+If a collision is found:
+
+STOP.
+
+Do not silently move seeds.
+
+============================================================
+15. FINAL READY PROTOCOL
+============================================================
+
+ONLY IF:
+
+- repair tests pass
+- model commissioning passes
+- D2 commissioning passes
+- refreshed seed audit passes
+- no historical artifact changed
+
+create:
+
+eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+
+Status:
+
+READY_FOR_AUTHOR_EXECUTION_REVIEW
+
+All scientific authorization flags MUST remain:
+
+execution_authorized: false
+training_authorized: false
+study_collection_authorized: false
+model_inference_authorized: false
+scientific_analysis_authorized: false
+
+The unresolved human-annotation staffing issue must remain explicitly recorded.
+
+READY_FOR_AUTHOR_EXECUTION_REVIEW does NOT mean scientific execution is
+authorized.
+
+============================================================
+16. FINAL PRE-EXECUTION VERIFICATION
+============================================================
+
+Create/update a NEW verification artifact that clearly distinguishes:
+
+V1 failed commissioning archive
+
+V2 model commissioning
+
+D2 commissioning
+
+existing successful collection commissioning
+
+pure/regression tests
+
+seed audit
+
+human staffing
+
+scientific authorization state
+
+Do not overwrite historical failure evidence.
+
+Suggested:
+
+artifacts/research/
+reviewer_round2_experiment_d_preexecution_verification_v2.json
+
+============================================================
+17. GIT
+============================================================
+
+After all allowed work completes:
+
+stage exact intended files only.
+
+Never:
+
+git add .
+
+Suggested commit:
+
+"Resolve Experiment D commissioning blocker"
+
+Push to private research/main.
+
+Verify remote HEAD.
+
+============================================================
+18. FINAL RESPONSE
+============================================================
+
+STOP after push.
+
+Report:
+
+FACT:
+
+- new commit SHA
+- remote HEAD verification
+- exact repaired file/path
+- previous failed V1 evidence preserved
+- total pure/regression tests passed
+- completed collection commissioning reused, not rerun
+- model commissioning PASS/FAIL
+- number of model commissioning fits
+- number of model commissioning inference calls
+- shared initialization attestation status
+- P1/V1 live augmentation-draw verification
+- D2 command-variant augmentation verification
+- D2 commissioning PASS/FAIL/NOT_STARTED
+- D2 commissioning worker count
+- controller-RGB isolation status
+- refreshed scientific seed-audit result
+- human annotation staffing status
+- READY V1 created or not
+- final protocol status
+- all five scientific authorization flags
+- confirmation no scientific D collection/training/inference/analysis ran
+
+Then STOP for final author execution review.

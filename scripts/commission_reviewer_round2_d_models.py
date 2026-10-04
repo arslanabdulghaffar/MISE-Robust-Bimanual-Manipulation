@@ -10,6 +10,7 @@ import json
 import time
 
 from mise.learning import reviewer_round2_d_models as d
+from mise.reviewer_round2_d_authority import repo_path
 
 
 def fixture_images(directory, permit):
@@ -72,7 +73,11 @@ def main(argv=None):
     p.add_argument("--device", default="cuda")
     p.add_argument("--initialization-only", action="store_true")
     a = p.parse_args(argv)
-    permit = d.model_authority("training", mode="commissioning", protocol=a.protocol, output=a.output, population="d1")
+    output = repo_path(a.output)
+    permit = d.model_authority("training", mode="commissioning", protocol=a.protocol, output=output, population="d1")
+    if output != permit.output:
+        raise PermissionError("Canonical commissioning output differs from authorized output")
+    a.output = permit.output
     if a.output.exists():
         raise FileExistsError("Commissioning attempt exists; preserve it")
     # Authorization and exclusive destination check precede Torch imports.

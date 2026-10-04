@@ -1,0 +1,43 @@
+{
+  "schema": "mise.D.post-d2-seed-audit-refresh.v2",
+  "purpose": "NON_STUDY_COMMISSIONING",
+  "command": [
+    "python3",
+    "-B",
+    "scripts/audit_reviewer_round2_d_preexecution_seeds_v2.py",
+    "--check"
+  ],
+  "exit_code": 0,
+  "historical_reconstruction": {
+    "status": "PASS_RECOVERY_RESERVATIONS_NO_SCIENTIFIC_USE",
+    "base_commit": "eb409ac1fd7b27116512f2ca32d2883b9d1cde5c",
+    "reachable_commit_count": 102,
+    "history_unique_text_blob_count": 8153,
+    "history_unique_text_bytes": 555249492,
+    "structured_counts": {
+      "json": 6487,
+      "yaml": 41,
+      "yml": 4,
+      "jsonl_seed_bearing": 512
+    },
+    "structured_parse_errors": [],
+    "scientific_prior_use_or_unresolved_reference_hits": [],
+    "historical_filename_conflicts": [],
+    "nonstudy_unapproved_reference_hits": [],
+    "d2_ids_unused_at_committed_baseline": true
+  },
+  "current_nonstudy_d2_check": {
+    "authority": {
+      "path": "eval/research/reviewer_round2_d2_commissioning_v2.yaml",
+      "sha256": "9cda9b46cd69ba3b0258c95761ab9a852cfe2e5a45d6ba7f1b2aa6916c4156fd"
+    },
+    "authorized_new_nonstudy_workers": 6,
+    "outcomes_interpreted": false,
+    "report": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/d2_commissioning.json",
+      "sha256": "ba61a70e72a4fd41bdef36569edd7c52de4e39589a962e205baff021fac54864"
+    },
+    "status": "PASS_EXACT_AUTHOR_APPROVED_POST_BASELINE_D2_USE"
+  },
+  "scientific_execution": false
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "mise.D.preexecution-verification.v2",
+  "status": "BLOCKED_FINAL_PROVENANCE_STATIC_AUDIT",
+  "checked_at_utc": "2026-10-04T18:07:17.922041+00:00",
+  "base_commit": "eb409ac1fd7b27116512f2ca32d2883b9d1cde5c",
+  "operational_readiness": "PASS_NON_STUDY_COMMISSIONING",
+  "final_protocol_preparation": "BLOCKED_FROZEN_STATIC_CALL_ALLOWLIST",
+  "full_ready_document_verification": "NOT_RUN_NO_READY_DOCUMENT_CREATED",
+  "observability_primary_scientific_readiness": "OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED",
+  "V1_failure_status": "FAILED_BEFORE_FIT_OR_INFERENCE",
+  "V1_initialization": "NOT_DURABLY_ATTESTED",
+  "V1_archival_payloads_preserved": 250,
+  "collection_workers_reused_not_rerun": 12,
+  "D2_nonstudy_workers": 6,
+  "model_commissioning": {
+    "status": "PASS",
+    "training_fits": 5,
+    "inference_calls": 200,
+    "durable_initialization_seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "live_augmentation_verified": true,
+    "normal_worker_exit_and_reap": true,
+    "scientific_data_accessed": false
+  },
+  "pure_test_count": 223,
+  "artifact_inventory_payloads_verified": 447,
+  "source_file_count": 208,
+  "asset_file_count": 13,
+  "evidence": {
+    "implementation_source_freeze": {
+      "path": "eval/research/reviewer_round2_d_source_freeze_v2.json",
+      "sha256": "b6bdb03fbe600afe4b3700d8e7f1d61563de25e3d3c3a723652bc0b6e5afcd03"
+    },
+    "blocker": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/provenance_preparation_failure_v2.json",
+      "sha256": "eba5366e58d57be3e6d0ff218b85aeb73b48782b28d6288cd44e2b60745e8c9d"
+    },
+    "inventory": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/artifact_inventory_v2.json",
+      "sha256": "af3ea8145aa7d861d5471370f7514526cf7cddaf1290a1d5d7ae862a5e89c119"
+    },
+    "model_envelope": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/training_smoke/commissioning_v2.json",
+      "sha256": "3447d8add94224ff54dbb7918c7dc51539c5b657259346faafd7aaf8953cdc32"
+    },
+    "model_parent": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/model_parent/exit.json",
+      "sha256": "d7ff42ec48e8accdda30533acf7f119ea8ffdbc00fff8598ac4c1083c32edfb0"
+    },
+    "d2": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/d2_commissioning.json",
+      "sha256": "ba61a70e72a4fd41bdef36569edd7c52de4e39589a962e205baff021fac54864"
+    },
+    "collection": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/collection_commissioning.json",
+      "sha256": "32f3e4124daaed4beeeb1c9a031c7ac17021e16f3c1fc59217c59055d2d965da"
+    },
+    "pure_tests": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/pure_tests_v2.json",
+      "sha256": "35e05d4306058f166d3e1beea165536cb054eef7104e4dae210fec8810dcae17"
+    },
+    "seed_audit": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/seed_audit_v2.json",
+      "sha256": "061e386fd2e3f2d019510b0f695595c4be78cd69202129058f9edd1e4e17fc43"
+    },
+    "post_d2_seed_refresh": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/seed_audit_refresh_after_d2_v2.json",
+      "sha256": "ffad42a365071bef883ff0217234a80b847426f8d8a454d966c16367b18511a1"
+    },
+    "worker_cleanup_and_rgb_isolation": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/operational_integrity_v2.json",
+      "sha256": "ae21ed257d011005341145040b234fe9deff3c341126582206abab5c2a30e64f"
+    },
+    "failed_v1": {
+      "path": "artifacts/research/reviewer_round2_d_commissioning_v1/model_commissioning_failure_v1.json",
+      "sha256": "075a903778a7e5166844285c224efc295c60af7c7491a8d8c5802d38dc04f2d1"
+    }
+  },
+  "seed_audit_status": "PASS_RECOVERY_RESERVATIONS_NO_SCIENTIFIC_USE",
+  "post_d2_reservation_check": "PASS_EXACT_AUTHOR_APPROVED_POST_BASELINE_D2_USE",
+  "READY_v1_created": false,
+  "final_protocol_status": "NOT_CREATED",
+  "existing_draft_status": "DRAFT_NOT_EXECUTION_READY",
+  "scientific_authorization_flags": {
+    "study_collection_authorized": false,
+    "training_authorized": false,
+    "model_inference_authorized": false,
+    "execution_authorized": false,
+    "scientific_analysis_authorized": false
+  },
+  "scientific_execution_performed": false,
+  "scientific_outcome_analysis_performed": false,
+  "models_or_environments_constructed_by_verification": false,
+  "no_further_experiments_authorized_or_started": true,
+  "required_next_action": "Author review of narrow metadata-only static-checker repair and real-frozen-source AST regression. Preserve and reuse all completed commissioning; no scientific or commissioning rerun required."
+}

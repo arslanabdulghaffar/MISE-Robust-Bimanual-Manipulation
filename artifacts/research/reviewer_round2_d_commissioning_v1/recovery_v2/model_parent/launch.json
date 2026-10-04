@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "scripts/commission_reviewer_round2_d_models_v2.py",
+    "--protocol",
+    "eval/research/reviewer_round2_d_models_commissioning_v2.yaml",
+    "--output",
+    "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/training_smoke",
+    "--pretrained-weights",
+    "/root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth",
+    "--device",
+    "cuda"
+  ],
+  "no_retry": true,
+  "output": "artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/training_smoke",
+  "protocol": "eval/research/reviewer_round2_d_models_commissioning_v2.yaml",
+  "protocol_sha256": "1a0d64aec15ab5b24e2626e685159486d4cfd97f66aac63b77ec7b22c631eab0",
+  "purpose": "NON_STUDY_COMMISSIONING"
+}
