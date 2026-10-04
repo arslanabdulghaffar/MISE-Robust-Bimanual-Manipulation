@@ -1,0 +1,58 @@
+{
+  "frozen_head": "16166b661d4d593e43d005cb24e2e7f35fc6487f",
+  "generator": {
+    "path": "paper/scripts/build_publication_assets_v05.py",
+    "sha256": "19e449980f15ae5d648c7f75082b875a036a88e783e955ad2403d464c3d62a73"
+  },
+  "sources": [
+    {
+      "path": "src/mise/full_task.py",
+      "sha256": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7",
+      "bytes": 44725
+    },
+    {
+      "path": "src/mise/learning/vla_planner.py",
+      "sha256": "1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7",
+      "bytes": 5151
+    },
+    {
+      "path": "src/mise/planner.py",
+      "sha256": "30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14",
+      "bytes": 15588
+    },
+    {
+      "path": "docs/research/vla-label-and-boundary-semantics.md",
+      "sha256": "081b478a8fd88f9c910bec685d4eba1046ca998f61b364999f5140d9342cd296",
+      "bytes": 25067
+    },
+    {
+      "path": "docs/research/vla-five-checkpoint-contrast-recovered-final-interpretation.md",
+      "sha256": "1ce8fc5c604326257a42f301e5439a66f2feb5856f5605c3f0b7d9e1199fce94",
+      "bytes": 10720
+    }
+  ],
+  "selectors": [
+    "FullTaskController.advance / _verify_step",
+    "VLAPlanner.forward",
+    "validate_full_plan",
+    "Registered secondary findings and limits: gate-only contrast"
+  ],
+  "caption": "Figure 1. MISE authority boundaries. The network observes RGB and the full task instruction; graph/bookkeeping supplies the legal set only after prediction. The B-only contrast transformation is placed on the learned gate's RGB path before visual encoding; task text and the deterministic controller's camera stream remain unchanged. The deterministic executor retains motor authority. Online camera checks and commanded-step bookkeeping are weaker than independent contact-based physical certification. Bounded recovery is deterministic. The physics evaluator receives execution evidence and supplies no input to the learned gate. The graph validator is specialized to the supported table-setting schedule, not arbitrary task-and-motion planning.",
+  "new_experiment": false,
+  "statistical_estimator_rerun": false,
+  "arithmetic": "Formatting, percentages, direct count projection only; uncertainty copied unchanged.",
+  "outputs": [
+    {
+      "path": "paper/figures/v05/fig01_mise_architecture.svg",
+      "sha256": "dcbe2cba9cd78239772236e1b07400350e349c3845a2186acfb2d658e0e87fc8"
+    },
+    {
+      "path": "paper/figures/v05/fig01_mise_architecture.pdf",
+      "sha256": "649ff9d3b11f7be1d69f9f9223d14ee7f6c21af16a2b7c8706fb375a0bc53ab0"
+    },
+    {
+      "path": "paper/figures/v05/fig01_mise_architecture.png",
+      "sha256": "e1a1efbf28cb0a94fe0349309f432f70a6fd2c85a79b4186599f66d1d42fce30"
+    }
+  ]
+}

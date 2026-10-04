@@ -1,0 +1,47 @@
+{
+  "frozen_head": "16166b661d4d593e43d005cb24e2e7f35fc6487f",
+  "generator": {
+    "path": "paper/scripts/build_publication_assets_v05.py",
+    "sha256": "19e449980f15ae5d648c7f75082b875a036a88e783e955ad2403d464c3d62a73"
+  },
+  "sources": [
+    {
+      "path": "docs/research/vla-label-and-boundary-semantics.md",
+      "sha256": "081b478a8fd88f9c910bec685d4eba1046ca998f61b364999f5140d9342cd296",
+      "bytes": 25067
+    },
+    {
+      "path": "src/mise/full_task.py",
+      "sha256": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7",
+      "bytes": 44725
+    },
+    {
+      "path": "src/mise/planner.py",
+      "sha256": "30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14",
+      "bytes": 15588
+    }
+  ],
+  "selectors": [
+    "Schedule-specific DAG scope note",
+    "_SIGNATURES",
+    "validate_full_plan"
+  ],
+  "caption": "Figure 2. Prerequisite edges (top) are distinct from the registered execution order (bottom). Actual symbolic edges are 1→3, 3→4, 4→5 and 1→6; plate and mug nodes have no prerequisite. Drawer and mug execute concurrently at the first gate call. Handoff synchronizes arms A and B. Node 7 does not create a seventh classifier class or call. Early veto or physical failure can prevent later calls.",
+  "new_experiment": false,
+  "statistical_estimator_rerun": false,
+  "arithmetic": "Formatting, percentages, direct count projection only; uncertainty copied unchanged.",
+  "outputs": [
+    {
+      "path": "paper/figures/v05/fig02_task_dag.svg",
+      "sha256": "4d4c0bd12a85f4a51a9077f4c2d1a319c69a2187553916724238cb14c8ff173a"
+    },
+    {
+      "path": "paper/figures/v05/fig02_task_dag.pdf",
+      "sha256": "9bcffa9104ecd59d1ea761a20d1a752ac9aceaf3abb5ce276e0b58a9d98d75a9"
+    },
+    {
+      "path": "paper/figures/v05/fig02_task_dag.png",
+      "sha256": "e39923ba54a0837a5725b24616d55a743f0908e320a2572f76b1e05b78e33774"
+    }
+  ]
+}

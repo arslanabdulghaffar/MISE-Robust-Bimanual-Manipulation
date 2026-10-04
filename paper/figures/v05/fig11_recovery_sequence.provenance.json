@@ -1,0 +1,959 @@
+{
+  "asset": "fig11_recovery_sequence",
+  "frozen_research_head": "16166b661d4d593e43d005cb24e2e7f35fc6487f",
+  "caption": "Figure 11. Twelve archived frames from the first successful recovery-bearing episode in the frozen historical demonstration order, seed 1001. At 96.3 s the recorded RGB verification detects spoon_outside_goal and selects arm_B_direct_table_regrasp, attempt 1 of a maximum 2. Correction is followed by visual reverification and recovery_succeeded at 109.8 s, then fork manipulation and independently scored final success. Panel c precedes the verification event; panel d is the first saved observation after its trigger. The exact event instant is not rendered as an invented image. This historical registry implementation is descriptive, not an additional recovery experiment or evidence of learned recovery.",
+  "panel_count": 12,
+  "unique_frames_within_figure": 12,
+  "panels": [
+    {
+      "panel_label": "a",
+      "caption": "Nominal placement",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 177,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 2655,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 89.09999999997375,
+      "video_time_seconds": 88.5,
+      "symbolic_phase": "lower_spoon_right",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.24998413617105425,
+          -0.2516928154044708,
+          0.4656040262281415,
+          1.3575675931145876,
+          -0.20130288835526583,
+          0.21999941086885075,
+          -0.9086216124992927,
+          0.10998743116751343,
+          0.4075564329492822,
+          1.0542642882694961,
+          -0.8599429024742917,
+          -0.17399941418898762
+        ]
+      },
+      "trace_sequence": 2885,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0177.png",
+      "sha256": "c67da96debe8ed6d0711bdf0d25e344c3234ef48258b0c84b47d1660b7327a3b",
+      "rgb_sha256": "4c57a2ef8487e404414374b8a63ad66280be220cfe8bb2f25c334a269ed50e25",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "b",
+      "caption": "Nominal release",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 181,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 2715,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 91.09999999996909,
+      "video_time_seconds": 90.5,
+      "symbolic_phase": "release_spoon",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.24998413617108967,
+          -0.2516928154041603,
+          0.4656040262278968,
+          1.3575675931146407,
+          -0.20130288835526544,
+          0.2199994108688503,
+          -0.9086218904551369,
+          0.5359950608218899,
+          0.45425498000068726,
+          0.5812232583667458,
+          -0.8599422938734852,
+          0.19965891553830659
+        ]
+      },
+      "trace_sequence": 2950,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0181.png",
+      "sha256": "5dbf072c3d8fab45bbb5bb4ceaa58197ded9ce9414262bfbb6abe4338c9bda3f",
+      "rgb_sha256": "44590b59f3565250104e3a95236e8a294f0c6b3a22950b7426e600c13bbe466a",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "c",
+      "caption": "Before verification",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 191,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 2865,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 96.09999999995743,
+      "video_time_seconds": 95.5,
+      "symbolic_phase": "park_after_spoon",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.24998413617090878,
+          -0.25169281540543653,
+          0.46560402622873204,
+          1.3575675931140179,
+          -0.20130288835526028,
+          0.21999941086885924,
+          -1.2990388195923495,
+          -0.49842879437457166,
+          0.6991777198682746,
+          -0.29532770018727217,
+          -0.002409010450738907,
+          0.7984668821430321
+        ]
+      },
+      "trace_sequence": 3112,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0191.png",
+      "sha256": "9f640199c83fb68d7a739f16ce171769352258c2fe065a67100d799893c43a9f",
+      "rgb_sha256": "41bdb25361b97a405a477176f67aa2ec040850598c14e2ceb64412cff107fdb3",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "d",
+      "caption": "Correction triggered",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 192,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 2880,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 96.59999999995627,
+      "video_time_seconds": 96.0,
+      "symbolic_phase": "recovery_approach_spoon",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.24998413617105567,
+          -0.25169281540448435,
+          0.46560402622810215,
+          1.3575675931145266,
+          -0.20130288835526422,
+          0.2199994108688517,
+          -1.2537566565721163,
+          -0.47545003284974163,
+          0.6808988050136486,
+          -0.2583682714943698,
+          0.009576682045970977,
+          0.7835662710291467
+        ]
+      },
+      "trace_sequence": 3131,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0192.png",
+      "sha256": "11b45ced3181fe4ce53ca025721df7c08f2ebab6bf3550ded939668f15a5625c",
+      "rgb_sha256": "0368f720bef6452dc21f75553f39e237458ce391ba58deaf9e7908d6006345b1",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "e",
+      "caption": "Corrective descent",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 197,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 2955,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 99.09999999995044,
+      "video_time_seconds": 98.5,
+      "symbolic_phase": "recovery_descend_spoon",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.24998413617105827,
+          -0.251692815404307,
+          0.465604026228209,
+          1.3575675931144,
+          -0.20130288835526391,
+          0.2199994108688522,
+          0.3247565501339771,
+          0.6200372816549892,
+          0.028887133540460727,
+          0.9275288078654559,
+          0.3734363868756551,
+          0.21999900287361357
+        ]
+      },
+      "trace_sequence": 3212,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0197.png",
+      "sha256": "63f2aa8bb2b2ce2349592ea84ef84ebd3afafb58d0898b848fd4df81d3048b67",
+      "rgb_sha256": "de05b4f8f2dd3b8e6bb05391d91e3db971b8e53e190f62f6ad077dc3f3b705f4",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "f",
+      "caption": "Regrasp command",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 200,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 3000,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 100.59999999994695,
+      "video_time_seconds": 100.0,
+      "symbolic_phase": "recovery_regrasp_spoon",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.24998413617116205,
+          -0.2516928154037549,
+          0.4656040262276692,
+          1.3575675931146796,
+          -0.20130288835526644,
+          0.21999941086884994,
+          0.32475662637503294,
+          0.8536155097738273,
+          -0.031553456248619056,
+          0.7496228158186073,
+          0.37343611085861467,
+          -0.0018359354259144334
+        ]
+      },
+      "trace_sequence": 3261,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0200.png",
+      "sha256": "579fb8136cc0f89e67fe5e456e8bdd9044215059c08e2a10f5bf343ed0b8bd9e",
+      "rgb_sha256": "6032baf41f963a36b30a4c739c8fd9ce7fdae1eb9ddbc14bfda734a0d4274d80",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "g",
+      "caption": "Corrective lift",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 202,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 3030,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 101.59999999994461,
+      "video_time_seconds": 101.0,
+      "symbolic_phase": "recovery_lift_spoon",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.24998413617090123,
+          -0.2516928154043571,
+          0.4656040262286155,
+          1.3575675931143893,
+          -0.20130288835526958,
+          0.219999410868856,
+          0.32479686494100035,
+          0.5557883816913608,
+          0.02496443601290456,
+          0.9959808222119264,
+          0.3734394201736429,
+          -0.002778238979210569
+        ]
+      },
+      "trace_sequence": 3294,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0202.png",
+      "sha256": "88c29a0c6a0d40ac455afcf456f01ef899bd79b99fc2aa6f2e45769b03925e79",
+      "rgb_sha256": "e7b161eb5523541df5d767497d60c31891d1d544a033bc80964c76a0a23ab04c",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "h",
+      "caption": "Corrective carry",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 206,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 3090,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 103.59999999993995,
+      "video_time_seconds": 103.0,
+      "symbolic_phase": "recovery_carry_spoon",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.2499841361710699,
+          -0.25169281540421784,
+          0.46560402622812014,
+          1.3575675931145155,
+          -0.20130288835526675,
+          0.2199994108688521,
+          -0.11981885355634661,
+          -0.1625489981364853,
+          0.6897781254573895,
+          1.04611888281049,
+          -0.06958276560650949,
+          -0.0034350640415114456
+        ]
+      },
+      "trace_sequence": 3359,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0206.png",
+      "sha256": "475bd7e088f1e4e3860632ba8cdf51ce3a602b56262b3c189c2aef3e43928672",
+      "rgb_sha256": "956250f9b201b235994c92c29e6bae89554eee800bb6b6c210f0a517129fcdf5",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "i",
+      "caption": "Corrective release",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 213,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 3195,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 107.0999999999318,
+      "video_time_seconds": 106.5,
+      "symbolic_phase": "recovery_release_spoon",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.2499841361710857,
+          -0.25169281540423577,
+          0.46560402622799274,
+          1.3575675931145914,
+          -0.20130288835526566,
+          0.21999941086885075,
+          -0.7317351515972991,
+          0.32700303976338846,
+          0.8967151446583422,
+          0.34755276990569106,
+          -0.6830557060469693,
+          0.20176589564355266
+        ]
+      },
+      "trace_sequence": 3473,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0213.png",
+      "sha256": "e24e24975c2edf415f13079894470da7ce4b88a7e1a51a7a774e5762666c6fa5",
+      "rgb_sha256": "10eac4b47b10900a99234257343d7500e1bf3309e162516b8f103a37bdef1a9a",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "j",
+      "caption": "Retreat",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 218,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 3270,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 109.59999999992597,
+      "video_time_seconds": 109.0,
+      "symbolic_phase": "recovery_park_arm_B",
+      "active_step_id": 5,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.24998413617104578,
+          -0.2516928154044107,
+          0.4656040262285324,
+          1.3575675931143296,
+          -0.20130288835526347,
+          0.21999941086885466,
+          -1.28944287687411,
+          -0.4961296217274835,
+          0.7022842387871703,
+          -0.2749036507952827,
+          -0.01339458377190083,
+          0.7901005977874099
+        ]
+      },
+      "trace_sequence": 3555,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0218.png",
+      "sha256": "6d436789cc8d343af781315110ddbaa78ba91f5be2a9aaf649d8bc240c53b20e",
+      "rgb_sha256": "2d67233b55b687217e5c8daeaf11ccda5b44ab20208a4a1d15f895728ed2825b",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "k",
+      "caption": "Reverified; continue",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 219,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 3285,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 110.0999999999248,
+      "video_time_seconds": 109.5,
+      "symbolic_phase": "approach_fork",
+      "active_step_id": 6,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4,
+        5
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          -0.2561702184191766,
+          -0.25310511265928903,
+          0.46651310529702406,
+          1.3580219069297748,
+          -0.1943235611962897,
+          0.219999429716593,
+          -1.3000000001620304,
+          -0.4996703115508186,
+          0.7004471823434572,
+          -0.299884752206712,
+          -8.832123756328591e-08,
+          0.7999976542408236
+        ]
+      },
+      "trace_sequence": 3576,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0219.png",
+      "sha256": "ee40a275fce37b44e1dc7d8542aad74d6de09ce95f740eadf767b873750ccad2",
+      "rgb_sha256": "6ac6d556de54e5548d92012317c89b2cb232f9895b2c3b763368a84b43199885",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    },
+    {
+      "panel_label": "l",
+      "caption": "Final state: success",
+      "source_experiment": "historical ten-seed full-task demonstration archive",
+      "seed": 1001,
+      "episode_id": "119f0c7b9331",
+      "checkpoint": null,
+      "frame_index": 277,
+      "frame_index_convention": "zero-based decoded video; trace index minus one",
+      "control_step": 4146,
+      "control_step_definition": "last recorded action_sequence at observation event",
+      "simulation_time": 138.79999999993464,
+      "video_time_seconds": 138.5,
+      "symbolic_phase": "completed",
+      "active_step_id": null,
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "completed_ids_definition": "preceding visual_step_verified event IDs, in canonical completion order",
+      "physical_state": {
+        "per_frame_privileged_predicates": null,
+        "availability": "not present in historical observation event; not inferred from pixels",
+        "joint_positions": [
+          8.437753397231092e-06,
+          -0.49967164758703414,
+          0.7004491299447525,
+          -0.2998625504384251,
+          1.1010288006248908e-05,
+          0.8000033517189247,
+          -1.2999999999990715,
+          -0.4996703116863388,
+          0.7004471823331386,
+          -0.2998847522384152,
+          -8.833684645666257e-08,
+          0.7999976542173923
+        ]
+      },
+      "trace_sequence": 4510,
+      "source_file": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "source_file_sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "source_controller_sha256": "63a60dddd841fa3c0a4fc7534d630260b068e8bd36c85e6e5bf908787139259c",
+      "decoded_frame_file": "paper/figures/v05/frames/seed1001_top_0277.png",
+      "sha256": "e68784e7f9ea3630527331314c9e2d25295f10b7dff4860d60b84ec0e31d9dd2",
+      "rgb_sha256": "b813638f332997a5cdc169b1fa174e0e96020241f3e09332913abeff1086b4c3",
+      "dimensions_pixels": [
+        256,
+        256
+      ],
+      "image_operation": "video decoding only; full uncropped frame; no enhancement/interpolation"
+    }
+  ],
+  "source_files_unchanged": true,
+  "layout": {
+    "columns": 3,
+    "rows": 4,
+    "size_inches": [
+      7.1,
+      9.38
+    ],
+    "crop": "none; unchanged full frame in every panel",
+    "minimum_font_pt": 8.4,
+    "panel_title_font_pt": 8.5
+  },
+  "selection_rule": "First successful, unassisted, nominal full-task recording in the predeclared historical ten-seed demonstration order 1001–1010; one recorded attempt for seed 1001. Detailed event-phase selection is deterministic and not based on appearance. This is a historical deterministic-executor illustration, not an A/B or learned-gate episode.",
+  "phase_selection": [
+    {
+      "phase": "lower_spoon_right",
+      "fraction": 0.5,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "release_spoon",
+      "fraction": 1,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "park_after_spoon",
+      "fraction": 1,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "recovery_approach_spoon",
+      "fraction": 0,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "recovery_descend_spoon",
+      "fraction": 0.5,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "recovery_regrasp_spoon",
+      "fraction": 1,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "recovery_lift_spoon",
+      "fraction": 0.5,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "recovery_carry_spoon",
+      "fraction": 0.5,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "recovery_release_spoon",
+      "fraction": 1,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "recovery_park_arm_B",
+      "fraction": 1,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "approach_fork",
+      "fraction": 0,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    },
+    {
+      "phase": "completed",
+      "fraction": 1,
+      "rule": "floor(fraction × (number of recorded observations in phase − 1))"
+    }
+  ],
+  "source_archive": [
+    {
+      "original_path": "artifacts/submission-runs/seed-1001/119f0c7b9331/top.mp4",
+      "archived_path": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/top.mp4",
+      "sha256": "c9635130de1653ec005be6b35873c2e95e7c0cb92f9a22247c5c2f66345aa3f5",
+      "bytes": 731245,
+      "archival_operation": "byte-identical copy; no modification"
+    },
+    {
+      "original_path": "artifacts/submission-runs/seed-1001/119f0c7b9331/run.json",
+      "archived_path": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/run.json",
+      "sha256": "746e024418ccb2d758d7a73239e5ff887957d13c035c2be8be06a5927686e36b",
+      "bytes": 29622,
+      "archival_operation": "byte-identical copy; no modification"
+    },
+    {
+      "original_path": "artifacts/submission-runs/seed-1001/119f0c7b9331/summary.json",
+      "archived_path": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/summary.json",
+      "sha256": "5df749cf6ae910cbd1e6fd1a4ce9d205b0b1a0913931384aeb1a5f7b44b38c8d",
+      "bytes": 12110,
+      "archival_operation": "byte-identical copy; no modification"
+    },
+    {
+      "original_path": "artifacts/submission-runs/seed-1001/119f0c7b9331/trace.jsonl",
+      "archived_path": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/trace.jsonl",
+      "sha256": "fa5c639226e10ea9a944f60b526b228dc60353fc1c7f85d3e128cc871344d548",
+      "bytes": 3507702,
+      "archival_operation": "byte-identical copy; no modification"
+    },
+    {
+      "original_path": "artifacts/submission-runs/seed-1001/119f0c7b9331/manifest.json",
+      "archived_path": "paper/revision_v05/frame_sources/seed1001_run119f0c7b9331/manifest.json",
+      "sha256": "e907bf116de514712fe43434c4ddab4bc621232ac6139af32eddfd0f3d77d658",
+      "bytes": 4778,
+      "archival_operation": "byte-identical copy; no modification"
+    }
+  ],
+  "episode_terminal_evaluation": {
+    "drawer_open": true,
+    "elapsed_s": 138.16799999993464,
+    "evidence": {
+      "certification_limit": null,
+      "collision_geometry_validated": true,
+      "drawer_arm_A_contact_observed": true,
+      "drawer_open_fraction": 0.9997703853420495,
+      "geometry_validated": true,
+      "gripper_contacts_validated": true,
+      "handoff_phase": "B_retains",
+      "objects": {
+        "fork": {
+          "angular_speed_rad_s": 1.0800947475914203e-10,
+          "axis_error_degrees": 0.19382882495862128,
+          "center_error_m": 0.013436402154436873,
+          "height_m": 0.785823059552335,
+          "held_by": [],
+          "linear_speed_m_s": 1.5411985531799315e-11,
+          "region": "fork_left",
+          "released": true,
+          "stable_duration_s": 3.3340000000159193,
+          "table_supported": true,
+          "tilt_degrees": 0.0714898932249268
+        },
+        "mug": {
+          "angular_speed_rad_s": 0.0072190203500129895,
+          "axis_error_degrees": null,
+          "center_error_m": 0.004618434113211285,
+          "height_m": 0.8147774072747949,
+          "held_by": [],
+          "linear_speed_m_s": 0.00023100395708242533,
+          "region": "mug_upper_right",
+          "released": true,
+          "stable_duration_s": 121.39999999993341,
+          "table_supported": true,
+          "tilt_degrees": 0.06757897181830266
+        },
+        "plate": {
+          "angular_speed_rad_s": 0.0025913440077239176,
+          "axis_error_degrees": null,
+          "center_error_m": 0.007230008236968886,
+          "height_m": 0.7838177603497604,
+          "held_by": [],
+          "linear_speed_m_s": 2.8613995133715932e-05,
+          "region": "plate_center",
+          "released": true,
+          "stable_duration_s": 103.59999999993758,
+          "table_supported": true,
+          "tilt_degrees": 0.01214449505342085
+        },
+        "spoon": {
+          "angular_speed_rad_s": 2.802838531878692e-09,
+          "axis_error_degrees": 0.025654874133286956,
+          "center_error_m": 0.006268782463825374,
+          "height_m": 0.7858223876812435,
+          "held_by": [],
+          "linear_speed_m_s": 1.3386709827232972e-10,
+          "region": "spoon_right",
+          "released": true,
+          "stable_duration_s": 31.868000000002453,
+          "table_supported": true,
+          "tilt_degrees": 0.06447275995403505
+        }
+      },
+      "role": "privileged_evaluator",
+      "utensils_retrieved_from_drawer": [
+        "fork",
+        "spoon"
+      ]
+    },
+    "forbidden_collision_count": 0,
+    "full_task_success": true,
+    "handoff_complete": true,
+    "objects_in_goal": {
+      "fork": true,
+      "mug": true,
+      "plate": true,
+      "spoon": true
+    },
+    "violations": []
+  },
+  "recovery_events": [
+    {
+      "active_skill": "pick_place",
+      "arm_state": {
+        "A": "hold_target",
+        "B": "contact_expert"
+      },
+      "config_hash": "270edb42d43bbbc279900bfe7c7b88e8da841bef4e698702bab111ef66d25958",
+      "monitor": {
+        "confidence": null,
+        "state": "unavailable"
+      },
+      "monotonic_time": 3310125.369013534,
+      "payload": {
+        "attempt": 1,
+        "failure_kind": "spoon_outside_goal",
+        "phase": "recovery_approach_spoon",
+        "source": "overhead_rgb",
+        "step_id": 5
+      },
+      "run_id": "119f0c7b9331",
+      "schema_version": "mise.event.v1",
+      "sequence": 3120,
+      "simulation_time": 96.29999999995697,
+      "timestamp": "2026-09-13T16:22:31.357900+00:00",
+      "type": "failure_detected"
+    },
+    {
+      "active_skill": "pick_place",
+      "arm_state": {
+        "A": "hold_target",
+        "B": "contact_expert"
+      },
+      "config_hash": "270edb42d43bbbc279900bfe7c7b88e8da841bef4e698702bab111ef66d25958",
+      "monitor": {
+        "confidence": null,
+        "state": "unavailable"
+      },
+      "monotonic_time": 3310125.383194451,
+      "payload": {
+        "action": "arm_B_table_regrasp",
+        "attempt": 1,
+        "candidate": "arm_B_direct_table_regrasp",
+        "expected_cost": 14.102564102547968,
+        "max_attempts": 2,
+        "phase": "recovery_approach_spoon",
+        "selection": "lowest-cost validated correction",
+        "step_id": 5
+      },
+      "run_id": "119f0c7b9331",
+      "schema_version": "mise.event.v1",
+      "sequence": 3121,
+      "simulation_time": 96.29999999995697,
+      "timestamp": "2026-09-13T16:22:31.372106+00:00",
+      "type": "recovery_selected"
+    },
+    {
+      "active_skill": "pick_place",
+      "arm_state": {
+        "A": "contact_expert",
+        "B": "hold_target"
+      },
+      "config_hash": "270edb42d43bbbc279900bfe7c7b88e8da841bef4e698702bab111ef66d25958",
+      "monitor": {
+        "confidence": null,
+        "state": "unavailable"
+      },
+      "monotonic_time": 3310138.554205016,
+      "payload": {
+        "attempt": 1,
+        "candidate": "arm_B_direct_table_regrasp",
+        "duration_s": 13.499999999968537,
+        "memory_updated": true,
+        "phase": "approach_fork",
+        "step_id": 6
+      },
+      "run_id": "119f0c7b9331",
+      "schema_version": "mise.event.v1",
+      "sequence": 3565,
+      "simulation_time": 109.7999999999255,
+      "timestamp": "2026-09-13T16:22:44.543123+00:00",
+      "type": "recovery_succeeded"
+    }
+  ],
+  "source_video_metadata": {
+    "ffmpeg_version": "7.0.2-static https://johnvansickle.com/ffmpeg/ built with gcc 8 (Debian 8.3.0-6)",
+    "codec": "h264",
+    "pix_fmt": "yuv420p(progressive)",
+    "fps": 2.0,
+    "source_size": [
+      256,
+      256
+    ],
+    "size": [
+      256,
+      256
+    ],
+    "rotate": 0,
+    "duration": 139.0
+  },
+  "limitations": [
+    "Historical executor revision differs from final A/B frozen controller.",
+    "No learned gate/checkpoint in this illustration.",
+    "256×256 overhead image at 2 Hz; no per-frame privileged contact predicates."
+  ]
+}

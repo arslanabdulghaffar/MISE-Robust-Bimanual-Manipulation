@@ -1,0 +1,21 @@
+{
+  "frozen_head": "16166b661d4d593e43d005cb24e2e7f35fc6487f",
+  "generator": {
+    "path": "paper/scripts/build_publication_assets_v05.py",
+    "sha256": "19e449980f15ae5d648c7f75082b875a036a88e783e955ad2403d464c3d62a73"
+  },
+  "sources": [
+    {
+      "path": "artifacts/research/vla_ood_five_seed.json",
+      "sha256": "06af84eeeac91de94f5a3b5ee6ba5a18aad083769b09731b1518a4415d5c0778",
+      "bytes": 16564844
+    }
+  ],
+  "selectors": [
+    "conditions[*].per_model_seed[*].frame_command_metrics.accuracy"
+  ],
+  "caption": "Every entry is record accuracy (%), 10,080 dependent records / 3,360 images / 24 represented successful trajectories per checkpoint-condition. Clean is reused, not reevaluated. Fixed-model mean is descriptive, not 120 independent model-trajectories. Exact condition transformations are retained in publication_values_v05.json.",
+  "new_experiment": false,
+  "statistical_estimator_rerun": false,
+  "arithmetic": "Formatting, percentages, direct count projection only; uncertainty copied unchanged."
+}

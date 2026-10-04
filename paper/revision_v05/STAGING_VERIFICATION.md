@@ -1,0 +1,9 @@
+# Staging verification — v0.5
+
+The intended-file inventory contains only new v0.5 publication sources, assets, source archives, scripts and review records. Staged entries were checked as additions only; their exact path set matches `intended_files_v05.txt`. Every staged blob was compared with its working-file Git object identity, and every inventoried SHA-256 was checked. No earlier manuscript, scientific result, protocol, checkpoint, executable research source or unrelated local file is staged.
+
+The six unrelated files listed in `STARTING_STATE.md` remain outside the package. Only the exact historical `frame_sources/seed1001_run119f0c7b9331/top.mp4` path required force-add because the repository ignores MP4 files; its archived bytes are source-hash bound. No broad force-add or `git add .` was used.
+
+The default staged whitespace checker reports serializer whitespace in generated SVG path data (9,897 lines across 15 SVG files) and standard CRLF CSV rows (141 lines across 11 CSV files). These are not prose/code defects, and changing them solely for style would unnecessarily change the already-reviewed publication-asset byte identities. They are retained and disclosed. A scoped staged check of Markdown, Python, JSON/JSONL, CSV and text files, treating CRLF as a permitted line ending, passes. No whitespace-ignore setting was saved to Git configuration.
+
+The numerical audit passes 536 assertions; PDF source/content hashes and every table-cell order check pass. The final package manifest binds the unchanged reviewed PDF and image bytes. Default whitespace-check output is therefore not represented as an unconditional clean pass. The private remote is checked independently after push; the manifest deliberately excludes its own hash and the staging list to avoid recursive identities.

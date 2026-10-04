@@ -1,0 +1,35 @@
+{
+  "frozen_head": "16166b661d4d593e43d005cb24e2e7f35fc6487f",
+  "generator": {
+    "path": "paper/scripts/build_publication_assets_v05.py",
+    "sha256": "19e449980f15ae5d648c7f75082b875a036a88e783e955ad2403d464c3d62a73"
+  },
+  "sources": [
+    {
+      "path": "artifacts/research/vla_ood_five_seed.json",
+      "sha256": "06af84eeeac91de94f5a3b5ee6ba5a18aad083769b09731b1518a4415d5c0778",
+      "bytes": 16564844
+    }
+  ],
+  "selectors": [
+    "conditions[*].per_model_seed[*].frame_command_metrics.accuracy"
+  ],
+  "caption": "Figure S2. Complete five-model offline condition panel. Accuracy is expressed as a percentage of 10,080 image/command records per model-condition on 24 represented successful fresh source trajectories. Clean predictions are reused. The color scale spans 0–100%, not a truncated near-ceiling range; printed values show small differences. These cells are correlated evaluations of the same trajectories and fixed models, not 125 independent environments. No offline–online correlation or new inferential test is computed.",
+  "new_experiment": false,
+  "statistical_estimator_rerun": false,
+  "arithmetic": "Formatting, percentages, direct count projection only; uncertainty copied unchanged.",
+  "outputs": [
+    {
+      "path": "paper/figures/v05/figS02_offline_ood_panel.svg",
+      "sha256": "da98e34932c8f2fb41d04a0fa0a863fa95661befe6249bb42c7480dc8ccd130d"
+    },
+    {
+      "path": "paper/figures/v05/figS02_offline_ood_panel.pdf",
+      "sha256": "920423a8fe292bcd624676d9d1bd57993bb1b329c2e306d663a3f6911e5fca31"
+    },
+    {
+      "path": "paper/figures/v05/figS02_offline_ood_panel.png",
+      "sha256": "2295525e74e31b6145675255fa328cb6efe5f4b1a79ca600ce3cab703bb2fe94"
+    }
+  ]
+}

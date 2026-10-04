@@ -1,0 +1,47 @@
+{
+  "frozen_head": "16166b661d4d593e43d005cb24e2e7f35fc6487f",
+  "generator": {
+    "path": "paper/scripts/build_publication_assets_v05.py",
+    "sha256": "19e449980f15ae5d648c7f75082b875a036a88e783e955ad2403d464c3d62a73"
+  },
+  "sources": [
+    {
+      "path": "docs/research/vla-label-and-boundary-semantics.md",
+      "sha256": "081b478a8fd88f9c910bec685d4eba1046ca998f61b364999f5140d9342cd296",
+      "bytes": 25067
+    },
+    {
+      "path": "src/mise/learning/vla_planner.py",
+      "sha256": "1dc332e6bc077183fffe1a10fa1ef4144467a4ae66543f582e91c1dcc4e5c4e7",
+      "bytes": 5151
+    },
+    {
+      "path": "src/mise/full_task.py",
+      "sha256": "cd15a81890e163b380a5ee48e888830a60fc9243e301a283e74a91aa749f83e7",
+      "bytes": 44725
+    }
+  ],
+  "selectors": [
+    "Runtime authorization rule",
+    "WAIT/BLOCKED and language limits",
+    "FullTaskController.advance"
+  ],
+  "caption": "Figure 3. Classification and authorization are different operations. The seven outputs arise from active-phase/command-match labeling. The fixed canonical runtime instruction is “Set the table.” The learned class neither chooses arbitrary actions nor supplies low-level control. A prediction matching the last completed phase can authorize the scheduled successor; class 0 always rejects. The numeric completed-phase maximum is schedule-specific and excludes the parallel mug node.",
+  "new_experiment": false,
+  "statistical_estimator_rerun": false,
+  "arithmetic": "Formatting, percentages, direct count projection only; uncertainty copied unchanged.",
+  "outputs": [
+    {
+      "path": "paper/figures/v05/fig03_progress_gate_semantics.svg",
+      "sha256": "08eec8312a6969386f2ae386589f12a317cc9634beec656a9256ff858e017e51"
+    },
+    {
+      "path": "paper/figures/v05/fig03_progress_gate_semantics.pdf",
+      "sha256": "5a7d16c951526a5221d5326a78b00be134dc280a9f3c6ec514f1f38ba2b3317b"
+    },
+    {
+      "path": "paper/figures/v05/fig03_progress_gate_semantics.png",
+      "sha256": "5556386db92c4e0fc00ba97b8b5ea66b7b6b74dd7d6cb80ead3d5fc8a365a510"
+    }
+  ]
+}
