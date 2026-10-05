@@ -1,0 +1,627 @@
+AUTHOR APPROVAL — EXPERIMENT D STAGE 1
+ACCOUNTING-ONLY RECOVERY AMENDMENT FOR VALIDATION SOURCE 14128
+
+Current verified private research HEAD:
+
+3e522d1776f44d0db7b421742bc0c0a678b735e0
+
+Current scientific Stage 1 state reported by the executor:
+
+TRAIN:
+100/100 terminally accounted.
+
+VALIDATION:
+27/30 terminally accounted through source 14127.
+
+SOURCE 14128:
+- scientific inner collection already completed,
+- scientific output exists locally,
+- environment was closed,
+- inner collection worker was reaped,
+- no worker remains running,
+- but the OUTER Stage 1 coordinator terminal/exit record was not durably
+  published.
+
+SOURCES 14129 and 14130:
+UNATTEMPTED.
+
+No training has started.
+No final-test source has been constructed.
+No scientific inference or analysis has run.
+
+I APPROVE A NARROW ACCOUNTING-ONLY RECOVERY AMENDMENT.
+
+THIS APPROVAL DOES NOT AUTHORIZE RERUNNING SOURCE 14128.
+
+============================================================
+1. SCIENTIFIC INTERPRETATION
+============================================================
+
+Treat this incident as:
+
+MISSING OUTER LIFECYCLE ACCOUNTING AFTER EXISTING INNER COLLECTION
+
+NOT:
+
+- physical collection failure,
+- technical-missing scientific state,
+- new source assignment,
+- retry,
+- replacement,
+- failed task episode.
+
+Do not alter the scientific contents of source 14128.
+
+Do not infer an outer exit code that was not durably recorded.
+
+============================================================
+2. STRICTLY FORBIDDEN
+============================================================
+
+DO NOT:
+
+- rerun source 14128,
+- reconstruct its simulator state by re-execution,
+- construct a new MuJoCo environment for 14128,
+- run model inference,
+- run model training,
+- change any scientific label,
+- regenerate branch records,
+- regenerate images,
+- replace any missing file with newly generated scientific content,
+- assign source 14128 as TECHNICAL_MISSING merely because the outer record is
+  missing,
+- claim the original outer coordinator exited normally,
+- invent an outer exit code,
+- invent an outer wall time,
+- invent an outer reap event,
+- alter sources 14129 or 14130 in this recovery phase,
+- begin validation continuation,
+- begin sealing,
+- begin training.
+
+This phase is ACCOUNTING / VERIFICATION ONLY.
+
+============================================================
+3. PRESERVE EXISTING STAGE 1 IMPLEMENTATION
+============================================================
+
+Preserve unchanged:
+
+eval/research/
+reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml
+
+src/mise/reviewer_round2_d_stage1_authority.py
+
+src/mise/reviewer_round2_d_stage1_ledger.py
+
+scripts/run_reviewer_round2_d_stage1.py
+
+and all frozen scientific collectors/trainers.
+
+Do not rewrite historical ledger events.
+
+Do not modify or delete the existing active 14128 CLAIM or START events.
+
+Create a VERSIONED accounting-recovery layer.
+
+============================================================
+4. FIRST AUDIT SOURCE 14128 WITHOUT WRITING ANY RECOVERY
+============================================================
+
+Before adopting anything, verify the exact existing state.
+
+Require all of the following:
+
+A. Ledger
+
+- exactly one active Stage 1 claim exists,
+- assignment identity is source_14128,
+- operation is D1_VALIDATION_COLLECTION,
+- seed is 14128,
+- expected output is the canonical source_14128 path,
+- durable START event exists,
+- no durable TERMINAL event exists for 14128,
+- no second/replacement claim exists.
+
+B. Process state
+
+- the recorded outer PID is no longer running,
+- no task-owned child/worker process for 14128 remains running,
+- absence of the PID is recorded only as CURRENTLY_NOT_RUNNING,
+  not as proof of historical exit status.
+
+C. Inner frozen collection evidence
+
+Verify existing files and hashes for:
+
+- inner claim,
+- completion record,
+- source records,
+- inner parent_exit / worker lifecycle,
+- all referenced branch records,
+- all referenced native RGB,
+- all required provenance files.
+
+D. Exact scientific identity
+
+Require:
+
+seed = 14128
+split = validation
+mode = scientific
+purpose = SCIENTIFIC
+
+and the exact Stage 1 authority SHA bound to the existing collection.
+
+E. Inner lifecycle
+
+Require existing durable evidence that:
+
+- frozen collection worker started,
+- environment closed before completion publication,
+- inner completion status is COMPLETE,
+- inner parent reports worker reaped,
+- inner exit code is 0,
+- completion is verified,
+- result bytes match the completion binding.
+
+F. Scientific integrity
+
+Require:
+
+- source budget is the frozen value,
+- model inference calls = 0,
+- four assigned B3/B5 × sham/disturbance slots are present,
+- each slot is either GENERATED or BOUNDARY_UNREACHED according to the
+  frozen contract,
+- no integrity-failure marker exists,
+- no unauthorized state rewrite is indicated,
+- no second output namespace exists for source 14128.
+
+G. Preservation
+
+Hash every existing source-14128 artifact BEFORE creating recovery metadata.
+
+============================================================
+5. IF ANY REQUIRED INNER EVIDENCE FAILS
+============================================================
+
+STOP.
+
+Do not adopt 14128.
+
+Do not rerun it.
+
+Report:
+
+ACCOUNTING_RECOVERY_NOT_JUSTIFIED
+
+with the exact failed condition.
+
+Return for author review.
+
+============================================================
+6. VERSIONED RECOVERY AMENDMENT
+============================================================
+
+If and only if all checks above pass, create a new immutable amendment.
+
+Suggested:
+
+eval/research/
+reviewer_round2_experiment_d_stage1_accounting_recovery_v1.yaml
+
+Status:
+
+ACCOUNTING_RECOVERY_AUTHORIZED_FOR_SOURCE_14128_ONLY
+
+Bind:
+
+- current repository HEAD,
+- original Stage 1 authority path/SHA,
+- frozen review protocol SHA,
+- current ledger head SHA,
+- exact 14128 active claim event,
+- exact 14128 START event,
+- all verified inner collection descriptors,
+- current process-absence check,
+- this author approval.
+
+Scope must be exactly:
+
+operation: D1_VALIDATION_COLLECTION
+source_seed: 14128
+
+No wildcard recovery authority.
+
+No other seed may use this amendment.
+
+============================================================
+7. OUTER LIFECYCLE MUST REMAIN UNKNOWN
+============================================================
+
+The recovery record must explicitly contain fields equivalent to:
+
+original_outer_terminal_record_present: false
+
+original_outer_exit_code: null
+
+original_outer_exit_status:
+UNKNOWN_NOT_DURABLY_RECORDED
+
+original_outer_reap_status:
+UNKNOWN_NOT_DURABLY_RECORDED
+
+outer_process_currently_running: false
+
+inner_collection_completion_verified: true
+
+inner_environment_closed: true
+
+inner_worker_exit_code: 0
+
+inner_worker_reaped: true
+
+scientific_output_reused: true
+
+scientific_output_regenerated: false
+
+source_rerun: false
+
+replacement_source_used: false
+
+No field may imply that the missing outer exit was observed.
+
+============================================================
+8. CREATE A VERSIONED ACCOUNTING ADOPTION MECHANISM
+============================================================
+
+The current V1 ledger requires a normally started outer process to have an
+actual reaped integer exit code.
+
+Do NOT weaken that historical rule globally.
+
+Create a versioned recovery-aware accounting reader/adapter.
+
+For example:
+
+src/mise/
+reviewer_round2_d_stage1_accounting_recovery.py
+
+or a similarly narrow versioned module.
+
+It must recognize exactly one recovery case:
+
+D1_VALIDATION_COLLECTION / source_14128
+
+bound to the approved recovery amendment.
+
+The recovery mechanism may close the ACTIVE ACCOUNTING CLAIM for future stage
+ordering ONLY after verifying the existing inner evidence.
+
+It must preserve a distinct lifecycle classification, for example:
+
+RECOVERED_GENERATED_OUTER_LIFECYCLE_UNKNOWN
+
+Do not silently relabel the historical outer process as a normal GENERATED
+terminal.
+
+============================================================
+9. SCIENTIFIC ACCOUNTING SEMANTICS
+============================================================
+
+For future Stage 1 ordering, source 14128 may count as:
+
+scientific source collection evidence:
+GENERATED / existing verified collection
+
+terminal assignment accounting:
+SATISFIED_BY_AUTHORIZED_ACCOUNTING_RECOVERY
+
+outer coordinator lifecycle:
+UNKNOWN
+
+These three concepts must remain distinct.
+
+The future validation summary must disclose the recovered accounting case.
+
+Do not hide it inside ordinary 30/30 normal lifecycle counts.
+
+Recommended reporting later:
+
+Validation assignments:
+30 assigned
+
+Normal outer terminal accounting:
+29
+
+Authorized recovered accounting:
+1
+
+Scientific source evidence:
+as actually observed
+
+Outer lifecycle unknown:
+1
+
+============================================================
+10. APPEND-ONLY RECOVERY EVENT
+============================================================
+
+Do not edit existing ledger event files.
+
+Create a new append-only recovery event or recovery overlay that binds the
+current active claim.
+
+Suggested semantic event:
+
+kind:
+ACCOUNTING_RECOVERY_ADOPTION
+
+Required contents:
+
+- assignment_id source_14128
+- operation D1_VALIDATION_COLLECTION
+- seed 14128
+- amendment SHA
+- original active claim descriptor
+- original START descriptor
+- verified inner collection evidence descriptors
+- recovery verification report
+- outer lifecycle UNKNOWN
+- no_rerun true
+- no_replacement true
+- scientific_bytes_reused true
+
+The event must be hash chained / durably published according to the Stage 1
+provenance model.
+
+============================================================
+11. FUTURE LEDGER COMPATIBILITY
+============================================================
+
+Implement a versioned Stage 1 state loader/coordinator compatibility path that
+understands the authorized recovery event.
+
+Do not mutate old events into a form accepted by the V1 verify_terminal()
+function.
+
+Do not create a fake standard parent_exit.json with:
+
+worker_reaped=true
+exit_code=0
+
+for the missing outer coordinator.
+
+Instead, future state reconstruction should explicitly understand:
+
+normal TERMINAL
+
+versus
+
+authorized ACCOUNTING_RECOVERY_ADOPTION.
+
+All non-recovery assignments must continue to obey the original strict
+lifecycle rule.
+
+============================================================
+12. RECOVERY MUST NOT BECOME A GENERAL ESCAPE HATCH
+============================================================
+
+Pure tests must prove recovery FAILS for:
+
+- source other than 14128,
+- TRAIN source,
+- final-test source,
+- training fit,
+- no existing START,
+- existing normal TERMINAL already present,
+- outer PID still running,
+- missing inner completion,
+- environment_closed != true,
+- inner worker not reaped,
+- inner exit != 0,
+- incomplete source records,
+- wrong authority hash,
+- wrong split,
+- wrong source seed,
+- any model inference calls,
+- altered scientific payload hash,
+- duplicate/replacement output,
+- integrity-failure evidence.
+
+Unknown future accounting gaps require separate author approval.
+
+============================================================
+13. SOURCE 14128 BYTE PRESERVATION
+============================================================
+
+Before and after recovery metadata creation:
+
+rehash every existing scientific payload under source 14128.
+
+Require exact equality.
+
+The accounting repair must modify ZERO scientific source-14128 bytes.
+
+Only new metadata/recovery artifacts may be created.
+
+============================================================
+14. TESTS
+============================================================
+
+Add pure/regression tests covering at least:
+
+- exact current 14128 recovery fixture → PASS,
+- normal terminal path remains unchanged → PASS,
+- all failure cases listed above → FAIL,
+- recovery event cannot be reused,
+- recovery event cannot authorize retry,
+- recovery event cannot authorize source 14129,
+- recovered assignment counts as terminal for validation stage ordering,
+- recovered assignment is still reported separately from normal lifecycle,
+- historical V1 ledger continues rejecting a fabricated normal terminal with
+  missing outer exit,
+- scientific bytes remain unchanged,
+- no broadened permission for inference/training/analysis.
+
+No MuJoCo execution.
+
+No CUDA training/inference.
+
+============================================================
+15. APPLY THE RECOVERY TO THE REAL EXISTING 14128 EVIDENCE
+============================================================
+
+Only after tests pass:
+
+run the accounting verifier against the REAL local source 14128 evidence.
+
+If verification passes:
+
+publish the recovery/adoption metadata.
+
+Do not rerun source 14128.
+
+Do not run 14129.
+
+Do not run 14130.
+
+Do not create train/validation seal yet.
+
+============================================================
+16. POST-RECOVERY STATE MUST READ
+============================================================
+
+Expected Stage 1 state after successful accounting adoption:
+
+TRAIN:
+100/100 terminally accounted
+
+VALIDATION:
+28/30 terminally accounted
+
+- 27 normal outer terminal records
+- 1 authorized recovered accounting assignment: 14128
+- 2 unattempted: 14129, 14130
+
+ACTIVE ASSIGNMENT:
+none
+
+TRAINING:
+0 fits started
+
+FINAL TEST:
+0 sources attempted
+
+Scientific inference:
+0
+
+Scientific analysis:
+0
+
+============================================================
+17. DO NOT RESUME SCIENCE IN THIS TURN
+============================================================
+
+This recovery turn ends after adoption verification.
+
+No source 14129 or 14130 collection.
+
+No seal.
+
+No training.
+
+The purpose of this turn is to establish that the existing source 14128
+scientific evidence can be truthfully adopted without fabricating the missing
+outer lifecycle.
+
+============================================================
+18. GIT / PRESERVATION
+============================================================
+
+Commit only:
+
+- author recovery approval archive,
+- versioned recovery authority/amendment,
+- recovery implementation,
+- pure tests,
+- recovery verification report,
+- append-only recovery metadata/event,
+- required small provenance bindings.
+
+Do not commit large scientific payloads if the existing frozen provenance model
+keeps them local.
+
+Never:
+
+git add .
+
+Suggested commit:
+
+"Recover Stage 1 source 14128 accounting"
+
+Push to private research/main.
+
+Verify exact live remote HEAD.
+
+============================================================
+19. FINAL RESPONSE
+============================================================
+
+Then STOP.
+
+Report FACT:
+
+REPOSITORY
+- new commit SHA
+- remote research/main verification
+
+14128 VERIFICATION
+- inner claim verified yes/no
+- inner completion verified yes/no
+- environment closed yes/no
+- inner worker reaped yes/no
+- inner exit code
+- branch-record completeness
+- model inference calls
+- payload hash preservation
+- current outer PID presence/absence
+
+UNKNOWN LIFECYCLE
+- outer terminal originally present: no
+- original outer exit code: UNKNOWN
+- original outer reap status: UNKNOWN
+- confirmation none was fabricated
+
+RECOVERY
+- amendment path/hash
+- recovery event path/hash
+- recovery status
+- source rerun: no
+- replacement: no
+- scientific bytes regenerated: no
+
+TESTS
+- total tests
+- PASS/FAIL
+
+POST-RECOVERY ACCOUNTING
+- TRAIN terminal count
+- VALIDATION normal terminal count
+- VALIDATION recovered-accounting count
+- VALIDATION unattempted count
+- active assignment status
+
+CONFIRM ZERO NEW SCIENCE
+- MuJoCo scientific executions
+- source 14128 reruns
+- source 14129 attempts
+- source 14130 attempts
+- model fits
+- inference calls
+- analyses
+- manuscript changes
+
+STOP for author review before resuming validation 14129–14130.

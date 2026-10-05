@@ -1,0 +1,156 @@
+schema: mise.D.stage1.accounting-recovery-authority.v1
+status: ACCOUNTING_RECOVERY_AUTHORIZED_FOR_SOURCE_14128_ONLY
+baseline_repository_head: 3e522d1776f44d0db7b421742bc0c0a678b735e0
+original_stage1_authority:
+  bytes: 7189
+  path: eval/research/reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml
+  sha256: f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420
+review_protocol:
+  bytes: 59149
+  path: eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+  sha256: 71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2
+source_freeze:
+  bytes: 30739
+  path: eval/research/reviewer_round2_d_source_freeze_v3.json
+  sha256: bf4411238bcf859e3454a6f621502ac59704168952c0611f65c42f6f7ac172b8
+ledger:
+  root: artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger
+  prefix_event_count: 383
+  head_sha256: fb0bbcb65791f76275b7b74d2d6743e5fe376edd52ee9617d3bb8a7c5c6e7fd6
+  claim:
+    bytes: 1146
+    path: artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/000382.json
+    sha256: dac36f39e7565c35049494df20a5eaa3e5b98c956bb07a15d8f1a54eeea911d7
+  start:
+    bytes: 661
+    path: artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/000383.json
+    sha256: fb0bbcb65791f76275b7b74d2d6743e5fe376edd52ee9617d3bb8a7c5c6e7fd6
+approval:
+  path: docs/research/reviewer-round2-experiment-d-stage1-accounting-recovery-approval-v1.txt
+  sha256: 531d29dcdf3c0c5a34451bf0d30e636137c590bf213e24ca97d7a8cd62e20615
+  bytes: 15612
+approval_original_attachment_sha256: a5b7ee5217ff6c1e56805581fc90249f79c8c9888fb4928e4e6fab2038f13de9
+approval_original_exact_text_location: before_audit.approval_exact_text
+before_audit:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_accounting_recovery_before_v1.json
+  sha256: 01f257bcf3b9c98e7abb75541bd9808b0a833c990ddef5c3509fdd1894c47500
+  bytes: 226683
+pure_test_report:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_accounting_recovery_tests_v1.json
+  sha256: 3c71a1ae5d97a4fccdb9e74a890fdcf0ae479c34f255c4abccd42098f4e83de9
+  bytes: 12190
+recovery_source_sha256:
+  src/mise/reviewer_round2_d_stage1_accounting_recovery.py: 38ee18abaef52d58fd2abe39f44b8477fc7e19dc8179cd3386d54ea2dbc4ac9d
+  src/mise/reviewer_round2_d_stage1_recovery_evidence.py: 4e2f51a635df7a2f5fc38b95f25c29d05015ee8b5cf2cbd08cf6d7bdc699650e
+  scripts/recover_reviewer_round2_d_stage1_accounting_v1.py: d75ca282f997ee7b62dbe1729551d79a25264f393560abbade2b63665f3f8160
+  scripts/test_reviewer_round2_d_stage1_accounting_recovery_v1.py: 8502f21797f03eb3e69dfdeeceaab2f983619810cba59078825c069b343cf32f
+  tests/test_reviewer_round2_d_stage1_recovery_ordering.py: aebf5ab59e7d796d9912cdb6c76760627964edac573bf342e1bda5f5aeb1662e
+  tests/test_reviewer_round2_d_stage1_recovery_evidence.py: 93bb6f9e3542eaeb9291c739d8188275d11fdcf052c421be6173d321e3c5e61e
+  tests/test_reviewer_round2_d_stage1_accounting_recovery_v1.py: 5c865090b65ab29b97e02fbbdeca5026a2bc39737a13cc74b066310666a10337
+  tests/test_reviewer_round2_d_stage1_recovery_cli.py: e42adaa91bf584d81ea315dce4f576b347c9e8fa480fe0984d529de0933726e5
+scope:
+  operation: D1_VALIDATION_COLLECTION
+  source_seed: 14128
+  assignment_id: source_14128
+  output: data/reviewer_round2_experiment_d_v1/sources/source_14128
+verified_existing_inner_collection_inventory:
+- bytes: 204
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/claim.json
+  sha256: 840f31ffab2188aea7f41203c78e1950296280c095ab1af78a56b324891720f5
+- bytes: 442
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/completion.json
+  sha256: 962e5d3a009bc1bad1441a2b662bc6fdb6c1a69dc151295d3baa9788da521826
+- bytes: 37233
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/native_rgb/61a22e1b7067c5d26536330a.png
+  sha256: f50bfb791c9b55c40f1d7722a6d64cc7f0a9d8ce2ac8ccbfd5fdf2b978278339
+- bytes: 34501
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/native_rgb/83212cd88fdcbe52bddf017c.png
+  sha256: b99b4e40ec188b14aac263198c2ca2de38d207793b7c628ae1b8679c6eca8444
+- bytes: 36733
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/native_rgb/83c5b851f48eb1ac1477538c.png
+  sha256: 797ac0bfd8d7d02d87a5b2158dfa72cc94fb6ae9f5a4802e480281ca6a25f79e
+- bytes: 34753
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/native_rgb/edf4b4dce896e6749996ab1c.png
+  sha256: 83725170d01d216196c0e00de51842bd285e13a73883e11c19f9682fc84374eb
+- bytes: 523
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/parent_exit.json
+  sha256: a1a26c94db3919a8e8f30f4de382dd576c428be261e7ed10f95bc9d00afbfe43
+- bytes: 9302
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/records.json
+  sha256: a41117da352d78d65afdd4dc9fc39b3b7d72a168bd2d87590e7047c52ce12df0
+- bytes: 221914055
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/snapshot_B3.pkl.gz
+  sha256: aecee82bd79dcde01c045f6034111c7dfdfc114c80f88640263e2ad2ddd15c35
+- bytes: 222246432
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/snapshot_B5.pkl.gz
+  sha256: 344f179be10bb6904faca3e96ffc2767ab24d9692232f85fc3a921a74e72555e
+- bytes: 37220
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/source_B3.png
+  sha256: 58f1ee489a8bb33279e08ebe3754c5fac8dfd090d3a8744b89a514b3de8aedfa
+- bytes: 34516
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/source_B5.png
+  sha256: 6aadf51416a3cbe23e7cd47966feb9af271df1178fd1e542ffe671fac343f2e7
+- bytes: 2077426
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/source_trace.json
+  sha256: ab66258ee837c6a578a5d8a32c2b27e4bf78a9d140dccea9007e708e8cb9cbe5
+- bytes: 64
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/started.json
+  sha256: 09085ad5d0ce7bc9d96b3fe6318282ed09e2c3d87474a93eba55e67c715d9b3b
+- bytes: 33732
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/states/61a22e1b7067c5d26536330a.json
+  sha256: 1a91f60c422ea0e441bec011f04135f1702b215d6bd6c3eb8db87f9187093141
+- bytes: 19696
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/states/83212cd88fdcbe52bddf017c.json
+  sha256: 45168550837535ae11dccce688fb4fbfb679638f672a0e4fa71b1098f7463f4f
+- bytes: 34111
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/states/83c5b851f48eb1ac1477538c.json
+  sha256: e2b79810b99e96874a5060f3deaf87d5b821bc59faa0cccfaa22361b0453734e
+- bytes: 19372
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/states/edf4b4dce896e6749996ab1c.json
+  sha256: aad32709fe147e2d31dfe53bb9a6c9d9801e2e050cfd632e92044e3e74303958
+- bytes: 0
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/stderr.log
+  sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+- bytes: 0
+  path: data/reviewer_round2_experiment_d_v1/sources/source_14128/stdout.log
+  sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+pre_recovery_process_absence_check:
+  observed_utc: '2026-10-05T10:25:36.001281+00:00'
+  outer_pid: 993283
+  outer_status: CURRENTLY_NOT_RUNNING
+  inner_worker_pid: 993366
+  inner_status: CURRENTLY_NOT_RUNNING
+  task_worker_pids: []
+  historical_outer_exit_proven: false
+  fresh_absence_check_required_at_verification_and_adoption: true
+original_outer_terminal_record_present: false
+original_outer_exit_code: null
+original_outer_exit_status: UNKNOWN_NOT_DURABLY_RECORDED
+original_outer_reap_status: UNKNOWN_NOT_DURABLY_RECORDED
+original_outer_wall_seconds: null
+allows_accounting_adoption_only: true
+scientific_execution_authorized: false
+execution_authorized: false
+training_authorized: false
+study_collection_authorized: false
+model_inference_authorized: false
+scientific_analysis_authorized: false
+source_rerun_authorized: false
+replacement_authorized: false
+scientific_output_regeneration_authorized: false
+validation_14129_14130_resumption_authorized: false
+train_validation_seal_authorized: false
+manuscript_changes_authorized: false
+stop_after_accounting_adoption_verification: true
+continuation_requires_separate_author_resumption: true
+scientific_accounting_semantics:
+  scientific_source_collection_evidence: GENERATED_EXISTING_VERIFIED_COLLECTION
+  terminal_assignment_accounting: SATISFIED_BY_AUTHORIZED_ACCOUNTING_RECOVERY
+  outer_coordinator_lifecycle: UNKNOWN
+  lifecycle_classification: RECOVERED_GENERATED_OUTER_LIFECYCLE_UNKNOWN
+preservation:
+  original_ledger_events_modified: false
+  original_stage1_implementation_modified: false
+  scientific_payload_bytes_modified: false
+  large_scientific_payloads_remain_local_hash_bound: true
+compatibility_boundary: New recovery-aware accounting APIs only; original V1 coordinator and runtime authority remain unchanged. No scientific execution path is enabled in this amendment.
