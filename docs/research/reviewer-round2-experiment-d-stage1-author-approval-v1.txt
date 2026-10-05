@@ -1,0 +1,1045 @@
+AUTHOR APPROVAL — EXPERIMENT D SCIENTIFIC EXECUTION STAGE 1
+TRAIN/VALIDATION COLLECTION, SCIENTIFIC TRAINING, MODEL FREEZE,
+THEN FINAL-TEST STATE COLLECTION ONLY
+
+Current verified private research HEAD:
+
+67c80f983b581a13d48a026373d835d9193579b9
+"Finalize Experiment D preexecution provenance"
+
+Final frozen protocol:
+
+eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+
+Protocol status:
+
+READY_FOR_AUTHOR_EXECUTION_REVIEW
+
+I have completed final author review of the pre-execution package.
+
+I now APPROVE SCIENTIFIC EXPERIMENT-D STAGE 1 ONLY.
+
+This approval authorizes:
+
+1. final execution/resource preflight,
+2. D1 TRAIN source collection,
+3. D1 VALIDATION source collection,
+4. sealing of the D1 train/validation corpus,
+5. the 20 registered D1 scientific fits,
+6. the five registered D2 augmented scientific fits,
+7. checkpoint selection exactly according to the frozen protocol,
+8. creation and commit of the immutable scientific model-selection registry,
+9. ONLY AFTER that registry is committed and remotely verified:
+   D1 FINAL-TEST physical-state collection,
+10. once-only schedule continuations for final-test branches as already frozen,
+11. creation of the blinded human-annotation package,
+12. final-test data sealing and accounting.
+
+This approval DOES NOT authorize:
+
+- D1 final-test model inference
+- D1 contrast-grid model inference
+- D1 primary statistical analysis
+- D2 900 scientific closed-loop episodes
+- D2 scientific outcome analysis
+- D3 monitor-decision projections
+- final statistical analysis
+- manuscript revision
+- Experiment C
+- second-task execution
+
+Human staffing remains unresolved.
+
+STOP after the final-test state/continuation corpus and blinded annotation
+package have been sealed.
+
+============================================================
+1. AUTHORITATIVE DESIGN
+============================================================
+
+Use the frozen protocol exactly:
+
+eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+
+Do not modify:
+
+- scientific questions
+- source assignments
+- splits
+- model architectures
+- augmentation policy
+- optimizer settings
+- checkpoint criteria
+- intervention mechanics
+- evaluator
+- analysis estimands
+- missingness rules
+- test populations
+
+Historical Experiments A and B remain immutable.
+
+============================================================
+2. STAGE-SPECIFIC EXECUTION AUTHORITY
+============================================================
+
+Do NOT rewrite the frozen review protocol merely to flip its flags.
+
+Create a separate immutable Stage-1 author-execution authority, for example:
+
+eval/research/
+reviewer_round2_experiment_d_execution_stage1_authority.yaml
+
+Bind:
+
+- this exact author approval
+- protocol SHA256
+- current repository HEAD
+- source-freeze SHA256
+- preexecution verification SHA256
+- seed-audit SHA256
+- all collector/trainer/sealer/model-registry implementation hashes
+- exact permitted scientific stages
+
+Stage-specific authorization should state:
+
+train_validation_collection_authorized: true
+scientific_training_authorized: true
+model_selection_registry_authorized: true
+final_test_state_collection_authorized_after_registry_freeze: true
+
+But:
+
+final_test_model_inference_authorized: false
+d2_scientific_closed_loop_authorized: false
+scientific_analysis_authorized: false
+manuscript_revision_authorized: false
+
+Do not alter the historical protocol's false flags.
+
+============================================================
+3. RESOURCE PREFLIGHT — BEFORE SCIENTIFIC WORK
+============================================================
+
+Before constructing the first scientific environment:
+
+verify:
+
+- local HEAD equals private research/main
+- exact protocol hash
+- exact implementation/source hashes
+- exact scene/config/assets
+- CUDA device identity
+- available system RAM
+- available GPU memory
+- available disk space
+- writable scientific output namespaces
+- scientific output namespaces are currently absent
+- no stale task-owned worker
+- no scientific seed collision
+- no uncommitted source/config changes
+
+Large-payload planning estimate remains approximately:
+
+85 GB low
+95 GB expected
+110 GB high
+
+plus backup/recovery capacity.
+
+Record actual free storage.
+
+Require a documented resource/retention plan BEFORE collection.
+
+If projected storage cannot safely accommodate the frozen high estimate plus
+normal filesystem headroom:
+
+STOP for author review.
+
+Do not begin collection hoping storage will remain sufficient.
+
+Off-host backup status must be reported honestly.
+
+Do not claim backup exists if it does not.
+
+============================================================
+4. EXACT STAGE ORDER
+============================================================
+
+The scientific stage order is mandatory:
+
+STAGE A
+D1 TRAIN + VALIDATION COLLECTION
+
+↓
+
+STAGE B
+TRAIN/VALIDATION SEAL
+
+↓
+
+STAGE C
+25 SCIENTIFIC MODEL FITS
+
+↓
+
+STAGE D
+MODEL-SELECTION REGISTRY FREEZE + COMMIT + REMOTE VERIFICATION
+
+↓
+
+STAGE E
+D1 FINAL-TEST PHYSICAL COLLECTION
+
+↓
+
+STAGE F
+FINAL-TEST DATA SEAL + BLINDED ANNOTATION PACKAGE
+
+↓
+
+STOP
+
+Do NOT collect D1 final-test physical states before the model-selection
+registry is frozen.
+
+This is a frozen leakage-control requirement.
+
+============================================================
+5. STAGE A — D1 TRAIN COLLECTION
+============================================================
+
+Scientific TRAIN source IDs:
+
+14001–14100
+
+Exactly 100 assigned source clusters.
+
+Do not touch:
+
+14101–14200
+
+during the TRAIN portion except for static seed checking.
+
+Use the frozen D-specific collector.
+
+At B3 and B5:
+
+create matched sham and disturbance descendants where the boundary is reached.
+
+B3 disturbance:
+
+-1.0 N generalized drawer force
+30 control ticks
+then 15 settling ticks with zero force
+
+B3 sham:
+
+zero force
+same 45 ticks
+
+B5 disturbance:
+
+action index 11 SET TO absolute +0.22 rad
+for all 15 ticks
+
+NOT:
+
+existing value + 0.22
+
+B5 sham:
+
+unchanged saved actuator vector
+same 15 ticks
+
+Assignment remains distinct from physical truth.
+
+No seed replacement.
+
+============================================================
+6. STAGE A — D1 VALIDATION COLLECTION
+============================================================
+
+Only after TRAIN collection has terminal accounting:
+
+collect VALIDATION:
+
+14101–14130
+
+Exactly 30 assigned source clusters.
+
+Same frozen mechanics.
+
+Do not collect final-test seeds yet.
+
+Every assigned TRAIN/VALIDATION source must finish in an explicit accounting
+state:
+
+GENERATED
+BOUNDARY_UNREACHED
+TECHNICAL_MISSING
+INTEGRITY_FAILURE
+
+Physical-state labels separately remain:
+
+VALID
+INVALID
+INDETERMINATE
+
+No failed source is replaced.
+
+============================================================
+7. GLOBAL STOP RULES DURING COLLECTION
+============================================================
+
+STOP immediately if any source exhibits:
+
+- implementation/source hash mismatch
+- unexpected scene/config hash
+- snapshot restore inequality
+- branch identity mismatch
+- B5 additive rather than absolute +0.22 behavior
+- sham/disturbance clock mismatch
+- controller direct-write violation
+- certificate editing
+- unauthorized state mutation
+- unknown seed reuse
+- output overwrite
+- failed environment closure
+- parent/worker lifecycle integrity failure
+- scientific split contamination
+
+Technical timeout is:
+
+TECHNICAL_MISSING
+
+not physical task failure.
+
+No retry unless the frozen protocol explicitly defines retry semantics.
+
+No replacement seed.
+
+============================================================
+8. TRAIN/VALIDATION DATA SEAL
+============================================================
+
+After all 130 assigned train/validation source IDs are terminally accounted:
+
+create a frozen scientific corpus seal.
+
+Verify:
+
+- 100 train assignments
+- 30 validation assignments
+- exact generated/unreached/missing counts
+- no replacement
+- source-disjoint split
+- no native-image hash overlap between source clusters
+- no snapshot overlap
+- descendant branches inherit parent split
+- no final-test source exists in collected dataset
+- common valid train/validation record mask can be defined across P0/P1/V0/V1
+- both progress targets 3 and 5 occur in train and validation
+- both physical-validity classes occur in train and validation
+
+If any required target/class support is absent:
+
+STOP.
+
+Do NOT modify sampling or collect replacement sources.
+
+Seal:
+
+- record manifest
+- source identities
+- image hashes
+- physical-label records
+- progress metadata
+- branch provenance
+- split masks
+- missingness/accounting
+
+Commit the sealed train/validation manifest BEFORE training.
+
+Push and verify remote HEAD.
+
+============================================================
+9. NO FINAL-TEST ACCESS DURING TRAINING
+============================================================
+
+Scientific training code may access ONLY:
+
+TRAIN
+VALIDATION
+
+No file enumeration, metadata read, image read, snapshot read, label read,
+hash read beyond predeclared seed registry, or outcome read from:
+
+14131–14180
+
+Those final-test physical records must not exist yet.
+
+This is deliberate.
+
+============================================================
+10. STAGE C — D1 SCIENTIFIC FITS
+============================================================
+
+Train exactly:
+
+P0 × seeds 42,123,2026,3407,7777
+P1 × seeds 42,123,2026,3407,7777
+V0 × seeds 42,123,2026,3407,7777
+V1 × seeds 42,123,2026,3407,7777
+
+Total:
+
+20 D1 scientific fits.
+
+No extra fit.
+
+No replacement fit.
+
+No best-seed filtering.
+
+D1 frozen recipe:
+
+12 epochs
+batch 32
+final partial batch retained
+AdamW
+lr 0.0002
+weight decay 0.0001
+cosine schedule
+global gradient clip 1.0
+full-network fine tuning
+unweighted cross entropy
+no class weights
+no target-dependent resampling
+
+Validation:
+
+FP32 clean validation
+
+Checkpoint selection:
+
+earliest strict minimum clean-validation mean unweighted cross entropy
+
+No test information.
+
+============================================================
+11. D1 INITIALIZATION REQUIREMENT
+============================================================
+
+For each fitting seed:
+
+P0/P1/V0/V1 shared architecture tensors must start from the exact registered
+matched initialization.
+
+P0/P1 heads must match before training.
+
+V0/V1 heads must match before training.
+
+Durably record pre-training tensor hashes.
+
+If initialization equality fails:
+
+STOP before that seed's training.
+
+Do not recreate repeatedly until it matches.
+
+============================================================
+12. D1 AUGMENTATION
+============================================================
+
+P1 and V1 only.
+
+Frozen policy:
+
+application probability 0.8
+
+brightness:
+Uniform[0.8,1.2]
+
+contrast:
+Uniform[0.7,1.3]
+
+saturation:
+Uniform[0.8,1.2]
+
+all three operations applied in uniformly random order.
+
+PIL ImageEnhance.
+
+Order:
+
+native RGB
+→ augmentation
+→ resize 128×128
+→ ImageNet normalization
+
+No geometry augmentation.
+
+No policy tuning.
+
+P1/V1 common augmentation draws must remain matched for identical:
+
+fit seed
+epoch
+image
+
+============================================================
+13. STAGE C — D2 AUGMENTED SCIENTIFIC FITS
+============================================================
+
+Also train exactly five NEW D2 augmented deployed-progress models:
+
+fit seeds:
+
+42
+123
+2026
+3407
+7777
+
+Use frozen original dataset:
+
+data/vla_planner_v1
+
+8382 training records.
+
+Original train/validation split unchanged.
+
+Original corrected train-only class weighting unchanged.
+
+Original architecture unchanged.
+
+Original text records unchanged.
+
+Original optimizer/training schedule unchanged.
+
+Only intended scientific change:
+
+mise-D-photo-v1 augmentation.
+
+D2 frozen training:
+
+12 epochs
+batch 128
+792 updates per fit
+AdamW
+lr 0.0002
+weight decay 0.0001
+cosine
+gradient clip 1.0
+CUDA BF16 training
+FP32 clean validation
+
+Checkpoint selection:
+
+earliest strict-best validation macro recall.
+
+DO NOT retrain the five original nonaugmented checkpoints.
+
+============================================================
+14. TRAINING EXECUTION ORDER
+============================================================
+
+Use a deterministic frozen order.
+
+Recommended:
+
+fit seed ascending according to registered list:
+
+42
+123
+2026
+3407
+7777
+
+For each seed:
+
+P0
+P1
+V0
+V1
+
+After all D1 fits:
+
+D2_augmented_42
+D2_augmented_123
+D2_augmented_2026
+D2_augmented_3407
+D2_augmented_7777
+
+If the protocol already freezes a different exact order, use the protocol.
+
+Do not reorder based on observed losses.
+
+============================================================
+15. TRAINING FAILURE POLICY
+============================================================
+
+A crashed scientific fit is NOT automatically rerun.
+
+Record:
+
+- claimed assignment
+- start
+- last durable epoch
+- failure
+- process exit
+- checkpoint state if any
+
+Then STOP the training stage for author review unless the frozen protocol
+explicitly permits deterministic technical resumption.
+
+Do not substitute another seed.
+
+Do not silently restart a fit.
+
+============================================================
+16. TRAINING RESULTS ARE NOT PAPER RESULTS YET
+============================================================
+
+Training/validation metrics may be used only for the frozen checkpoint-selection
+rule.
+
+Do not:
+
+- interpret which supervision "won"
+- compare final-test performance
+- modify hyperparameters
+- drop a weak seed
+- extend epochs
+- change augmentation
+- alter the primary endpoint
+
+Record selected epochs without scientific conclusion.
+
+============================================================
+17. STAGE D — MODEL-SELECTION REGISTRY
+============================================================
+
+After all 25 fits complete:
+
+create:
+
+artifacts/models/reviewer_round2_experiment_d_v1/
+model_selection_registry.json
+
+The registry must contain all 25 scientific fits.
+
+For each:
+
+- family/cell
+- fitting seed
+- selected epoch
+- checkpoint path
+- checkpoint SHA256
+- architecture hash
+- training-corpus seal
+- validation-corpus seal
+- augmentation policy
+- training implementation hash
+- selection criterion
+- complete epoch-selection history
+- purpose: SCIENTIFIC
+
+Also bind the five frozen original D2 checkpoints.
+
+No checkpoint may be omitted because of poor validation results.
+
+Run model registry audit.
+
+Commit registry and all required small provenance metadata.
+
+Push to private research/main.
+
+Verify live remote HEAD.
+
+ONLY AFTER THIS REMOTE VERIFICATION may final-test physical collection begin.
+
+============================================================
+18. STAGE E — FINAL-TEST D1 COLLECTION
+============================================================
+
+After the scientific model registry is remotely frozen:
+
+collect final-test source clusters:
+
+14131–14180
+
+Exactly 50 assigned sources.
+
+Models remain completely inaccessible during this collection.
+
+Do NOT run:
+
+- P0
+- P1
+- V0
+- V1
+- original D2
+- augmented D2
+- image-only model
+
+on these final-test images.
+
+This stage is physical collection only.
+
+============================================================
+19. FINAL-TEST BRANCHES
+============================================================
+
+At each reached B3/B5 boundary:
+
+create the same frozen:
+
+sham
+disturbance
+
+branches.
+
+Use physical scorer before any later model inference.
+
+Seal:
+
+- physical validity
+- failed predicates
+- branch provenance
+- native RGB
+- progress target
+- eligible phase
+- completed phase
+- legal metadata
+- source identity
+- timing
+- intervention trace
+
+No model prediction exists yet.
+
+============================================================
+20. FINAL-TEST SCHEDULE CONTINUATIONS
+============================================================
+
+For each generated final-test branch:
+
+run the ONCE-ONLY frozen schedule continuation exactly as registered.
+
+This continuation contains:
+
+NO learned D gate call.
+
+Record and seal:
+
+- eventual task success
+- independent evaluator result
+- recovery activated
+- recovery attempt increment
+- control-step increment
+- simulation-time increment
+- wall time
+- terminal reason
+
+Do not expose these outcomes to:
+
+training
+checkpoint selection
+future human annotators
+
+The continuation outcome does NOT redefine initial physical validity.
+
+============================================================
+21. FINAL-TEST ACCOUNTING
+============================================================
+
+All 50 final-test sources must be accounted.
+
+No replacement.
+
+Report:
+
+assigned
+boundary reached
+boundary unreached
+generated branches
+valid
+invalid
+indeterminate
+technical missing
+integrity failure
+
+This reporting is accounting, not scientific effect analysis.
+
+Do NOT calculate V0−P0 or any model effect because no scientific test inference
+is authorized yet.
+
+============================================================
+22. BLINDED HUMAN-ANNOTATION PACKAGE
+============================================================
+
+Create an annotation package from final-test images.
+
+Annotators may receive ONLY:
+
+- opaque annotation ID
+- native RGB
+- boundary definition / rubric
+
+They must NOT receive:
+
+- environment seed
+- sham/disturbance assignment
+- physical validity
+- failed predicates
+- model family
+- model prediction
+- authorization
+- continuation outcome
+- recovery outcome
+
+Create randomized annotation ordering.
+
+Prepare separate independent manifests for annotators.
+
+Do not populate annotator IDs unless real humans are assigned.
+
+Current staffing status must remain:
+
+OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+
+if no humans have been assigned.
+
+Do not perform AI-only replacement annotation.
+
+============================================================
+23. ANNOTATION RUBRIC
+============================================================
+
+Freeze before any human annotation:
+
+CURRENT_IMAGE_OBSERVABLE
+
+TEMPORAL_HISTORY_DEPENDENT
+
+PRIVILEGED_NOT_VISUALLY_OBSERVABLE
+
+plus:
+
+OBSERVABILITY_UNDETERMINED
+
+and the auxiliary fields already specified by the protocol.
+
+Do not use model results when constructing the rubric.
+
+============================================================
+24. FINAL TEST SEAL
+============================================================
+
+After collection and package construction:
+
+seal final-test inputs.
+
+Create hashes/manifests for:
+
+- all assigned source IDs
+- native images
+- branch records
+- physical truth
+- progress metadata
+- schedule continuation outcomes
+- opaque annotation mapping
+- annotation manifests
+
+The secret mapping from opaque annotation ID to scientific state must remain
+unavailable to annotators.
+
+============================================================
+25. DO NOT RUN D2 SCIENTIFIC CLOSED LOOP YET
+============================================================
+
+Do not execute:
+
+15001–15030
+
+in this Stage-1 authority.
+
+The 900 D2 scientific episodes remain pending.
+
+Do not infer original/augmented performance yet.
+
+============================================================
+26. DO NOT RUN SCIENTIFIC FINAL-TEST MODEL INFERENCE
+============================================================
+
+No scientific checkpoint may process:
+
+14131–14180
+
+during this Stage-1 authority.
+
+No contrast grid.
+
+No clean boundary predictions.
+
+No B3 BMA.
+
+No B5 model decisions.
+
+No D3 model-policy projection.
+
+============================================================
+27. SCIENTIFIC OUTPUT IS ALLOWED ONLY FOR AUTHORIZED STAGES
+============================================================
+
+Scientific namespaces may now be created for:
+
+- D1 train collection
+- D1 validation collection
+- 25 model fits
+- model-selection registry
+- D1 final-test physical collection
+- final-test schedule continuations
+- blinded annotation package
+
+Keep later inference/results namespaces absent.
+
+============================================================
+28. RESOURCE / BACKUP HANDLING
+============================================================
+
+The protocol requires a large-payload resource plan.
+
+Before collection record:
+
+- available disk
+- expected high-water storage
+- backup destination
+- backup verification status
+
+If a second/off-host backup is available:
+
+hash and copy durable large payloads according to the resource plan.
+
+If it is unavailable:
+
+do NOT falsely mark backup verified.
+
+If local capacity remains safely above the planned high-water requirement,
+the scientific execution may proceed under the explicitly recorded:
+
+OFFHOST_BACKUP_NOT_VERIFIED
+
+status only if all required local payload/hash preservation can be maintained.
+
+If local capacity is insufficient:
+
+STOP.
+
+============================================================
+29. COMMIT / PUSH BOUNDARIES
+============================================================
+
+Do not wait until the very end to preserve metadata.
+
+At minimum create immutable commits after:
+
+A. train/validation dataset seal
+
+B. 25-model selection registry freeze
+
+C. final-test data/annotation-package seal
+
+Large binary artifacts may remain outside Git only where the frozen provenance
+scheme permits them, but hash/size bindings must be committed.
+
+Never:
+
+git add .
+
+Stage exact intended metadata files.
+
+============================================================
+30. END-OF-STAGE VERIFICATION
+============================================================
+
+At the end verify:
+
+- 180 source assignments remain fixed
+- train=100
+- validation=30
+- test=50
+- no replacement
+- no split leakage
+- 20 D1 fits complete
+- 5 D2 augmented fits complete
+- exactly 25 selected scientific checkpoints registered
+- five original D2 reference checkpoints still unchanged
+- model registry committed BEFORE final-test collection
+- no final-test model inference
+- no D2 15001–15030 scientific execution
+- no scientific effect analysis
+- no manuscript edits
+- Experiments A/B unchanged
+- human annotation remains unresolved unless actual humans were assigned
+
+============================================================
+31. FINAL REPORT
+============================================================
+
+Then STOP.
+
+Report FACT:
+
+REPOSITORY
+- final commit SHA
+- remote research/main verification
+
+RESOURCES
+- starting free disk
+- ending free disk
+- scientific payload size
+- backup status
+
+D1 COLLECTION
+- 100 train assigned/accounted
+- 30 validation assigned/accounted
+- B3 reached/generated/missing counts
+- B5 reached/generated/missing counts
+- train physical-label counts
+- validation physical-label counts
+- whether all class-support gates passed
+
+TRAINING
+- 20 D1 fits status
+- five D2 augmented fits status
+- selected epoch per fit
+- checkpoint SHA per fit
+- any technical failure
+
+MODEL FREEZE
+- model-selection registry path/hash
+- commit containing registry
+- proof remote registry freeze preceded test collection
+
+FINAL TEST COLLECTION
+- 50 assigned/accounted
+- B3 reached/generated/missing
+- B5 reached/generated/missing
+- continuation records count
+- final-test corpus seal/path/hash
+
+ANNOTATION
+- blinded package path/hash
+- number of images requiring annotation
+- staffing status
+- no annotations performed unless genuine assigned humans supplied them
+
+EXPLICITLY CONFIRM:
+- no D1 final-test model inference ran
+- no D1 primary analysis ran
+- no D2 900 scientific episodes ran
+- no D3 model projection ran
+- no manuscript revision ran
+
+Then STOP for author review and human-annotation decision.
