@@ -1,0 +1,287 @@
+{
+  "approval_archive": {
+    "bytes": 19718,
+    "path": "docs/research/reviewer-round2-experiment-d-stage1-resumption-approval-v3.txt",
+    "sha256": "1bb8a0e2c13099752a08454d1537f844420ed7fee5bce830f913e551b7b5bd7b"
+  },
+  "archive_normalization": "CRLF to LF plus terminal newline; exact original text is preserved in exact_approval_text and SHA256",
+  "asset_hashes_verified": 13,
+  "authority": {
+    "bytes": 7189,
+    "path": "eval/research/reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml",
+    "sha256": "f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420"
+  },
+  "baseline_repository_head": "a08d797ede644f06bf6b71fad4acc707d780a1ec",
+  "exact_approval_text": "FINAL AUTHOR RESUMPTION \u2014 EXPERIMENT D SCIENTIFIC STAGE 1\r\n\r\nCurrent verified private research HEAD:\r\n\r\na08d797ede644f06bf6b71fad4acc707d780a1ec\r\n\"Add stage-specific Experiment D execution authority\"\r\n\r\nStage 1 authority:\r\n\r\neval/research/\r\nreviewer_round2_experiment_d_execution_stage1_authority_v2.yaml\r\n\r\nSHA256:\r\n\r\nf69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420\r\n\r\nStatus:\r\n\r\nSTAGE1_INTERFACE_READY_FOR_EXECUTION_REVIEW\r\n\r\nI have reviewed the Stage 1 authorization-interface repair and passing\r\npreflight.\r\n\r\nI NOW AUTHORIZE SCIENTIFIC EXPERIMENT-D STAGE 1 TO RESUME.\r\n\r\nUse the existing immutable Stage 1 authority exactly.\r\n\r\nDo NOT broaden its permissions.\r\n\r\n============================================================\r\n1. THIS RESUMPTION AUTHORIZES\r\n============================================================\r\n\r\nExecute only the operations already permitted by the Stage 1 authority:\r\n\r\nD1_TRAIN_COLLECTION\r\nD1_VALIDATION_COLLECTION\r\nTRAIN_VALIDATION_SEAL\r\nD1_TRAINING\r\nD2_AUGMENTED_TRAINING\r\nMODEL_SELECTION_REGISTRY\r\nD1_FINAL_TEST_COLLECTION\r\nD1_FINAL_TEST_SCHEDULE_CONTINUATION\r\nBLIND_ANNOTATION_EXPORT\r\nDATA_SEAL\r\nPROVENANCE_VERIFY\r\n\r\nAll ordering and durable barriers remain mandatory.\r\n\r\n============================================================\r\n2. THIS RESUMPTION DOES NOT AUTHORIZE\r\n============================================================\r\n\r\nRemain strictly forbidden:\r\n\r\nD1_FINAL_TEST_MODEL_INFERENCE\r\nD1_CONTRAST_RESPONSE_INFERENCE\r\nD2_SCIENTIFIC_CLOSED_LOOP\r\nD1_EFFECT_ANALYSIS\r\nD2_EFFECT_ANALYSIS\r\nD3_MODEL_POLICY_PROJECTION\r\nMANUSCRIPT_REVISION\r\nEXPERIMENT_C\r\nSECOND_TASK\r\n\r\nDo not weaken or reinterpret these denials.\r\n\r\nThe five historical generic protocol flags remain false.\r\n\r\n============================================================\r\n3. ARCHIVE THIS RESUMPTION\r\n============================================================\r\n\r\nBefore scientific execution, archive this author resumption as a new immutable\r\nauthority/evidence record.\r\n\r\nSuggested:\r\n\r\ndocs/research/\r\nreviewer-round2-experiment-d-stage1-resumption-approval-v3.txt\r\n\r\nand/or a machine-readable execution-resumption record.\r\n\r\nBind:\r\n\r\n- exact approval text\r\n- current HEAD\r\n- Stage 1 authority SHA256\r\n- frozen review protocol SHA256\r\n- current preflight SHA256\r\n- source freeze SHA256\r\n- seed preflight SHA256\r\n- current live private research/main identity\r\n\r\nDo NOT modify the existing Stage 1 authority.\r\n\r\nThis approval activates its already-defined permissions.\r\n\r\n============================================================\r\n4. REPEAT LIVE PREFLIGHT IMMEDIATELY BEFORE EXECUTION\r\n============================================================\r\n\r\nBefore source 14001 is constructed, recheck:\r\n\r\n- local HEAD equals live private research/main\r\n- clean tracked working tree\r\n- six unrelated untracked files remain untouched\r\n- Stage 1 authority SHA256\r\n- review protocol SHA256\r\n- all 217 frozen source bindings\r\n- all 13 asset hashes\r\n- package versions\r\n- scientific seed assignments\r\n- no seed collision\r\n- no stale task-owned worker\r\n- scientific namespaces are absent\r\n- sufficient storage remains\r\n- sufficient container-memory headroom\r\n- CUDA device identity/free memory\r\n- exact allowed/denied operation map\r\n\r\nRecord:\r\n\r\nbackup_status: OFFHOST_BACKUP_NOT_VERIFIED\r\n\r\nunless a real independently verified backup now exists.\r\n\r\nDo not represent shared NFS as verified off-host backup.\r\n\r\nIf any source/config/hash or seed discrepancy is found:\r\n\r\nSTOP before scientific work.\r\n\r\n============================================================\r\n5. FIXED SCIENTIFIC ORDER\r\n============================================================\r\n\r\nExecute exactly:\r\n\r\nPHASE A\r\nD1 TRAIN collection \u2014 14001\u201314100\r\n\r\nPHASE B\r\nD1 VALIDATION collection \u2014 14101\u201314130\r\n\r\nPHASE C\r\nTRAIN/VALIDATION seal and remote freeze\r\n\r\nPHASE D\r\n20 D1 scientific fits\r\n\r\nPHASE E\r\n5 D2 augmented scientific fits\r\n\r\nPHASE F\r\ncomplete model-selection registry\r\n\r\nPHASE G\r\nregistry commit + push + live remote verification\r\n\r\nPHASE H\r\nD1 FINAL TEST collection \u2014 14131\u201314180\r\n\r\nPHASE I\r\nonce-only schedule continuations for final-test generated branches\r\n\r\nPHASE J\r\nobservation seal + continuation-outcome seal\r\n\r\nPHASE K\r\nblinded annotation package\r\n\r\nPHASE L\r\nfinal Stage 1 provenance/accounting verification\r\n\r\nTHEN STOP.\r\n\r\nNo phase may be skipped or reordered.\r\n\r\n============================================================\r\n6. TRAIN COLLECTION\r\n============================================================\r\n\r\nAssignments:\r\n\r\n14001\u201314100\r\n\r\nExactly 100 source clusters.\r\n\r\nUse the frozen collector and Stage 1 bridge.\r\n\r\nFor each reached B3/B5 boundary use the frozen sham/disturbance mechanics.\r\n\r\nB3 disturbance:\r\n\r\n-1.0 N generalized drawer force\r\n30 control ticks\r\n15 zero-force settling ticks\r\n\r\nB3 sham:\r\n\r\nzero force\r\n45 matched ticks\r\n\r\nB5 disturbance:\r\n\r\nSET action index 11 TO absolute +0.22 rad\r\nfor all 15 ticks\r\n\r\nNOT:\r\n\r\nexisting target + 0.22\r\n\r\nB5 sham:\r\n\r\noriginal saved actuator target\r\nsame 15 ticks\r\n\r\nNo seed replacement.\r\n\r\nNo retry merely because a source does not produce a desired class.\r\n\r\n============================================================\r\n7. TRAIN TERMINAL ACCOUNTING GATE\r\n============================================================\r\n\r\nDo not start validation until all 100 TRAIN assignments have terminal durable\r\naccounting.\r\n\r\nUnattempted is not technical missing.\r\n\r\nPreserve every:\r\n\r\nclaim\r\nworker start\r\nPID\r\nsource result\r\nenvironment closure\r\ncompletion\r\nworker exit\r\nparent reap\r\n\r\nTechnical failure remains technical missing/integrity status according to the\r\nfrozen rules.\r\n\r\nDo not convert it to task failure.\r\n\r\n============================================================\r\n8. VALIDATION COLLECTION\r\n============================================================\r\n\r\nOnly after TRAIN 100/100 accounting passes:\r\n\r\ncollect:\r\n\r\n14101\u201314130\r\n\r\nExactly 30 validation source clusters.\r\n\r\nUse identical frozen mechanics.\r\n\r\nNo final-test source may be constructed yet.\r\n\r\n============================================================\r\n9. TRAIN/VALIDATION SEAL\r\n============================================================\r\n\r\nAfter 130/130 assigned train/validation sources are terminally accounted:\r\n\r\nrun the Stage 1 seal validator.\r\n\r\nRequire:\r\n\r\n- exact 100 TRAIN assignments\r\n- exact 30 VALIDATION assignments\r\n- no replacement\r\n- no cross-source snapshot identity duplication\r\n- no cross-source native/decoded/resized image leakage\r\n- no environment/source identity collision\r\n- descendants remain within source cluster\r\n- no TRAIN\u2194VALIDATION leakage\r\n- no within-TRAIN cross-source leakage\r\n- no within-VALIDATION cross-source leakage\r\n- no final-test scientific records exist\r\n\r\nAlso require class/target support:\r\n\r\nTRAIN:\r\nprogress target 3 present\r\nprogress target 5 present\r\nVALID present\r\nINVALID present\r\n\r\nVALIDATION:\r\nprogress target 3 present\r\nprogress target 5 present\r\nVALID present\r\nINVALID present\r\n\r\nIf any support requirement fails:\r\n\r\nSTOP.\r\n\r\nDo not collect replacement sources.\r\n\r\nDo not rebalance.\r\n\r\nDo not modify labels.\r\n\r\n============================================================\r\n10. REMOTE FREEZE THE TRAIN/VALIDATION SEAL\r\n============================================================\r\n\r\nCommit the train/validation seal and required small provenance metadata.\r\n\r\nStage exact files only.\r\n\r\nNever:\r\n\r\ngit add .\r\n\r\nPush to private research/main.\r\n\r\nVerify:\r\n\r\nlocal HEAD == live remote research/main\r\n\r\nand verify the exact committed seal bytes/hash.\r\n\r\nNo scientific fit may begin before this passes.\r\n\r\n============================================================\r\n11. TRAIN EXACTLY 20 D1 MODELS\r\n============================================================\r\n\r\nUse fixed order:\r\n\r\nP0 seed 42\r\nP1 seed 42\r\nV0 seed 42\r\nV1 seed 42\r\n\r\nP0 seed 123\r\nP1 seed 123\r\nV0 seed 123\r\nV1 seed 123\r\n\r\nP0 seed 2026\r\nP1 seed 2026\r\nV0 seed 2026\r\nV1 seed 2026\r\n\r\nP0 seed 3407\r\nP1 seed 3407\r\nV0 seed 3407\r\nV1 seed 3407\r\n\r\nP0 seed 7777\r\nP1 seed 7777\r\nV0 seed 7777\r\nV1 seed 7777\r\n\r\nExactly 20 fits.\r\n\r\nNo extra fits.\r\n\r\nNo rerun because of poor metrics.\r\n\r\n============================================================\r\n12. D1 FROZEN TRAINING CONTRACT\r\n============================================================\r\n\r\n12 epochs\r\nbatch size 32\r\nfinal partial batch retained\r\nAdamW\r\nlearning rate 0.0002\r\nweight decay 0.0001\r\ncosine scheduler\r\nglobal gradient clip 1.0\r\nfull-network fine tuning\r\nunweighted cross entropy\r\nno class weights\r\nno target-dependent resampling\r\n\r\nValidation:\r\n\r\nclean FP32\r\n\r\nSelection:\r\n\r\nearliest strict minimum clean-validation mean unweighted cross entropy\r\n\r\nDo not inspect final-test data.\r\n\r\n============================================================\r\n13. INITIALIZATION WITNESS\r\n============================================================\r\n\r\nFor each fitting seed verify before fitting:\r\n\r\nP0/P1/V0/V1 corresponding shared tensors match exactly as registered.\r\n\r\nP0/P1 heads match before fitting.\r\n\r\nV0/V1 heads match before fitting.\r\n\r\nPersist initialization hashes.\r\n\r\nIf mismatch occurs:\r\n\r\nSTOP before training that assignment.\r\n\r\nDo not regenerate repeatedly until a desired match appears.\r\n\r\n============================================================\r\n14. AUGMENTATION CONTRACT\r\n============================================================\r\n\r\nP1/V1 only.\r\n\r\nUse unchanged:\r\n\r\nmise-D-photo-v1\r\n\r\napplication probability:\r\n\r\n0.8\r\n\r\nbrightness:\r\nUniform[0.8,1.2]\r\n\r\ncontrast:\r\nUniform[0.7,1.3]\r\n\r\nsaturation:\r\nUniform[0.8,1.2]\r\n\r\nuniform random operator order\r\n\r\nPIL ImageEnhance\r\n\r\nnative RGB\r\n\u2192 augmentation\r\n\u2192 bilinear resize 128\u00d7128\r\n\u2192 ImageNet normalization\r\n\r\nP1/V1 matching draws remain required for the same:\r\n\r\nfit seed\r\nepoch\r\nnative image identity\r\n\r\nNo tuning.\r\n\r\n============================================================\r\n15. TRAIN FIVE D2 AUGMENTED MODELS\r\n============================================================\r\n\r\nAfter all 20 D1 fits:\r\n\r\nD2_augmented seed 42\r\nD2_augmented seed 123\r\nD2_augmented seed 2026\r\nD2_augmented seed 3407\r\nD2_augmented seed 7777\r\n\r\nExactly five new scientific fits.\r\n\r\nUse:\r\n\r\ndata/vla_planner_v1\r\n\r\n8382 training records\r\n\r\nunchanged original split\r\n\r\nunchanged corrected train-only class weighting\r\n\r\nunchanged architecture\r\n\r\nunchanged command records\r\n\r\n12 epochs\r\nbatch size 128\r\n792 updates\r\nAdamW\r\nlr 0.0002\r\nweight decay 0.0001\r\ncosine\r\ngradient clip 1.0\r\nCUDA BF16 training\r\nFP32 clean validation\r\n\r\nCheckpoint selection:\r\n\r\nearliest strict-best validation macro recall.\r\n\r\nOnly intended scientific change:\r\n\r\nmise-D-photo-v1 augmentation.\r\n\r\nDo NOT retrain the five frozen original nonaugmented models.\r\n\r\n============================================================\r\n16. FIT FAILURE POLICY\r\n============================================================\r\n\r\nBefore every fit, publish the outer durable claim.\r\n\r\nIf a fit crashes:\r\n\r\n- preserve all partial evidence\r\n- record failure and exit\r\n- reap process\r\n- mark assignment terminal appropriately\r\n- STOP the scientific training queue\r\n\r\nDo NOT silently restart.\r\n\r\nDo NOT replace fitting seed.\r\n\r\nDo NOT reorder remaining fits.\r\n\r\nReturn for author review unless the immutable authority explicitly permits\r\ndeterministic continuation of the same claimed process state.\r\n\r\n============================================================\r\n17. DO NOT INTERPRET TRAINING RESULTS\r\n============================================================\r\n\r\nTraining/validation metrics are only for the frozen checkpoint-selection rule.\r\n\r\nDo not:\r\n\r\n- compare P versus V scientifically\r\n- conclude augmentation succeeded\r\n- change hyperparameters\r\n- extend training\r\n- exclude a weak seed\r\n- inspect final-test performance\r\n- upgrade paper claims\r\n\r\n============================================================\r\n18. BUILD COMPLETE MODEL-SELECTION REGISTRY\r\n============================================================\r\n\r\nAfter all 25 scientific fits complete:\r\n\r\ncreate the exact frozen registry.\r\n\r\nIt must directly contain all 25 scientific fits with:\r\n\r\n- cell/model family\r\n- fitting seed\r\n- purpose=SCIENTIFIC\r\n- train seal SHA\r\n- validation seal SHA\r\n- architecture hash\r\n- initialization witness\r\n- augmentation policy\r\n- complete training recipe\r\n- complete epoch history\r\n- checkpoint-selection rule\r\n- selected epoch\r\n- selected checkpoint path\r\n- selected checkpoint SHA256\r\n- trainer SHA256\r\n- runtime versions\r\n- terminal fit status\r\n\r\nAlso bind all FIVE historical original D2 reference checkpoints directly with:\r\n\r\nseed\r\npath\r\nSHA256\r\npurpose=FROZEN_ORIGINAL_REFERENCE\r\n\r\nNo model may be omitted because it performed poorly.\r\n\r\n============================================================\r\n19. REGISTRY REMOTE BARRIER\r\n============================================================\r\n\r\nValidate registry.\r\n\r\nCommit registry and small provenance.\r\n\r\nPush.\r\n\r\nVerify exact registry bytes/hash on live private research/main.\r\n\r\nOnly after:\r\n\r\nlocal HEAD == live remote HEAD\r\n\r\nand the registry barrier passes\r\n\r\nmay source 14131 be constructed.\r\n\r\nThis ordering is mandatory.\r\n\r\n============================================================\r\n20. FINAL-TEST PHYSICAL COLLECTION\r\n============================================================\r\n\r\nCollect:\r\n\r\n14131\u201314180\r\n\r\nExactly 50 assigned source clusters.\r\n\r\nScientific models must remain unavailable to collection workers.\r\n\r\nNo checkpoint load.\r\n\r\nNo model module import where isolation prohibits it.\r\n\r\nNo scientific model inference.\r\n\r\nUse the same frozen B3/B5 sham/disturbance mechanics.\r\n\r\nScore physical validity independently before any future model inference.\r\n\r\n============================================================\r\n21. FINAL-TEST ONCE-ONLY CONTINUATIONS\r\n============================================================\r\n\r\nFor every generated final-test branch, execute exactly the frozen once-only\r\nschedule continuation.\r\n\r\nNo learned D gate call.\r\n\r\nRecord:\r\n\r\n- initial physical validity\r\n- failed predicates\r\n- eventual task success\r\n- independent evaluator result\r\n- recovery activation\r\n- recovery-attempt increment\r\n- control-step increment\r\n- simulation-time increment\r\n- wall time\r\n- termination reason\r\n\r\nThese outcomes do not redefine initial validity.\r\n\r\n============================================================\r\n22. SEPARATE FINAL-TEST SEALS\r\n============================================================\r\n\r\nProduce:\r\n\r\nA. observation/model-input seal\r\n\r\nB. continuation-outcome seal\r\n\r\nKeep them separate.\r\n\r\nThe observation seal may contain:\r\n\r\nnative RGB\r\nboundary/progress metadata\r\nphysical truth\r\nsource/branch provenance\r\n\r\nThe outcome seal contains downstream continuation results.\r\n\r\nThe annotation exporter may consume A only.\r\n\r\nIt must prove it did not consume B.\r\n\r\n============================================================\r\n23. BLINDED ANNOTATION EXPORT\r\n============================================================\r\n\r\nGenerate the public package under:\r\n\r\nBLIND_ANNOTATION_EXPORT\r\n\r\npermission.\r\n\r\nScientific analysis remains false.\r\n\r\nPublic annotator package contains only:\r\n\r\n- opaque annotation ID\r\n- native RGB\r\n- boundary definition/rubric\r\n- blank annotation fields\r\n\r\nDo not expose:\r\n\r\nsource/environment identity\r\nassignment\r\nphysical truth\r\nfailed predicates\r\nmodel information\r\ncontinuation result\r\nrecovery result\r\n\r\nCreate independent randomized manifests as frozen.\r\n\r\nPrivate mapping remains permission-restricted.\r\n\r\nDo not fabricate human responses.\r\n\r\n============================================================\r\n24. HUMAN STAFFING\r\n============================================================\r\n\r\nRetain:\r\n\r\nOBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED\r\n\r\nunless genuine human annotators are explicitly supplied.\r\n\r\nDo not run AI annotation.\r\n\r\nDo not mark the observability-dependent primary analysis complete.\r\n\r\nPackage generation is allowed despite unresolved staffing.\r\n\r\n============================================================\r\n25. DO NOT EXECUTE D2 SCIENTIFIC CLOSED LOOP\r\n============================================================\r\n\r\nDo not touch D2 scientific environment seeds:\r\n\r\n15001\u201315030\r\n\r\nexcept static accounting/registry references.\r\n\r\nZero D2 scientific episodes must run in Stage 1.\r\n\r\n============================================================\r\n26. DO NOT RUN FINAL-TEST MODEL INFERENCE\r\n============================================================\r\n\r\nNo P0/P1/V0/V1/D2 model may process final-test D1 images.\r\n\r\nNo:\r\n\r\nclean prediction\r\ncontrast response\r\nBMA\r\nauthorization statistics\r\nV0\u2212P0 effect\r\nD3 monitor projection\r\n\r\nThese belong to the later execution stage.\r\n\r\n============================================================\r\n27. RESOURCE MONITORING\r\n============================================================\r\n\r\nRecheck resources periodically and before large stages.\r\n\r\nPreserve all scientific payloads append-only.\r\n\r\nCurrent backup status is:\r\n\r\nOFFHOST_BACKUP_NOT_VERIFIED\r\n\r\nDo not change that unless an actual independently verified backup is created.\r\n\r\nIf filesystem availability drops below the frozen safe-retention threshold:\r\n\r\nSTOP cleanly before starting a new source/fit.\r\n\r\nDo not delete previous scientific evidence to make space.\r\n\r\n============================================================\r\n28. COMMIT BOUNDARIES\r\n============================================================\r\n\r\nAt minimum commit/push after:\r\n\r\n1. TRAIN/VALIDATION seal\r\n\r\n2. model-selection registry\r\n\r\n3. FINAL TEST observation/outcome seals + annotation package metadata\r\n\r\nUse exact staging only.\r\n\r\nNever:\r\n\r\ngit add .\r\n\r\nLarge binary payloads may remain outside Git only according to the frozen\r\nhash/size provenance rules.\r\n\r\n============================================================\r\n29. END-OF-STAGE VERIFICATION\r\n============================================================\r\n\r\nAt the end require:\r\n\r\nD1 assignments:\r\n180 fixed\r\n\r\nTRAIN:\r\n100 assigned and terminally accounted\r\n\r\nVALIDATION:\r\n30 assigned and terminally accounted\r\n\r\nFINAL TEST:\r\n50 assigned and terminally accounted\r\n\r\nNo replacement seeds.\r\n\r\n20 D1 fits:\r\ncomplete or properly blocked/stopped if technical failure occurred\r\n\r\n5 D2 augmented fits:\r\ncomplete or properly blocked/stopped if technical failure occurred\r\n\r\nModel registry:\r\nall 25 fits + five original reference checkpoints\r\n\r\nRegistry:\r\ncommitted before final-test physical collection\r\n\r\nFinal-test scientific inference:\r\n0\r\n\r\nD2 scientific episodes:\r\n0\r\n\r\nScientific effect analyses:\r\n0\r\n\r\nD3 projections:\r\n0\r\n\r\nManuscript changes:\r\n0\r\n\r\nExperiment C:\r\nnot started\r\n\r\nSecond task:\r\nnot started\r\n\r\n============================================================\r\n30. FINAL REPORT\r\n============================================================\r\n\r\nThen STOP.\r\n\r\nReport FACT only.\r\n\r\nREPOSITORY\r\n- final commit SHA\r\n- remote research/main verification\r\n- commit containing train/validation seal\r\n- commit containing model registry\r\n- commit containing final-test seals/package\r\n\r\nRESOURCES\r\n- starting/ending disk availability\r\n- total new scientific payload size\r\n- local large-payload size\r\n- backup status\r\n- GPU used and peak observed memory if recorded\r\n\r\nTRAIN COLLECTION\r\n- 100 assigned\r\n- terminally accounted\r\n- B3 reached/generated/unreached/missing/integrity counts\r\n- B5 reached/generated/unreached/missing/integrity counts\r\n- VALID/INVALID/INDETERMINATE counts\r\n\r\nVALIDATION COLLECTION\r\n- 30 assigned\r\n- same accounting/count breakdown\r\n- class/target-support gate status\r\n\r\nTRAIN/VALIDATION SEAL\r\n- path\r\n- SHA256\r\n- leakage checks\r\n- remote-freeze proof\r\n\r\nTRAINING\r\n- status of all 20 D1 fits\r\n- status of all 5 D2 augmented fits\r\n- selected epoch for each\r\n- selected checkpoint SHA256 for each\r\n- any technical failure\r\n- confirmation no extra fit/rerun occurred\r\n\r\nMODEL REGISTRY\r\n- path\r\n- SHA256\r\n- all 25 scientific entries present\r\n- five original D2 references present\r\n- registry remote-freeze proof\r\n\r\nFINAL TEST COLLECTION\r\n- 50 assigned\r\n- terminally accounted\r\n- B3 accounting counts\r\n- B5 accounting counts\r\n- physical truth counts\r\n- number of once-only continuation records\r\n\r\nFINAL TEST SEALS\r\n- observation seal path/hash\r\n- outcome seal path/hash\r\n- confirmation exporter consumed observation seal only\r\n\r\nANNOTATION PACKAGE\r\n- public package path/hash\r\n- private map path/hash\r\n- number of images\r\n- staffing status\r\n- confirmation no annotation response was fabricated\r\n\r\nCONFIRM ZERO:\r\n- final-test scientific model inference\r\n- contrast-grid inference\r\n- D2 scientific episodes\r\n- D1 effect analysis\r\n- D2 effect analysis\r\n- D3 model projection\r\n- manuscript revision\r\n\r\nSTOP FOR AUTHOR REVIEW.",
+  "final_test_inference_authorized": false,
+  "historical_protocol_flags": {
+    "execution_authorized": false,
+    "model_inference_authorized": false,
+    "scientific_analysis_authorized": false,
+    "study_collection_authorized": false,
+    "training_authorized": false
+  },
+  "historical_sources_verified": 217,
+  "live_private_research_main": "a08d797ede644f06bf6b71fad4acc707d780a1ec",
+  "new_committed_delta_since_seed_preflight": [
+    {
+      "bytes": 10481,
+      "path": "artifacts/research/reviewer_round2_experiment_d_stage1_preflight_v2.json",
+      "sha256": "e81741b9ad84948c4b41906aa1ff92db677ed740b6bb1108bc7512584031ea65"
+    },
+    {
+      "bytes": 9317,
+      "path": "artifacts/research/reviewer_round2_experiment_d_stage1_pure_tests_v2.json",
+      "sha256": "c26f092827eddd83ed9ad04fa2aeb106f9c7f433d84c3514ab71a37fab9a98cb"
+    },
+    {
+      "bytes": 10415,
+      "path": "artifacts/research/reviewer_round2_experiment_d_stage1_seed_preflight_v2.json",
+      "sha256": "99233807946a2ac4af4dc8f9860f9bcc25665cee9829a142b319a2ed0171d83b"
+    },
+    {
+      "bytes": 23601,
+      "path": "docs/research/reviewer-round2-experiment-d-stage1-interface-repair-approval-v2.txt",
+      "sha256": "875baa99959fd22bf252bacdc829a7d06951bd1e8ccacc1bceb868fdac386e37"
+    },
+    {
+      "bytes": 11865,
+      "path": "docs/research/reviewer-round2-experiment-d-stage1-interface-repair-v2.md",
+      "sha256": "3e9780355bdce5052cd2f794c679c4fe6a5e118988636fcac9ea8f9d52116c99"
+    },
+    {
+      "bytes": 7189,
+      "path": "eval/research/reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml",
+      "sha256": "f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420"
+    },
+    {
+      "bytes": 811,
+      "path": "scripts/collect_reviewer_round2_d_stage1_source.py",
+      "sha256": "6cd8c6a81a8539f84dcb8aaa4a9e4233f0038eaa006f4d34520930571e9eb519"
+    },
+    {
+      "bytes": 979,
+      "path": "scripts/export_reviewer_round2_d_stage1_annotations.py",
+      "sha256": "9e6622c428a25d05184e7bfc6f69db27cbe79bac19f047885cee9da185479b63"
+    },
+    {
+      "bytes": 17621,
+      "path": "scripts/prepare_reviewer_round2_d_stage1_interface_v2.py",
+      "sha256": "4655baba8de85eead7b01697f3b5eeb5451786723cca2428fad892dfe372fb38"
+    },
+    {
+      "bytes": 18681,
+      "path": "scripts/run_reviewer_round2_d_stage1.py",
+      "sha256": "967c484c10515c60876cb6313eabdae0d6ab4143fb1e08c1ef80e5fe8e10f7ca"
+    },
+    {
+      "bytes": 3141,
+      "path": "scripts/test_reviewer_round2_d_stage1_interface_v2.py",
+      "sha256": "9c7503377f3e89692d15e921fccc3d76e920e525af6ab88975341f66213396da"
+    },
+    {
+      "bytes": 2188,
+      "path": "scripts/validate_reviewer_round2_d_stage1_registry.py",
+      "sha256": "764d6d69e24d9e2b602d7ede46710befaf82c34b7e9e523be329dfbdb2d8c159"
+    },
+    {
+      "bytes": 3762,
+      "path": "scripts/validate_reviewer_round2_d_stage1_seal.py",
+      "sha256": "6cc9512f4b887e147852844a38f359e48bf6f83ad591027bf5032b4d6b6061b2"
+    },
+    {
+      "bytes": 19487,
+      "path": "src/mise/reviewer_round2_d_stage1_annotations.py",
+      "sha256": "b7541faf5786fc2052b31b1c1e8b01328f7cc4059868ec39d6e3c902b60051ba"
+    },
+    {
+      "bytes": 18048,
+      "path": "src/mise/reviewer_round2_d_stage1_authority.py",
+      "sha256": "9d532b23ad023576f3c5668432b54a2c0f05824c4e07a9a6fc6204acdd632603"
+    },
+    {
+      "bytes": 9059,
+      "path": "src/mise/reviewer_round2_d_stage1_bridge.py",
+      "sha256": "cfb0bacd99017826c77ba21dfb03f0cb0eec281cf96af8092adda8556250cb71"
+    },
+    {
+      "bytes": 488,
+      "path": "src/mise/reviewer_round2_d_stage1_frozen_models.py",
+      "sha256": "46dbe24a42335b93a653b6563796a6c946769a1c7e020f2147cdb8c91c8fa099"
+    },
+    {
+      "bytes": 26539,
+      "path": "src/mise/reviewer_round2_d_stage1_ledger.py",
+      "sha256": "d5f529d5ac6db4f22be9328c887d9e2e7885293bad4ce7946b387304f5c1e3e7"
+    },
+    {
+      "bytes": 32966,
+      "path": "src/mise/reviewer_round2_d_stage1_seals.py",
+      "sha256": "9801d3698056f63aafe275da8e90da2dbf9884e57acccb03e0c26f00a8c419d7"
+    },
+    {
+      "bytes": 21413,
+      "path": "tests/test_reviewer_round2_d_stage1_annotation_export.py",
+      "sha256": "a5b60a821e63769981a93cfb7494bfaa93c2d23d97b8a306930a806be86702d4"
+    },
+    {
+      "bytes": 12838,
+      "path": "tests/test_reviewer_round2_d_stage1_authority.py",
+      "sha256": "a8fa599d8f84286313e4f34ac4c1e3b14e3b8bf03d7c1f16b844e314832d0f12"
+    },
+    {
+      "bytes": 27256,
+      "path": "tests/test_reviewer_round2_d_stage1_ordering.py",
+      "sha256": "6a023f99284886a9380ea365172a57dd1dfc3acbb392bbac502a7e71700b175a"
+    },
+    {
+      "bytes": 4460,
+      "path": "tests/test_reviewer_round2_d_stage1_preflight.py",
+      "sha256": "bfeaf268cff3d232d0e8b0d9871a21b2d5118c84b3782adfaeface510e64043f"
+    },
+    {
+      "bytes": 27114,
+      "path": "tests/test_reviewer_round2_d_stage1_seals.py",
+      "sha256": "bd9eddbb9766a4bf8dbbe22d187e9f70ebb569f99d8b33f2cfc03bc1cf3895d8"
+    }
+  ],
+  "observed_utc": "2026-10-05T06:04:12.563797+00:00",
+  "operation_decisions": {
+    "BLIND_ANNOTATION_EXPORT": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_CONTRAST_RESPONSE_INFERENCE": "DENIED",
+    "D1_EFFECT_ANALYSIS": "DENIED",
+    "D1_FINAL_TEST_COLLECTION": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_FINAL_TEST_MODEL_INFERENCE": "DENIED",
+    "D1_FINAL_TEST_SCHEDULE_CONTINUATION": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_TRAINING": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_TRAIN_COLLECTION": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_VALIDATION_COLLECTION": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D2_AUGMENTED_TRAINING": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D2_EFFECT_ANALYSIS": "DENIED",
+    "D2_SCIENTIFIC_CLOSED_LOOP": "DENIED",
+    "D3_MODEL_POLICY_PROJECTION": "DENIED",
+    "DATA_SEAL": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "EXPERIMENT_C": "DENIED",
+    "MANUSCRIPT_REVISION": "DENIED",
+    "MODEL_SELECTION_REGISTRY": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "PROVENANCE_VERIFY": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "SECOND_TASK": "DENIED",
+    "TRAIN_VALIDATION_SEAL": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS"
+  },
+  "original_attachment_bytes": 20648,
+  "original_attachment_sha256": "7a35ddd43aef5e70fa5f78fd0ec5643e3c2bf8b9a8a175619a62029dc5de0f4a",
+  "packages": {
+    "Pillow": "12.2.0",
+    "PyYAML": "6.0.3",
+    "mujoco": "3.13.0",
+    "numpy": "2.4.4",
+    "torch": "2.14.0",
+    "torchvision": "0.29.0"
+  },
+  "population": {
+    "D1_assigned": 180,
+    "D1_final_test": 50,
+    "D1_train": 100,
+    "D1_unused_capacity": [
+      14181,
+      14182,
+      14183,
+      14184,
+      14185,
+      14186,
+      14187,
+      14188,
+      14189,
+      14190,
+      14191,
+      14192,
+      14193,
+      14194,
+      14195,
+      14196,
+      14197,
+      14198,
+      14199,
+      14200
+    ],
+    "D1_validation": 30,
+    "D2_environments": 30,
+    "D2_unused_capacity": [
+      15031,
+      15032,
+      15033,
+      15034,
+      15035,
+      15036,
+      15037,
+      15038,
+      15039,
+      15040,
+      15041,
+      15042,
+      15043,
+      15044,
+      15045,
+      15046,
+      15047,
+      15048,
+      15049,
+      15050
+    ],
+    "assigned_split_collisions": 0,
+    "replacement_allowed": false
+  },
+  "prior_preflight": {
+    "bytes": 10481,
+    "path": "artifacts/research/reviewer_round2_experiment_d_stage1_preflight_v2.json",
+    "sha256": "e81741b9ad84948c4b41906aa1ff92db677ed740b6bb1108bc7512584031ea65"
+  },
+  "publication_note": "Commit/push this append-only activation evidence, verify live HEAD and resources again before first source; no immutable authority or scientific implementation is changed.",
+  "resources": {
+    "CUDA_probe": "properties_and_memory_only_no_model_no_inference",
+    "backup_status": "OFFHOST_BACKUP_NOT_VERIFIED",
+    "capacity_qualification": "Observed shared-filesystem availability, not a quota reservation or independently verified backup",
+    "container_memory_current_bytes": 13644107776,
+    "container_memory_headroom_bytes": 40042983424,
+    "container_memory_max_bytes": 53687091200,
+    "gpu": {
+      "free_bytes": 49480335360,
+      "name": "NVIDIA H100 NVL MIG 3g.47gb",
+      "total_bytes": 49794777088,
+      "uuid": "01baa3fc-2973-7d33-eb8f-4bb492f7b429"
+    },
+    "planned_local_capacity_bytes": 245000000000,
+    "repository_available_bytes": 309776797925376,
+    "stale_task_workers": []
+  },
+  "review_protocol": {
+    "bytes": 59149,
+    "path": "eval/research/reviewer_round2_experiment_d_protocol_v1.yaml",
+    "sha256": "71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2"
+  },
+  "schema": "mise.D.stage1.author-resumption-preflight.v3",
+  "scientific_effect_analysis_authorized": false,
+  "scientific_fits_started_at_preflight": 0,
+  "scientific_namespaces_absent": {
+    "artifacts/models/reviewer_round2_experiment_d_v1": true,
+    "artifacts/research/reviewer_round2_experiment_d_v1": true,
+    "data/reviewer_round2_experiment_d_v1": true
+  },
+  "scientific_sources_attempted_at_preflight": 0,
+  "seed_preflight": {
+    "bytes": 10415,
+    "path": "artifacts/research/reviewer_round2_experiment_d_stage1_seed_preflight_v2.json",
+    "sha256": "99233807946a2ac4af4dc8f9860f9bcc25665cee9829a142b319a2ed0171d83b"
+  },
+  "seed_status": "NO_COLLISION_IN_RETAINED_HASH_BOUND_HISTORY_OR_FIXED_SPLITS; historical V3 and V2 delta preserved, a08d797 24-file metadata/interface delta verified; no claim about undocumented external runs",
+  "six_unrelated_untracked_files_contents_untouched": true,
+  "source_freeze": {
+    "bytes": 30739,
+    "path": "eval/research/reviewer_round2_d_source_freeze_v3.json",
+    "sha256": "bf4411238bcf859e3454a6f621502ac59704168952c0611f65c42f6f7ac172b8"
+  },
+  "staffing_status": "OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED",
+  "stage1_adapter_sources_verified": 18,
+  "status": "PASS_READY_TO_RESUME_STAGE1_ONLY",
+  "tracked_worktree_clean": true
+}
