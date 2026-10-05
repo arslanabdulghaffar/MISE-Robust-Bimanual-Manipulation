@@ -1,0 +1,23 @@
+{
+  "schema": "mise.D.stage1.training-prelaunch-controller-incident.v1",
+  "status": "NO_SCIENTIFIC_ATTEMPT_CREATED",
+  "repository_head": "cb8f2ac42113a1283e4d2180ca210394b6aaa5f7",
+  "ledger_events": 396,
+  "active": null,
+  "completed_fits": 1,
+  "fit_P1_42_claim_present": false,
+  "fit_P1_42_assignment_present": false,
+  "fit_P1_42_output_present": false,
+  "scientific_fit_retry": false,
+  "controller_failure_before_dispatch": "AttributeError: ledger.CELLS (uncommitted inline orchestration only)",
+  "frozen_scientific_code_changed": false,
+  "independent_confirmation": true,
+  "task_owned_processes": [],
+  "cause": "Uncommitted orchestration selected operation using ledger.CELLS, which is not exported by the ledger module. Failure occurred before Popen and before any second-fit CLAIM.",
+  "correction": "Use training_runtime.CELLS for the same exact frozen membership test; verify all referenced API names before dispatch.",
+  "remaining_registered_fits": 24,
+  "training_seal_changed": false,
+  "scientific_artifacts_modified": false,
+  "scientific_failure_policy_not_bypassed": true,
+  "disclosure": "Control-script error is not counted as a scientific fit failure or retry because the next scientific assignment was never created."
+}

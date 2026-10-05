@@ -1,0 +1,55 @@
+{
+  "accounting_recovery_sha256": "950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe",
+  "assignment_id": "fit_P1_123",
+  "authority_sha256": "f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420",
+  "cell": "P1",
+  "command": [
+    "/usr/bin/python3",
+    "/root/project/mise/scripts/run_reviewer_round2_d_stage1_training.py",
+    "--operation",
+    "D1_TRAINING",
+    "--authority",
+    "eval/research/reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml",
+    "--child",
+    "--release-fd",
+    "3",
+    "--cell",
+    "P1",
+    "--fit-seed",
+    "123",
+    "--pretrained-weights",
+    "/root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth",
+    "--device",
+    "cuda"
+  ],
+  "fit_seed": 123,
+  "input_seals": {
+    "audit": {
+      "bytes": 976199,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/seal_audit.json",
+      "sha256": "ee317ab8f47461627666ec6cf9f7ce37c565e6bcaf7f28492dcb70cd981dd1f2"
+    },
+    "manifest": {
+      "bytes": 2042462,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/records.json",
+      "sha256": "81da0d4808c58ab0774a4f3939da289c1ef7e7fc302839dd1ff9709ab4b591f2"
+    },
+    "stage1_validation": {
+      "bytes": 745813,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/stage1_audit.json",
+      "sha256": "28237594a86c1583d45c1797613e80c3de837a8013e7c1ad3c906d8a527f8277"
+    }
+  },
+  "kind": "CLAIM",
+  "no_retry": true,
+  "operation": "D1_TRAINING",
+  "output": "artifacts/models/reviewer_round2_experiment_d_v1/d1/P1/seed_123",
+  "previous_sha256": "fee60728a989801fbf0967344fd3e4ebd09b0b047e698c7620c235e625428188",
+  "protocol_sha256": "f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420",
+  "repository_head": "cb8f2ac42113a1283e4d2180ca210394b6aaa5f7",
+  "review_protocol_sha256": "71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2",
+  "schema": "mise.D.stage1.ledger-event.v1",
+  "seed": null,
+  "sequence": 409,
+  "timestamp": "2026-10-05T12:37:07.691535+00:00"
+}
