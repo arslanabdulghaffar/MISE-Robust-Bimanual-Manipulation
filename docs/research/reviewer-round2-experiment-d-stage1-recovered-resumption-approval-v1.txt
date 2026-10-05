@@ -1,0 +1,719 @@
+AUTHOR RESUMPTION — EXPERIMENT D STAGE 1
+RECOVERY-AWARE VALIDATION 14129–14130 + TRAIN/VALIDATION SEAL ONLY
+
+Current verified private research HEAD:
+
+ec9478ada15f004e5e317e49a37ccd59b3b60c02
+"Recover Stage 1 source 14128 accounting"
+
+The accounting-only recovery for source 14128 is accepted.
+
+Recovery amendment:
+
+eval/research/
+reviewer_round2_experiment_d_stage1_accounting_recovery_v1.yaml
+
+SHA256:
+
+343ef9900bf6e7c7ab5387b8c728b23673401bfdd40b8d771732a013cd608b9c
+
+Recovery adoption:
+
+artifacts/research/reviewer_round2_experiment_d_v1/
+stage1_ledger/recovery_14128_v1/adoption.json
+
+SHA256:
+
+950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe
+
+I now authorize a NARROW Stage 1 continuation:
+
+1. integrate the already-approved recovery-aware accounting interfaces into a
+   VERSIONED continuation coordinator,
+2. collect validation source 14129,
+3. collect validation source 14130,
+4. verify complete TRAIN/VALIDATION accounting,
+5. create the TRAIN/VALIDATION seal,
+6. run all frozen leakage and class/target-support checks,
+7. commit/push the seal and verify the live remote barrier,
+8. STOP BEFORE ANY MODEL TRAINING.
+
+No other scientific stage is authorized in this turn.
+
+============================================================
+1. PRESERVE SOURCE 14128 EXACTLY
+============================================================
+
+Do NOT:
+
+- rerun 14128,
+- modify any 14128 scientific byte,
+- invent its outer lifecycle,
+- replace its recovery classification,
+- create a standard fake TERMINAL record,
+- change the recovery adoption overlay,
+- call the original V1 coordinator in a way that reactivates the old 14128
+  claim.
+
+14128 remains:
+
+scientific evidence:
+GENERATED_EXISTING_VERIFIED_COLLECTION
+
+assignment accounting:
+SATISFIED_BY_AUTHORIZED_ACCOUNTING_RECOVERY
+
+lifecycle:
+RECOVERED_GENERATED_OUTER_LIFECYCLE_UNKNOWN
+
+outer exit:
+UNKNOWN
+
+outer reap:
+UNKNOWN
+
+============================================================
+2. RECOVERY-AWARE RESUMPTION IS REQUIRED
+============================================================
+
+The original:
+
+scripts/run_reviewer_round2_d_stage1.py
+
+uses the original V1 ledger loader and therefore still reconstructs the old
+active source_14128 claim.
+
+Do NOT use that unmodified execution path for resumption.
+
+Create a VERSIONED recovery-aware continuation adapter/coordinator.
+
+Suggested:
+
+scripts/run_reviewer_round2_d_stage1_recovered.py
+
+or an equivalently narrow versioned path.
+
+It must route ONLY the Stage 1 state/accounting functions through:
+
+src/mise/reviewer_round2_d_stage1_accounting_recovery.py
+
+Specifically use its recovery-aware:
+
+load_state
+append_event
+validate_stage_order
+terminal_population
+
+Scientific collection logic itself must remain the same frozen implementation
+already approved.
+
+Do not modify the original Stage 1 coordinator destructively.
+
+============================================================
+3. STRUCTURAL SCOPE OF THE ADAPTER
+============================================================
+
+The versioned resumption coordinator may change only the accounting/state
+interface required to understand the 14128 adoption.
+
+It must preserve unchanged:
+
+- collection implementation,
+- Stage 1 authority checks,
+- source assignments,
+- scientific seeds,
+- B3 mechanics,
+- B5 mechanics,
+- worker lifecycle requirements,
+- no-retry policy,
+- result verification,
+- environment-close requirement,
+- parent-reap requirement,
+- scientific operation permissions.
+
+No model, training, inference, evaluator, or simulator semantics may change.
+
+============================================================
+4. RECOVERY OVERLAY MUST BIND ALL FUTURE LEDGER EVENTS
+============================================================
+
+Every future normal Stage 1 ledger event must include the exact approved
+recovery overlay binding as implemented by the recovery-aware append function.
+
+Do not create ledger events through the old append_event path after recovery.
+
+Require exact:
+
+accounting_recovery_sha256 =
+SHA256 of the approved adoption overlay
+
+for every prospective:
+
+CLAIM
+START
+TERMINAL
+REMOTE
+
+event.
+
+============================================================
+5. PURE REGRESSION BEFORE SCIENCE
+============================================================
+
+Before source 14129 is attempted, add/run regression tests proving:
+
+A. recovered state reconstructs:
+
+TRAIN ordinary terminal:
+100
+
+VALIDATION ordinary terminal:
+27
+
+VALIDATION recovered:
+1
+
+VALIDATION unattempted:
+14129,14130
+
+active:
+None
+
+B. source 14128 cannot be claimed again.
+
+C. source 14129 is the next legal validation assignment.
+
+D. source 14130 cannot be attempted before 14129 is terminal.
+
+E. future CLAIM/START/TERMINAL events require the exact recovery overlay SHA.
+
+F. normal future terminal verification remains strict.
+
+G. a future missing outer terminal cannot automatically reuse the 14128
+   amendment.
+
+H. no other seed can use ACCOUNTING_RECOVERY_ADOPTION.
+
+I. original V1 ledger files remain byte-identical.
+
+J. 14128 scientific files remain byte-identical.
+
+K. train/validation seal is blocked at 28/30.
+
+L. seal becomes eligible only after 14129 and 14130 are terminally accounted.
+
+M. training remains blocked until the seal is committed/pushed/remotely
+   verified.
+
+No MuJoCo run during these tests.
+
+============================================================
+6. LIVE PREFLIGHT BEFORE 14129
+============================================================
+
+Before constructing source 14129, verify:
+
+- local HEAD == live private research/main,
+- current HEAD descends from recovery commit,
+- original Stage 1 authority unchanged,
+- review protocol unchanged,
+- recovery amendment hash unchanged,
+- recovery adoption hash unchanged,
+- 14128 preservation audit still passes,
+- source 14129 output does not exist,
+- source 14130 output does not exist,
+- no model/training namespace exists,
+- no final-test source exists,
+- no stale task-owned worker,
+- available disk remains above frozen retention threshold.
+
+If any check fails:
+
+STOP.
+
+============================================================
+7. SOURCE 14129
+============================================================
+
+Authorize exactly:
+
+D1_VALIDATION_COLLECTION
+seed = 14129
+
+Use the recovery-aware coordinator.
+
+Preserve all original scientific collection mechanics.
+
+B3 disturbance:
+
+-1.0 N generalized drawer force
+30 control ticks
+15 zero-force settling ticks
+
+B3 sham:
+
+zero force
+same 45 ticks
+
+B5 disturbance:
+
+SET action index 11 TO absolute +0.22 rad
+for all 15 ticks
+
+B5 sham:
+
+original saved actuator vector
+same 15 ticks
+
+No model inference.
+
+No retry.
+
+No replacement.
+
+============================================================
+8. 14129 FAILURE POLICY
+============================================================
+
+If 14129 does not produce a normal durable outer terminal:
+
+STOP.
+
+Do NOT create another generic recovery.
+
+Do NOT rerun it.
+
+Do NOT proceed to 14130.
+
+Preserve evidence and return for author review.
+
+The 14128 amendment is single-use and cannot be generalized.
+
+============================================================
+9. SOURCE 14130
+============================================================
+
+Only if source 14129 has a valid normal terminal:
+
+authorize exactly:
+
+D1_VALIDATION_COLLECTION
+seed = 14130
+
+Same scientific mechanics and accounting requirements.
+
+No retry/replacement.
+
+If its outer lifecycle/accounting is incomplete:
+
+STOP.
+
+Do not seal.
+
+============================================================
+10. EXPECTED ACCOUNTING AFTER BOTH SOURCES
+============================================================
+
+Before seal creation require:
+
+TRAIN assigned:
+100
+
+TRAIN ordinary terminal:
+100
+
+VALIDATION assigned:
+30
+
+VALIDATION ordinary terminal:
+29
+
+VALIDATION authorized recovered accounting:
+1 (14128)
+
+VALIDATION unattempted:
+0
+
+Active assignment:
+None
+
+The validation population must explicitly preserve:
+
+14128 outer lifecycle unknown count = 1
+
+Do not report:
+
+30/30 ordinary lifecycle completions.
+
+Correct reporting is:
+
+29 ordinary + 1 authorized recovered accounting.
+
+============================================================
+11. TRAIN/VALIDATION SEAL ELIGIBILITY
+============================================================
+
+Only after full accounting run:
+
+TRAIN_VALIDATION_SEAL
+
+through the recovery-aware Stage 1 path.
+
+The seal must understand 14128 as scientifically generated evidence with
+authorized recovered assignment accounting.
+
+It must not require a fabricated ordinary outer exit for 14128.
+
+All other 129 source assignments retain the normal strict lifecycle contract.
+
+============================================================
+12. COMPLETE SOURCE POPULATION CHECK
+============================================================
+
+Require exactly:
+
+TRAIN:
+14001–14100
+
+VALIDATION:
+14101–14130
+
+No extra source.
+
+No missing source.
+
+No source 14131+.
+
+No capacity seed.
+
+No replacement.
+
+No duplicate output namespace.
+
+============================================================
+13. LEAKAGE / IDENTITY CHECKS
+============================================================
+
+Before seal acceptance verify across all 130 source clusters:
+
+- environment seed identity,
+- source trajectory identity,
+- snapshot identity,
+- branch descendant identity,
+- native RGB SHA256,
+- decoded RGB SHA256,
+- resized RGB SHA256 where applicable.
+
+Check:
+
+TRAIN ↔ TRAIN cross-source collisions
+
+VALIDATION ↔ VALIDATION cross-source collisions
+
+TRAIN ↔ VALIDATION collisions
+
+Descendants must remain attached to their source cluster.
+
+Do not treat sham/disturbance descendants as independent sources.
+
+If an unexplained cross-source collision exists:
+
+STOP.
+
+============================================================
+14. COMMON D1 RECORD MASK
+============================================================
+
+Construct the frozen common eligible record mask across:
+
+P0
+P1
+V0
+V1
+
+Exclude only records already allowed by the protocol, such as:
+
+- missing,
+- indeterminate,
+
+according to the frozen rule.
+
+The exact same record population must feed all four D1 cells.
+
+Do not choose a different mask per objective.
+
+============================================================
+15. CLASS / TARGET SUPPORT GATES
+============================================================
+
+Before publishing the seal require:
+
+TRAIN contains progress target 3.
+
+TRAIN contains progress target 5.
+
+VALIDATION contains progress target 3.
+
+VALIDATION contains progress target 5.
+
+TRAIN contains known VALID examples.
+
+TRAIN contains known INVALID examples.
+
+VALIDATION contains known VALID examples.
+
+VALIDATION contains known INVALID examples.
+
+If ANY required support is absent:
+
+STOP.
+
+Do not:
+
+- replace sources,
+- collect additional seeds,
+- rebalance,
+- modify labels,
+- merge test data,
+- relax the support gate.
+
+============================================================
+16. DO NOT INTERPRET CLASS COUNTS AS RESULTS
+============================================================
+
+You may report accounting counts needed to verify the seal:
+
+- known valid,
+- known invalid,
+- indeterminate,
+- phase target 3,
+- phase target 5,
+- generated/unreached.
+
+Do NOT perform:
+
+- monitoring accuracy,
+- BMA,
+- model comparison,
+- effect analysis,
+- hypothesis testing.
+
+No models have been trained yet.
+
+============================================================
+17. RECOVERY DISCLOSURE IN THE SEAL
+============================================================
+
+The train/validation seal must explicitly bind the 14128 amendment and adoption
+event.
+
+Include fields equivalent to:
+
+validation_normal_outer_terminal_count: 29
+
+validation_recovered_accounting_count: 1
+
+validation_unknown_outer_lifecycle_count: 1
+
+recovered_seed:
+14128
+
+scientific_evidence_verified:
+true
+
+source_rerun:
+false
+
+replacement:
+false
+
+Do not hide the incident.
+
+============================================================
+18. SEAL ARTIFACTS
+============================================================
+
+Create the frozen train/validation package defined by the Stage 1 design.
+
+At minimum bind:
+
+- source manifest,
+- branch records,
+- split identities,
+- common record mask,
+- image identities/hashes,
+- snapshot identities/hashes,
+- physical labels,
+- progress targets,
+- missingness,
+- accounting statuses,
+- 14128 recovery provenance,
+- leakage audit,
+- class-support audit,
+- Stage 1 validation report.
+
+Use the canonical namespace already registered by the protocol.
+
+============================================================
+19. VERIFY 14128 PRESERVATION AGAIN
+============================================================
+
+After seal generation:
+
+rehash all 20 original source-14128 files.
+
+Require exact equality to the recovery inventory.
+
+Also verify:
+
+original ledger events 1–383 remain unchanged.
+
+The seal may reference 14128.
+
+It may not alter it.
+
+============================================================
+20. REMOTE FREEZE BARRIER
+============================================================
+
+After the seal passes:
+
+commit seal + required small provenance metadata.
+
+Stage exact files only.
+
+Never:
+
+git add .
+
+Push to private research/main.
+
+Verify:
+
+local HEAD == live research/main
+
+and verify exact committed bytes/SHA256 for all required seal artifacts.
+
+Append the appropriate recovery-aware REMOTE barrier event.
+
+Do not use an old pre-recovery remote event.
+
+============================================================
+21. NO TRAINING IN THIS TURN
+============================================================
+
+Even if the seal passes and remote freeze succeeds:
+
+DO NOT START:
+
+P0
+P1
+V0
+V1
+
+or D2 augmented training.
+
+Training remains for the next author-reviewed stage.
+
+Do not load ImageNet weights.
+
+Do not initialize scientific networks.
+
+Do not create model output namespaces.
+
+============================================================
+22. NO FINAL TEST / INFERENCE / ANALYSIS
+============================================================
+
+Also do not:
+
+- construct source 14131–14180,
+- run any final-test inference,
+- run contrast grid,
+- run D2 scientific closed-loop episodes,
+- perform D1/D2 effects,
+- run D3 projections,
+- edit manuscript.
+
+============================================================
+23. REQUIRED COMMIT / REPORT
+============================================================
+
+Suggested commit message:
+
+"Complete Experiment D validation seal"
+
+Push and verify private research/main.
+
+Then STOP.
+
+============================================================
+24. FINAL RESPONSE
+============================================================
+
+Report FACT:
+
+REPOSITORY
+- final commit SHA
+- live research/main verification
+
+RECOVERY
+- 14128 amendment/adoption hashes unchanged
+- original outer lifecycle still UNKNOWN
+- 14128 scientific bytes unchanged
+
+14129
+- attempted yes/no
+- normal outer terminal yes/no
+- environment closed
+- inner worker reaped
+- outer process reaped
+- exit code
+- B3/B5 slot accounting
+- model inference calls
+
+14130
+- same fields
+
+FINAL VALIDATION ACCOUNTING
+- TRAIN ordinary terminal count
+- VALIDATION ordinary terminal count
+- VALIDATION recovered accounting count
+- VALIDATION unknown-outer-lifecycle count
+- active assignment
+- unattempted validation count
+
+CLASS/TARGET SUPPORT
+- TRAIN phase3 count
+- TRAIN phase5 count
+- TRAIN valid/invalid/indeterminate counts
+- VALIDATION phase3 count
+- VALIDATION phase5 count
+- VALIDATION valid/invalid/indeterminate counts
+- support gate PASS/FAIL
+
+LEAKAGE
+- within-TRAIN collision status
+- within-VALIDATION collision status
+- TRAIN↔VALIDATION collision status
+- common record-mask status
+
+SEAL
+- manifest path/hash
+- audit path/hash
+- Stage 1 validation path/hash
+- recovery disclosure present yes/no
+- remote-freeze commit
+- remote exact-byte verification
+
+CONFIRM ZERO
+- scientific fits started
+- scientific checkpoints created
+- final-test sources attempted
+- scientific inference calls
+- D2 scientific episodes
+- scientific effect analyses
+- D3 projections
+- manuscript changes
+
+STOP FOR AUTHOR REVIEW BEFORE TRAINING.

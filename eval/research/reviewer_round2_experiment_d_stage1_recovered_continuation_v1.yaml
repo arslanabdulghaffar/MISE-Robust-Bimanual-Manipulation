@@ -1,0 +1,86 @@
+schema: mise.D.stage1.recovered-continuation.v1
+status: VALIDATION_14129_14130_AND_TRAIN_VALIDATION_SEAL_ONLY
+baseline_repository_head: ec9478ada15f004e5e317e49a37ccd59b3b60c02
+original_stage1_authority:
+  path: eval/research/reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml
+  sha256: f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420
+  bytes: 7189
+review_protocol:
+  path: eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+  sha256: 71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2
+  bytes: 59149
+recovery_amendment:
+  path: eval/research/reviewer_round2_experiment_d_stage1_accounting_recovery_v1.yaml
+  sha256: 343ef9900bf6e7c7ab5387b8c728b23673401bfdd40b8d771732a013cd608b9c
+  bytes: 8743
+recovery_adoption:
+  path: artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/recovery_14128_v1/adoption.json
+  sha256: 950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe
+  bytes: 3944
+approval:
+  path: docs/research/reviewer-round2-experiment-d-stage1-recovered-resumption-approval-v1.txt
+  sha256: b137031ec5fa5ed7d4ba14b9a06670e722c9533ac3600a646baaf2f874f5546f
+  bytes: 16021
+original_approval_archive:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_recovered_author_approval_v1.json
+  sha256: 52694149f5c88b7a5bb8837d65f849b3a4b639379c45c7d1fbda43c55c0f0c5d
+  bytes: 18574
+pure_tests:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_recovered_continuation_tests_v1.json
+  sha256: a9e091ef2a963195f78b6b0a6e7b4e4c9ee3f9041bc1e14e46f1752d871aaf29
+  bytes: 13528
+continuation_source_sha256:
+  src/mise/reviewer_round2_d_stage1_recovered_runtime.py: 5107f6834953c05531480ff03f7b83b7feab652a7f2dbef1f87aec60fd043e03
+  scripts/run_reviewer_round2_d_stage1_recovered.py: ae5fe726b84aecbca4376b9ccc5c5dbde79ef9e98125ff9535fd4c5c72a100bd
+  tests/test_reviewer_round2_d_stage1_recovered_runtime.py: 5758b47471b362daa8bf0a82e032d9c5ebd4e70914af476a11857a1b7650d8fb
+  src/mise/reviewer_round2_d_stage1_recovered_seals.py: f93cc7fc4cfda28fdb00c44f8297e8bcf56db5282bece740dd746e6ea078eacc
+  tests/test_reviewer_round2_d_stage1_recovered_seals.py: afbe73c995df4a0fa49685b7656bf7e8091798b9adb90cc467f9046f698549c3
+  scripts/test_reviewer_round2_d_stage1_recovered_continuation_v1.py: 376cb61d406a1cb0107eb44ed2bbe9bef8fbcbda11ebf3013463e7545d689762
+  scripts/preflight_reviewer_round2_d_stage1_recovered.py: fecde3d36cd405517eecdff54bb6c73337995a8e6b41322e70ca136b4586137e
+  tests/test_reviewer_round2_d_stage1_recovered_preflight.py: ac087daf8bafa493a784e67bdeb1be122691f061574982af23534cb4f418db6d
+live_preflight_path: artifacts/research/reviewer_round2_experiment_d_stage1_recovered_live_preflight_v1.json
+allowed_operations:
+- D1_VALIDATION_COLLECTION
+- TRAIN_VALIDATION_SEAL
+- PROVENANCE_VERIFY
+validation_seeds:
+- 14129
+- 14130
+ordering:
+- D1_VALIDATION_COLLECTION_14129_NORMAL_TERMINAL
+- D1_VALIDATION_COLLECTION_14130_NORMAL_TERMINAL
+- TRAIN_VALIDATION_SEAL
+- COMMIT_PUSH_EXACT_SEAL_BYTES
+- PROVENANCE_VERIFY_REMOTE
+- STOP_BEFORE_TRAINING
+training_authorized: false
+model_inference_authorized: false
+scientific_analysis_authorized: false
+final_test_collection_authorized: false
+d2_closed_loop_authorized: false
+d3_projection_authorized: false
+manuscript_revision_authorized: false
+model_namespace_creation_authorized: false
+scientific_network_initialization_authorized: false
+imagenet_weight_loading_authorized: false
+retry_authorized: false
+replacement_authorized: false
+additional_accounting_recovery_authorized: false
+source14128_changes_authorized: false
+recovery_overlay_changes_authorized: false
+original_stage1_authority_changes_authorized: false
+frozen_scientific_implementation_changes_authorized: false
+future_events_require_accounting_recovery_sha256: 950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe
+normal_lifecycle_contract: Every prospective source/seal requires actual ordinary parent reap and integer exit status; no adoption for missing future terminals.
+source14128_lifecycle: RECOVERED_GENERATED_OUTER_LIFECYCLE_UNKNOWN
+normal_sources_at_seal: 129
+recovered_sources_at_seal:
+- 14128
+minimum_free_disk_bytes: 245000000000
+backup_status: OFFHOST_BACKUP_NOT_VERIFIED
+retention: Append-only preservation of all existing payloads; no deletion or cleanup.
+scientific_mechanics: Unchanged frozen collection and Stage1 authority implementation. Only versioned state/import/worker interface routing plus required accounting/leakage disclosure.
+support_policy: Frozen common eligible mask shared by P0/P1/V0/V1; both phase3/phase5 and known VALID/INVALID required in both splits. No repair/rebalance/extra seed on failure.
+scientific_effect_analysis: false
+stop_after_remote_seal_barrier: true
+training_requires_next_author_review: true
