@@ -1,0 +1,945 @@
+AUTHOR APPROVAL — EXPERIMENT D STAGE 1 AUTHORIZATION-INTERFACE REPAIR
+PURE TESTS + PREFLIGHT ONLY
+
+Current verified private research HEAD:
+
+11efa90b98d57268807b8f9e80c52f0d1882589a
+"Record Experiment D Stage 1 authorization preflight blocker"
+
+I reviewed the blocked Stage 1 preflight.
+
+The scientific Stage 1 design remains approved.
+
+The blocker is limited to the authorization/interface layer:
+
+1. the existing shared authority maps multiple scientific operations through the
+   broad `execution_authorized` flag and therefore cannot enforce the Stage 1
+   denial of D2 scientific closed-loop execution,
+
+2. the existing annotation exporter incorrectly requires
+   `scientific_analysis_authorized: true` even though Stage 1 only needs a
+   blinded metadata/image export and explicitly forbids scientific analysis.
+
+APPROVED NOW:
+
+- a new VERSIONED Stage 1 authorization adapter,
+- a new VERSIONED Stage 1 execution coordinator/entrypoint if required,
+- a new VERSIONED blinded annotation-export adapter,
+- ordering/provenance enforcement,
+- registry/seal metadata completion,
+- pure/synthetic regression tests,
+- final Stage 1 preflight.
+
+NOT APPROVED NOW:
+
+- any scientific source collection,
+- any scientific model training,
+- any scientific final-test inference,
+- D2 scientific closed-loop execution,
+- D3 model projections,
+- scientific effect analysis,
+- manuscript revision,
+- Experiment C,
+- second-task execution.
+
+This phase ends BEFORE the first scientific source is constructed.
+
+============================================================
+1. PRESERVE FROZEN SCIENTIFIC IMPLEMENTATIONS
+============================================================
+
+Do NOT modify:
+
+eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+
+scripts/collect_reviewer_round2_d1.py
+scripts/train_reviewer_round2_d1.py
+scripts/train_reviewer_round2_d2_augmented.py
+scripts/infer_reviewer_round2_d_boundary.py
+scripts/run_reviewer_round2_d2_closed_loop.py
+scripts/analyze_reviewer_round2_d.py
+
+or any historical Experiment A/B scientific implementation merely to make the
+new authorization interface work.
+
+Do NOT modify the old generic authority destructively:
+
+src/mise/reviewer_round2_d_authority.py
+
+Preserve it as historical/frozen evidence.
+
+Create versioned Stage 1 adapters around the frozen scientific implementations.
+
+============================================================
+2. CREATE A STAGE-SPECIFIC AUTHORITY
+============================================================
+
+Create a new authority implementation, for example:
+
+src/mise/reviewer_round2_d_stage1_authority.py
+
+and a machine-readable Stage 1 execution authority file, for example:
+
+eval/research/
+reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml
+
+The authority must use EXPLICIT OPERATION PERMISSIONS.
+
+Do not rely on one generic `execution_authorized` Boolean.
+
+Define at minimum:
+
+train_collection_authorized
+validation_collection_authorized
+train_validation_seal_authorized
+d1_training_authorized
+d2_augmented_training_authorized
+model_registry_authorized
+final_test_collection_authorized_after_registry_freeze
+final_test_schedule_continuation_authorized
+blind_annotation_export_authorized
+
+and explicit denials:
+
+final_test_model_inference_authorized: false
+contrast_grid_inference_authorized: false
+d2_scientific_closed_loop_authorized: false
+scientific_effect_analysis_authorized: false
+d3_projection_authorized: false
+manuscript_revision_authorized: false
+
+The historical review protocol flags remain false.
+
+Do NOT mutate them.
+
+============================================================
+3. EXPLICIT OPERATION ENUMERATION
+============================================================
+
+Use a closed operation enum.
+
+Suggested Stage 1 allowed operations:
+
+D1_TRAIN_COLLECTION
+D1_VALIDATION_COLLECTION
+TRAIN_VALIDATION_SEAL
+D1_TRAINING
+D2_AUGMENTED_TRAINING
+MODEL_SELECTION_REGISTRY
+D1_FINAL_TEST_COLLECTION
+D1_FINAL_TEST_SCHEDULE_CONTINUATION
+BLIND_ANNOTATION_EXPORT
+DATA_SEAL
+PROVENANCE_VERIFY
+
+Explicitly forbidden operations:
+
+D1_FINAL_TEST_MODEL_INFERENCE
+D1_CONTRAST_RESPONSE_INFERENCE
+D2_SCIENTIFIC_CLOSED_LOOP
+D1_EFFECT_ANALYSIS
+D2_EFFECT_ANALYSIS
+D3_MODEL_POLICY_PROJECTION
+MANUSCRIPT_REVISION
+EXPERIMENT_C
+SECOND_TASK
+
+Unknown operation:
+
+FAIL CLOSED.
+
+============================================================
+4. NO BROAD EXECUTION FLAG FALLBACK
+============================================================
+
+The new Stage 1 authority must NOT say:
+
+if execution_authorized:
+    allow collection/training/closed_loop
+
+or equivalent.
+
+Every operation must map to its own explicit permission.
+
+Test that:
+
+collection permission cannot authorize D2 closed-loop.
+
+training permission cannot authorize inference.
+
+blind export permission cannot authorize scientific analysis.
+
+model-registry permission cannot authorize test inference.
+
+============================================================
+5. BLINDED ANNOTATION EXPORT IS NOT ANALYSIS
+============================================================
+
+Create a new versioned exporter or adapter, for example:
+
+scripts/export_reviewer_round2_d_stage1_annotations.py
+
+It may reuse pure blinding/image-validation utilities from the existing
+annotation implementation.
+
+Do NOT call:
+
+authorize("analysis", ...)
+
+for Stage 1 export.
+
+Instead require:
+
+BLIND_ANNOTATION_EXPORT
+
+permission.
+
+This operation is strictly a blinded-data packaging operation.
+
+It may:
+
+- read SEALED final-test native RGB,
+- read boundary identifiers needed to present the rubric,
+- generate opaque annotation IDs,
+- randomize presentation order,
+- validate PNG/native image hashes,
+- create separate annotator manifests,
+- create a private opaque-ID mapping,
+- write package provenance.
+
+It must NOT expose to public annotator manifests:
+
+- environment seed,
+- source ID,
+- train/validation/test internal IDs,
+- sham/disturbance assignment,
+- privileged physical validity,
+- failed physical predicates,
+- model family,
+- model prediction,
+- authorization,
+- continuation outcome,
+- recovery outcome.
+
+It must NOT calculate:
+
+- rates,
+- accuracy,
+- BMA,
+- model effects,
+- statistical summaries,
+- task-success comparisons.
+
+That remains scientific analysis and stays forbidden.
+
+============================================================
+6. PRIVATE MAPPING / OUTCOME SEPARATION
+============================================================
+
+The blinded export must produce at least two namespaces:
+
+PUBLIC / ANNOTATOR PACKAGE
+
+contains only:
+
+opaque ID
+native image
+boundary/rubric information
+annotation fields
+
+PRIVATE SCIENTIFIC MAP
+
+contains:
+
+opaque ID → sealed scientific state identity
+
+The private map must remain inaccessible to annotators.
+
+Continuation outcomes must NOT be placed in either public annotation manifest.
+
+If continuation outcomes are stored in the final-test scientific corpus, bind
+them separately and do not import them into the annotation exporter except for
+a negative assertion proving they were excluded.
+
+============================================================
+7. STAGE ORDER MUST BE MACHINE-ENFORCED
+============================================================
+
+Implement a versioned Stage 1 coordinator or equivalent barrier checks.
+
+Required scientific order:
+
+A. TRAIN collection
+
+B. verify all 100 train assignments terminally accounted
+
+C. VALIDATION collection
+
+D. verify all 30 validation assignments terminally accounted
+
+E. TRAIN/VALIDATION seal
+
+F. commit + push + remote verification of seal
+
+G. 20 D1 scientific fits + 5 D2 augmented scientific fits
+
+H. freeze complete 25-fit model-selection registry
+
+I. commit + push + remote verification of registry
+
+J. FINAL TEST physical collection
+
+K. once-only schedule continuations
+
+L. final-test seal
+
+M. blind annotation export
+
+N. STOP
+
+No later stage may run if its predecessor's durable barrier is absent.
+
+============================================================
+8. TRAIN MUST FINISH BEFORE VALIDATION
+============================================================
+
+The adapter/coordinator must refuse VALIDATION collection until:
+
+all 100 TRAIN source assignments have a terminal accounting record.
+
+Allowed terminal accounting states remain protocol-defined.
+
+Unattempted is NOT terminal.
+
+Do not convert unattempted sources into technical missing.
+
+No replacement seeds.
+
+============================================================
+9. VALIDATION MUST FINISH BEFORE SEAL
+============================================================
+
+Refuse train/validation sealing unless:
+
+TRAIN 100/100 assigned sources terminally accounted
+
+AND
+
+VALIDATION 30/30 assigned sources terminally accounted.
+
+Before seal publication verify:
+
+- no source replacement,
+- no duplicate source identity,
+- no snapshot identity reuse across different source clusters,
+- no native-image identity reuse across different source clusters,
+- no decoded-image hash reuse across different source clusters unless
+  explicitly proven to be expected and protocol-permitted,
+- no cross-split leakage,
+- no within-split cross-source leakage,
+- descendants remain bound to parent source cluster,
+- final-test scientific records do not exist.
+
+============================================================
+10. ADD THE MISSING WITHIN-SPLIT IDENTITY CHECK
+============================================================
+
+The blocked preflight found that the existing sealer primarily checks
+cross-split identity reuse.
+
+Add a VERSIONED Stage 1 seal validator.
+
+It must detect identity reuse:
+
+TRAIN source A ↔ TRAIN source B
+VALIDATION source A ↔ VALIDATION source B
+
+as well as:
+
+TRAIN ↔ VALIDATION.
+
+Do not modify the historical sealer destructively.
+
+Create a versioned wrapper/validator if needed.
+
+Test duplicate:
+
+native RGB hash
+snapshot hash/identity
+source trajectory identity
+environment identity
+branch descendant identity
+
+across distinct source clusters.
+
+============================================================
+11. CLASS/TARGET SUPPORT BARRIER
+============================================================
+
+Before the train/validation seal is accepted, require:
+
+TRAIN contains progress target 3
+TRAIN contains progress target 5
+VALIDATION contains progress target 3
+VALIDATION contains progress target 5
+
+TRAIN contains VALID
+TRAIN contains INVALID
+VALIDATION contains VALID
+VALIDATION contains INVALID
+
+using known, non-indeterminate physical truth only.
+
+If any requirement fails:
+
+STOP FOR AUTHOR REVIEW.
+
+Do not:
+
+- replace seeds,
+- generate extra sources,
+- rebalance post hoc,
+- modify labels.
+
+============================================================
+12. ONE IMMUTABLE STAGE-1 AUTHORITY IDENTITY
+============================================================
+
+The same Stage 1 execution authority identity/hash must govern:
+
+- collection,
+- train/validation seal,
+- training,
+- registry construction,
+- final-test collection,
+- schedule continuations,
+- final-test seal,
+- blind annotation export.
+
+Do NOT rewrite the authority file between stages.
+
+Stage state/progress belongs in separate append-only stage records.
+
+The authority defines permission.
+
+The stage ledger records what has happened.
+
+============================================================
+13. CREATE AN APPEND-ONLY STAGE LEDGER
+============================================================
+
+Implement a durable Stage 1 ledger, for example:
+
+artifacts/research/reviewer_round2_experiment_d_v1/
+stage1_execution_ledger.jsonl
+
+or another append-only durable form.
+
+Each transition records:
+
+stage name
+timestamp
+repository HEAD
+authority SHA256
+protocol SHA256
+input seal hashes
+output manifest hashes
+worker/model assignment identities
+parent exit status
+remote verification commit where required
+
+Do not overwrite prior stage entries.
+
+============================================================
+14. TRAIN/VALIDATION SEAL MUST BE REMOTELY FROZEN BEFORE FIT 1
+============================================================
+
+Training must be blocked until:
+
+- train/validation seal exists,
+- seal passes all identity/class-support checks,
+- seal metadata is committed,
+- commit is pushed,
+- live private `research/main` contains that exact seal,
+- current local HEAD equals verified remote HEAD.
+
+The first scientific fit must record the exact seal SHA256.
+
+============================================================
+15. TRAINING FAILURE MUST BE DURABLY CLAIMED
+============================================================
+
+Before each scientific fit starts:
+
+write a durable outer assignment/claim record.
+
+Then:
+
+start child/training process
+record PID/process identity
+record trainer plan/provenance
+record epochs/checkpoints
+close outputs
+record child exit
+record parent reap
+record assignment terminal state
+
+This outer record must exist even if failure occurs before the trainer itself
+publishes its normal plan.
+
+No silent rerun.
+
+No replacement fit.
+
+No adaptive reordering after a failure.
+
+============================================================
+16. FIXED TRAINING ORDER
+============================================================
+
+Bind the exact registered order.
+
+Unless the frozen protocol already specifies another exact sequence, use:
+
+42:
+P0
+P1
+V0
+V1
+
+123:
+P0
+P1
+V0
+V1
+
+2026:
+P0
+P1
+V0
+V1
+
+3407:
+P0
+P1
+V0
+V1
+
+7777:
+P0
+P1
+V0
+V1
+
+then:
+
+D2_augmented_42
+D2_augmented_123
+D2_augmented_2026
+D2_augmented_3407
+D2_augmented_7777
+
+Do not alter order based on observed training metrics.
+
+============================================================
+17. COMPLETE MODEL-SELECTION REGISTRY
+============================================================
+
+The final registry must contain all 25 scientific fits directly.
+
+For each fit include:
+
+- model family/cell,
+- fitting seed,
+- purpose=SCIENTIFIC,
+- training corpus seal SHA256,
+- validation corpus seal SHA256,
+- architecture definition/hash,
+- shared initialization witness/hash where applicable,
+- augmentation policy and implementation hash,
+- optimizer/training recipe,
+- complete epoch history,
+- checkpoint-selection criterion,
+- selected epoch,
+- selected checkpoint path,
+- selected checkpoint SHA256,
+- trainer source SHA256,
+- runtime/package environment,
+- terminal fit status.
+
+Additionally include the FIVE original frozen D2 reference checkpoints
+directly:
+
+seed
+path
+SHA256
+purpose=FROZEN_ORIGINAL_REFERENCE
+
+Do not rely only on transitive provenance for these fields.
+
+============================================================
+18. REGISTRY REMOTE FREEZE IS A HARD FINAL-TEST BARRIER
+============================================================
+
+Final-test collection must fail closed unless:
+
+- registry contains all required 25 scientific selected checkpoints,
+- five original D2 references are bound,
+- registry passes validation,
+- registry is committed,
+- commit is pushed,
+- private research/main contains the exact registry bytes,
+- local HEAD equals remote HEAD.
+
+No final-test environment may be constructed before that barrier passes.
+
+============================================================
+19. FINAL-TEST COLLECTION REMAINS MODEL-BLIND
+============================================================
+
+The Stage 1 authority must permit:
+
+D1_FINAL_TEST_COLLECTION
+
+but deny:
+
+D1_FINAL_TEST_MODEL_INFERENCE.
+
+The coordinator should make it structurally difficult to load scientific
+checkpoints during final-test collection.
+
+Where practical:
+
+- do not import model modules in collection workers,
+- do not pass checkpoint paths,
+- do not expose model registry contents beyond the barrier proof,
+- record zero model-inference calls.
+
+============================================================
+20. FINAL-TEST SCHEDULE CONTINUATIONS
+============================================================
+
+Permit only the once-only frozen:
+
+D1_FINAL_TEST_SCHEDULE_CONTINUATION
+
+operation.
+
+This continuation must use no learned D gate.
+
+It may record operational outcomes already frozen in the protocol.
+
+It must not trigger model inference or effect analysis.
+
+============================================================
+21. FINAL-TEST OUTCOME SEAL
+============================================================
+
+Create separate seals for:
+
+A. OBSERVATION / MODEL-INPUT SEAL
+
+contains:
+
+native RGB
+progress metadata
+physical truth
+branch/source provenance
+boundary metadata
+
+B. CONTINUATION-OUTCOME SEAL
+
+contains:
+
+eventual task outcome
+recovery demand
+steps/times
+termination/evaluator result
+
+C. BLIND ANNOTATION EXPORT
+
+derived from A only.
+
+The exporter must prove it did not consume B.
+
+============================================================
+22. HUMAN STAFFING REMAINS UNRESOLVED
+============================================================
+
+Retain:
+
+OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+
+Do NOT:
+
+- invent annotator IDs,
+- run AI annotations,
+- mark the primary observability result ready,
+- block blind package generation merely because humans are not yet assigned.
+
+Package generation is allowed.
+
+Actual human annotation remains a later author/human action.
+
+============================================================
+23. STAGE-SPECIFIC DENIAL TESTS
+============================================================
+
+Add pure tests proving every important negative capability.
+
+At minimum:
+
+A. train collection authority cannot run D2 closed-loop
+
+B. validation collection authority cannot run D2 closed-loop
+
+C. training authority cannot run final-test inference
+
+D. registry authority cannot run scientific analysis
+
+E. blind-export authority cannot run analysis
+
+F. blind-export authority cannot read continuation outcomes
+
+G. final-test collection cannot load checkpoints
+
+H. final-test schedule continuation cannot invoke learned D gate
+
+I. unknown operation fails closed
+
+J. generic historical `execution_authorized` value cannot override new
+   Stage 1 explicit denial
+
+K. `scientific_analysis_authorized=false` remains compatible with blind export
+
+L. D2 runner invocation through Stage 1 adapter is rejected
+
+M. inference CLI invocation through Stage 1 adapter is rejected
+
+============================================================
+24. ORDERING REGRESSION TESTS
+============================================================
+
+Pure/synthetic tests must show:
+
+VALIDATION before complete TRAIN → FAIL
+
+SEAL before complete VALIDATION → FAIL
+
+FIT before remote seal freeze → FAIL
+
+FINAL TEST before registry creation → FAIL
+
+FINAL TEST before registry commit/push verification → FAIL
+
+FINAL TEST with incomplete 25-fit registry → FAIL
+
+FINAL TEST with missing original D2 references → FAIL
+
+ANNOTATION EXPORT before final-test observation seal → FAIL
+
+ANNOTATION EXPORT reading outcome seal → FAIL
+
+Correct full synthetic Stage 1 sequence → PASS
+
+============================================================
+25. REMOTE VERIFICATION TESTABILITY
+============================================================
+
+Do not fake a successful push in production code.
+
+Separate:
+
+- pure synthetic remote-barrier unit tests,
+- actual read-only Git remote verification used during live Stage 1.
+
+The implementation must validate exact committed bytes/hashes, not merely a
+branch name.
+
+============================================================
+26. NO SCIENTIFIC EXECUTION IN THIS REPAIR PHASE
+============================================================
+
+This phase must create ZERO scientific:
+
+- environments,
+- states,
+- images,
+- labels,
+- fits,
+- checkpoints,
+- test predictions,
+- D2 episodes,
+- D3 projections,
+- statistical effects.
+
+Do not touch seeds:
+
+14001–14180
+15001–15030
+
+except static seed-registry checking.
+
+============================================================
+27. PREFLIGHT AFTER REPAIR
+============================================================
+
+After all new pure tests pass:
+
+run a fresh Stage 1 PRE-EXECUTION PREFLIGHT ONLY.
+
+Verify:
+
+- local HEAD / remote HEAD,
+- protocol hash,
+- new Stage 1 authority hash,
+- all 217 source bindings,
+- all 13 asset hashes,
+- package versions,
+- seed audit,
+- available disk,
+- container memory,
+- GPU identity and free memory,
+- no stale task-owned worker,
+- scientific namespaces absent,
+- no split/seed collisions,
+- Stage 1 allowed/denied operation map,
+- annotation export can be authorized while scientific analysis stays false,
+- D2 closed-loop remains denied,
+- final-test inference remains denied.
+
+Do not construct MuJoCo.
+
+Do not instantiate scientific models.
+
+============================================================
+28. REQUIRED DELIVERABLES
+============================================================
+
+Create versioned artifacts, including approximately:
+
+src/mise/reviewer_round2_d_stage1_authority.py
+
+scripts/run_reviewer_round2_d_stage1.py
+or equivalent coordinator
+
+scripts/export_reviewer_round2_d_stage1_annotations.py
+
+scripts/validate_reviewer_round2_d_stage1_seal.py
+if needed
+
+scripts/validate_reviewer_round2_d_stage1_registry.py
+if needed
+
+tests/test_reviewer_round2_d_stage1_authority.py
+
+tests/test_reviewer_round2_d_stage1_ordering.py
+
+tests/test_reviewer_round2_d_stage1_annotation_export.py
+
+eval/research/
+reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml
+
+docs/research/
+reviewer-round2-experiment-d-stage1-interface-repair-v2.md
+
+artifacts/research/
+reviewer_round2_experiment_d_stage1_preflight_v2.json
+
+Exact filenames may vary if repository conventions suggest cleaner names.
+
+Do not overwrite the blocked V1 evidence.
+
+============================================================
+29. AUTHORITY STATUS AFTER REPAIR
+============================================================
+
+The new Stage 1 authority is an execution permission for the later Stage 1 run,
+but THIS implementation task itself does not exercise it scientifically.
+
+The final preflight should report:
+
+STAGE1_INTERFACE_READY_FOR_EXECUTION_REVIEW
+
+not:
+
+SCIENTIFIC_STAGE1_COMPLETED
+
+Historical protocol flags remain:
+
+execution_authorized: false
+training_authorized: false
+study_collection_authorized: false
+model_inference_authorized: false
+scientific_analysis_authorized: false
+
+The new Stage 1 authority carries the narrow permissions separately.
+
+============================================================
+30. GIT
+============================================================
+
+Stage exact intended files only.
+
+Never:
+
+git add .
+
+Suggested commit:
+
+"Add stage-specific Experiment D execution authority"
+
+Push to private research/main.
+
+Verify live remote HEAD exactly matches the new commit.
+
+============================================================
+31. FINAL RESPONSE
+============================================================
+
+Then STOP.
+
+Report FACT:
+
+REPOSITORY
+- new commit SHA
+- remote research/main verification
+
+AUTHORIZATION
+- Stage 1 authority path/hash
+- exact allowed operation list
+- exact denied operation list
+- confirmation generic execution flag cannot authorize D2
+- confirmation blind export works with scientific_analysis_authorized=false
+
+TESTS
+- total pure/regression test count
+- all PASS/FAIL
+- ordering tests
+- denial tests
+- annotation-export isolation tests
+
+PROVENANCE
+- frozen protocol unchanged
+- frozen scientific implementations unchanged
+- blocked V1 preflight preserved
+- source/asset binding verification
+
+PREFLIGHT
+- current free disk
+- GPU identity/free memory
+- container memory headroom
+- seed collision status
+- scientific namespace absence
+- no stale task-owned worker
+
+EXPLICITLY CONFIRM
+- scientific sources attempted: 0
+- scientific fits started: 0
+- scientific inference calls: 0
+- D2 scientific episodes: 0
+- D3 projections: 0
+- scientific analysis: 0
+- manuscript changes: 0
+
+Then STOP for author review before scientific Stage 1 resumes.

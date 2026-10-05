@@ -1,0 +1,272 @@
+{
+  "D2_scientific_episodes": 0,
+  "D3_projections": 0,
+  "adapter_sources": {
+    "scripts/collect_reviewer_round2_d_stage1_source.py": "6cd8c6a81a8539f84dcb8aaa4a9e4233f0038eaa006f4d34520930571e9eb519",
+    "scripts/export_reviewer_round2_d_stage1_annotations.py": "9e6622c428a25d05184e7bfc6f69db27cbe79bac19f047885cee9da185479b63",
+    "scripts/prepare_reviewer_round2_d_stage1_interface_v2.py": "4655baba8de85eead7b01697f3b5eeb5451786723cca2428fad892dfe372fb38",
+    "scripts/run_reviewer_round2_d_stage1.py": "967c484c10515c60876cb6313eabdae0d6ab4143fb1e08c1ef80e5fe8e10f7ca",
+    "scripts/test_reviewer_round2_d_stage1_interface_v2.py": "9c7503377f3e89692d15e921fccc3d76e920e525af6ab88975341f66213396da",
+    "scripts/validate_reviewer_round2_d_stage1_registry.py": "764d6d69e24d9e2b602d7ede46710befaf82c34b7e9e523be329dfbdb2d8c159",
+    "scripts/validate_reviewer_round2_d_stage1_seal.py": "6cc9512f4b887e147852844a38f359e48bf6f83ad591027bf5032b4d6b6061b2",
+    "src/mise/reviewer_round2_d_stage1_annotations.py": "b7541faf5786fc2052b31b1c1e8b01328f7cc4059868ec39d6e3c902b60051ba",
+    "src/mise/reviewer_round2_d_stage1_authority.py": "9d532b23ad023576f3c5668432b54a2c0f05824c4e07a9a6fc6204acdd632603",
+    "src/mise/reviewer_round2_d_stage1_bridge.py": "cfb0bacd99017826c77ba21dfb03f0cb0eec281cf96af8092adda8556250cb71",
+    "src/mise/reviewer_round2_d_stage1_frozen_models.py": "46dbe24a42335b93a653b6563796a6c946769a1c7e020f2147cdb8c91c8fa099",
+    "src/mise/reviewer_round2_d_stage1_ledger.py": "d5f529d5ac6db4f22be9328c887d9e2e7885293bad4ce7946b387304f5c1e3e7",
+    "src/mise/reviewer_round2_d_stage1_seals.py": "9801d3698056f63aafe275da8e90da2dbf9884e57acccb03e0c26f00a8c419d7",
+    "tests/test_reviewer_round2_d_stage1_annotation_export.py": "a5b60a821e63769981a93cfb7494bfaa93c2d23d97b8a306930a806be86702d4",
+    "tests/test_reviewer_round2_d_stage1_authority.py": "a8fa599d8f84286313e4f34ac4c1e3b14e3b8bf03d7c1f16b844e314832d0f12",
+    "tests/test_reviewer_round2_d_stage1_ordering.py": "6a023f99284886a9380ea365172a57dd1dfc3acbb392bbac502a7e71700b175a",
+    "tests/test_reviewer_round2_d_stage1_preflight.py": "bfeaf268cff3d232d0e8b0d9871a21b2d5118c84b3782adfaeface510e64043f",
+    "tests/test_reviewer_round2_d_stage1_seals.py": "bd9eddbb9766a4bf8dbbe22d187e9f70ebb569f99d8b33f2cfc03bc1cf3895d8"
+  },
+  "asset_hashes_verified": 13,
+  "authority": {
+    "bytes": 7189,
+    "path": "eval/research/reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml",
+    "sha256": "f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420"
+  },
+  "baseline_repository_head": "11efa90b98d57268807b8f9e80c52f0d1882589a",
+  "blocked_V1_preserved": {
+    "bytes": 15896,
+    "path": "artifacts/research/reviewer_round2_experiment_d_stage1_preflight_blocked_v1.json",
+    "sha256": "6fb18fef8e5e579716289ace0e68c59065ac2253190b99601fa887937460ae45"
+  },
+  "frozen_AST_interface_routing_proofs": [
+    {
+      "module": "collect_reviewer_round2_d1",
+      "original_source_sha256": "8262a4b0034c8e3878caa4721915a0db6d9d8b5ea0a96c10ba7661b207efb62c",
+      "routes": [
+        [
+          "import",
+          10,
+          "mise.reviewer_round2_d_authority",
+          "mise.reviewer_round2_d_stage1_bridge"
+        ],
+        [
+          "worker",
+          33,
+          "str(Path(__file__).resolve())",
+          "/root/project/mise/scripts/collect_reviewer_round2_d_stage1_source.py"
+        ]
+      ],
+      "scientific_AST_reverse_equality": true
+    },
+    {
+      "module": "seal_reviewer_round2_d_data",
+      "original_source_sha256": "efe5839e808fd76f34cb8f9457eb4cb6b300a3bfdb629e2387e8e1512b25dd99",
+      "routes": [
+        [
+          "import",
+          16,
+          "mise.reviewer_round2_d_authority",
+          "mise.reviewer_round2_d_stage1_bridge"
+        ]
+      ],
+      "scientific_AST_reverse_equality": true
+    },
+    {
+      "module": "train_reviewer_round2_d1",
+      "original_source_sha256": "0c5e1db8b503ad539c301ac7b2999ba97fd942e89a71208cf7430c9dae00ec35",
+      "routes": [
+        [
+          "import",
+          4,
+          "mise.learning.reviewer_round2_d_models",
+          "mise.reviewer_round2_d_stage1_frozen_models"
+        ]
+      ],
+      "scientific_AST_reverse_equality": true
+    },
+    {
+      "module": "train_reviewer_round2_d2_augmented",
+      "original_source_sha256": "e7438bd539df8b99bd8d20a4b9cbdbb2a92e085f505c11708a96e8542f7b9140",
+      "routes": [
+        [
+          "import",
+          4,
+          "mise.learning.reviewer_round2_d_models",
+          "mise.reviewer_round2_d_stage1_frozen_models"
+        ]
+      ],
+      "scientific_AST_reverse_equality": true
+    },
+    {
+      "module": "seal_reviewer_round2_d_models",
+      "original_source_sha256": "461cc018a57c60e82e438383a6c91aeb2c20d895e662d45a130435a92fc593e6",
+      "routes": [
+        [
+          "import",
+          4,
+          "mise.learning.reviewer_round2_d_models",
+          "mise.reviewer_round2_d_stage1_frozen_models"
+        ]
+      ],
+      "scientific_AST_reverse_equality": true
+    },
+    {
+      "module": "reviewer_round2_d_models",
+      "original_source_sha256": "55a20cf24c04f9598d7a7dc61db5486419ef71bf2a57991c9c53b5a8ac38d8be",
+      "routes": [
+        [
+          "import",
+          61,
+          "mise.reviewer_round2_d_authority",
+          "mise.reviewer_round2_d_stage1_bridge"
+        ],
+        [
+          "import",
+          77,
+          "mise.reviewer_round2_d_authority",
+          "mise.reviewer_round2_d_stage1_bridge"
+        ],
+        [
+          "import",
+          91,
+          "mise.reviewer_round2_d_authority",
+          "mise.reviewer_round2_d_stage1_bridge"
+        ]
+      ],
+      "scientific_AST_reverse_equality": true
+    }
+  ],
+  "git_handoff": "Requires read-only --stage handoff after commit/push; no self-referential literal containing SHA",
+  "historical_protocol_flags": {
+    "execution_authorized": false,
+    "model_inference_authorized": false,
+    "scientific_analysis_authorized": false,
+    "study_collection_authorized": false,
+    "training_authorized": false
+  },
+  "historical_sources_verified": 217,
+  "live_remote_at_preflight": "11efa90b98d57268807b8f9e80c52f0d1882589a",
+  "manuscript_changes": 0,
+  "observed_utc": "2026-10-05T05:26:20.641740+00:00",
+  "operation_decisions": {
+    "BLIND_ANNOTATION_EXPORT": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_CONTRAST_RESPONSE_INFERENCE": "DENIED",
+    "D1_EFFECT_ANALYSIS": "DENIED",
+    "D1_FINAL_TEST_COLLECTION": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_FINAL_TEST_MODEL_INFERENCE": "DENIED",
+    "D1_FINAL_TEST_SCHEDULE_CONTINUATION": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_TRAINING": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_TRAIN_COLLECTION": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D1_VALIDATION_COLLECTION": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D2_AUGMENTED_TRAINING": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "D2_EFFECT_ANALYSIS": "DENIED",
+    "D2_SCIENTIFIC_CLOSED_LOOP": "DENIED",
+    "D3_MODEL_POLICY_PROJECTION": "DENIED",
+    "DATA_SEAL": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "EXPERIMENT_C": "DENIED",
+    "MANUSCRIPT_REVISION": "DENIED",
+    "MODEL_SELECTION_REGISTRY": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "PROVENANCE_VERIFY": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS",
+    "SECOND_TASK": "DENIED",
+    "TRAIN_VALIDATION_SEAL": "ALLOWED_SUBJECT_TO_DURABLE_STAGE_BARRIERS"
+  },
+  "population": {
+    "D1_assigned": 180,
+    "D1_final_test": 50,
+    "D1_train": 100,
+    "D1_unused_capacity": [
+      14181,
+      14182,
+      14183,
+      14184,
+      14185,
+      14186,
+      14187,
+      14188,
+      14189,
+      14190,
+      14191,
+      14192,
+      14193,
+      14194,
+      14195,
+      14196,
+      14197,
+      14198,
+      14199,
+      14200
+    ],
+    "D1_validation": 30,
+    "D2_environments": 30,
+    "D2_unused_capacity": [
+      15031,
+      15032,
+      15033,
+      15034,
+      15035,
+      15036,
+      15037,
+      15038,
+      15039,
+      15040,
+      15041,
+      15042,
+      15043,
+      15044,
+      15045,
+      15046,
+      15047,
+      15048,
+      15049,
+      15050
+    ],
+    "assigned_split_collisions": 0,
+    "replacement_allowed": false
+  },
+  "pure_test_report": {
+    "bytes": 9317,
+    "path": "artifacts/research/reviewer_round2_experiment_d_stage1_pure_tests_v2.json",
+    "sha256": "c26f092827eddd83ed9ad04fa2aeb106f9c7f433d84c3514ab71a37fab9a98cb"
+  },
+  "resources": {
+    "CUDA_probe": "properties_and_memory_only_no_model_no_inference",
+    "backup_status": "OFFHOST_BACKUP_NOT_VERIFIED",
+    "capacity_qualification": "Observed shared-filesystem availability, not a quota reservation or independently verified backup",
+    "container_memory_current_bytes": 13648449536,
+    "container_memory_headroom_bytes": 40038641664,
+    "container_memory_max_bytes": 53687091200,
+    "gpu": {
+      "free_bytes": 49480335360,
+      "name": "NVIDIA H100 NVL MIG 3g.47gb",
+      "total_bytes": 49794777088,
+      "uuid": "01baa3fc-2973-7d33-eb8f-4bb492f7b429"
+    },
+    "planned_local_capacity_bytes": 245000000000,
+    "repository_available_bytes": 309488733126656,
+    "stale_task_workers": []
+  },
+  "review_protocol": {
+    "bytes": 59149,
+    "path": "eval/research/reviewer_round2_experiment_d_protocol_v1.yaml",
+    "sha256": "71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2"
+  },
+  "schema": "mise.D.stage1.interface-preflight.v2",
+  "scientific_analysis": 0,
+  "scientific_environments_states_images_labels_checkpoints_created": 0,
+  "scientific_fits_started": 0,
+  "scientific_inference_calls": 0,
+  "scientific_namespaces_absent": {
+    "artifacts/models/reviewer_round2_experiment_d_v1": true,
+    "artifacts/research/reviewer_round2_experiment_d_v1": true,
+    "data/reviewer_round2_experiment_d_v1": true
+  },
+  "scientific_sources_attempted": 0,
+  "seed_preflight": {
+    "bytes": 10415,
+    "path": "artifacts/research/reviewer_round2_experiment_d_stage1_seed_preflight_v2.json",
+    "sha256": "99233807946a2ac4af4dc8f9860f9bcc25665cee9829a142b319a2ed0171d83b"
+  },
+  "source_freeze": {
+    "bytes": 30739,
+    "path": "eval/research/reviewer_round2_d_source_freeze_v3.json",
+    "sha256": "bf4411238bcf859e3454a6f621502ac59704168952c0611f65c42f6f7ac172b8"
+  },
+  "staffing_status": "OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED",
+  "status": "STAGE1_INTERFACE_READY_FOR_EXECUTION_REVIEW",
+  "total_pure_regression_tests": 508
+}

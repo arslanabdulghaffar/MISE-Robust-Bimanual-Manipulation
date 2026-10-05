@@ -1,0 +1,171 @@
+schema: mise.D.stage1.authority.v2
+status: STAGE1_INTERFACE_READY_FOR_EXECUTION_REVIEW
+baseline_repository_head: 11efa90b98d57268807b8f9e80c52f0d1882589a
+review_protocol:
+  path: eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+  sha256: 71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2
+  bytes: 59149
+source_freeze:
+  path: eval/research/reviewer_round2_d_source_freeze_v3.json
+  sha256: bf4411238bcf859e3454a6f621502ac59704168952c0611f65c42f6f7ac172b8
+  bytes: 30739
+stage1_author_approval:
+  path: docs/research/reviewer-round2-experiment-d-stage1-author-approval-v1.txt
+  sha256: 593f485dd164829ff4627bf2812bd094fed899437af3a239e26ad53cac0d224e
+  bytes: 23194
+interface_repair_approval:
+  path: docs/research/reviewer-round2-experiment-d-stage1-interface-repair-approval-v2.txt
+  sha256: 875baa99959fd22bf252bacdc829a7d06951bd1e8ccacc1bceb868fdac386e37
+  bytes: 23601
+repair_approval_original_attachment_sha256: a24f0faddf0c24e72fc5573063f018458bd8027a9a2b0c9c950f4db818caeabb
+repair_approval_archive_normalization: CRLF to LF and terminal newline only; wording
+  preserved
+preexecution_verification:
+  path: artifacts/research/reviewer_round2_experiment_d_preexecution_verification_v3.json
+  sha256: 7129616b1d05f2d2d471d0624771a9067cf8ccc6e7877154cfec8311d2990762
+  bytes: 3155
+historical_seed_audit:
+  path: artifacts/research/reviewer_round2_d_commissioning_v1/recovery_v2/seed_audit_v3.json
+  sha256: 998fa78485f9fa1851fb585dde696e6f2f78952cd0a4ce379a3f964ce45d9080
+  bytes: 4593711
+seed_preflight:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_seed_preflight_v2.json
+  sha256: 99233807946a2ac4af4dc8f9860f9bcc25665cee9829a142b319a2ed0171d83b
+  bytes: 10415
+pure_tests:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_pure_tests_v2.json
+  sha256: c26f092827eddd83ed9ad04fa2aeb106f9c7f433d84c3514ab71a37fab9a98cb
+  bytes: 9317
+blocked_V1_preserved:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_preflight_blocked_v1.json
+  sha256: 6fb18fef8e5e579716289ace0e68c59065ac2253190b99601fa887937460ae45
+  bytes: 15896
+adapter_source_sha256:
+  src/mise/reviewer_round2_d_stage1_authority.py: 9d532b23ad023576f3c5668432b54a2c0f05824c4e07a9a6fc6204acdd632603
+  src/mise/reviewer_round2_d_stage1_bridge.py: cfb0bacd99017826c77ba21dfb03f0cb0eec281cf96af8092adda8556250cb71
+  src/mise/reviewer_round2_d_stage1_frozen_models.py: 46dbe24a42335b93a653b6563796a6c946769a1c7e020f2147cdb8c91c8fa099
+  src/mise/reviewer_round2_d_stage1_ledger.py: d5f529d5ac6db4f22be9328c887d9e2e7885293bad4ce7946b387304f5c1e3e7
+  src/mise/reviewer_round2_d_stage1_seals.py: 9801d3698056f63aafe275da8e90da2dbf9884e57acccb03e0c26f00a8c419d7
+  src/mise/reviewer_round2_d_stage1_annotations.py: b7541faf5786fc2052b31b1c1e8b01328f7cc4059868ec39d6e3c902b60051ba
+  scripts/collect_reviewer_round2_d_stage1_source.py: 6cd8c6a81a8539f84dcb8aaa4a9e4233f0038eaa006f4d34520930571e9eb519
+  scripts/run_reviewer_round2_d_stage1.py: 967c484c10515c60876cb6313eabdae0d6ab4143fb1e08c1ef80e5fe8e10f7ca
+  scripts/export_reviewer_round2_d_stage1_annotations.py: 9e6622c428a25d05184e7bfc6f69db27cbe79bac19f047885cee9da185479b63
+  scripts/validate_reviewer_round2_d_stage1_seal.py: 6cc9512f4b887e147852844a38f359e48bf6f83ad591027bf5032b4d6b6061b2
+  scripts/validate_reviewer_round2_d_stage1_registry.py: 764d6d69e24d9e2b602d7ede46710befaf82c34b7e9e523be329dfbdb2d8c159
+  scripts/prepare_reviewer_round2_d_stage1_interface_v2.py: 4655baba8de85eead7b01697f3b5eeb5451786723cca2428fad892dfe372fb38
+  scripts/test_reviewer_round2_d_stage1_interface_v2.py: 9c7503377f3e89692d15e921fccc3d76e920e525af6ab88975341f66213396da
+  tests/test_reviewer_round2_d_stage1_authority.py: a8fa599d8f84286313e4f34ac4c1e3b14e3b8bf03d7c1f16b844e314832d0f12
+  tests/test_reviewer_round2_d_stage1_ordering.py: 6a023f99284886a9380ea365172a57dd1dfc3acbb392bbac502a7e71700b175a
+  tests/test_reviewer_round2_d_stage1_seals.py: bd9eddbb9766a4bf8dbbe22d187e9f70ebb569f99d8b33f2cfc03bc1cf3895d8
+  tests/test_reviewer_round2_d_stage1_annotation_export.py: a5b60a821e63769981a93cfb7494bfaa93c2d23d97b8a306930a806be86702d4
+  tests/test_reviewer_round2_d_stage1_preflight.py: bfeaf268cff3d232d0e8b0d9871a21b2d5118c84b3782adfaeface510e64043f
+permissions:
+  train_collection_authorized: true
+  validation_collection_authorized: true
+  train_validation_seal_authorized: true
+  d1_training_authorized: true
+  d2_augmented_training_authorized: true
+  model_registry_authorized: true
+  final_test_collection_authorized_after_registry_freeze: true
+  final_test_schedule_continuation_authorized: true
+  blind_annotation_export_authorized: true
+  final_test_data_seal_authorized: true
+  provenance_verification_authorized: true
+  final_test_model_inference_authorized: false
+  contrast_grid_inference_authorized: false
+  d2_scientific_closed_loop_authorized: false
+  scientific_effect_analysis_authorized: false
+  d3_projection_authorized: false
+  manuscript_revision_authorized: false
+  experiment_c_authorized: false
+  second_task_authorized: false
+allowed_operations:
+- D1_TRAIN_COLLECTION
+- D1_VALIDATION_COLLECTION
+- TRAIN_VALIDATION_SEAL
+- D1_TRAINING
+- D2_AUGMENTED_TRAINING
+- MODEL_SELECTION_REGISTRY
+- D1_FINAL_TEST_COLLECTION
+- D1_FINAL_TEST_SCHEDULE_CONTINUATION
+- BLIND_ANNOTATION_EXPORT
+- DATA_SEAL
+- PROVENANCE_VERIFY
+denied_operations:
+- D1_FINAL_TEST_MODEL_INFERENCE
+- D1_CONTRAST_RESPONSE_INFERENCE
+- D2_SCIENTIFIC_CLOSED_LOOP
+- D1_EFFECT_ANALYSIS
+- D2_EFFECT_ANALYSIS
+- D3_MODEL_POLICY_PROJECTION
+- MANUSCRIPT_REVISION
+- EXPERIMENT_C
+- SECOND_TASK
+execution_authorized: false
+training_authorized: false
+study_collection_authorized: false
+model_inference_authorized: false
+scientific_analysis_authorized: false
+stage_ledger_root: artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger
+fit_order:
+- cell: P0
+  fit_seed: 42
+- cell: P1
+  fit_seed: 42
+- cell: V0
+  fit_seed: 42
+- cell: V1
+  fit_seed: 42
+- cell: P0
+  fit_seed: 123
+- cell: P1
+  fit_seed: 123
+- cell: V0
+  fit_seed: 123
+- cell: V1
+  fit_seed: 123
+- cell: P0
+  fit_seed: 2026
+- cell: P1
+  fit_seed: 2026
+- cell: V0
+  fit_seed: 2026
+- cell: V1
+  fit_seed: 2026
+- cell: P0
+  fit_seed: 3407
+- cell: P1
+  fit_seed: 3407
+- cell: V0
+  fit_seed: 3407
+- cell: V1
+  fit_seed: 3407
+- cell: P0
+  fit_seed: 7777
+- cell: P1
+  fit_seed: 7777
+- cell: V0
+  fit_seed: 7777
+- cell: V1
+  fit_seed: 7777
+- cell: D2_augmented
+  fit_seed: 42
+- cell: D2_augmented
+  fit_seed: 123
+- cell: D2_augmented
+  fit_seed: 2026
+- cell: D2_augmented
+  fit_seed: 3407
+- cell: D2_augmented
+  fit_seed: 7777
+scientific_execution_in_this_repair_phase: false
+runtime_requires_later_author_resume_instruction: true
+staffing_status: OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+authority_identity: Immutable across every future Stage1 stage; progress stored only
+  in append-only ledger
+continuation_rule: Only embedded once within its claimed final-test source; no standalone
+  replay
+publication_binding: Exact introducing commit and all bound bytes must be committed;
+  live local HEAD must match private research/main at every runtime barrier
+repair_scope: Pure/synthetic tests and read-only resources only; scientific run not
+  exercised by this repair approval
