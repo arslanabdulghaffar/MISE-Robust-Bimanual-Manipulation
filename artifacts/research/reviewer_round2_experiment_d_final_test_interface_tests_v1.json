@@ -1,0 +1,222 @@
+{
+  "checkpoint_deserializations": 0,
+  "interface_source_sha256": {
+    "scripts/export_reviewer_round2_d_stage1_annotations_v2.py": "fd4d2716640a2bfc57f33ca70905d956b03959bac5b46aac9be4fec5f7d5403c",
+    "scripts/preflight_reviewer_round2_d_stage1_final_test_interface.py": "ef19d4bfcf378a6eefa8f0b29fe74e4e4bb11ee5a333ef0b5044c82423e12e7f",
+    "scripts/test_reviewer_round2_d_stage1_final_test_interface.py": "96ddafb8be187c3e68a85d48b852f5b622b92194b4955be28683221618e88473",
+    "scripts/verify_reviewer_round2_d_stage1_final_provenance.py": "cfc0d5dc2bfba42916aafd0c42a63b9575ba8da2e9ddfdcb8f620ddbd38ea942",
+    "src/mise/reviewer_round2_d_stage1_annotations_v2.py": "9ed3ff1c166e1e0a174d9bd65e2470ebb12c71c77026a90fd175bc39162c144a",
+    "src/mise/reviewer_round2_d_stage1_final_provenance.py": "27da0b970d6e0e40432560685d163a20da8cae1080c4be199dc17a0e88b3ecc1",
+    "src/mise/reviewer_round2_d_stage1_final_test_replay.py": "60a222e1ed2ae9111bf56d1813a6f5ecc47fd730e6f196c6d9ae0f0c7f36b53d",
+    "src/mise/reviewer_round2_d_stage1_final_test_runtime.py": "55b47012484526a29d9a2c40eea9539bdf6fa6003593e8b67ce34e09c488c6b8",
+    "tests/test_reviewer_round2_d_stage1_annotations_v2.py": "941cc4fd9fdab30761ef5d2a0883ed812c35dfe3d9bd85fdd10697f71205ea37",
+    "tests/test_reviewer_round2_d_stage1_final_provenance.py": "1424839308723c867ade5210409e16878b3161160eec980d0dc8cf2d36562e7c",
+    "tests/test_reviewer_round2_d_stage1_final_test_preflight.py": "8511b3426586b59b605d89efc62eb502206eb8c8e696e92bd30b6ce4d41116dd",
+    "tests/test_reviewer_round2_d_stage1_final_test_replay.py": "19112b787a9584bed916d542e5a5b68806e15480505a32759dc368513fbaa199",
+    "tests/test_reviewer_round2_d_stage1_final_test_runtime.py": "86b9821918a6770925c5b77252ad373da4ca5400bbcd3fdf4b7dea90792920dd"
+  },
+  "model_initializations": 0,
+  "mujoco_scientific_executions": 0,
+  "negative_capability": "Every test subprocess denies model/simulator imports, scientific checkpoint payload opens and scientific namespace writes. Explicit external temporary dummy fixtures are allowed.",
+  "observed_utc": "2026-10-05T16:41:16.526419+00:00",
+  "phase_exclusion_count": 4,
+  "phase_exclusions": {
+    "test_reviewer_round2_d_stage1_recovered_runtime.RuntimeGuard.test_accepted_operation_preserves_every_original_gate_argument": "Historical validation-14129/14130 runtime assumes an absent model namespace, which is correctly present after frozen training. No frozen test/runtime is modified.",
+    "test_reviewer_round2_d_stage1_recovered_runtime.RuntimeGuard.test_original_authority_failure_not_bypassed": "Historical pre-training model-absence check correctly denies before the mocked original-authority check at the current post-training baseline.",
+    "test_reviewer_round2_d_stage1_training_preflight.TrainingPreflightBindingTests.test_common_mask_is_identical_for_all_cells": "Imports mise.learning.reviewer_round2_d_models; current implementation-only phase intentionally denies model-module imports.",
+    "test_reviewer_round2_d_stage1_training_preflight.TrainingPreflightBindingTests.test_test_split_rejected_by_frozen_metadata_checker": "Imports mise.learning.reviewer_round2_d_models; current implementation-only phase intentionally denies model-module imports."
+  },
+  "repository_head_at_test": "b5bc971bf0b215c5afb42f61fa320852b8327cd4",
+  "results": [
+    {
+      "count": 44,
+      "output": "............................................\n----------------------------------------------------------------------\nRan 44 tests in 0.397s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "a8fa599d8f84286313e4f34ac4c1e3b14e3b8bf03d7c1f16b844e314832d0f12",
+      "test": "tests/test_reviewer_round2_d_stage1_authority.py"
+    },
+    {
+      "count": 66,
+      "output": "..................................................................\n----------------------------------------------------------------------\nRan 66 tests in 0.148s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "6a023f99284886a9380ea365172a57dd1dfc3acbb392bbac502a7e71700b175a",
+      "test": "tests/test_reviewer_round2_d_stage1_ordering.py"
+    },
+    {
+      "count": 44,
+      "output": "............................................\n----------------------------------------------------------------------\nRan 44 tests in 2.281s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "bd9eddbb9766a4bf8dbbe22d187e9f70ebb569f99d8b33f2cfc03bc1cf3895d8",
+      "test": "tests/test_reviewer_round2_d_stage1_seals.py"
+    },
+    {
+      "count": 39,
+      "output": ".......................................\n----------------------------------------------------------------------\nRan 39 tests in 0.435s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "a5b60a821e63769981a93cfb7494bfaa93c2d23d97b8a306930a806be86702d4",
+      "test": "tests/test_reviewer_round2_d_stage1_annotation_export.py"
+    },
+    {
+      "count": 15,
+      "output": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.826s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "bfeaf268cff3d232d0e8b0d9871a21b2d5118c84b3782adfaeface510e64043f",
+      "test": "tests/test_reviewer_round2_d_stage1_preflight.py"
+    },
+    {
+      "count": 38,
+      "output": "......................................\n----------------------------------------------------------------------\nRan 38 tests in 0.172s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "aebf5ab59e7d796d9912cdb6c76760627964edac573bf342e1bda5f5aeb1662e",
+      "test": "tests/test_reviewer_round2_d_stage1_recovery_ordering.py"
+    },
+    {
+      "count": 27,
+      "output": "...........................\n----------------------------------------------------------------------\nRan 27 tests in 0.610s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "93bb6f9e3542eaeb9291c739d8188275d11fdcf052c421be6173d321e3c5e61e",
+      "test": "tests/test_reviewer_round2_d_stage1_recovery_evidence.py"
+    },
+    {
+      "count": 54,
+      "output": "......................................................\n----------------------------------------------------------------------\nRan 54 tests in 1.615s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "5c865090b65ab29b97e02fbbdeca5026a2bc39737a13cc74b066310666a10337",
+      "test": "tests/test_reviewer_round2_d_stage1_accounting_recovery_v1.py"
+    },
+    {
+      "count": 8,
+      "output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.005s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "e42adaa91bf584d81ea315dce4f576b347c9e8fa480fe0984d529de0933726e5",
+      "test": "tests/test_reviewer_round2_d_stage1_recovery_cli.py"
+    },
+    {
+      "count": 63,
+      "output": "...............................................................\n----------------------------------------------------------------------\nRan 63 tests in 2.540s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "5758b47471b362daa8bf0a82e032d9c5ebd4e70914af476a11857a1b7650d8fb",
+      "test": "tests/test_reviewer_round2_d_stage1_recovered_runtime.py"
+    },
+    {
+      "count": 32,
+      "output": "................................\n----------------------------------------------------------------------\nRan 32 tests in 1.767s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "afbe73c995df4a0fa49685b7656bf7e8091798b9adb90cc467f9046f698549c3",
+      "test": "tests/test_reviewer_round2_d_stage1_recovered_seals.py"
+    },
+    {
+      "count": 12,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.002s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "ac087daf8bafa493a784e67bdeb1be122691f061574982af23534cb4f418db6d",
+      "test": "tests/test_reviewer_round2_d_stage1_recovered_preflight.py"
+    },
+    {
+      "count": 43,
+      "output": "...........................................\n----------------------------------------------------------------------\nRan 43 tests in 0.601s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "e70e88810ad3021089d8e5871715eca883c126993651bf5631486b57920b29b0",
+      "test": "tests/test_reviewer_round2_d_stage1_training_runtime.py"
+    },
+    {
+      "count": 37,
+      "output": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 1.079s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "c3750bdf97108ea6cad4b9146114943c4efd21af8cbe0a3e3a63f1f2aa005736",
+      "test": "tests/test_reviewer_round2_d_stage1_training_witness.py"
+    },
+    {
+      "count": 19,
+      "output": "...................\n----------------------------------------------------------------------\nRan 19 tests in 0.059s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "c396b432e38cf5d915bd650046d24a5e7deebeb5f694bd946ef30ad566436ff0",
+      "test": "tests/test_reviewer_round2_d_stage1_training_audit.py"
+    },
+    {
+      "count": 20,
+      "output": "....................\n----------------------------------------------------------------------\nRan 20 tests in 3.525s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "d8450a6484a603b6b71c75c08b40ce35964e42692cce2a19ffd4744c0f0e5cb9",
+      "test": "tests/test_reviewer_round2_d_stage1_training_audit_integration.py"
+    },
+    {
+      "count": 30,
+      "output": "..............................\n----------------------------------------------------------------------\nRan 30 tests in 0.115s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "534d1eb372e4b75a59809e680296eb8ea06902eec614c4589b22881ea5a2efee",
+      "test": "tests/test_reviewer_round2_d_stage1_training_preflight.py"
+    },
+    {
+      "count": 37,
+      "output": ".....................................\n----------------------------------------------------------------------\nRan 37 tests in 0.489s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "941cc4fd9fdab30761ef5d2a0883ed812c35dfe3d9bd85fdd10697f71205ea37",
+      "test": "tests/test_reviewer_round2_d_stage1_annotations_v2.py"
+    },
+    {
+      "count": 36,
+      "output": "....................................\n----------------------------------------------------------------------\nRan 36 tests in 0.015s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "19112b787a9584bed916d542e5a5b68806e15480505a32759dc368513fbaa199",
+      "test": "tests/test_reviewer_round2_d_stage1_final_test_replay.py"
+    },
+    {
+      "count": 53,
+      "output": ".....................................................\n----------------------------------------------------------------------\nRan 53 tests in 1.083s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "1424839308723c867ade5210409e16878b3161160eec980d0dc8cf2d36562e7c",
+      "test": "tests/test_reviewer_round2_d_stage1_final_provenance.py"
+    },
+    {
+      "count": 28,
+      "output": "............................\n----------------------------------------------------------------------\nRan 28 tests in 0.134s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "86b9821918a6770925c5b77252ad373da4ca5400bbcd3fdf4b7dea90792920dd",
+      "test": "tests/test_reviewer_round2_d_stage1_final_test_runtime.py"
+    },
+    {
+      "count": 34,
+      "output": "..................................\n----------------------------------------------------------------------\nRan 34 tests in 0.025s\n\nOK\n",
+      "passed": true,
+      "return_code": 0,
+      "source_sha256": "8511b3426586b59b605d89efc62eb502206eb8c8e696e92bd30b6ce4d41116dd",
+      "test": "tests/test_reviewer_round2_d_stage1_final_test_preflight.py"
+    }
+  ],
+  "schema": "mise.D.stage1.final-test-interface-tests.v1",
+  "scientific_checkpoint_payloads_opened": 0,
+  "scientific_effect_analyses": 0,
+  "scientific_execution": false,
+  "scientific_inference_calls": 0,
+  "status": "PASS",
+  "suite_count": 22,
+  "test_count": 779,
+  "test_scope": "22 explicit pure interface/lifecycle/metadata regression suites, with four individually named phase-incompatible historical tests excluded and their original failure probe preserved; no new-interface test is excluded. Not a scientific run or a full model-training suite.",
+  "unmodified_legacy_probe": {
+    "bytes": 6068,
+    "path": "artifacts/research/reviewer_round2_experiment_d_final_test_legacy_test_probe_v1.json",
+    "sha256": "8669631551c631ffd32885f21eaf79466e82bd043fdab9fe1b858be6d6185daa"
+  }
+}

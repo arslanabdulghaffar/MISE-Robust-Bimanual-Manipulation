@@ -1,0 +1,638 @@
+AUTHOR CLARIFICATION AND APPROVAL — EXPERIMENT D STAGE 1
+BLANK ANNOTATION TEMPLATE + FINAL-TEST OPERATIONAL ADAPTERS
+
+Current verified private research HEAD:
+
+b5bc971bf0b215c5afb42f61fa320852b8327cd4
+"Archive Experiment D model registry remote freeze"
+
+No final-test source has been attempted.
+
+I choose:
+
+OPTION 1
+
+Use genuinely blank/null annotation-response fields through an ADDITIVE,
+VERSIONED exporter.
+
+Preserve the historical exporter and frozen rubric unchanged.
+
+I also approve the two narrowly scoped operational adapters identified during
+preflight:
+
+1. checkpoint-free historical-ledger replay for final-test collection,
+2. final Stage 1 provenance verification after blinded export.
+
+THIS TURN IS IMPLEMENTATION + PURE TESTING + PREFLIGHT ONLY.
+
+DO NOT START SOURCE 14131 IN THIS TURN.
+
+============================================================
+1. PRESERVE THE HISTORICAL EXPORTER
+============================================================
+
+Do NOT modify:
+
+src/mise/reviewer_round2_d_stage1_annotations.py
+
+Its historical template behavior remains preserved evidence.
+
+In particular, do not rewrite the existing function that currently emits:
+
+category = OBSERVABILITY_UNDETERMINED
+cue = uncertain
+target_visibility = uncertain
+rationale = ""
+
+That historical representation remains valid as the original implementation.
+
+Create an additive versioned exporter/template layer instead.
+
+============================================================
+2. NEW BLANK TEMPLATE SEMANTICS
+============================================================
+
+Create a versioned Stage 1 annotation exporter/template implementation.
+
+Suggested paths:
+
+src/mise/reviewer_round2_d_stage1_annotations_v2.py
+
+and/or:
+
+scripts/export_reviewer_round2_d_stage1_annotations_v2.py
+
+Exact naming may follow repository convention.
+
+For a PREPARED BUT UNANSWERED annotation template, use:
+
+category: null
+cue: null
+target_visibility: null
+rationale: null
+
+or an equivalently explicit null representation.
+
+Do not use:
+
+OBSERVABILITY_UNDETERMINED
+
+as a placeholder for an unanswered annotation.
+
+Do not use:
+
+uncertain
+
+as a placeholder for an unanswered cue or visibility judgment.
+
+============================================================
+3. IMPORTANT SEMANTIC DISTINCTION
+============================================================
+
+Preserve the distinction:
+
+NULL
+=
+NO HUMAN RESPONSE HAS BEEN PROVIDED
+
+versus:
+
+OBSERVABILITY_UNDETERMINED
+=
+A HUMAN COMPLETED THE ITEM AND JUDGED THAT THE OBSERVABILITY CATEGORY CANNOT
+BE DETERMINED FROM THE ALLOWED EVIDENCE
+
+Similarly:
+
+cue = null
+means unanswered
+
+cue = uncertain
+means a completed human judgment of uncertainty
+
+target_visibility = null
+means unanswered
+
+target_visibility = uncertain
+means a completed human judgment of uncertainty.
+
+This distinction must be explicit in schema/docs/tests.
+
+============================================================
+4. DO NOT CHANGE THE RUBRIC
+============================================================
+
+The scientific annotation categories remain exactly:
+
+CURRENT_IMAGE_OBSERVABLE
+TEMPORAL_HISTORY_DEPENDENT
+PRIVILEGED_NOT_VISUALLY_OBSERVABLE
+OBSERVABILITY_UNDETERMINED
+
+Cue choices remain:
+
+present
+absent
+uncertain
+
+Target-visibility choices remain:
+
+visible
+partial
+occluded
+uncertain
+
+The rubric instructions remain scientifically unchanged.
+
+This amendment changes only:
+
+HOW AN UNANSWERED TEMPLATE IS REPRESENTED.
+
+It does not change any scientific category or annotation question.
+
+============================================================
+5. TEMPLATE STATE FIELD
+============================================================
+
+Add an explicit template state if useful, e.g.:
+
+annotation_status: UNANSWERED_TEMPLATE
+
+or equivalent.
+
+A completed human response should later require:
+
+annotation_status: COMPLETED
+
+and non-null response fields according to the frozen rubric.
+
+Do not fabricate completed annotations.
+
+============================================================
+6. HUMAN RESPONSE VALIDATION
+============================================================
+
+Prepare versioned validation rules so that:
+
+UNANSWERED template:
+- category null
+- cue null
+- target_visibility null
+- rationale null or empty only if schema explicitly permits it
+- no human identity asserted
+- independent_blinded remains false until a real annotator completes it
+
+COMPLETED human annotation:
+- real rater identity required
+- independent-blinded attestation required
+- category must be one frozen category
+- cue must be one frozen cue option
+- target visibility must be one frozen visibility option
+- rationale follows the frozen response requirements
+
+Do NOT mark any template completed during this implementation phase.
+
+============================================================
+7. PUBLIC PACKAGE REMAINS SCIENTIFICALLY BLINDED
+============================================================
+
+The new exporter must preserve all previous blinding guarantees.
+
+Public package may expose only:
+
+- opaque annotation ID
+- native RGB
+- boundary definition/rubric
+- blank/null response fields
+
+It must not expose:
+
+- environment seed
+- source ID
+- branch identity
+- sham/disturbance assignment
+- physical validity
+- failed predicates
+- model identity
+- model prediction
+- authorization
+- continuation outcome
+- recovery result
+
+Private mapping remains separate and protected.
+
+============================================================
+8. OUTCOME-SEAL ISOLATION REMAINS MANDATORY
+============================================================
+
+The versioned exporter must consume only the final observation seal.
+
+It must not read:
+
+continuation outcome seal
+task success
+recovery outcome
+termination outcome
+
+Add tests proving zero dependency on outcome-seal bytes.
+
+============================================================
+9. CHECKPOINT-FREE HISTORICAL-LEDGER REPLAY ADAPTER
+============================================================
+
+The final-test collection stage needs to reconstruct Stage 1 ordering/state
+from the existing historical ledger.
+
+However, final-test collection is required to remain model-blind and
+checkpoint-free.
+
+Create a VERSIONED replay/state adapter that can validate the historical
+training/registry completion WITHOUT opening or deserializing scientific model
+checkpoints.
+
+The adapter may use committed metadata such as:
+
+- ledger events
+- assignment terminals
+- registry descriptors
+- checkpoint path/SHA256/size descriptors already bound in the committed
+  registry/provenance
+- remote barrier event 472
+- registry-freeze commit
+- committed training completion metadata
+
+It must NOT:
+
+- deserialize checkpoint.pt
+- instantiate PyTorch models
+- import training/model modules unnecessarily
+- run inference
+- read checkpoint tensor contents
+- recalculate scientific predictions
+
+============================================================
+10. CHECKPOINT-FREE DOES NOT MEAN CHECKPOINT-UNVERIFIED
+============================================================
+
+Preserve the distinction:
+
+Checkpoint scientific identity was already established and remotely frozen.
+
+For final-test collection, the replay adapter may verify:
+
+- registry descriptor exists
+- committed registry bytes match
+- selected checkpoint descriptor is structurally present
+- expected path/SHA/size metadata are bound
+- event 472 binds the registry freeze
+
+But it must not need to open model payloads merely to reconstruct the stage
+ordering required to authorize physical final-test collection.
+
+If current safeguards require streaming a large checkpoint hash merely for
+historical state reconstruction, replace that requirement only in the new
+final-test replay path with verification of the already frozen committed
+descriptor/provenance chain.
+
+Do NOT weaken checkpoint verification for training or registry publication.
+
+============================================================
+11. REPLAY ADAPTER SCOPE
+============================================================
+
+The checkpoint-free replay adapter may be used only for operations after the
+model registry is already frozen, specifically the Stage 1 final-test path:
+
+D1_FINAL_TEST_COLLECTION
+D1_FINAL_TEST_SCHEDULE_CONTINUATION
+DATA_SEAL
+BLIND_ANNOTATION_EXPORT
+final Stage 1 PROVENANCE_VERIFY
+
+It must not authorize:
+
+training
+registry creation
+model inference
+contrast inference
+D2 closed-loop execution
+scientific analysis.
+
+Unknown usage fails closed.
+
+============================================================
+12. REGISTRY BARRIER MUST STILL BE PROVEN
+============================================================
+
+The replay adapter must still verify:
+
+registry SHA256:
+8732d325724edbb634978af2dba8b109597de26527b71e5b7189a000be88ac9d
+
+registry-freeze commit:
+513c946e8aabda016f99e4cb15409160dc79d2ac
+
+recovery-aware REMOTE event:
+472
+
+and that the current live private research/main descends from and preserves the
+exact frozen registry bytes.
+
+Do not reduce this to:
+
+"registry file exists."
+
+============================================================
+13. FINAL PROVENANCE VERIFICATION ADAPTER
+============================================================
+
+Create a versioned final Stage 1 provenance-verification path suitable for the
+state AFTER:
+
+- 50 final-test sources,
+- once-only schedule continuations,
+- DATA_SEAL,
+- BLIND_ANNOTATION_EXPORT.
+
+The existing generic provenance path must not be bypassed or modified
+destructively.
+
+Create an additive verifier that understands the final Stage 1 state.
+
+============================================================
+14. FINAL PROVENANCE VERIFIER MUST CHECK
+============================================================
+
+At minimum it must verify:
+
+A. repository / authority
+
+- exact Stage 1 authority
+- exact review protocol
+- current live private research/main
+- immutable source/asset bindings
+
+B. historical prerequisites
+
+- accepted train/validation seal
+- accepted source 14128 recovery
+- all 25 fits complete
+- exact model registry
+- registry event 472
+
+C. final-test collection
+
+- exactly 50 assigned seeds 14131–14180
+- no capacity seeds
+- all assignments terminally accounted
+- no replacement
+- no duplicate source
+- zero model inference calls
+
+D. continuations
+
+- each generated branch receives exactly one schedule continuation
+- no duplicate continuation
+- no learned D gate call
+
+E. observation seal
+
+- exact manifest/hash bindings
+- no outcome leakage
+
+F. outcome seal
+
+- separately bound
+- complete corresponding outcome records
+
+G. annotation export
+
+- public package derived only from observation seal
+- private map separate
+- public templates are genuinely unanswered/null
+- no fabricated human identity
+- no outcome-seal consumption
+- staffing remains OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+
+H. forbidden work remains zero
+
+- final-test model inference
+- contrast inference
+- D2 scientific closed loop
+- scientific effect analysis
+- D3 projections
+- manuscript revision
+
+============================================================
+15. PRESERVE EXISTING SAFEGUARDS
+============================================================
+
+Do not weaken:
+
+- append-only ledger
+- exact seed assignment
+- no replacement rule
+- one source at a time
+- remote registry barrier
+- source hash checks
+- environment-close-before-publication
+- no model access during final-test collection
+- observation/outcome isolation
+- private/public annotation separation
+
+The adapters exist only to make the approved final-test workflow compatible
+with the already-frozen evidence structure.
+
+============================================================
+16. PURE TESTS — BLANK TEMPLATE
+============================================================
+
+Add tests proving:
+
+A. new unanswered template has null category
+
+B. null cue
+
+C. null target_visibility
+
+D. no fabricated human rater
+
+E. UNANSWERED_TEMPLATE cannot be interpreted as
+   OBSERVABILITY_UNDETERMINED
+
+F. completed OBSERVABILITY_UNDETERMINED remains a valid future human answer
+
+G. completed `uncertain` remains a valid human cue/visibility answer
+
+H. original historical exporter remains byte-identical
+
+I. rubric remains unchanged
+
+J. public/private isolation remains intact
+
+============================================================
+17. PURE TESTS — CHECKPOINT-FREE REPLAY
+============================================================
+
+Add tests proving:
+
+- valid frozen registry + event 472 → replay PASS
+- replay does not deserialize checkpoint payload
+- replay does not import model/inference path
+- missing registry → FAIL
+- changed registry SHA → FAIL
+- missing event 472 → FAIL
+- wrong freeze commit → FAIL
+- incomplete 25-fit registry → FAIL
+- missing original D2 reference → FAIL
+- wrong Stage 1 authority → FAIL
+- final-test inference permission remains denied
+- D2 closed-loop remains denied
+
+============================================================
+18. PURE TESTS — FINAL PROVENANCE
+============================================================
+
+Using synthetic metadata only, test:
+
+- complete synthetic final Stage 1 state → PASS
+- 49/50 sources → FAIL
+- capacity source used → FAIL
+- duplicate continuation → FAIL
+- missing continuation → FAIL where continuation was required
+- learned-gate call > 0 → FAIL
+- scientific inference call > 0 → FAIL
+- outcome included in observation seal → FAIL
+- annotation exporter consumed outcome seal → FAIL
+- answered default placeholder masquerading as blank → FAIL
+- public package contains private scientific identity → FAIL
+- fabricated annotator ID → FAIL
+- effect analysis artifact present → FAIL
+
+============================================================
+19. NO SCIENTIFIC EXECUTION IN THIS TURN
+============================================================
+
+Do NOT construct source 14131.
+
+Do NOT run MuJoCo.
+
+Do NOT load scientific checkpoints.
+
+Do NOT initialize a model.
+
+Do NOT run inference.
+
+Do NOT create final-test images/states.
+
+Do NOT run D2 scientific episodes.
+
+Do NOT create scientific analysis.
+
+This turn ends after implementation, tests, and read-only preflight.
+
+============================================================
+20. FRESH READ-ONLY PREFLIGHT
+============================================================
+
+After all tests pass, verify:
+
+- local HEAD and live research/main
+- registry SHA
+- registry-freeze commit
+- event 472
+- all 25 selected descriptors
+- all five original references
+- source/asset bindings
+- Stage 1 authority
+- package versions
+- no final-test namespace
+- all 50 final-test seeds unattempted
+- no stale task worker
+- available storage/memory
+- model-blind final-test replay adapter is ready
+- null-template exporter is ready
+- final provenance verifier is ready
+
+Status should be:
+
+FINAL_TEST_INTERFACE_READY_FOR_EXECUTION_REVIEW
+
+not:
+
+FINAL_TEST_COLLECTION_COMPLETE
+
+============================================================
+21. REQUIRED DOCUMENTATION
+============================================================
+
+Create versioned documentation such as:
+
+docs/research/
+reviewer-round2-experiment-d-final-test-interface-clarification-v1.md
+
+and machine-readable preflight/test reports.
+
+Preserve the current no-change preflight finding.
+
+============================================================
+22. GIT
+============================================================
+
+Stage exact intended files only.
+
+Never:
+
+git add .
+
+Suggested commit:
+
+"Prepare Experiment D final-test execution interfaces"
+
+Push to private research/main.
+
+Verify exact live remote HEAD.
+
+============================================================
+23. FINAL RESPONSE
+============================================================
+
+Then STOP.
+
+Report:
+
+REPOSITORY
+- new commit SHA
+- remote HEAD verification
+
+ANNOTATION TEMPLATE
+- historical exporter unchanged yes/no
+- new exporter path/hash
+- null/unanswered semantics
+- rubric unchanged yes/no
+- public/private isolation tests
+
+CHECKPOINT-FREE REPLAY
+- adapter path/hash
+- checkpoint deserialization count = 0
+- model initialization count = 0
+- registry/event472 verification PASS/FAIL
+
+FINAL PROVENANCE VERIFIER
+- path/hash
+- synthetic final-state verification tests
+
+TESTS
+- total test count
+- PASS/FAIL
+
+PREFLIGHT
+- all 50 final-test sources still unattempted
+- no scientific checkpoint loaded
+- no model initialized
+- no inference
+- no MuJoCo scientific execution
+- no scientific analysis
+- final status
+
+STOP FOR AUTHOR REVIEW BEFORE SOURCE 14131.
