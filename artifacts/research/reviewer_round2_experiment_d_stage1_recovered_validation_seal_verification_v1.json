@@ -1,0 +1,294 @@
+{
+  "schema": "mise.D.stage1.recovered-validation-seal-verification.v1",
+  "status": "PASS_SEAL_READY_FOR_REMOTE_FREEZE",
+  "verified_utc": "2026-10-05T11:13:15.987343+00:00",
+  "execution_commit": "e3c084b70d415564504bfb6f5cc02033a6a7d4b4",
+  "author_scope": "Validation sources 14129 and 14130, train/validation accounting/seal and exact remote barrier only; STOP before training",
+  "seal": {
+    "audit": {
+      "bytes": 976199,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/seal_audit.json",
+      "sha256": "ee317ab8f47461627666ec6cf9f7ce37c565e6bcaf7f28492dcb70cd981dd1f2"
+    },
+    "manifest": {
+      "bytes": 2042462,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/records.json",
+      "sha256": "81da0d4808c58ab0774a4f3939da289c1ef7e7fc302839dd1ff9709ab4b591f2"
+    },
+    "stage1_validation": {
+      "bytes": 745813,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/stage1_audit.json",
+      "sha256": "28237594a86c1583d45c1797613e80c3de837a8013e7c1ad3c906d8a527f8277"
+    }
+  },
+  "accounting": {
+    "train_normal_outer_terminal_count": 100,
+    "validation_normal_outer_terminal_count": 29,
+    "validation_recovered_accounting_count": 1,
+    "validation_unknown_outer_lifecycle_count": 1,
+    "validation_unattempted_count": 0,
+    "recovered_seed": 14128,
+    "scientific_evidence_verified": true,
+    "train_assigned_count": 100,
+    "validation_assigned_count": 30,
+    "active_assignment": null
+  },
+  "class_target_support": {
+    "train": {
+      "eligible_phase_target_counts": {
+        "3": 200,
+        "5": 200
+      },
+      "generated_phase_target_counts_including_indeterminate": {
+        "3": 200,
+        "5": 200
+      },
+      "generation_counts": {
+        "BOUNDARY_UNREACHED": 0,
+        "GENERATED": 400,
+        "TECHNICAL_MISSING": 0
+      },
+      "physical_label_counts": {
+        "INDETERMINATE": 0,
+        "INVALID": 206,
+        "VALID": 194
+      }
+    },
+    "validation": {
+      "eligible_phase_target_counts": {
+        "3": 60,
+        "5": 60
+      },
+      "generated_phase_target_counts_including_indeterminate": {
+        "3": 60,
+        "5": 60
+      },
+      "generation_counts": {
+        "BOUNDARY_UNREACHED": 0,
+        "GENERATED": 120,
+        "TECHNICAL_MISSING": 0
+      },
+      "physical_label_counts": {
+        "INDETERMINATE": 0,
+        "INVALID": 63,
+        "VALID": 57
+      }
+    }
+  },
+  "common_eligible_records": 520,
+  "common_excluded_records": 0,
+  "leakage": {
+    "within_train": "PASS_NO_CROSS_SOURCE_COLLISIONS",
+    "within_validation": "PASS_NO_CROSS_SOURCE_COLLISIONS",
+    "train_validation": "PASS_NO_CROSS_SOURCE_COLLISIONS",
+    "native_png_count": 780
+  },
+  "frozen_cross_source_collisions": 0,
+  "frozen_cross_split_collisions": 0,
+  "preservation": {
+    "source_14128_files": 20,
+    "source_14128_bytes_unchanged": true,
+    "original_ledger_events": 383,
+    "original_ledger_events_unchanged": true,
+    "amendment_sha256": "343ef9900bf6e7c7ab5387b8c728b23673401bfdd40b8d771732a013cd608b9c",
+    "adoption_sha256": "950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe"
+  },
+  "namespace": {
+    "assigned_sources": 130,
+    "exact_source_namespace": true,
+    "extra_or_missing_sources": 0
+  },
+  "fits": 0,
+  "final_test": 0,
+  "sources": {
+    "14129": {
+      "attempted": true,
+      "normal_outer_terminal": {
+        "bytes": 1995,
+        "path": "artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/assignments/source_14129/parent_exit.json",
+        "sha256": "89908ebde68c244127f6e3e5257414eda848a2ffbd53e6e8656b2b88cbe25a52"
+      },
+      "normal_outer_terminal_verified": true,
+      "environment_closed": true,
+      "inner_worker_reaped": true,
+      "outer_process_reaped": true,
+      "inner_exit_code": 0,
+      "outer_exit_code": 0,
+      "outer_pid": 999477,
+      "inner_pid": 999719,
+      "inner_completion": {
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14129/completion.json",
+        "sha256": "2baa79b0eb182611e559f87833461a3bd9e73074c351d8e22ddc2ded6c561ad5",
+        "bytes": 442
+      },
+      "inner_parent_exit": {
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14129/parent_exit.json",
+        "sha256": "4f2a7c39f0d27121a5e4a25bb3e1badfd80857459f39c2c8afe4ac68d7c4ebb3",
+        "bytes": 523
+      },
+      "source_records": {
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14129/records.json",
+        "sha256": "67f82e66912c6f09282d3c861943a22fe05f91304b308f0d443096a3d37ff628",
+        "bytes": 9302
+      },
+      "slots": [
+        {
+          "boundary": 3,
+          "assignment": "sham",
+          "generation_status": "GENERATED"
+        },
+        {
+          "boundary": 3,
+          "assignment": "disturbance",
+          "generation_status": "GENERATED"
+        },
+        {
+          "boundary": 5,
+          "assignment": "sham",
+          "generation_status": "GENERATED"
+        },
+        {
+          "boundary": 5,
+          "assignment": "disturbance",
+          "generation_status": "GENERATED"
+        }
+      ],
+      "model_inference_calls": 0,
+      "rerun": false,
+      "replacement": false
+    },
+    "14130": {
+      "attempted": true,
+      "normal_outer_terminal": {
+        "bytes": 1996,
+        "path": "artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/assignments/source_14130/parent_exit.json",
+        "sha256": "ab2fa3d01e5c694a9bb85ecbc7e24c0b5538c4144ce8530a27a32ee6001389f4"
+      },
+      "normal_outer_terminal_verified": true,
+      "environment_closed": true,
+      "inner_worker_reaped": true,
+      "outer_process_reaped": true,
+      "inner_exit_code": 0,
+      "outer_exit_code": 0,
+      "outer_pid": 1000280,
+      "inner_pid": 1000555,
+      "inner_completion": {
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14130/completion.json",
+        "sha256": "43e7e742235ec080abc5c481e9c830ee69d015ea5ba7660bb2c1e0a86ee44f0d",
+        "bytes": 442
+      },
+      "inner_parent_exit": {
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14130/parent_exit.json",
+        "sha256": "c26afe79f61349bdf6d76c2649ca1d28a06b075f64f3672ab8530d5d40436f83",
+        "bytes": 523
+      },
+      "source_records": {
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14130/records.json",
+        "sha256": "6cdcc3f14f6a07a389be3c31d9240228d3a0f4f0bd892d9e29e8fc838b6a6503",
+        "bytes": 9302
+      },
+      "slots": [
+        {
+          "boundary": 3,
+          "assignment": "sham",
+          "generation_status": "GENERATED"
+        },
+        {
+          "boundary": 3,
+          "assignment": "disturbance",
+          "generation_status": "GENERATED"
+        },
+        {
+          "boundary": 5,
+          "assignment": "sham",
+          "generation_status": "GENERATED"
+        },
+        {
+          "boundary": 5,
+          "assignment": "disturbance",
+          "generation_status": "GENERATED"
+        }
+      ],
+      "model_inference_calls": 0,
+      "rerun": false,
+      "replacement": false
+    }
+  },
+  "source14128": {
+    "scientific_evidence": "GENERATED_EXISTING_VERIFIED_COLLECTION",
+    "assignment_accounting": "SATISFIED_BY_AUTHORIZED_ACCOUNTING_RECOVERY",
+    "lifecycle": "RECOVERED_GENERATED_OUTER_LIFECYCLE_UNKNOWN",
+    "outer_exit": "UNKNOWN",
+    "outer_reap": "UNKNOWN",
+    "source_rerun": false,
+    "replacement": false
+  },
+  "support_gate": "PASS",
+  "class_count_interpretation": "ACCOUNTING_AND_SUPPORT_ONLY_NOT_SCIENTIFIC_RESULTS",
+  "common_record_mask": {
+    "cells": [
+      "P0",
+      "P1",
+      "V0",
+      "V1"
+    ],
+    "same_population_for_all_four_cells": true,
+    "eligible": 520,
+    "excluded": 0
+  },
+  "post_seal_preservation": {
+    "source_14128_files": 20,
+    "source_14128_bytes_unchanged": true,
+    "original_ledger_events": 383,
+    "original_ledger_events_unchanged": true,
+    "amendment_sha256": "343ef9900bf6e7c7ab5387b8c728b23673401bfdd40b8d771732a013cd608b9c",
+    "adoption_sha256": "950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe"
+  },
+  "no_active_workers": true,
+  "future_event_recovery_binding": {
+    "verified_event_sequences": [
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392
+    ],
+    "all_match_approved_adoption_sha256": true
+  },
+  "pure_regression": {
+    "status": "PASS",
+    "test_count": 744,
+    "suite_count": 28,
+    "artifact": {
+      "path": "artifacts/research/reviewer_round2_experiment_d_stage1_recovered_continuation_tests_v1.json",
+      "sha256": "a9e091ef2a963195f78b6b0a6e7b4e4c9ee3f9041bc1e14e46f1752d871aaf29",
+      "bytes": 13528
+    }
+  },
+  "live_preflight": {
+    "path": "artifacts/research/reviewer_round2_experiment_d_stage1_recovered_live_preflight_v1.json",
+    "sha256": "dcdb7af806531ec7af96112ed700d615c98a862ebf635228942d4e46350f813a",
+    "bytes": 2755
+  },
+  "retention_inventory": {
+    "path": "artifacts/research/reviewer_round2_experiment_d_stage1_recovered_retention_inventory_v1.json",
+    "sha256": "65ef0cf88eeabe6c40ef719bea4c8fff6c818f5e64285e965dfff77aa8a8e88e",
+    "bytes": 79518
+  },
+  "zero": {
+    "scientific_fits_started": 0,
+    "scientific_checkpoints_created": 0,
+    "final_test_sources_attempted": 0,
+    "scientific_inference_calls": 0,
+    "D2_scientific_episodes": 0,
+    "scientific_effect_analyses": 0,
+    "D3_projections": 0,
+    "manuscript_changes": 0
+  },
+  "remote_freeze_status": "PENDING_COMMIT_PUSH_AND_RECOVERY_AWARE_REMOTE_EVENT",
+  "scientific_outcome_analysis_performed": false
+}

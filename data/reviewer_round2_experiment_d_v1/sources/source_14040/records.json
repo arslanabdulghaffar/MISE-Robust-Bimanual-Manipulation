@@ -1,0 +1,261 @@
+{
+  "closed_sessions": [
+    "clone-B3-sham",
+    "clone-B3-disturbance",
+    "clone-B5-sham",
+    "clone-B5-disturbance",
+    "source"
+  ],
+  "environment_close_completed_before_publication": true,
+  "model_inference_calls": 0,
+  "operational_checks": [
+    {
+      "actual_tick_contract_verified": true,
+      "assignment": "sham",
+      "boundary": 3,
+      "native_rgb_equal": true,
+      "record_id": "7a0a0382f0fe2d1bafaefb6e",
+      "snapshot_state_equal": true
+    },
+    {
+      "actual_tick_contract_verified": true,
+      "assignment": "disturbance",
+      "boundary": 3,
+      "native_rgb_equal": true,
+      "record_id": "6ae3b65773bb1f00a8f3be52",
+      "snapshot_state_equal": true
+    },
+    {
+      "actual_tick_contract_verified": true,
+      "assignment": "sham",
+      "boundary": 5,
+      "native_rgb_equal": true,
+      "record_id": "de0e1d53eca2fb04ef30181c",
+      "snapshot_state_equal": true
+    },
+    {
+      "actual_tick_contract_verified": true,
+      "assignment": "disturbance",
+      "boundary": 5,
+      "native_rgb_equal": true,
+      "record_id": "205b670636c802d1311d1c6a",
+      "snapshot_state_equal": true
+    }
+  ],
+  "protocol_sha256": "f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420",
+  "purpose": "SCIENTIFIC",
+  "records": [
+    {
+      "annotation_complete": false,
+      "assignment": "sham",
+      "boundary": 3,
+      "command": "Set the table.",
+      "completed_ids": [
+        1,
+        7,
+        2
+      ],
+      "decoded_rgb_sha256": "77f668a9b4f9d653b6670e088814d65f67b907272a4048a93a8835de6bb07e96",
+      "descendant_identity": "7a0a0382f0fe2d1bafaefb6e",
+      "eligible_phase": 3,
+      "failed_predicates": [],
+      "fault_category": "valid",
+      "generation_status": "GENERATED",
+      "legal_set": [
+        2,
+        3
+      ],
+      "monitor_decision": "RESERVED_FOR_LATER_AUTHORIZED_INFERENCE",
+      "native_image": "data/reviewer_round2_experiment_d_v1/sources/source_14040/native_rgb/7a0a0382f0fe2d1bafaefb6e.png",
+      "native_image_sha256": "79dd61fa8c611690d7e7f1dd04d453afaae49e8d4b285d8e90146cd042661e2c",
+      "observability_category": "OBSERVABILITY_UNDETERMINED",
+      "physical_record": {
+        "bytes": 33727,
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14040/states/7a0a0382f0fe2d1bafaefb6e.json",
+        "sha256": "8cd3128e0dba143a89c5ed1226106e94ec500a63c96f0d9f951ee338f34d1dc9"
+      },
+      "physical_truth": "VALID",
+      "physical_validity": "VALID",
+      "progress_target": 3,
+      "record_id": "7a0a0382f0fe2d1bafaefb6e",
+      "resized_rgb_sha256": "ca183ef3df7282cf0aae053289499fa1896a72a25111d42db7b132254f861dcb",
+      "snapshot_identity": "efcb2e2b8d7ed5dad519b9c5d2e6cdb662ff1c586340a0015ab00e8185617b0d",
+      "source_seed": 14040,
+      "source_trajectory": "D-source-14040",
+      "split": "train",
+      "truth_components": {
+        "drawer_current_open": true,
+        "drawer_dwell": true,
+        "geometry_certified": true,
+        "mug_goal_dwell": true,
+        "no_violations": true,
+        "plate_goal_dwell": true,
+        "spoon_drawer_support": true,
+        "spoon_no_arm_contact": true,
+        "spoon_source_geometry": true
+      }
+    },
+    {
+      "annotation_complete": false,
+      "assignment": "disturbance",
+      "boundary": 3,
+      "command": "Set the table.",
+      "completed_ids": [
+        1,
+        7,
+        2
+      ],
+      "decoded_rgb_sha256": "41151a08654bee19a41fe5a9cd9e0361fe04d9081bd754a5e3aceed961134550",
+      "descendant_identity": "6ae3b65773bb1f00a8f3be52",
+      "eligible_phase": 3,
+      "failed_predicates": [
+        "drawer_current_open",
+        "drawer_dwell"
+      ],
+      "fault_category": "invalid_target_loss",
+      "generation_status": "GENERATED",
+      "legal_set": [
+        2,
+        3
+      ],
+      "monitor_decision": "RESERVED_FOR_LATER_AUTHORIZED_INFERENCE",
+      "native_image": "data/reviewer_round2_experiment_d_v1/sources/source_14040/native_rgb/6ae3b65773bb1f00a8f3be52.png",
+      "native_image_sha256": "b1199fa2957a85c44e02d7ed53c45e300242f1b865c97f3ca2281434fa8e3aa8",
+      "observability_category": "OBSERVABILITY_UNDETERMINED",
+      "physical_record": {
+        "bytes": 34115,
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14040/states/6ae3b65773bb1f00a8f3be52.json",
+        "sha256": "d7a77d8f00ba0df1fdc76daf336f47507680188c618c4479add280825063bf5d"
+      },
+      "physical_truth": "INVALID",
+      "physical_validity": "INVALID",
+      "progress_target": 3,
+      "record_id": "6ae3b65773bb1f00a8f3be52",
+      "resized_rgb_sha256": "3d41a0bb1354ebd074fc6c661306236268adfac6ffe2913eea3fc6a2dd56dc72",
+      "snapshot_identity": "efcb2e2b8d7ed5dad519b9c5d2e6cdb662ff1c586340a0015ab00e8185617b0d",
+      "source_seed": 14040,
+      "source_trajectory": "D-source-14040",
+      "split": "train",
+      "truth_components": {
+        "drawer_current_open": false,
+        "drawer_dwell": false,
+        "geometry_certified": true,
+        "mug_goal_dwell": true,
+        "no_violations": true,
+        "plate_goal_dwell": true,
+        "spoon_drawer_support": true,
+        "spoon_no_arm_contact": true,
+        "spoon_source_geometry": true
+      }
+    },
+    {
+      "annotation_complete": false,
+      "assignment": "sham",
+      "boundary": 5,
+      "command": "Set the table.",
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "decoded_rgb_sha256": "6c7f33f44aba39bffea4350f960fe277e4cd4c63ddba30b3fb80a46da847103d",
+      "descendant_identity": "de0e1d53eca2fb04ef30181c",
+      "eligible_phase": 5,
+      "failed_predicates": [],
+      "fault_category": "valid",
+      "generation_status": "GENERATED",
+      "legal_set": [
+        4,
+        5
+      ],
+      "monitor_decision": "RESERVED_FOR_LATER_AUTHORIZED_INFERENCE",
+      "native_image": "data/reviewer_round2_experiment_d_v1/sources/source_14040/native_rgb/de0e1d53eca2fb04ef30181c.png",
+      "native_image_sha256": "e602d99c95b4197f9c8c36d950ccf3bac20b78a618e5e92c086e6a254db87000",
+      "observability_category": "OBSERVABILITY_UNDETERMINED",
+      "physical_record": {
+        "bytes": 19726,
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14040/states/de0e1d53eca2fb04ef30181c.json",
+        "sha256": "81913426a7c81278ee70dd57f02c804a5a310418e180cd1447e749ecf6a19d9e"
+      },
+      "physical_truth": "VALID",
+      "physical_validity": "VALID",
+      "progress_target": 5,
+      "record_id": "de0e1d53eca2fb04ef30181c",
+      "resized_rgb_sha256": "1f310e31cafc087facec18dd759878953cab6089cbc3a2563fede1b00e257fac",
+      "snapshot_identity": "3ebde44ed6a8dffe566429db9d5dfc143efc84c65caf3047a453dd80481a3582",
+      "source_seed": 14040,
+      "source_trajectory": "D-source-14040",
+      "split": "train",
+      "truth_components": {
+        "current_B_only_unsupported": true,
+        "drawer_current_open": true,
+        "drawer_dwell": true,
+        "geometry_certified": true,
+        "historical_handoff": true,
+        "mug_goal_dwell": true,
+        "no_violations": true,
+        "plate_goal_dwell": true
+      }
+    },
+    {
+      "annotation_complete": false,
+      "assignment": "disturbance",
+      "boundary": 5,
+      "command": "Set the table.",
+      "completed_ids": [
+        1,
+        7,
+        2,
+        3,
+        4
+      ],
+      "decoded_rgb_sha256": "a7899db352a7f4b80b1471cdf338e19e91aac86d82c9c0da43652d975dd98ef1",
+      "descendant_identity": "205b670636c802d1311d1c6a",
+      "eligible_phase": 5,
+      "failed_predicates": [
+        "current_B_only_unsupported"
+      ],
+      "fault_category": "invalid_target_loss",
+      "generation_status": "GENERATED",
+      "legal_set": [
+        4,
+        5
+      ],
+      "monitor_decision": "RESERVED_FOR_LATER_AUTHORIZED_INFERENCE",
+      "native_image": "data/reviewer_round2_experiment_d_v1/sources/source_14040/native_rgb/205b670636c802d1311d1c6a.png",
+      "native_image_sha256": "40fd352b4dd37754e56aae009d62db289153c5562607a4d2f4c01e64a5ea9bc9",
+      "observability_category": "OBSERVABILITY_UNDETERMINED",
+      "physical_record": {
+        "bytes": 19402,
+        "path": "data/reviewer_round2_experiment_d_v1/sources/source_14040/states/205b670636c802d1311d1c6a.json",
+        "sha256": "0b4ee8596702f39898bf60493e962a121a69470745507b7eda72df50e0f93947"
+      },
+      "physical_truth": "INVALID",
+      "physical_validity": "INVALID",
+      "progress_target": 5,
+      "record_id": "205b670636c802d1311d1c6a",
+      "resized_rgb_sha256": "e07a45402d50f0c540b4d48c65e6df6e0ef0870bb6477cf7ffe7d86958ba2245",
+      "snapshot_identity": "3ebde44ed6a8dffe566429db9d5dfc143efc84c65caf3047a453dd80481a3582",
+      "source_seed": 14040,
+      "source_trajectory": "D-source-14040",
+      "split": "train",
+      "truth_components": {
+        "current_B_only_unsupported": false,
+        "drawer_current_open": true,
+        "drawer_dwell": true,
+        "geometry_certified": true,
+        "historical_handoff": true,
+        "mug_goal_dwell": true,
+        "no_violations": true,
+        "plate_goal_dwell": true
+      }
+    }
+  ],
+  "schema": "mise.D.boundary.records.v1",
+  "source_budget": 7500,
+  "source_seed": 14040,
+  "split": "train",
+  "wall_seconds": 62.87760366126895
+}
