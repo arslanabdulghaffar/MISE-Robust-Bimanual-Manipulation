@@ -1,0 +1,95 @@
+{
+  "schema": "mise.D.stage1.recovered-seal-remote-verification.v1",
+  "status": "PASS_REMOTE_SEAL_FROZEN_STOP_BEFORE_TRAINING",
+  "verified_utc": "2026-10-05T11:19:05.624149+00:00",
+  "remote_freeze_commit": "7f4bd6a39867642389c92a22788e869940cf694c",
+  "remote_event": {
+    "path": "artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/000393.json",
+    "sha256": "f4fb8565385c4a8748db9f6736e77452d65ad59c806f5f9a46863998de28ea99",
+    "bytes": 3104
+  },
+  "remote_event_recovery_sha256": "950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe",
+  "seal_exact_byte_verification": {
+    "manifest": {
+      "status": "PASS",
+      "commit": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "repository_head": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "remote_head": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/records.json",
+      "sha256": "81da0d4808c58ab0774a4f3939da289c1ef7e7fc302839dd1ff9709ab4b591f2",
+      "exact_bytes_verified": true
+    },
+    "audit": {
+      "status": "PASS",
+      "commit": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "repository_head": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "remote_head": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/seal_audit.json",
+      "sha256": "ee317ab8f47461627666ec6cf9f7ce37c565e6bcaf7f28492dcb70cd981dd1f2",
+      "exact_bytes_verified": true
+    },
+    "stage1_validation": {
+      "status": "PASS",
+      "commit": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "repository_head": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "remote_head": "7f4bd6a39867642389c92a22788e869940cf694c",
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/stage1_audit.json",
+      "sha256": "28237594a86c1583d45c1797613e80c3de837a8013e7c1ad3c906d8a527f8277",
+      "exact_bytes_verified": true
+    }
+  },
+  "preservation": {
+    "source_14128_files": 20,
+    "source_14128_bytes_unchanged": true,
+    "original_ledger_events": 383,
+    "original_ledger_events_unchanged": true,
+    "amendment_sha256": "343ef9900bf6e7c7ab5387b8c728b23673401bfdd40b8d771732a013cd608b9c",
+    "adoption_sha256": "950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe"
+  },
+  "all_original_ledger_and_assignment_artifacts_unchanged": 894,
+  "ledger_event_count": 393,
+  "future_event_binding_sequences": [
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393
+  ],
+  "train_normal_outer_terminal_count": 100,
+  "validation_normal_outer_terminal_count": 29,
+  "validation_recovered_accounting_count": 1,
+  "validation_unknown_outer_lifecycle_count": 1,
+  "validation_unattempted_count": 0,
+  "active_assignment": null,
+  "no_active_task_workers": true,
+  "source_namespace_exact": true,
+  "model_namespace_exists": false,
+  "fits": 0,
+  "final_test_sources": 0,
+  "source14128_outer_exit": "UNKNOWN",
+  "source14128_outer_reap": "UNKNOWN",
+  "next_action": "STOP_FOR_AUTHOR_REVIEW_BEFORE_TRAINING",
+  "seal_pre_remote_verification": {
+    "path": "artifacts/research/reviewer_round2_experiment_d_stage1_recovered_validation_seal_verification_v1.json",
+    "sha256": "f39808a3befbacde31f648515838e14259cb03fb49ce31a6efce99dddb5fe607",
+    "bytes": 9657
+  },
+  "zero": {
+    "scientific_fits_started": 0,
+    "scientific_checkpoints_created": 0,
+    "final_test_sources_attempted": 0,
+    "scientific_inference_calls": 0,
+    "D2_scientific_episodes": 0,
+    "scientific_effect_analyses": 0,
+    "D3_projections": 0,
+    "manuscript_changes": 0
+  },
+  "scope": "No scientific fit, weights load, network initialization, model namespace, final-test collection/inference, D2 episodes, effect analysis, D3 projection or manuscript change",
+  "remote_commit_interpretation": "The seal-freeze commit is the verified historical barrier. A later archival-only commit includes this report and the REMOTE event; it does not replace the recorded barrier commit.",
+  "backup_status": "OFFHOST_BACKUP_NOT_VERIFIED"
+}
