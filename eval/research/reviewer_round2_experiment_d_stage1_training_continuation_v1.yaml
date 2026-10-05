@@ -1,0 +1,155 @@
+schema: mise.D.stage1.training-continuation.v1
+status: TRAIN_25_FIXED_FITS_AND_FREEZE_REGISTRY_ONLY
+baseline_repository_head: 552a74a1c8578c8c1fcd67883aa47c0cd8385c6b
+original_stage1_authority:
+  path: eval/research/reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml
+  sha256: f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420
+  bytes: 7189
+review_protocol:
+  path: eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+  sha256: 71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2
+  bytes: 59149
+recovery_amendment:
+  path: eval/research/reviewer_round2_experiment_d_stage1_accounting_recovery_v1.yaml
+  sha256: 343ef9900bf6e7c7ab5387b8c728b23673401bfdd40b8d771732a013cd608b9c
+  bytes: 8743
+recovery_adoption:
+  path: artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/recovery_14128_v1/adoption.json
+  sha256: 950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe
+  bytes: 3944
+accepted_seal_remote:
+  path: artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/000393.json
+  sha256: f4fb8565385c4a8748db9f6736e77452d65ad59c806f5f9a46863998de28ea99
+  bytes: 3104
+accepted_training_seal:
+  manifest:
+    path: data/reviewer_round2_experiment_d_v1/manifests/train_validation/records.json
+    sha256: 81da0d4808c58ab0774a4f3939da289c1ef7e7fc302839dd1ff9709ab4b591f2
+    bytes: 2042462
+  audit:
+    path: data/reviewer_round2_experiment_d_v1/manifests/train_validation/seal_audit.json
+    sha256: ee317ab8f47461627666ec6cf9f7ce37c565e6bcaf7f28492dcb70cd981dd1f2
+    bytes: 976199
+  stage1_validation:
+    path: data/reviewer_round2_experiment_d_v1/manifests/train_validation/stage1_audit.json
+    sha256: 28237594a86c1583d45c1797613e80c3de837a8013e7c1ad3c906d8a527f8277
+    bytes: 745813
+historical_seal_freeze_commit: 7f4bd6a39867642389c92a22788e869940cf694c
+approval:
+  path: docs/research/reviewer-round2-experiment-d-stage1-training-approval-v1.txt
+  sha256: a628d149c67e468633f9029131c4eb17f41b103b5f508797b760b15353dff1be
+  bytes: 16753
+original_approval_archive:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_training_author_approval_v1.json
+  sha256: 0edc34ddb1ffefc2f69c25e100c3ebdbf0468bb716b20e199e34edc89c4f3dbb
+  bytes: 19669
+pure_tests:
+  path: artifacts/research/reviewer_round2_experiment_d_stage1_training_continuation_tests_v1.json
+  sha256: 20b7019f88e28201f59bc06dac731fe0ca527c55b6ade480b4eb16f203e029e5
+  bytes: 16129
+continuation_source_sha256:
+  src/mise/reviewer_round2_d_stage1_training_runtime.py: 2e6fd6281613a4f80c5d66f3a83d1d88f8502dfd5dc58f6d2630e2d3866ec169
+  scripts/run_reviewer_round2_d_stage1_training.py: c3e0f9a58e73489dad2efa3ba6087300289d105fad4fa0ea6e5b2227cc52f98b
+  tests/test_reviewer_round2_d_stage1_training_runtime.py: e70e88810ad3021089d8e5871715eca883c126993651bf5631486b57920b29b0
+  src/mise/reviewer_round2_d_stage1_training_witness.py: f835e8412b901603287ccbf6e74e57b2b2442c5258d4628a21fc925d0add024f
+  tests/test_reviewer_round2_d_stage1_training_witness.py: c3750bdf97108ea6cad4b9146114943c4efd21af8cbe0a3e3a63f1f2aa005736
+  src/mise/reviewer_round2_d_stage1_training_audit.py: 8008249261996d1b0a527e5711cc2828dda68c92e70239fb5913324598af5e75
+  tests/test_reviewer_round2_d_stage1_training_audit.py: c396b432e38cf5d915bd650046d24a5e7deebeb5f694bd946ef30ad566436ff0
+  tests/test_reviewer_round2_d_stage1_training_audit_integration.py: d8450a6484a603b6b71c75c08b40ce35964e42692cce2a19ffd4744c0f0e5cb9
+  scripts/preflight_reviewer_round2_d_stage1_training.py: 01171fb42558ede8d4d403e619d851b2af35bb86d78878b1e3be6f6c474371c9
+  tests/test_reviewer_round2_d_stage1_training_preflight.py: 534d1eb372e4b75a59809e680296eb8ea06902eec614c4589b22881ea5a2efee
+  scripts/test_reviewer_round2_d_stage1_training_continuation_v1.py: 23895c3915a5713a6dc757a3a385e4138f2fac3bc932a20af361ac25ff554d05
+live_preflight_path: artifacts/research/reviewer_round2_experiment_d_stage1_training_preflight_v1.json
+allowed_operations:
+- D1_TRAINING
+- D2_AUGMENTED_TRAINING
+- MODEL_SELECTION_REGISTRY
+- PROVENANCE_VERIFY
+fit_order:
+- cell: P0
+  fit_seed: 42
+- cell: P1
+  fit_seed: 42
+- cell: V0
+  fit_seed: 42
+- cell: V1
+  fit_seed: 42
+- cell: P0
+  fit_seed: 123
+- cell: P1
+  fit_seed: 123
+- cell: V0
+  fit_seed: 123
+- cell: V1
+  fit_seed: 123
+- cell: P0
+  fit_seed: 2026
+- cell: P1
+  fit_seed: 2026
+- cell: V0
+  fit_seed: 2026
+- cell: V1
+  fit_seed: 2026
+- cell: P0
+  fit_seed: 3407
+- cell: P1
+  fit_seed: 3407
+- cell: V0
+  fit_seed: 3407
+- cell: V1
+  fit_seed: 3407
+- cell: P0
+  fit_seed: 7777
+- cell: P1
+  fit_seed: 7777
+- cell: V0
+  fit_seed: 7777
+- cell: V1
+  fit_seed: 7777
+- cell: D2_augmented
+  fit_seed: 42
+- cell: D2_augmented
+  fit_seed: 123
+- cell: D2_augmented
+  fit_seed: 2026
+- cell: D2_augmented
+  fit_seed: 3407
+- cell: D2_augmented
+  fit_seed: 7777
+training_authorized: true
+model_inference_authorized: false
+scientific_analysis_authorized: false
+final_test_collection_authorized: false
+study_collection_authorized: false
+d2_closed_loop_authorized: false
+d3_projection_authorized: false
+manuscript_revision_authorized: false
+experiment_c_authorized: false
+second_task_authorized: false
+retry_authorized: false
+replacement_authorized: false
+additional_fit_authorized: false
+source14128_changes_authorized: false
+recovery_overlay_changes_authorized: false
+frozen_scientific_implementation_changes_authorized: false
+initialization_witness: Actual frozen build_d1_panel returned tensor hashes persisted
+  before optimizer epoch1; no extra model construction; same-seed previous witnesses
+  must match
+augmentation_witness: Actual DataLoader dataset/augmentation calls; SHA-key equality
+  across P1/V1 and command variants; clean validation; no observer RNG use
+observer_storage: Outer stage-ledger assignment directories only; never changes scientific
+  trainer outputs
+observer_timing_disclosure: Recorded wall times include observer and integrity/provenance
+  verification overhead; not used as scientific effects
+future_events_require_accounting_recovery_sha256: 950445ec0d5d96b8140a29a980efd649de960e77974ef540d943c9d3df81edbe
+model_namespace_rule: Only fixed ordered fits, exact frozen epoch metadata, strict-improvement
+  checkpoint files and final registry permitted
+minimum_free_disk_bytes: 245000000000
+backup_status: OFFHOST_BACKUP_NOT_VERIFIED
+large_checkpoints: Remain local under existing provenance rule; preserve every checkpoint
+  and bind SHA256/size, no deletion
+fit_failure_policy: STOP with partial evidence preserved; no retry/replacement/reconstruction/skip
+checkpoint_selection: Frozen earliest strict minimum clean validation CE for D1; earliest
+  strict-best clean validation macro recall for D2
+stop_after_registry_remote_barrier: true
+final_test_requires_next_author_approval: true
