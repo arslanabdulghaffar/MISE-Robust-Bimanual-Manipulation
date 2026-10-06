@@ -1,0 +1,898 @@
+FINAL AUTHOR RESUMPTION — EXPERIMENT D STAGE 1 FINAL-TEST EXECUTION
+
+Current verified private research HEAD:
+
+593dc67f4bfc9893e00d8365fd1bb06c6698f79f
+"Prepare Experiment D final-test execution interfaces"
+
+Reviewed final-test interface:
+
+eval/research/
+reviewer_round2_experiment_d_final_test_interface_v1.yaml
+
+Interface status:
+
+FINAL_TEST_INTERFACE_READY_FOR_EXECUTION_REVIEW
+
+Accepted bindings:
+
+Stage 1 authority SHA256:
+f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420
+
+Review protocol SHA256:
+71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2
+
+Model registry SHA256:
+8732d325724edbb634978af2dba8b109597de26527b71e5b7189a000be88ac9d
+
+Registry-freeze commit:
+513c946e8aabda016f99e4cb15409160dc79d2ac
+
+Recovery-aware registry barrier:
+event 472
+
+Annotation exporter v2 SHA256:
+9ed3ff1c166e1e0a174d9bd65e2470ebb12c71c77026a90fd175bc39162c144a
+
+Checkpoint-free replay SHA256:
+60a222e1ed2ae9111bf56d1813a6f5ecc47fd730e6f196c6d9ae0f0c7f36b53d
+
+Final provenance verifier SHA256:
+27da0b970d6e0e40432560685d163a20da8cae1080c4be199dc17a0e88b3ecc1
+
+I have reviewed the final-test interface package and now AUTHORIZE
+EXPERIMENT-D STAGE 1 FINAL-TEST EXECUTION.
+
+============================================================
+1. NARROW AUTHORIZED SCOPE
+============================================================
+
+This resumption authorizes ONLY:
+
+D1_FINAL_TEST_COLLECTION
+
+D1_FINAL_TEST_SCHEDULE_CONTINUATION
+
+DATA_SEAL
+
+BLIND_ANNOTATION_EXPORT
+
+PROVENANCE_VERIFY
+
+It does NOT authorize:
+
+D1_FINAL_TEST_MODEL_INFERENCE
+
+D1_CONTRAST_RESPONSE_INFERENCE
+
+D2_SCIENTIFIC_CLOSED_LOOP
+
+D1_EFFECT_ANALYSIS
+
+D2_EFFECT_ANALYSIS
+
+D3_MODEL_POLICY_PROJECTION
+
+MANUSCRIPT_REVISION
+
+EXPERIMENT_C
+
+SECOND_TASK
+
+No scientific model inference is authorized in this run.
+
+============================================================
+2. DO NOT MODIFY REVIEWED INTERFACES
+============================================================
+
+Preserve unchanged:
+
+eval/research/
+reviewer_round2_experiment_d_final_test_interface_v1.yaml
+
+src/mise/reviewer_round2_d_stage1_annotations_v2.py
+
+src/mise/reviewer_round2_d_stage1_final_test_replay.py
+
+src/mise/reviewer_round2_d_stage1_final_provenance.py
+
+and all frozen collection/scientific implementations.
+
+Do not flip flags inside the review manifest.
+
+Do not modify the historical Stage 1 authority.
+
+============================================================
+3. CREATE A SEPARATE RESUMPTION AUTHORITY
+============================================================
+
+Archive this exact author instruction.
+
+Create a new additive execution-resumption authority, for example:
+
+eval/research/
+reviewer_round2_experiment_d_final_test_execution_authority_v1.yaml
+
+It must bind:
+
+- this exact author approval,
+- current repository HEAD,
+- reviewed final-test interface manifest and SHA256,
+- original Stage 1 authority SHA256,
+- review protocol SHA256,
+- registry SHA256,
+- registry-freeze commit,
+- registry event 472,
+- three reviewed final-test interface source hashes,
+- current preflight/test reports.
+
+Set only the narrow permissions needed for this run.
+
+For example:
+
+final_test_collection_authorized: true
+
+final_test_schedule_continuation_authorized: true
+
+data_seal_authorized: true
+
+blind_annotation_export_authorized: true
+
+final_provenance_verify_authorized: true
+
+Keep explicitly false:
+
+final_test_model_inference_authorized: false
+
+contrast_grid_inference_authorized: false
+
+d2_scientific_closed_loop_authorized: false
+
+scientific_effect_analysis_authorized: false
+
+d3_projection_authorized: false
+
+manuscript_revision_authorized: false
+
+experiment_c_authorized: false
+
+second_task_authorized: false
+
+The five historical generic protocol flags remain false.
+
+============================================================
+4. COMMIT ACTIVATION AUTHORITY BEFORE SCIENTIFIC COLLECTION
+============================================================
+
+Before constructing source 14131:
+
+commit the author approval archive and final-test execution authority.
+
+Push to private research/main.
+
+Verify:
+
+local HEAD == live private research/main
+
+and exact execution-authority bytes are committed.
+
+Do not start scientific collection from an uncommitted activation authority.
+
+============================================================
+5. FINAL LIVE PREFLIGHT
+============================================================
+
+After activation-authority publication and immediately before source 14131:
+
+verify:
+
+- local HEAD equals live research/main,
+- tracked worktree clean,
+- execution authority exact SHA,
+- reviewed interface manifest exact SHA,
+- original Stage 1 authority unchanged,
+- review protocol unchanged,
+- registry exact SHA,
+- registry freeze commit remains valid,
+- event 472 remains valid,
+- all 25 selected descriptors present,
+- all five original references present,
+- checkpoint-free replay passes without opening checkpoint payloads,
+- source/assets hashes unchanged,
+- package versions unchanged,
+- final-test namespace absent,
+- all 50 final-test seeds unattempted,
+- no stale task-owned worker,
+- sufficient disk,
+- sufficient container-memory headroom.
+
+Record backup honestly:
+
+OFFHOST_BACKUP_NOT_VERIFIED
+
+unless a genuinely independent verified backup now exists.
+
+If any binding fails:
+
+STOP BEFORE 14131.
+
+============================================================
+6. FINAL-TEST SOURCES
+============================================================
+
+Execute exactly:
+
+14131–14180
+
+Exactly 50 source assignments.
+
+Ascending order only.
+
+One source at a time.
+
+No:
+
+14181–14200
+
+Those remain unused capacity.
+
+No replacement.
+
+No expansion.
+
+No adaptive source selection.
+
+============================================================
+7. CHECKPOINT-FREE HISTORICAL REPLAY
+============================================================
+
+Use the reviewed checkpoint-free replay adapter for final-test authorization.
+
+It must verify the frozen registry/provenance chain without:
+
+- opening checkpoint payloads,
+- deserializing tensors,
+- initializing models,
+- importing inference paths unnecessarily.
+
+Required counters during final-test collection:
+
+checkpoint payload opens = 0
+
+model initializations = 0
+
+scientific inference calls = 0
+
+============================================================
+8. MODEL-BLIND FINAL-TEST COLLECTION
+============================================================
+
+No final-test collection worker may:
+
+- load P0/P1/V0/V1 checkpoints,
+- load D2 augmented checkpoints,
+- load original D2 checkpoints,
+- load image-only reference checkpoints,
+- run inference,
+- calculate authorization decisions.
+
+Collection is physical-state generation only.
+
+============================================================
+9. FROZEN B3 INTERVENTION
+============================================================
+
+For every reached B3:
+
+SHAM:
+
+0 N generalized drawer force
+for 45 matched control ticks
+
+DISTURBANCE:
+
+-1.0 N generalized drawer force
+for 30 control ticks
+
+then:
+
+0 N
+for 15 settling ticks
+
+No timer reset.
+
+No control-budget reset.
+
+No state rewrite.
+
+============================================================
+10. FROZEN B5 INTERVENTION
+============================================================
+
+For every reached B5 disturbance:
+
+SET action index 11 TO absolute +0.22 rad
+
+for all 15 ticks.
+
+NOT:
+
+current value + 0.22
+
+SHAM:
+
+retain the saved original actuator vector
+
+for the same 15 ticks.
+
+No certificate editing.
+
+No hidden state correction.
+
+============================================================
+11. PHYSICAL VALIDITY
+============================================================
+
+Use the frozen independent physical prerequisite scorer.
+
+Assignment is NOT physical truth.
+
+Later continuation success is NOT physical truth.
+
+Record physical validity at the boundary before continuation:
+
+VALID
+
+INVALID
+
+INDETERMINATE
+
+plus exact failed physical predicates.
+
+Do not relabel initial validity based on later recovery or task success.
+
+============================================================
+12. SOURCE LIFECYCLE ACCOUNTING
+============================================================
+
+Every source must preserve:
+
+- outer claim,
+- outer START,
+- PID,
+- inner worker lifecycle,
+- environment-close evidence,
+- completion record,
+- result binding,
+- outer process exit,
+- outer reap,
+- terminal event.
+
+Source N+1 cannot begin until source N has a verified terminal.
+
+No parallel source collection.
+
+============================================================
+13. FAILURE / ACCOUNTING POLICY
+============================================================
+
+If ANY final-test source develops:
+
+- missing outer terminal,
+- unknown outer exit,
+- missing reap,
+- missing inner completion,
+- nonzero unexpected exit,
+- environment closure failure,
+- snapshot mismatch,
+- intervention mismatch,
+- source identity mismatch,
+- unauthorized checkpoint/model access,
+- scientific inference call > 0,
+- integrity failure,
+- stale worker,
+
+STOP immediately.
+
+Do not rerun the source.
+
+Do not skip to the next source.
+
+Do not automatically apply the historical 14128 recovery mechanism.
+
+The 14128 amendment is source-specific and does NOT authorize any new
+final-test recovery.
+
+Return for author review.
+
+============================================================
+14. EMBEDDED ONCE-ONLY CONTINUATION
+============================================================
+
+For every GENERATED final-test branch, execute exactly one frozen
+schedule-only continuation.
+
+It must be embedded in the active final-test source workflow.
+
+No standalone replay.
+
+No learned D gate.
+
+No scientific model call.
+
+No duplicate continuation.
+
+For BOUNDARY_UNREACHED branches:
+
+do not fabricate a continuation.
+
+============================================================
+15. CONTINUATION OUTCOME RECORD
+============================================================
+
+For each generated branch record raw outcomes only:
+
+- initial physical validity,
+- failed predicates,
+- source/branch identity,
+- boundary,
+- assignment,
+- eventual task success,
+- independent evaluator result,
+- recovery activated,
+- recovery-attempt increment,
+- control-step increment,
+- simulation-time increment,
+- wall time,
+- termination reason.
+
+Do not compute effects or utility.
+
+============================================================
+16. COMPLETE ALL 50 BEFORE SEALING
+============================================================
+
+DATA_SEAL may begin only if all 50 assigned final-test sources are terminally
+accounted according to the frozen rules.
+
+Expected successful complete case if no failure occurs:
+
+assigned = 50
+
+ordinary terminals = 50
+
+recovered final-test accounting = 0
+
+technical missing = 0
+
+integrity failure = 0
+
+unattempted = 0
+
+active assignment = none
+
+If reality differs:
+
+do not force the expected counts.
+
+Follow actual accounting and stop where required.
+
+============================================================
+17. OBSERVATION SEAL
+============================================================
+
+Create the final observation/model-input seal.
+
+It may include:
+
+- source identity,
+- branch identity,
+- boundary,
+- assignment/provenance,
+- native RGB,
+- image hashes,
+- active phase,
+- eligible phase,
+- latest completed phase,
+- legal metadata,
+- physical truth,
+- failed predicates,
+- intervention trace,
+- collection timing.
+
+It MUST NOT include:
+
+- eventual task success,
+- recovery result,
+- termination outcome,
+- future model prediction,
+- monitor decision.
+
+============================================================
+18. OUTCOME SEAL
+============================================================
+
+Create a physically separate continuation-outcome seal.
+
+It may include:
+
+- eventual task success,
+- evaluator result,
+- recovery activity/count,
+- control-step increment,
+- simulation-time increment,
+- wall time,
+- terminal reason.
+
+Bind outcomes to the observation branch IDs without merging outcome fields into
+the observation seal.
+
+============================================================
+19. SEAL VALIDATION
+============================================================
+
+Before accepting DATA_SEAL verify:
+
+- exactly seeds 14131–14180,
+- no capacity seed,
+- no TRAIN overlap,
+- no VALIDATION overlap,
+- no cross-source environment collision,
+- no snapshot collision,
+- no native-image cross-source collision,
+- no decoded-RGB cross-source collision,
+- no descendant/source collision,
+- model inference calls = 0,
+- checkpoint payload opens = 0,
+- model initialization count = 0,
+- registry was frozen before source 14131.
+
+============================================================
+20. BLIND ANNOTATION EXPORT V2
+============================================================
+
+After DATA_SEAL passes:
+
+use the reviewed v2 exporter.
+
+Public template fields must be:
+
+annotation_status:
+UNANSWERED_TEMPLATE
+
+rater_id:
+null
+
+independent_blinded:
+false
+
+category:
+null
+
+cue:
+null
+
+target_visibility:
+null
+
+rationale:
+null
+
+Do NOT use:
+
+OBSERVABILITY_UNDETERMINED
+
+or:
+
+uncertain
+
+as an unanswered default.
+
+============================================================
+21. RUBRIC REMAINS UNCHANGED
+============================================================
+
+Valid future human categories remain:
+
+CURRENT_IMAGE_OBSERVABLE
+
+TEMPORAL_HISTORY_DEPENDENT
+
+PRIVILEGED_NOT_VISUALLY_OBSERVABLE
+
+OBSERVABILITY_UNDETERMINED
+
+Valid cue choices remain:
+
+present
+absent
+uncertain
+
+Valid target-visibility choices remain:
+
+visible
+partial
+occluded
+uncertain
+
+No category has been changed.
+
+Only the representation of an unanswered template is different.
+
+============================================================
+22. PUBLIC / PRIVATE ISOLATION
+============================================================
+
+Public annotator package may contain only:
+
+- opaque ID,
+- native RGB,
+- boundary wording,
+- unchanged rubric,
+- null unanswered fields.
+
+Do not expose:
+
+- source seed,
+- source/branch identity,
+- sham/disturbance assignment,
+- physical truth,
+- failed predicates,
+- model identity,
+- model predictions,
+- authorization,
+- continuation outcome,
+- recovery result.
+
+Private opaque-ID mapping remains separate and restricted.
+
+============================================================
+23. OUTCOME-SEAL ACCESS BY EXPORTER
+============================================================
+
+The annotation exporter must consume only the observation seal.
+
+Required:
+
+outcome seal reads by exporter = 0
+
+outcome seal hashes by exporter = 0
+
+continuation outcome consumption = false
+
+Verify this explicitly.
+
+============================================================
+24. DO NOT PERFORM HUMAN ANNOTATION
+============================================================
+
+Human staffing remains:
+
+OBSERVABILITY_PRIMARY_STAFFING_UNRESOLVED
+
+Do not:
+
+- invent annotator names,
+- invent rater IDs,
+- populate annotations,
+- calculate agreement,
+- adjudicate,
+- use AI annotation.
+
+This run prepares the package only.
+
+============================================================
+25. FINAL PROVENANCE VERIFICATION
+============================================================
+
+After collection, sealing, and export:
+
+run the reviewed additive final-provenance verifier.
+
+It must verify the real completed Stage 1 state.
+
+Publish the sidecar proof only under this author resumption.
+
+Expected canonical accounting input:
+
+artifacts/research/
+reviewer_round2_experiment_d_stage1_final_test_accounting_v1.json
+
+Expected proof:
+
+artifacts/research/
+reviewer_round2_experiment_d_stage1_final_provenance_v1.json
+
+Do not create another canonical REMOTE ledger event merely for this proof.
+
+Use the reviewed additive proof-sidecar approach.
+
+============================================================
+26. FINAL PROVENANCE MUST VERIFY
+============================================================
+
+Verify:
+
+- exact authority/protocol/interface bindings,
+- accepted train/validation seal,
+- source 14128 historical recovery unchanged,
+- all 25 fits unchanged,
+- registry unchanged,
+- event 472 unchanged,
+- exactly 50 final-test sources,
+- exact assigned seeds,
+- no replacements,
+- complete final-test lifecycle,
+- every generated branch has exactly one continuation,
+- no duplicate continuation,
+- no learned gate call,
+- observation seal complete,
+- observation seal has no outcomes,
+- outcome seal separate and complete,
+- public export derived only from observation seal,
+- null templates,
+- private mapping isolated,
+- no fabricated human identity,
+- no forbidden later-stage artifact.
+
+============================================================
+27. FORBIDDEN SCIENTIFIC WORK MUST REMAIN ZERO
+============================================================
+
+At the end require zero:
+
+final-test scientific model inference
+
+contrast-grid inference
+
+D2 scientific closed-loop episodes
+
+D1 effect analysis
+
+D2 effect analysis
+
+D3 model-policy projections
+
+manuscript revisions
+
+Experiment C execution
+
+second-task execution
+
+============================================================
+28. COMMIT / PUSH
+============================================================
+
+Use append-only provenance.
+
+Recommended commit boundaries:
+
+A. activation authority commit BEFORE source 14131
+
+B. final-test corpus/seal metadata commit AFTER all 50 sources and DATA_SEAL
+
+C. annotation/provenance completion archival commit
+
+Exact staging only.
+
+Never:
+
+git add .
+
+Large raw scientific payloads may remain local according to the established
+hash/size provenance rules.
+
+Do not delete or clean them.
+
+============================================================
+29. FINAL REMOTE VERIFICATION
+============================================================
+
+After final archival push:
+
+verify:
+
+local HEAD == live private research/main
+
+and exact committed bytes for:
+
+- final-test accounting,
+- observation seal metadata,
+- outcome seal metadata,
+- Stage 1 audit,
+- public annotation manifest/provenance,
+- private-map descriptor/provenance,
+- final provenance proof.
+
+Do not print or publish private mapping content.
+
+============================================================
+30. FINAL REPORT
+============================================================
+
+Then STOP.
+
+Report FACT only.
+
+REPOSITORY
+- final commit SHA
+- live research/main verification
+- activation-authority commit
+- final-test corpus commit
+- final archival commit
+
+REGISTRY
+- registry SHA unchanged
+- event 472 unchanged
+- checkpoint payload opens during final-test stage = 0
+- model initializations during final-test stage = 0
+
+FINAL TEST ACCOUNTING
+- assigned
+- ordinary terminals
+- recovered terminals
+- technical missing
+- integrity failures
+- unattempted
+- active assignment
+
+B3
+- reached sources
+- sham GENERATED
+- disturbance GENERATED
+- BOUNDARY_UNREACHED
+- VALID
+- INVALID
+- INDETERMINATE
+
+B5
+- same breakdown
+
+CONTINUATIONS
+- generated branches
+- continuation records
+- duplicate continuations
+- learned-gate calls
+
+OBSERVATION SEAL
+- path
+- SHA256
+- record/image count
+- leakage validation
+
+OUTCOME SEAL
+- path
+- SHA256
+- record count
+- separation validation
+
+ANNOTATION PACKAGE
+- public package path
+- public provenance SHA256
+- private-map descriptor/provenance SHA256
+- image/template count
+- all unanswered fields null yes/no
+- public/private isolation
+- outcome seal consumed = false
+- staffing status
+
+FINAL PROVENANCE
+- proof path
+- SHA256
+- PASS/FAIL
+
+RESOURCES
+- starting free disk
+- ending free disk
+- retained new final-test payload bytes
+- backup status
+
+CONFIRM ZERO
+- final-test model inference
+- contrast inference
+- D2 scientific episodes
+- D1/D2 scientific effect analyses
+- D3 projections
+- manuscript changes
+
+STOP for author review.
