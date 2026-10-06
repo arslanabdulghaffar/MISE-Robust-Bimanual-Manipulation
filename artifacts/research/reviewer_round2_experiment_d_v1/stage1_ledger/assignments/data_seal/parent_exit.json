@@ -1,0 +1,60 @@
+{
+  "assignment_id": "data_seal",
+  "authority_sha256": "f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420",
+  "cell": null,
+  "child_pid": 1433983,
+  "command": [
+    "/usr/bin/python3",
+    "/root/project/mise/scripts/run_reviewer_round2_d_stage1_final_test.py",
+    "--operation",
+    "DATA_SEAL",
+    "--authority",
+    "eval/research/reviewer_round2_experiment_d_execution_stage1_authority_v2.yaml",
+    "--child",
+    "--release-fd",
+    "3"
+  ],
+  "error": null,
+  "evidence": {
+    "outcome_acceptance": {
+      "bytes": 724,
+      "path": "artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/assignments/data_seal/outcome_acceptance.json",
+      "sha256": "e6f199c90bee58e85b431bb2a8b5afe7a76337f1ad75b5697bf484dfd0432526"
+    },
+    "result": {
+      "bytes": 1275,
+      "path": "artifacts/research/reviewer_round2_experiment_d_v1/stage1_ledger/assignments/data_seal/result.json",
+      "sha256": "3bb633fa347c89e0063ff07a036946c20961e5458af2e39922831665a9847d80"
+    }
+  },
+  "exit_code": 0,
+  "fit_seed": null,
+  "input_seals": {
+    "audit": {
+      "bytes": 976199,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/seal_audit.json",
+      "sha256": "ee317ab8f47461627666ec6cf9f7ce37c565e6bcaf7f28492dcb70cd981dd1f2"
+    },
+    "manifest": {
+      "bytes": 2042462,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/records.json",
+      "sha256": "81da0d4808c58ab0774a4f3939da289c1ef7e7fc302839dd1ff9709ab4b591f2"
+    },
+    "stage1_validation": {
+      "bytes": 745813,
+      "path": "data/reviewer_round2_experiment_d_v1/manifests/train_validation/stage1_audit.json",
+      "sha256": "28237594a86c1583d45c1797613e80c3de837a8013e7c1ad3c906d8a527f8277"
+    }
+  },
+  "no_retry": true,
+  "operation": "DATA_SEAL",
+  "output": "data/reviewer_round2_experiment_d_v1/manifests/final_test",
+  "process_not_started": false,
+  "protocol_sha256": "f69101fa9f360ecc71764daac64db6c356650e5ae2b6c04e051242770309e420",
+  "review_protocol_sha256": "71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2",
+  "schema": "mise.D.stage1.assignment-terminal.v1",
+  "seed": null,
+  "status": "COMPLETE",
+  "wall_seconds": 243.7715942962095,
+  "worker_reaped": true
+}
