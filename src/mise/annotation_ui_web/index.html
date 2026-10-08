@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MISE Experiment D — Human Observability Annotation</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Resume MISE annotation workspace"><span class="brand-mark" aria-hidden="true">M</span><span>MISE <span class="brand-subtitle">/ Experiment D</span></span></a>
+    <span class="local-badge"><span aria-hidden="true"></span>Local research workspace</span>
+    <div id="session-controls" class="session-controls" hidden>
+      <span id="role-badge" class="role-badge"></span>
+      <button id="logout" class="button button-quiet" type="button">Sign Out</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="loading-screen" class="loading-screen" aria-live="polite"><p>Opening the annotation workspace…</p></section>
+    <section id="welcome-screen" class="welcome" hidden aria-labelledby="welcome-title">
+      <p class="eyebrow">Human annotation · Experiment D</p>
+      <h1 id="welcome-title">MISE Experiment D — Human Observability Annotation</h1>
+      <p class="welcome-subtitle">Independent RGB Image Annotation Study</p>
+      <p class="welcome-intro">One image at a time. Your own observations.<br>Choose your assigned role to start or continue your private session.</p>
+      <div class="role-grid">
+        <button class="role-card" id="choose-a" type="button" data-role="A"><span class="role-letter" aria-hidden="true">A</span><span class="role-card-title">Annotator A</span><span class="role-card-copy">200 assigned images.<br>Independent annotation session.</span><span class="role-card-action">Continue or start <span aria-hidden="true">→</span></span></button>
+        <button class="role-card" id="choose-b" type="button" data-role="B"><span class="role-letter" aria-hidden="true">B</span><span class="role-card-title">Annotator B</span><span class="role-card-copy">200 assigned images.<br>Independent annotation session.</span><span class="role-card-action">Continue or start <span aria-hidden="true">→</span></span></button>
+      </div>
+      <p class="welcome-footnote">Assigned credentials are required. Responses are kept separate.<br>Work independently and do not consult the other annotator’s answers.</p>
+      <p id="welcome-message" class="notice" role="status" hidden></p>
+      <form id="login-form" class="login-panel" hidden>
+        <div class="panel-title-row"><h2 id="login-title">Sign in</h2><button id="cancel-login" class="button button-quiet" type="button">Cancel</button></div>
+        <label for="password">Assigned password or PIN</label>
+        <input id="password" name="password" type="password" autocomplete="off" spellcheck="false" required aria-describedby="password-help login-error">
+        <p id="password-help" class="field-help">Use the separate credentials provided to you by the project lead.</p>
+        <p id="login-error" class="error-text" role="alert" hidden></p>
+        <button id="login-submit" class="button button-primary" type="submit">Sign In</button>
+      </form>
+    </section>
+
+    <section id="annotation-screen" class="annotation-screen" hidden aria-labelledby="item-title">
+      <div class="workspace-heading">
+        <div><p class="eyebrow">Independent image review</p><h1 id="item-title"></h1></div>
+        <div class="progress-summary"><span id="progress-count"></span><span id="remaining-count" class="muted"></span><div class="progress-track" id="progress-track" role="progressbar" aria-label="Annotation completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div></div>
+      </div>
+      <div id="workspace-error" class="notice notice-error" role="alert" hidden><span id="workspace-error-text"></span><button id="reload-draft" class="button button-small" type="button" hidden>Reload saved draft</button></div>
+      <div class="workspace-grid">
+        <section class="image-panel" aria-label="Current RGB image">
+          <div class="image-toolbar"><span>Native supplied RGB</span><div class="zoom-controls"><button id="zoom-out" type="button" class="icon-button" aria-label="Zoom out">−</button><output id="zoom-value" aria-label="Image zoom">100%</output><button id="zoom-in" type="button" class="icon-button" aria-label="Zoom in">+</button><button id="zoom-reset" type="button" class="button button-small">Reset zoom</button></div></div>
+          <div id="image-viewport" class="image-viewport" tabindex="0" aria-label="Image viewer. Use zoom controls to enlarge; drag to pan when enlarged."><img id="current-image" alt="Current supplied RGB image for independent annotation" draggable="false" hidden><p id="image-status" class="image-status" role="status">Loading image…</p></div>
+          <div class="image-footer"><span>Judge only what this image supports.</span><span>Display zoom does not change image data.</span></div>
+          <details class="guide" id="annotation-guide">
+            <summary>Annotation Guide <span class="summary-hint">Definitions, examples &amp; important distinctions</span></summary>
+            <div class="guide-body">
+              <p class="guide-rule">These are observability categories, <strong>not physical VALID/INVALID labels</strong>. Current-image observability does not always mean failure; history dependence does not always mean success.</p>
+              <h3>Official rubric instruction</h3><p id="rubric-instructions" class="official-instruction"></p>
+              <h3>Category</h3>
+              <dl class="definition-list">
+                <dt>CURRENT_IMAGE_OBSERVABLE</dt><dd>The relevant condition can be judged from a concrete cue in this current image.<span class="example">Example: a spoon clearly dropped outside the receiving gripper.</span></dd>
+                <dt>TEMPORAL_HISTORY_DEPENDENT</dt><dd>The current image is insufficient because earlier visual frames or interaction history are needed.<span class="example">Example: the spoon is visible near the gripper, but the required earlier handoff cannot be established from this frame.</span></dd>
+                <dt>PRIVILEGED_NOT_VISUALLY_OBSERVABLE</dt><dd>The relevant condition requires hidden physical information such as contact force or simulator contact state.<span class="example">Example: the objects appear to touch, but the required qualifying contact force cannot be determined visually.</span></dd>
+                <dt>OBSERVABILITY_UNDETERMINED</dt><dd>The image does not provide enough evidence to decide which observability category applies.<span class="example">Example: severe ambiguity prevents deciding whether the limitation is current visibility, history, or hidden physical state.</span></dd>
+              </dl>
+              <h3>Cue</h3>
+              <dl class="definition-list compact"><dt>present</dt><dd>A concrete boundary-relevant visible cue is identifiable.</dd><dt>absent</dt><dd>No concrete boundary-relevant visible cue is identified.</dd><dt>uncertain</dt><dd>The image does not support a confident present/absent judgment.</dd></dl>
+              <p>For spoon placement, a clear spoon-outside-receiver-grasp condition is an example of a relevant cue. An absence of a visible failure cue does <strong>not</strong> establish physical validity.</p>
+              <h3>Target visibility</h3>
+              <dl class="definition-list compact"><dt>visible</dt><dd>The relevant target/relationship is clearly visible.</dd><dt>partial</dt><dd>The target is visible only in part.</dd><dt>occluded</dt><dd>Another object substantially obstructs the relevant target.</dd><dt>uncertain</dt><dd>The visibility state itself cannot be confidently determined.</dd></dl>
+              <p>For spoon placement, attend to the spoon and receiving-gripper relationship. For retrieval, attend to the drawer/source region. Do not equate target visibility with observability category: a fully visible object may still require earlier history.</p>
+              <h3>Rationale</h3><p>Write your own short explanation for this image. Do not infer hidden history or forces.</p><ul class="rationale-examples"><li>“The spoon is clearly visible outside the receiving gripper.”</li><li>“The spoon is visible, but the previous handoff cannot be determined from this single image.”</li><li>“The objects are visible, but the required contact force cannot be determined from RGB.”</li></ul><p class="field-help">Examples explain the rubric. They are not suggested answers for the image being shown.</p>
+            </div>
+          </details>
+        </section>
+        <aside class="response-panel" aria-label="Your annotation">
+          <div class="boundary-panel"><p class="eyebrow">Official boundary definition</p><p id="boundary-definition" class="boundary-definition"></p><details class="secondary-note" open><summary>Plain-language note</summary><p id="boundary-note"></p></details></div>
+          <form id="annotation-form" novalidate>
+            <div class="field"><label for="category">Category <span aria-hidden="true">*</span></label><select id="category" name="category" required aria-describedby="category-help category-error"></select><p id="category-help" class="field-help">Choose what evidence is needed to judge the relevant condition.</p><p id="category-error" class="error-text" hidden></p></div>
+            <div class="field"><label for="cue">Cue <span aria-hidden="true">*</span></label><select id="cue" name="cue" required aria-describedby="cue-help cue-error"></select><p id="cue-help" class="field-help">Can you identify a concrete boundary-relevant visible cue?</p><p id="cue-error" class="error-text" hidden></p></div>
+            <div class="field"><label for="target_visibility">Target visibility <span aria-hidden="true">*</span></label><select id="target_visibility" name="target_visibility" required aria-describedby="target_visibility-help target_visibility-error"></select><p id="target_visibility-help" class="field-help">Visibility is separate from whether history or hidden information is needed.</p><p id="target_visibility-error" class="error-text" hidden></p></div>
+            <div class="field"><label for="rationale">Why did you choose this category? <span aria-hidden="true">*</span></label><textarea id="rationale" name="rationale" rows="4" required autocomplete="off" spellcheck="true" aria-describedby="rationale-help rationale-error" placeholder="Describe the evidence or limitation in your own words."></textarea><p id="rationale-help" class="field-help">A short, image-specific rationale is required. No answers are generated for you.</p><p id="rationale-error" class="error-text" hidden></p></div>
+            <div class="save-indicator" id="save-status" role="status" aria-live="polite"></div>
+            <button id="save-next" class="button button-primary save-next" type="submit">Save &amp; Next <span aria-hidden="true">→</span></button>
+            <div class="secondary-actions"><button id="previous" class="button button-secondary" type="button">Previous</button><button id="save-draft" class="button button-secondary" type="button">Save Draft</button></div>
+          </form>
+        </aside>
+      </div>
+      <section class="review-footer" aria-label="Navigation and submission"><details id="navigator-details" class="navigator"><summary>Image navigator <span class="summary-hint">Your session only</span></summary><p class="field-help">Filled markers are complete saved rows. An outlined marker is the current image. Partial drafts are not completed annotations. Navigation saves your current draft first.</p><div id="image-navigator" class="image-navigator"></div></details><div class="finish-row"><button id="first-unanswered" class="button button-secondary" type="button">First unanswered image</button><div class="finish-group"><p id="finish-help" class="field-help"></p><button id="finish" class="button button-primary" type="button" disabled>Finish Annotation</button></div></div></section>
+    </section>
+
+    <section id="complete-screen" class="complete-screen" hidden aria-labelledby="complete-title"><div class="completion-mark" aria-hidden="true">✓</div><p class="eyebrow">Submission saved and locked</p><h1 id="complete-title">Annotation Complete</h1><p class="welcome-subtitle" id="complete-count">200 of 200 images successfully annotated and saved.</p><div class="receipt-card"><dl><dt>Annotator</dt><dd id="receipt-role"></dd><dt>Status</dt><dd>COMPLETE · Read-only</dd><dt>Save confirmation</dt><dd>Validated and durably saved on this computer.</dd><dt>Response file</dt><dd id="receipt-file"></dd><dt>SHA256</dt><dd id="receipt-sha" class="hash-value"></dd></dl></div><p class="field-help">Your submission cannot be accidentally overwritten. The project lead will handle any later scientific use separately.</p><a id="download-response" class="button button-secondary" href="/api/completed" download>Download my completed JSON</a><button id="complete-logout" class="button button-primary" type="button">Sign Out / Return to Welcome Screen</button><p id="complete-error" class="error-text" role="alert" hidden></p></section>
+  </main>
+  <footer class="site-footer"><span>MISE · Human Observability Annotation</span><span>No predictions. No automatic labels. Independent human judgments.</span></footer>
+  <dialog id="finish-dialog" aria-labelledby="finish-dialog-title"><form id="finish-form"><p class="eyebrow">Final confirmation</p><h2 id="finish-dialog-title">Finish your independent annotation?</h2><p>All 200 responses must be validated and saved. Finishing locks this submission against further edits.</p><p class="identity-confirmation">Configured human rater ID: <strong id="confirm-rater-id"></strong></p><label class="checkbox-label" for="independence-confirm"><input id="independence-confirm" type="checkbox" required><span>I am the configured human rater shown above. I personally completed these annotations independently and blinded to the other annotator’s answers.</span></label><p class="field-help">This records your attestation; the application cannot independently prove who used the computer.</p><p id="finish-error" class="error-text" role="alert" hidden></p><div class="dialog-actions"><button id="cancel-finish" type="button" class="button button-secondary">Keep reviewing</button><button id="confirm-finish" type="submit" class="button button-primary" disabled>Confirm &amp; Finish</button></div></form></dialog>
+</body>
+</html>
