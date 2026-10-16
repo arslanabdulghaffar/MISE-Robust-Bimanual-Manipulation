@@ -1,0 +1,78 @@
+schema: mise.D2.access-backup-readiness-requirements.v2
+status: PROPOSED_OPERATIONAL_REQUIREMENTS_NOT_EXECUTION_AUTHORITY
+prepared_date: '2026-10-16'
+prepared_timezone: Asia/Seoul
+execution_authorized: false
+annotation_service_changes_authorized: false
+backup_creation_performed: false
+base_preparation:
+  path: eval/research/reviewer_round2_d2_execution_preparation_v1.yaml
+  sha256: 5c64c4dab86547e947c8df5e78d89bd632c6cc780e24f5efea175efe810b8971
+author_response:
+  path: artifacts/research/reviewer_round2_d2_readiness_update_v2/author_readiness_response.txt
+  sha256: 42ec3314e3a9aa1dc64adfa8e707b4bfab327df6dbd2ffc1a7ae19f762f7d073
+  two_distinct_humans: AUTHOR_CONFIRMED
+  independent_annotation_intent: AUTHOR_CONFIRMED
+  independent_completion_and_actual_access: NOT_INDEPENDENTLY_VERIFIED
+  separate_scientific_execution_approval: ABSENT
+access:
+  status: NOT_ESTABLISHED
+  observed_annotation_service_uid: 0
+  observed_annotation_listener: 127.0.0.1:8765
+  observed_private_directory_owner: root
+  observed_private_directory_mode: '0700'
+  max_concurrent_annotation_operator_sessions: 1
+  separate_app_accounts_are_not_OS_isolation: true
+  independent_custodian_must_not_be_either_annotator: true
+  D2_execution_storage_backup_excludes_both_annotators: required
+  privileged_access_inventory:
+    - SSH_shell_SFTP_VS_Code_terminal
+    - sudo_root_containers_and_process_debugging
+    - AI_agent_and_notebook_file_tools
+    - cloud_control_plane_and_storage_mount_aliases
+    - repository_artifacts_dashboards_logs_and_downloads
+    - backup_snapshots_recovery_credentials_and_decryption_keys
+  annotation_access: own_authenticated_browser_role_only
+  remote_annotation_transport: restricted_encrypted_forwarding_only
+  D2_shareable_progress: assignment_lifecycle_counts_without_outcomes
+  if_protected_custody_unavailable: KEEP_D2_STOPPED_UNTIL_ELIGIBILITY_AND_AUTHORITY_RESOLVED
+backup:
+  status: PENDING_NO_DESTINATION_CONFIRMED
+  retained_nonprivate_baseline_apparent_bytes: 123816747586
+  retained_nonprivate_baseline_allocated_bytes: 123824646144
+  unmeasured_private_scope_bytes: null
+  proposed_future_D2_allocation_bytes: 25000000000
+  future_D2_allocation_is_measured_or_a_hard_output_bound: false
+  proposed_offhost_quota_bytes: 500000000000
+  proposed_capacity_formula: '2.5 * (123816747586 + 25000000000 + P)'
+  P_definition: excluded_private_and_other_required_unmeasured_scope_bytes
+  capacity_without_P_bytes: 372041868965
+  formula_rationale: two_full_uncompressed_generations_plus_25_percent_margin
+  assume_compression_or_deduplication_savings: false
+  proposed_quota_is_provisional_until_P_and_actual_quota_verified: true
+  existing_5GB_execution_guard_is_not_backup_capacity_proof: true
+  primary_destination: dedicated_institution_managed_private_offhost_storage
+  confidentiality: client_side_encryption_and_separate_custodian_credentials
+  retention: versioned_snapshots_with_independent_delete_protection_or_offline_copy
+  source_and_backup_same_path_or_unverified_ephemeral_volume: insufficient
+  repositories:
+    - sealed_scientific_evidence
+    - private_annotation_workspace_under_separate_access_and_key_control
+  private_live_annotation_workspace_copy: prohibited_during_this_audit
+  annotation_snapshot_consistency: separately_coordinated_window_per_existing_guide
+  validation_before_PASS:
+    - actual_destination_owner_failure_domain_and_persistence_recorded
+    - measured_scope_P_and_verified_dedicated_quota
+    - both_annotators_denied_results_and_backup_key_access
+    - immutable_baseline_snapshot_and_manifest_retained
+    - full_backup_data_integrity_check_passed
+    - isolated_restore_drill_and_restored_scientific_hashes_match
+    - private_annotation_copy_consistency_verified_by_authorized_custodian
+    - recovery_keys_escrowed_outside_annotator_access
+    - actual_throughput_and_backup_schedule_validated_without_annotation_contention
+preserved_gates:
+  frozen_runtime: NOT_RESTORED
+  live_private_research_remote: AUTHENTICATION_BLOCKED
+  exact_execution_authority_approved_committed_pushed_and_live_verified: required
+  D1_annotation_freeze_before_inference: true
+  D1_D2_effect_analysis_D3_new_training_and_retries: NOT_AUTHORIZED

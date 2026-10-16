@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MISE — Independent image review</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Resume your image review"><span class="brand-mark" aria-hidden="true">M</span><span>MISE <span class="brand-subtitle">/ Independent image review</span></span></a>
+    <span class="local-badge"><span aria-hidden="true"></span>Private research workspace</span>
+    <div id="session-controls" class="session-controls" hidden><span class="role-badge">Third researcher</span><button id="logout" class="button button-quiet" type="button">Sign out</button></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="loading-screen" class="loading-screen" aria-live="polite"><p>Opening your review workspace…</p></section>
+    <section id="welcome-screen" class="welcome" hidden aria-labelledby="welcome-title">
+      <p class="eyebrow">Human observability review · 32 images</p>
+      <h1 id="welcome-title">Your independent judgment.<br>One image at a time.</h1>
+      <p class="welcome-intro">Review the supplied RGB images using their official instructions.<br>Your answers start blank and are saved privately as you work.</p>
+      <div class="access-note"><strong>Use a separate, restricted computer account.</strong> This account should have browser access only, without the project files, other researchers’ answers, SSH credentials, or a signed-in VS Code/root terminal. A private browser window does not provide that separation. If these conditions are not met, stop and contact the project lead.</div>
+      <p id="welcome-message" class="notice" role="status" hidden></p>
+      <form id="enroll-form" class="login-panel enrollment-panel" hidden>
+        <h2>Start your own review</h2>
+        <p class="field-help">For the genuine third human researcher only. The project lead will confirm your identity separately. Do not register for someone else.</p>
+        <div class="field"><label for="rater-id">Your researcher ID</label><input id="rater-id" name="rater_id" type="text" autocomplete="off" spellcheck="false" maxlength="200" required></div>
+        <div class="field"><label for="enroll-password">Choose a private password</label><input id="enroll-password" type="password" autocomplete="off" minlength="12" maxlength="1024" required><p class="field-help">At least 12 characters. Keep it private; use this password to resume later.</p></div>
+        <div class="field"><label for="confirm-password">Repeat your password</label><input id="confirm-password" type="password" autocomplete="off" minlength="12" maxlength="1024" required></div>
+        <fieldset class="attestations"><legend>Confirm before viewing the images</legend>
+          <label class="checkbox-label"><input id="enroll-independent" type="checkbox" required><span>I will work independently and blinded, using only the supplied images and instructions, without AI-generated answers.</span></label>
+          <label class="checkbox-label"><input id="enroll-third" type="checkbox" required><span>I am a genuine third human researcher.</span></label>
+          <label class="checkbox-label"><input id="enroll-original" type="checkbox" required><span>I did not annotate either original assignment.</span></label>
+          <label class="checkbox-label"><input id="enroll-materials" type="checkbox" required><span>I have not viewed the original researchers’ answers, private mappings, physical truth, model predictions, or continuation/recovery outcomes.</span></label>
+        </fieldset>
+        <p id="enroll-error" class="error-text" role="alert" hidden></p>
+        <button id="enroll-submit" class="button button-primary" type="submit">Create my private review</button>
+      </form>
+      <form id="login-form" class="login-panel" hidden>
+        <h2>Continue your review</h2><label for="password">Your review password</label><input id="password" name="password" type="password" autocomplete="off" maxlength="1024" required>
+        <p class="field-help">Use the password you created here. If you cannot sign in, contact the project lead; do not create a replacement submission.</p>
+        <p id="login-error" class="error-text" role="alert" hidden></p><button id="login-submit" class="button button-primary" type="submit">Sign in</button>
+      </form>
+      <button id="retry-connection" class="button button-secondary" type="button" hidden>Retry connection</button>
+    </section>
+
+    <section id="annotation-screen" class="annotation-screen" hidden aria-labelledby="item-title">
+      <div class="workspace-heading"><div><p class="eyebrow">Your independent image review</p><h1 id="item-title"></h1></div><div class="progress-summary"><span id="progress-count"></span><span id="remaining-count" class="muted"></span><div id="progress-track" class="progress-track" role="progressbar" aria-label="Review completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div></div></div>
+      <div id="workspace-error" class="notice notice-error" role="alert" hidden><span id="workspace-error-text"></span><button id="reload-draft" class="button button-small" type="button" hidden>Reload saved draft</button></div>
+      <div class="workspace-grid">
+        <section class="image-panel" aria-label="Current supplied RGB image">
+          <div class="image-toolbar"><span>Supplied RGB image</span><div class="zoom-controls"><button id="zoom-out" type="button" class="icon-button" aria-label="Zoom out">−</button><output id="zoom-value" aria-label="Image zoom">100%</output><button id="zoom-in" type="button" class="icon-button" aria-label="Zoom in">+</button><button id="zoom-reset" type="button" class="button button-small">Reset zoom</button></div></div>
+          <div id="image-viewport" class="image-viewport" tabindex="0" aria-label="Image viewer. Use the zoom controls; drag to pan when enlarged."><img id="current-image" alt="Supplied RGB image for independent review" draggable="false" hidden><p id="image-status" class="image-status" role="status">Loading image…</p></div>
+          <div class="image-footer"><span>Judge only what this image supports.</span><span>Zoom changes the display, not the supplied image.</span></div>
+          <details id="annotation-guide" class="guide"><summary>Official annotation instructions</summary><div class="guide-body"><p id="rubric-instructions" class="official-instruction"></p><p>Use the exact choices below. These describe observability, not physical VALID/INVALID labels. A visible object may still require history or hidden information. Write your own image-specific rationale.</p></div></details>
+        </section>
+        <aside class="response-panel" aria-label="Your response">
+          <div class="boundary-panel"><p class="eyebrow">Official boundary definition</p><p id="boundary-definition" class="boundary-definition"></p></div>
+          <form id="annotation-form" novalidate>
+            <div class="field"><label for="category">Category <span aria-hidden="true">*</span></label><select id="category" required aria-describedby="category-help category-error"></select><p id="category-help" class="field-help">What evidence is needed to judge this condition?</p><p id="category-error" class="error-text" hidden></p></div>
+            <div class="field"><label for="cue">Cue <span aria-hidden="true">*</span></label><select id="cue" required aria-describedby="cue-help cue-error"></select><p id="cue-help" class="field-help">Can you identify a concrete boundary-relevant visible cue?</p><p id="cue-error" class="error-text" hidden></p></div>
+            <div class="field"><label for="target_visibility">Target visibility <span aria-hidden="true">*</span></label><select id="target_visibility" required aria-describedby="target_visibility-help target_visibility-error"></select><p id="target_visibility-help" class="field-help">Visibility is separate from whether history or hidden information is needed.</p><p id="target_visibility-error" class="error-text" hidden></p></div>
+            <div class="field"><label for="rationale">Your rationale <span aria-hidden="true">*</span></label><textarea id="rationale" rows="4" required autocomplete="off" maxlength="4000" aria-describedby="rationale-help rationale-error" placeholder="Explain the evidence or limitation in your own words."></textarea><p id="rationale-help" class="field-help">Required for a complete response. Maximum 4,000 characters.</p><p id="rationale-error" class="error-text" hidden></p></div>
+            <div id="save-status" class="save-indicator" role="status" aria-live="polite"></div>
+            <button id="save-next" class="button button-primary save-next" type="submit">Save &amp; Next <span aria-hidden="true">→</span></button>
+            <div class="secondary-actions"><button id="previous" class="button button-secondary" type="button">Previous</button><button id="save-draft" class="button button-secondary" type="button">Save draft</button></div>
+            <p class="field-help">Drafts save after a short pause. Wait for “Saved” before leaving. Save &amp; Next requires all four fields.</p>
+          </form>
+        </aside>
+      </div>
+      <section class="review-footer" aria-label="Review and finish"><details id="navigator-details" class="navigator"><summary>Review your 32 images</summary><p class="field-help">Green markers are complete saved responses; amber markers are partial drafts. Navigation saves your current draft first.</p><div id="image-navigator" class="image-navigator"></div></details><div class="finish-row"><button id="first-unanswered" class="button button-secondary" type="button">First incomplete image</button><div class="finish-group"><p id="finish-help" class="field-help"></p><button id="finish" class="button button-primary" type="button" disabled>Finish review</button></div></div></section>
+    </section>
+
+    <section id="complete-screen" class="complete-screen" hidden aria-labelledby="complete-title"><div class="completion-mark" aria-hidden="true">✓</div><p class="eyebrow">Saved and locked</p><h1 id="complete-title">Your review is complete</h1><p class="welcome-subtitle">All 32 responses have been durably saved.</p><div class="receipt-card"><dl><dt>Researcher</dt><dd id="receipt-rater"></dd><dt>Save confirmation</dt><dd>COMPLETE · Validated · Read-only</dd><dt>Saved submission SHA-256</dt><dd id="receipt-sha" class="hash-value"></dd></dl></div><p class="field-help">You do not need to move or upload any files. The saved receipt confirms storage; your identity declaration remains subject to the project lead’s confirmation. Scientific use is a separate step.</p><a id="download-response" class="button button-secondary" href="/api/completed" download>Download my completed review (optional)</a><button id="complete-logout" class="button button-primary" type="button">Sign out</button><p id="complete-error" class="error-text" role="alert" hidden></p></section>
+  </main>
+  <footer class="site-footer"><span>MISE · Independent human review</span><span>Your saved responses remain private. Sign out when you leave.</span></footer>
+  <dialog id="finish-dialog" aria-labelledby="finish-dialog-title"><form id="finish-form"><p class="eyebrow">Final confirmation</p><h2 id="finish-dialog-title">Finish your review?</h2><p>All 32 responses will be validated and locked against further edits.</p><p class="identity-confirmation">Your researcher ID: <strong id="confirm-rater-id"></strong></p><fieldset class="attestations"><legend>Confirm each statement</legend>
+    <label class="checkbox-label"><input id="finish-independent" type="checkbox" required><span>I am the researcher shown above. I personally completed this review independently and blinded, without AI-generated answers.</span></label>
+    <label class="checkbox-label"><input id="finish-third" type="checkbox" required><span>I am a genuine third human researcher.</span></label>
+    <label class="checkbox-label"><input id="finish-original" type="checkbox" required><span>I did not annotate either original assignment.</span></label>
+    <label class="checkbox-label"><input id="finish-materials" type="checkbox" required><span>I have not viewed the original answers, private mappings, physical truth, model predictions, or continuation/recovery outcomes.</span></label>
+  </fieldset><p id="finish-error" class="error-text" role="alert" hidden></p><div class="dialog-actions"><button id="cancel-finish" type="button" class="button button-secondary">Keep reviewing</button><button id="confirm-finish" type="submit" class="button button-primary" disabled>Confirm &amp; Finish</button></div></form></dialog>
+</body>
+</html>

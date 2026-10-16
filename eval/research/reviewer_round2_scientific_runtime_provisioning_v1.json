@@ -1,0 +1,816 @@
+{
+  "actions": {
+    "annotation_environment_or_service_changed_by_this_agent": false,
+    "backup_destination_contacted": false,
+    "checkpoint_payloads_read_or_loaded": 0,
+    "global_python_or_packages_changed": false,
+    "historical_authority_modified": false,
+    "private_annotation_contents_read": false,
+    "recollection_calls": 0,
+    "scientific_inference_calls": 0,
+    "scientific_repository_opens_in_probe": 0,
+    "scientific_workers_launched": 0,
+    "training_calls": 0
+  },
+  "capacity": {
+    "backup_status": "PENDING_NO_DESTINATION_OR_RESTORE_VERIFIED",
+    "current_shared_free_bytes": 307398996656128,
+    "new_runtime_is_outside_previous_baseline": true,
+    "new_runtime_prefix_apparent_bytes": 6910431928,
+    "note": "Add this measured runtime scope to P in the prior backup formula or budget it separately without double counting. A metadata scan is not an immutable snapshot; new receipts, private data, quota and actual destination remain to reconcile.",
+    "other_private_or_required_excluded_allowance_at_500GB": 44272820486,
+    "planned_future_d2_bytes": 25000000000,
+    "previous_nonprivate_research_baseline_bytes": 123816747586,
+    "quota_or_resources_reserved": false,
+    "two_generations_plus_25_percent_with_runtime_without_other_private_bytes": 389317948785,
+    "working_headroom_check_bytes": 40000000000
+  },
+  "default_system_runtime_unchanged": {
+    "mujoco_distribution_present": false,
+    "packages": {
+      "Pillow": "10.4.0",
+      "PyYAML": "6.0.1",
+      "numpy": "1.26.4",
+      "torch": "2.5.1",
+      "torchvision": "0.20.1"
+    },
+    "python": "3.11.11"
+  },
+  "evidence": {
+    "logs/pip-check.log": {
+      "bytes": 30,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/logs/pip-check.log",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    "logs/pip-freeze.log": {
+      "bytes": 2145,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/logs/pip-freeze.log",
+      "sha256": "7ea2141360f4e2d25bba6469fb8eccdf85f8e638aadfbffe01ca3b97e6b316f2"
+    },
+    "logs/synthetic-runtime-verification.log": {
+      "bytes": 1291,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/logs/synthetic-runtime-verification.log",
+      "sha256": "e0048cafce8d9c1e131b2f70cc204721d0adea4e81acac1dffca16dcc24da3fc"
+    },
+    "python": {
+      "bytes": 771,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/python",
+      "sha256": "ba0ba90de3f0b088d57dd8f39362cfd1028ca0f0d3b8cbe53929cd477a9edeba"
+    },
+    "python-3.12.3/bin/python3.12": {
+      "bytes": 39476272,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/python-3.12.3/bin/python3.12",
+      "sha256": "472ab0046472d3ce2af2046aeb080a3cf362fad3e2a14e555d2d43bfde3c037d"
+    },
+    "receipts/osmesa-package-plan.json": {
+      "bytes": 2688,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/receipts/osmesa-package-plan.json",
+      "sha256": "6eaab3b9158a0a5a37d7cd3fa2bf33565fd62bcc0268afed74fff6a835172ab9"
+    },
+    "receipts/osmesa-provision.json": {
+      "bytes": 6140,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/receipts/osmesa-provision.json",
+      "sha256": "07e03026fb616ab5bc558b98c74cc6ec2ef8097fb99ad84e5b480e5fb4b3430c"
+    },
+    "receipts/pip-install-report.json": {
+      "bytes": 469919,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/receipts/pip-install-report.json",
+      "sha256": "ecf333578591d76e9ae7d1ee5a9232a761b83250c4db550eaddd051bad0155f7"
+    },
+    "receipts/provision.json": {
+      "bytes": 5579,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/receipts/provision.json",
+      "sha256": "3224ff326b7b3c0224335834a309e927cf501b1c0c958779b971f4ff2e9e07cb"
+    },
+    "receipts/provision_script.py": {
+      "bytes": 4354,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/receipts/provision_script.py",
+      "sha256": "9c558ab650d503fe8da24936fe50427c7f8c00b51ac1c6204b2b1d69a5068c42"
+    },
+    "receipts/synthetic-runtime-command.json": {
+      "bytes": 650,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/receipts/synthetic-runtime-command.json",
+      "sha256": "f7877f965d09bbbc3364209d1ff0bf7d8ebb6d988794f74a6d8b7018160a32de"
+    },
+    "receipts/synthetic-runtime-verification.json": {
+      "bytes": 1283,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/receipts/synthetic-runtime-verification.json",
+      "sha256": "cbf0a7c2c5451f9a69b04633a2847e9922e64e96ca8d54d181a3c5ef22dbd3d4"
+    },
+    "receipts/verify_synthetic_runtime.py": {
+      "bytes": 3066,
+      "path": "/root/project/.mise-experiment-d-runtime-v1/receipts/verify_synthetic_runtime.py",
+      "sha256": "fa51c4e7779292c954ba7dc05d5bb55c603047b12a235f1fdcfda6dc1dde101b"
+    }
+  },
+  "execution_authorized": false,
+  "historical_preparation_unchanged": {
+    "bytes": 34706,
+    "path": "/root/project/mise/eval/research/reviewer_round2_d2_execution_preparation_v1.yaml",
+    "sha256": "5c64c4dab86547e947c8df5e78d89bd632c6cc780e24f5efea175efe810b8971"
+  },
+  "installation": {
+    "base": "/root/project/.mise-experiment-d-runtime-v1",
+    "commands": [
+      {
+        "argv": [
+          "./configure",
+          "--prefix=/root/project/.mise-experiment-d-runtime-v1/python-3.12.3",
+          "--with-ensurepip=install"
+        ],
+        "cwd": "/root/project/.mise-experiment-d-runtime-v1/build/Python-3.12.3",
+        "elapsed_seconds": 30.271146855317056,
+        "free_bytes_after": 307430504267776,
+        "label": "python-configure",
+        "log": "/root/project/.mise-experiment-d-runtime-v1/logs/python-configure.log",
+        "log_sha256": "11d6c3eae51e73aff0b19f2ca04b5e3a34a792fb445f051af3eb0efb2af45679",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "make",
+          "-j4"
+        ],
+        "cwd": "/root/project/.mise-experiment-d-runtime-v1/build/Python-3.12.3",
+        "elapsed_seconds": 93.96441726759076,
+        "free_bytes_after": 307424699351040,
+        "label": "python-build",
+        "log": "/root/project/.mise-experiment-d-runtime-v1/logs/python-build.log",
+        "log_sha256": "116dc21269f8c06bcc5d5c5bbf3bf0f340edc35a6dc0cec25c2f34061e576207",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "make",
+          "-j4",
+          "altinstall"
+        ],
+        "cwd": "/root/project/.mise-experiment-d-runtime-v1/build/Python-3.12.3",
+        "elapsed_seconds": 87.19611892383546,
+        "free_bytes_after": 307417954910208,
+        "label": "python-install",
+        "log": "/root/project/.mise-experiment-d-runtime-v1/logs/python-install.log",
+        "log_sha256": "ddff5cd60cab24e2c469bcb060314ce9f5c981e07e4b6062cea4e3fa9de28a27",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/root/project/.mise-experiment-d-runtime-v1/python-3.12.3/bin/python3.12",
+          "-c",
+          "import platform; assert platform.python_version() == \"3.12.3\"; print(platform.python_version())"
+        ],
+        "cwd": "/root/project/.mise-experiment-d-runtime-v1",
+        "elapsed_seconds": 0.028048603795468807,
+        "free_bytes_after": 307417954910208,
+        "label": "python-version",
+        "log": "/root/project/.mise-experiment-d-runtime-v1/logs/python-version.log",
+        "log_sha256": "fa682ae9d943f5c8076e68335c9ba3ab4d063ad035c07ac6928653dd4ac50af7",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/root/project/.mise-experiment-d-runtime-v1/python-3.12.3/bin/python3.12",
+          "-m",
+          "venv",
+          "/root/project/.mise-experiment-d-runtime-v1/venv"
+        ],
+        "cwd": "/root/project/.mise-experiment-d-runtime-v1",
+        "elapsed_seconds": 3.6812252029776573,
+        "free_bytes_after": 307417954910208,
+        "label": "create-isolated-venv",
+        "log": "/root/project/.mise-experiment-d-runtime-v1/logs/create-isolated-venv.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/root/project/.mise-experiment-d-runtime-v1/venv/bin/python",
+          "-m",
+          "pip",
+          "--isolated",
+          "--disable-pip-version-check",
+          "install",
+          "--no-cache-dir",
+          "--index-url",
+          "https://pypi.org/simple",
+          "--only-binary=:all:",
+          "--report",
+          "/root/project/.mise-experiment-d-runtime-v1/receipts/pip-install-report.json",
+          "-r",
+          "/root/project/mise/eval/research/reviewer_round2_scientific_runtime_requirements_v1.txt"
+        ],
+        "cwd": "/root/project/.mise-experiment-d-runtime-v1",
+        "elapsed_seconds": 388.9840843640268,
+        "free_bytes_after": 307395808985088,
+        "label": "exact-scientific-packages",
+        "log": "/root/project/.mise-experiment-d-runtime-v1/logs/exact-scientific-packages.log",
+        "log_sha256": "fcf09910b5f999bb7c510572b40c27da29d776352dc38912efe9d31913c2e2fa",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/root/project/.mise-experiment-d-runtime-v1/venv/bin/python",
+          "-m",
+          "pip",
+          "--isolated",
+          "check"
+        ],
+        "cwd": "/root/project/.mise-experiment-d-runtime-v1",
+        "elapsed_seconds": 8.869834423996508,
+        "free_bytes_after": 307396547182592,
+        "label": "pip-check",
+        "log": "/root/project/.mise-experiment-d-runtime-v1/logs/pip-check.log",
+        "log_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+        "returncode": 0
+      },
+      {
+        "argv": [
+          "/root/project/.mise-experiment-d-runtime-v1/venv/bin/python",
+          "-m",
+          "pip",
+          "--isolated",
+          "freeze",
+          "--all"
+        ],
+        "cwd": "/root/project/.mise-experiment-d-runtime-v1",
+        "elapsed_seconds": 0.621664916165173,
+        "free_bytes_after": 307396547182592,
+        "label": "pip-freeze",
+        "log": "/root/project/.mise-experiment-d-runtime-v1/logs/pip-freeze.log",
+        "log_sha256": "7ea2141360f4e2d25bba6469fb8eccdf85f8e638aadfbffe01ca3b97e6b316f2",
+        "returncode": 0
+      }
+    ],
+    "global_environment_changed": false,
+    "initial_free_bytes": 307431980662784,
+    "install_working_headroom_bytes": 40000000000,
+    "python_source": {
+      "bytes": 20625068,
+      "publisher_sigstore_digest_matched": true,
+      "sha256": "56bfef1fdfc1221ce6720e43a661e3eb41785dd914ce99698d8c7896af4bdaa1",
+      "sigstore_signature_cryptographically_verified": false,
+      "url": "https://www.python.org/ftp/python/3.12.3/Python-3.12.3.tar.xz"
+    },
+    "quota_reserved": false,
+    "scientific_execution_authorized": false,
+    "started_utc": "2026-10-16T13:29:28.725540+00:00",
+    "status": "PYTHON_AND_PACKAGES_INSTALLED_RENDERER_PENDING"
+  },
+  "invocation_wrapper": "/root/project/.mise-experiment-d-runtime-v1/python",
+  "limitations": [
+    "Native OSMesa OpenGL context/readback only: no scientific scene, trained model, physical simulation, evaluator, full episode or scientific numerical-equivalence test.",
+    "Frozen top-level package versions and Torch CUDA build/runtime match; previously unpinned transitive dependencies are newly recorded in the exact hash lock, not asserted identical to an unrecorded historical closure.",
+    "CUDA toolkit13.0.3.0/cudart13.0.96 follows official Torch dependencies; official ranges resolved cuda-bindings13.4.4 and nvjitlink13.4.92.",
+    "Native OSMesa20.3.5/LLVM11.0.1 is explicitly recorded; no historical native-library byte-equivalence claim.",
+    "Python tarball SHA256 matches the official Sigstore message digest; detached signature verification was not performed.",
+    "User-space library routing depends on invoking the provided wrapper (or an equivalent attested environment).",
+    "GPU memory is an observation, not a resource reservation. The default system interpreter remains intentionally unchanged."
+  ],
+  "native_osmesa": {
+    "development_headers_compilation_not_claimed": true,
+    "libosmesa_ldd": {
+      "argv": [
+        "ldd",
+        "/root/project/.mise-experiment-d-runtime-v1/sysroot/usr/lib/x86_64-linux-gnu/libOSMesa.so.8"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "\tlinux-vdso.so.1 (0x00007ffdee9f9000)\n\tlibglapi.so.0 => /root/project/.mise-experiment-d-runtime-v1/sysroot/usr/lib/x86_64-linux-gnu/libglapi.so.0 (0x0000700516488000)\n\tlibLLVM-11.so.1 => /root/project/.mise-experiment-d-runtime-v1/sysroot/usr/lib/x86_64-linux-gnu/libLLVM-11.so.1 (0x000070051138a000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000700511365000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x000070051128a000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000700511284000)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007005110b5000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000700510f71000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000700510f57000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000700510f35000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000700510d61000)\n\tlibffi.so.7 => /usr/lib/x86_64-linux-gnu/libffi.so.7 (0x0000700510d55000)\n\tlibedit.so.2 => /usr/lib/x86_64-linux-gnu/libedit.so.2 (0x0000700510d1a000)\n\tlibrt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x0000700510d10000)\n\tlibtinfo.so.6 => /lib/x86_64-linux-gnu/libtinfo.so.6 (0x0000700510ce1000)\n\tlibz3.so.4 => /root/project/.mise-experiment-d-runtime-v1/sysroot/usr/lib/x86_64-linux-gnu/libz3.so.4 (0x000070050f706000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000700516fd1000)\n\tlibbsd.so.0 => /usr/lib/x86_64-linux-gnu/libbsd.so.0 (0x000070050f6ef000)\n\tlibmd.so.0 => /usr/lib/x86_64-linux-gnu/libmd.so.0 (0x000070050f6e0000)\n"
+    },
+    "native_library_directory": "/root/project/.mise-experiment-d-runtime-v1/sysroot/usr/lib/x86_64-linux-gnu",
+    "packages": [
+      {
+        "argv": [
+          "dpkg-deb",
+          "--extract",
+          "/root/project/.mise-experiment-d-runtime-v1/downloads/libosmesa6_20.3.5-1+deb11u1_amd64.deb",
+          "/root/project/.mise-experiment-d-runtime-v1/sysroot"
+        ],
+        "bytes": 2774120,
+        "global_install_performed": false,
+        "package": "libosmesa6",
+        "returncode": 0,
+        "sha256": "77a5058a1f96e61d0836f858c351c03d5dd4e424459e4a76ef18c9d9ce536b60",
+        "stderr": "",
+        "url_attempts": [
+          {
+            "http_status": 404,
+            "url": "https://deb.debian.org/debian-security/pool/updates/main/m/mesa/libosmesa6_20.3.5-1+deb11u1_amd64.deb"
+          },
+          {
+            "status": "DOWNLOADED",
+            "url": "https://archive.debian.org/debian-security/pool/updates/main/m/mesa/libosmesa6_20.3.5-1+deb11u1_amd64.deb"
+          }
+        ],
+        "version": "20.3.5-1+deb11u1"
+      },
+      {
+        "argv": [
+          "dpkg-deb",
+          "--extract",
+          "/root/project/.mise-experiment-d-runtime-v1/downloads/libosmesa6-dev_20.3.5-1+deb11u1_amd64.deb",
+          "/root/project/.mise-experiment-d-runtime-v1/sysroot"
+        ],
+        "bytes": 54724,
+        "global_install_performed": false,
+        "package": "libosmesa6-dev",
+        "returncode": 0,
+        "sha256": "097ac5127514808adeef3951157b57b72455eb684d6d865c9d8a19a4e69bba57",
+        "stderr": "",
+        "url_attempts": [
+          {
+            "http_status": 404,
+            "url": "https://deb.debian.org/debian-security/pool/updates/main/m/mesa/libosmesa6-dev_20.3.5-1+deb11u1_amd64.deb"
+          },
+          {
+            "status": "DOWNLOADED",
+            "url": "https://archive.debian.org/debian-security/pool/updates/main/m/mesa/libosmesa6-dev_20.3.5-1+deb11u1_amd64.deb"
+          }
+        ],
+        "version": "20.3.5-1+deb11u1"
+      },
+      {
+        "argv": [
+          "dpkg-deb",
+          "--extract",
+          "/root/project/.mise-experiment-d-runtime-v1/downloads/libglapi-mesa_20.3.5-1+deb11u1_amd64.deb",
+          "/root/project/.mise-experiment-d-runtime-v1/sysroot"
+        ],
+        "bytes": 71980,
+        "global_install_performed": false,
+        "package": "libglapi-mesa",
+        "returncode": 0,
+        "sha256": "198319a65323a1acc55404f8447ae83d6008174a94d886e3bc2886c6779075ba",
+        "stderr": "",
+        "url_attempts": [
+          {
+            "http_status": 404,
+            "url": "https://deb.debian.org/debian-security/pool/updates/main/m/mesa/libglapi-mesa_20.3.5-1+deb11u1_amd64.deb"
+          },
+          {
+            "status": "DOWNLOADED",
+            "url": "https://archive.debian.org/debian-security/pool/updates/main/m/mesa/libglapi-mesa_20.3.5-1+deb11u1_amd64.deb"
+          }
+        ],
+        "version": "20.3.5-1+deb11u1"
+      },
+      {
+        "argv": [
+          "dpkg-deb",
+          "--extract",
+          "/root/project/.mise-experiment-d-runtime-v1/downloads/libllvm11_11.0.1-2_amd64.deb",
+          "/root/project/.mise-experiment-d-runtime-v1/sysroot"
+        ],
+        "bytes": 17898616,
+        "global_install_performed": false,
+        "package": "libllvm11",
+        "returncode": 0,
+        "sha256": "eaff3c8dd6039af90b8b6bdbf33433e35d8c808a7aa195d0e3800ef5e61affff",
+        "stderr": "",
+        "url_attempts": [
+          {
+            "status": "DOWNLOADED",
+            "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-11/libllvm11_11.0.1-2_amd64.deb"
+          }
+        ],
+        "version": "1:11.0.1-2"
+      },
+      {
+        "argv": [
+          "dpkg-deb",
+          "--extract",
+          "/root/project/.mise-experiment-d-runtime-v1/downloads/libz3-4_4.8.10-1_amd64.deb",
+          "/root/project/.mise-experiment-d-runtime-v1/sysroot"
+        ],
+        "bytes": 6949460,
+        "global_install_performed": false,
+        "package": "libz3-4",
+        "returncode": 0,
+        "sha256": "7a38c2dd985eb9315857588ee06ff297e2b16de159dec85bd2777a43ebe9f458",
+        "stderr": "",
+        "url_attempts": [
+          {
+            "status": "DOWNLOADED",
+            "url": "https://deb.debian.org/debian/pool/main/z/z3/libz3-4_4.8.10-1_amd64.deb"
+          }
+        ],
+        "version": "4.8.10-1"
+      }
+    ],
+    "scope": "Library extraction only; libosmesa6-dev provides the unversioned discovery symlink. Its optional build-header dependency closure is not needed or claimed."
+  },
+  "observed_at_utc": "2026-10-16T13:47:47.934570+00:00",
+  "package_availability": {
+    "bytes": 12823,
+    "path": "/root/project/mise/eval/research/reviewer_round2_scientific_runtime_package_availability_v1.json",
+    "sha256": "f3be1277fd9b57f86f98327de39d8e765a15868610ec6f026c22ecd26b3f7d5f"
+  },
+  "requirements_input": {
+    "bytes": 1767,
+    "path": "/root/project/mise/eval/research/reviewer_round2_scientific_runtime_requirements_v1.txt",
+    "sha256": "e3bb2d5c4bd6047e6d770ca0a5a65f31c557cc29276904414534fd7f0a819cdc"
+  },
+  "resolved_hash_lock": {
+    "bytes": 10247,
+    "path": "/root/project/mise/eval/research/reviewer_round2_scientific_runtime_lock_v1.txt",
+    "sha256": "63d53dc3ca7ac8769f68ba67316970ea8a734fd419eaa90e4e98638e5c67833a"
+  },
+  "resolved_packages": [
+    {
+      "name": "torch",
+      "sha256": "9c5693d3ca91743202034094ad3b3df20b5eb1373d5e0bc8a5d976be12c35302",
+      "url": "https://download-r2.pytorch.org/whl/cu130/torch-2.14.0%2Bcu130-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "version": "2.14.0+cu130"
+    },
+    {
+      "name": "cuda-toolkit",
+      "sha256": "d693caaa261214ddd7dbb60d68e71cbed884e68c2be7509778f3051da0b91c3f",
+      "url": "https://files.pythonhosted.org/packages/d1/c7/a79086a62c98befcdb8349656c6f114e2db3b8b2422f6e25c97a7f2a9a3c/cuda_toolkit-13.0.3.0-py2.py3-none-any.whl",
+      "version": "13.0.3.0"
+    },
+    {
+      "name": "nvidia-cudnn-cu13",
+      "sha256": "71f181cd810e90f9b6023b01186fe82d13d65f0ec098581ee201d39fad769e4b",
+      "url": "https://files.pythonhosted.org/packages/5c/ba/791cffd048fe5b044e620df55267e3e95c0e6e07d50b41e377c03dfc910f/nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl",
+      "version": "9.24.0.43"
+    },
+    {
+      "name": "nvidia-cusparselt-cu13",
+      "sha256": "786ce87568c303fadb5afcc7102d454cd3040d75f6f8626f5db460d1871f4dd0",
+      "url": "https://files.pythonhosted.org/packages/34/7d/2661f2fb3ac4302f3a246f5fc030213ac60c1fe0bce84f9783dbd831dbb7/nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl",
+      "version": "0.8.1"
+    },
+    {
+      "name": "nvidia-nccl-cu13",
+      "sha256": "cefa7fdb9710efd0f39c5f1be1d61ff6fc9a996c451265bd7fbdcf9455ed4b50",
+      "url": "https://files.pythonhosted.org/packages/3f/34/c500f90c7ae641b8e0f98965b36b8a7ac79cc8b296e8d251fe3eb592ee54/nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl",
+      "version": "2.30.7"
+    },
+    {
+      "name": "nvidia-nvshmem-cu13",
+      "sha256": "290f0a2ee94c9f3687a02502f3b9299a9f9fe826e6d0287ee18482e78d495b80",
+      "url": "https://files.pythonhosted.org/packages/3c/35/a9bf80a609e74e3b000fef598933235c908fcefcef9026042b8e6dfde2a9/nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "3.4.5"
+    },
+    {
+      "name": "nvidia-cublas",
+      "sha256": "37936a16db8fe4ac1f065c2139360608a543a09275cb1a1af612e08cfa065436",
+      "url": "https://files.pythonhosted.org/packages/3b/cd/154ca20c38269e05eff77c1464e6c1da89f50a6390b565e9d82e06bc11e1/nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl",
+      "version": "13.1.1.3"
+    },
+    {
+      "name": "nvidia-cuda-cupti",
+      "sha256": "4eb01c08e859bf924d222250d2e8f8b8ff6d3db4721288cf35d14252a4d933c8",
+      "url": "https://files.pythonhosted.org/packages/33/6d/737d164b4837a9bbd202f5ae3078975f0525a55730fe871d8ed4e3b952b0/nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl",
+      "version": "13.0.85"
+    },
+    {
+      "name": "nvidia-cuda-nvrtc",
+      "sha256": "ad9b6d2ead2435f11cbb6868809d2adeeee302e9bb94bcf0539c7a40d80e8575",
+      "url": "https://files.pythonhosted.org/packages/c3/68/483a78f5e8f31b08fb1bb671559968c0ca3a065ac7acabfc7cee55214fd6/nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+      "version": "13.0.88"
+    },
+    {
+      "name": "nvidia-cuda-runtime",
+      "sha256": "7f82250d7782aa23b6cfe765ecc7db554bd3c2870c43f3d1821f1d18aebf0548",
+      "url": "https://files.pythonhosted.org/packages/2e/24/d1558f3b68b1d26e706813b1d10aa1d785e4698c425af8db8edc3dced472/nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "13.0.96"
+    },
+    {
+      "name": "nvidia-cufft",
+      "sha256": "6c44f692dce8fd5ffd3e3df134b6cdb9c2f72d99cf40b62c32dde45eea9ddad3",
+      "url": "https://files.pythonhosted.org/packages/a8/2f/7b57e29836ea8714f81e9898409196f47d772d5ddedddf1592eadb8ab743/nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "12.0.0.61"
+    },
+    {
+      "name": "nvidia-cufile",
+      "sha256": "08a3ecefae5a01c7f5117351c64f17c7c62efa5fffdbe24fc7d298da19cd0b44",
+      "url": "https://files.pythonhosted.org/packages/3f/70/4f193de89a48b71714e74602ee14d04e4019ad36a5a9f20c425776e72cd6/nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "1.15.1.6"
+    },
+    {
+      "name": "nvidia-curand",
+      "sha256": "1aee33a5da6e1db083fe2b90082def8915f30f3248d5896bcec36a579d941bfc",
+      "url": "https://files.pythonhosted.org/packages/a5/9f/be0a41ca4a4917abf5cb9ae0daff1a6060cc5de950aec0396de9f3b52bc5/nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl",
+      "version": "10.4.0.35"
+    },
+    {
+      "name": "nvidia-cusolver",
+      "sha256": "0a759da5dea5c0ea10fd307de75cdeb59e7ea4fcb8add0924859b944babf1112",
+      "url": "https://files.pythonhosted.org/packages/5f/67/cba3777620cdacb99102da4042883709c41c709f4b6323c10781a9c3aa34/nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl",
+      "version": "12.0.4.66"
+    },
+    {
+      "name": "nvidia-cusparse",
+      "sha256": "2b3c89c88d01ee0e477cb7f82ef60a11a4bcd57b6b87c33f789350b59759360b",
+      "url": "https://files.pythonhosted.org/packages/fa/18/623c77619c31d62efd55302939756966f3ecc8d724a14dab2b75f1508850/nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "version": "12.6.3.3"
+    },
+    {
+      "name": "nvidia-nvtx",
+      "sha256": "4936d1d6780fbe68db454f5e72a42ff64d1fd6397df9f363ae786930fd5c1cd4",
+      "url": "https://files.pythonhosted.org/packages/c2/f3/d86c845465a2723ad7e1e5c36dcd75ddb82898b3f53be47ebd429fb2fa5d/nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl",
+      "version": "13.0.85"
+    },
+    {
+      "name": "torchvision",
+      "sha256": "fb681a367becdbf40cd559f1b553be79832885a58414980e77bed192fd960673",
+      "url": "https://download-r2.pytorch.org/whl/cu130/torchvision-0.29.0%2Bcu130-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "version": "0.29.0+cu130"
+    },
+    {
+      "name": "numpy",
+      "sha256": "81f4a14bee47aec54f883e0cad2d73986640c1590eb9bfaaba7ad17394481e6e",
+      "url": "https://files.pythonhosted.org/packages/0a/0d/0e3ecece05b7a7e87ab9fb587855548da437a061326fff64a223b6dcb78a/numpy-2.4.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "2.4.4"
+    },
+    {
+      "name": "pillow",
+      "sha256": "62f5409336adb0663b7caa0da5c7d9e7bdbaae9ce761d34669420c2a801b2780",
+      "url": "https://files.pythonhosted.org/packages/43/e3/fdc657359e919462369869f1c9f0e973f353f9a9ee295a39b1fea8ee1a77/pillow-12.2.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "12.2.0"
+    },
+    {
+      "name": "PyYAML",
+      "sha256": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc",
+      "url": "https://files.pythonhosted.org/packages/8b/9d/b3589d3877982d4f2329302ef98a8026e7f4443c765c46cfecc8858c6b4b/pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "6.0.3"
+    },
+    {
+      "name": "mujoco",
+      "sha256": "c4ad24d902887dd9ec1ec5c7149a2d3cf62fb3f6e652a82d113e1ec3d6308ed5",
+      "url": "https://files.pythonhosted.org/packages/32/14/585fc852dadf2d73250b45e9d5845624270ca526b723bc2a1c24e1305006/mujoco-3.13.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "3.13.0"
+    },
+    {
+      "name": "cuda-bindings",
+      "sha256": "433efa31e33c2868621b5f6036bd3bf5de9c45c5546cb1361a5f6ff3415b8bb5",
+      "url": "https://files.pythonhosted.org/packages/c2/f8/332443cf969734551891cdbd93657eaeaf747ac2b7dd73feb3422701b02b/cuda_bindings-13.4.4-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "13.4.4"
+    },
+    {
+      "name": "fsspec",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+      "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+      "version": "2026.9.0"
+    },
+    {
+      "name": "networkx",
+      "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+      "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+      "version": "3.7"
+    },
+    {
+      "name": "setuptools",
+      "sha256": "51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670",
+      "url": "https://files.pythonhosted.org/packages/95/9c/c510029fc6ef33a6275cd2c5d3cecd6613dfd6aa401d57c54f1c18852ccf/setuptools-84.0.0-py3-none-any.whl",
+      "version": "84.0.0"
+    },
+    {
+      "name": "sympy",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "url": "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl",
+      "version": "1.14.0"
+    },
+    {
+      "name": "triton",
+      "sha256": "e91ffa46d095b252248297292dd22bcbacd53a125a0c2eefbbbf74925a320bc3",
+      "url": "https://files.pythonhosted.org/packages/c1/09/b7012e5bfae67640f268aa584caa80fe1674f6b0da949046b679972c33e3/triton-3.8.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "3.8.0"
+    },
+    {
+      "name": "typing_extensions",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "version": "4.16.0"
+    },
+    {
+      "name": "absl-py",
+      "sha256": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8",
+      "url": "https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl",
+      "version": "2.5.1"
+    },
+    {
+      "name": "filelock",
+      "sha256": "2ff5690882e8cdb00ef31fb3d01a3094c29f30985426c59495afb1733f3b7238",
+      "url": "https://files.pythonhosted.org/packages/8e/a3/9bc26acff301fe1aaea1cc3d82a1d57e0a34df3e1cadbfa91ac2dbcdde5c/filelock-4.2.0-py3-none-any.whl",
+      "version": "4.2.0"
+    },
+    {
+      "name": "glfw",
+      "sha256": "76484fae4a4ef0f778a05e02422ecbe6960ae23039087fe2e0ad9742ab8c7bbe",
+      "url": "https://files.pythonhosted.org/packages/cc/b2/ee7afd7e84bc1a8a490710c3c0a7ad472b57f17909549dc7400d17f19c8b/glfw-2.11.0-py2.py3-none-manylinux_2_28_x86_64.whl",
+      "version": "2.11.0"
+    },
+    {
+      "name": "Jinja2",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "version": "3.1.6"
+    },
+    {
+      "name": "PyOpenGL",
+      "sha256": "794a943daced39300879e4e47bd94525280685f42dbb5a998d336cfff151d74f",
+      "url": "https://files.pythonhosted.org/packages/de/e4/1ba6f44e491c4eece978685230dde56b14d51a0365bc1b774ddaa94d14cd/pyopengl-3.1.10-py3-none-any.whl",
+      "version": "3.1.10"
+    },
+    {
+      "name": "cuda-pathfinder",
+      "sha256": "e29e59829c297a7a5233bd9cc71094fc5bddbd076951482670178f9eade39b1f",
+      "url": "https://files.pythonhosted.org/packages/b9/fb/f8e1890428f9f590b4beebd63b068aac1ce32a3331510c847b9f9a78f261/cuda_pathfinder-1.8.3-py3-none-any.whl",
+      "version": "1.8.3"
+    },
+    {
+      "name": "MarkupSafe",
+      "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+      "url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "version": "3.0.4"
+    },
+    {
+      "name": "mpmath",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+      "version": "1.3.0"
+    },
+    {
+      "name": "nvidia-nvjitlink",
+      "sha256": "e0391f24ed94ec879b84e3da4d4ec320c879aff681f2c7a638462f7199284323",
+      "url": "https://files.pythonhosted.org/packages/1d/6b/eef7a9e32872b8f41e145bf10cddc9af26e153c338852811fe9a9baddf9e/nvidia_nvjitlink-13.4.92-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+      "version": "13.4.92"
+    },
+    {
+      "name": "etils",
+      "sha256": "b5df7341f54dbe1405a4450b2741207b4a8c279780402b45f87202b94dfc52b4",
+      "url": "https://files.pythonhosted.org/packages/5a/3d/589663aeeacd59bb2f3e8596bfd3e81cf0fb18d70bb433199041f469771b/etils-1.14.0-py3-none-any.whl",
+      "version": "1.14.0"
+    },
+    {
+      "name": "zipp",
+      "sha256": "8979f52d874162f485ff2981e3891f3a3317b7a3dd43ff1e1775b9304f307a9c",
+      "url": "https://files.pythonhosted.org/packages/b5/98/df615823cd9419131ce19fba00de53a663794369e198aade064a244b385d/zipp-4.1.1-py3-none-any.whl",
+      "version": "4.1.1"
+    }
+  ],
+  "runtime_prefix_footprint": {
+    "buckets": {
+      "build": {
+        "allocated_bytes": 501254656,
+        "apparent_bytes": 499890593,
+        "directories": 377,
+        "regular_files": 5163,
+        "symlinks": 79
+      },
+      "cache": {
+        "allocated_bytes": 1311232,
+        "apparent_bytes": 1310728,
+        "directories": 2,
+        "regular_files": 1,
+        "symlinks": 0
+      },
+      "downloads": {
+        "allocated_bytes": 48375808,
+        "apparent_bytes": 48373968,
+        "directories": 1,
+        "regular_files": 6,
+        "symlinks": 0
+      },
+      "logs": {
+        "allocated_bytes": 849920,
+        "apparent_bytes": 846972,
+        "directories": 1,
+        "regular_files": 10,
+        "symlinks": 0
+      },
+      "python": {
+        "allocated_bytes": 1024,
+        "apparent_bytes": 771,
+        "directories": 0,
+        "regular_files": 1,
+        "symlinks": 0
+      },
+      "python-3.12.3": {
+        "allocated_bytes": 420319744,
+        "apparent_bytes": 417995527,
+        "directories": 450,
+        "regular_files": 8905,
+        "symlinks": 0
+      },
+      "receipts": {
+        "allocated_bytes": 512000,
+        "apparent_bytes": 509610,
+        "directories": 1,
+        "regular_files": 12,
+        "symlinks": 0
+      },
+      "sysroot": {
+        "allocated_bytes": 118773760,
+        "apparent_bytes": 118765474,
+        "directories": 20,
+        "regular_files": 27,
+        "symlinks": 5
+      },
+      "tmp": {
+        "allocated_bytes": 0,
+        "apparent_bytes": 0,
+        "directories": 1,
+        "regular_files": 0,
+        "symlinks": 0
+      },
+      "venv": {
+        "allocated_bytes": 5830686208,
+        "apparent_bytes": 5822738285,
+        "directories": 2833,
+        "regular_files": 30653,
+        "symlinks": 4
+      }
+    },
+    "elapsed_seconds": 24.0226000379771,
+    "errors": [],
+    "included_in_previous_research_baseline": false,
+    "initial_scan_elapsed_seconds": 100.02884341962636,
+    "method": "metadata-only per-component scan; no symlink descent; venv completed in first bounded traversal before its DFS began build component",
+    "observed_at_utc": "2026-10-16T13:46:23.069575+00:00",
+    "pending_paths": [],
+    "quota_or_backup_reservation": false,
+    "scope": "/root/project/.mise-experiment-d-runtime-v1",
+    "status": "COMPLETE",
+    "totals": {
+      "allocated_bytes": 6922084352,
+      "apparent_bytes": 6910431928,
+      "directories": 3686,
+      "regular_files": 44778,
+      "symlinks": 88
+    }
+  },
+  "runtime_root": "/root/project/.mise-experiment-d-runtime-v1",
+  "runtime_root_mode": "0o700",
+  "schema": "mise.frozen-scientific-runtime.provisioning.v1",
+  "status": "RUNTIME_CONTRACT_VERIFIED_SYNTHETIC_ONLY",
+  "storage_mount": "/root/project (Ceph; not independently verified off-host backup)",
+  "synthetic_command": {
+    "argv": [
+      "/root/project/.mise-experiment-d-runtime-v1/python",
+      "/root/project/.mise-experiment-d-runtime-v1/receipts/verify_synthetic_runtime.py"
+    ],
+    "cwd": "/root/project/.mise-experiment-d-runtime-v1",
+    "elapsed_seconds": 10.109279301948845,
+    "log": "/root/project/.mise-experiment-d-runtime-v1/logs/synthetic-runtime-verification.log",
+    "log_sha256": "e0048cafce8d9c1e131b2f70cc204721d0adea4e81acac1dffca16dcc24da3fc",
+    "reason": "Final verification after routing all runtime caches into the isolated prefix.",
+    "returncode": 0,
+    "runtime_wrapper_sha256": "ba0ba90de3f0b088d57dd8f39362cfd1028ca0f0d3b8cbe53929cd477a9edeba"
+  },
+  "synthetic_verification": {
+    "checkpoint_loads": 0,
+    "cuda_runtime": "13.0",
+    "executable": "/root/project/.mise-experiment-d-runtime-v1/venv/bin/python",
+    "gpu": {
+      "capability": [
+        9,
+        0
+      ],
+      "device_count": 1,
+      "free_memory_bytes_observed": 49480335360,
+      "memory_total_bytes_observed": 49794777088,
+      "name": "NVIDIA H100 NVL MIG 3g.47gb",
+      "native_bf16_supported": true,
+      "total_memory_bytes": 49794777088
+    },
+    "model_inference_calls": 0,
+    "observed_at_utc": "2026-10-16T13:42:17.356196+00:00",
+    "packages": {
+      "Pillow": "12.2.0",
+      "PyYAML": "6.0.3",
+      "mujoco": "3.13.0",
+      "numpy": "2.4.4",
+      "torch": "2.14.0+cu130",
+      "torchvision": "0.29.0+cu130"
+    },
+    "python": "3.12.3",
+    "renderer": {
+      "OpenGL": {
+        "renderer": "llvmpipe (LLVM 11.0.1, 256 bits)",
+        "vendor": "Mesa/X.org",
+        "version": "3.1 Mesa 20.3.5"
+      },
+      "backend": "osmesa",
+      "context": "mujoco.GLContext(16,16)",
+      "no_scene_loaded": true,
+      "osmesa_library": "libOSMesa.so.8",
+      "synthetic_readback_bytes": 1024
+    },
+    "resource_reservation_verified": false,
+    "schema": "mise.synthetic-runtime-verification.v1",
+    "scientific_module_imports": 0,
+    "scientific_repository_opens": 0,
+    "simulation_steps": 0,
+    "status": "PASS",
+    "training_calls": 0
+  }
+}

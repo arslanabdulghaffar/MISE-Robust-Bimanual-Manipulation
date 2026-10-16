@@ -1,0 +1,87 @@
+{
+  "checks": {
+    "before_model_load_revalidation": true,
+    "durable_logs_and_results": true,
+    "exact_scope_admission": true,
+    "full_matrix_completion_verification": true,
+    "historical_seal_bridge": true,
+    "no_retry_resume_overwrite": true,
+    "parent_pipe_and_reap": true,
+    "selected_registry_admission": true,
+    "timeout_cleanup": true,
+    "unchanged_scientific_preprocessing_executor": true
+  },
+  "created_at_utc": "2026-10-16T19:34:06.740123+00:00",
+  "frozen_lifecycle_source_sha256": {
+    "src/mise/reviewer_round2_d2_execution_authority_v1.py": "c6e540db6385173fd154cdb0b3376eec64ae3f99efcd3a842b0e71f2a0bdd21e",
+    "src/mise/reviewer_round2_d2_execution_runtime_v1.py": "bdc8860498bfec65c99ce69b46bc0cbfc63b52c8e50d3b4a960a6a4d54405689"
+  },
+  "guard_source_sha256": "cca619506698cee38e7253e4ba7a5c902c7833d81781f9310a1bb86a8c3b99a4",
+  "limitations": [
+    "No real checkpoint was deserialized and no real model inference, environment episode, training, collection or scientific analysis was executed for qualification.",
+    "Production adapter startup was checked using --help in the isolated scientific runtime; actual scientific numerical behavior and end-to-end runtime were not measured.",
+    "D1 retains the frozen loader rehash of final-test source snapshots for each of 30 model workers; that I/O is inside each 900-second worker deadline.",
+    "Every predecessor prefix is checked again before the next worker, giving quadratic aggregate prefix-verification I/O. No performance improvement or measured completion-time claim is made.",
+    "Initial admission verifies the complete retained private backup snapshot and both Git history bundles. Later workers bind the unchanged scope, inventory and readiness through the private preflight; they do not repeat the full retained-tree scan or demand future outputs in that snapshot.",
+    "The 48-hour freshness rule applies to initial admission. The separate approved resource reservation bounds the entire run; each worker must fit a full 900-second technical deadline and cannot outlive the absolute reservation.",
+    "Real execution remains contingent on separate exact operation approval, verified backup and isolated restoration, current live private Git publication, and a current resource reservation."
+  ],
+  "matrix_sha256": "bd3ace3aee197e5fa0ca413bde2f543faab4d3785d25f4fd781f4e707a0663d5",
+  "operation": "D2_SCIENTIFIC_CLOSED_LOOP_AFTER_ANNOTATION_FREEZE_ONLY",
+  "production_runtime_entrypoint_help": "PASS",
+  "qualification_basis": "REVIEWED_SOURCE_AND_SYNTHETIC_LIFECYCLE_TESTS",
+  "real_model_or_episode_test_performed": false,
+  "schema": "mise.D.worker-qualification.annotation-first.v1",
+  "scientific_execution_authorized": false,
+  "source_descriptors": {
+    "scripts/run_reviewer_round2_d1_annotation_first_v1.py": {
+      "bytes": 433,
+      "path": "scripts/run_reviewer_round2_d1_annotation_first_v1.py",
+      "sha256": "e8ff3eb77b47797fe3fd6d170ef077f6bc2a9a11f3ffd4c20055d4f7c4a002d1"
+    },
+    "scripts/run_reviewer_round2_d2_annotation_first_v1.py": {
+      "bytes": 441,
+      "path": "scripts/run_reviewer_round2_d2_annotation_first_v1.py",
+      "sha256": "502494e49dd39ab5e2237a5f595d9a1fab53643c3a5ae0e7cd4a803e0f1f7cf3"
+    },
+    "src/mise/reviewer_round2_d_execution_readiness_v1.py": {
+      "bytes": 62935,
+      "path": "src/mise/reviewer_round2_d_execution_readiness_v1.py",
+      "sha256": "cca619506698cee38e7253e4ba7a5c902c7833d81781f9310a1bb86a8c3b99a4"
+    },
+    "src/mise/reviewer_round2_d_worker_annotation_first_v1.py": {
+      "bytes": 24122,
+      "path": "src/mise/reviewer_round2_d_worker_annotation_first_v1.py",
+      "sha256": "de7d16f28643b3dead1de74cb05f6b89c698b2e759212b42801dbb200575ffa3"
+    },
+    "tests/test_reviewer_round2_d_execution_readiness_v1.py": {
+      "bytes": 53599,
+      "path": "tests/test_reviewer_round2_d_execution_readiness_v1.py",
+      "sha256": "848bb299699f46057da60b13cde7cd69386b4da19ffc79762fbbeca26b582a6c"
+    }
+  },
+  "status": "PASS",
+  "test_result": {
+    "command": "/root/project/.mise-experiment-d-runtime-v1/python -B -c \"import sys,unittest;sys.path.insert(0,'src');suite=unittest.defaultTestLoader.discover('tests',pattern='test_reviewer_round2_d_execution_readiness_v1.py');result=unittest.TextTestRunner(verbosity=1).run(suite);sys.exit(not result.wasSuccessful())\"",
+    "cwd": "/root/project/mise",
+    "elapsed_seconds": 11.007,
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "fixtures": "SYNTHETIC_TEMPORARY_ONLY",
+    "skips": 0,
+    "status": "PASS",
+    "test_source": {
+      "bytes": 53599,
+      "path": "tests/test_reviewer_round2_d_execution_readiness_v1.py",
+      "sha256": "848bb299699f46057da60b13cde7cd69386b4da19ffc79762fbbeca26b582a6c"
+    },
+    "tests_run": 59
+  },
+  "test_source_sha256": "848bb299699f46057da60b13cde7cd69386b4da19ffc79762fbbeca26b582a6c",
+  "worker_module_sha256": "de7d16f28643b3dead1de74cb05f6b89c698b2e759212b42801dbb200575ffa3",
+  "worker_sha256": "502494e49dd39ab5e2237a5f595d9a1fab53643c3a5ae0e7cd4a803e0f1f7cf3"
+}

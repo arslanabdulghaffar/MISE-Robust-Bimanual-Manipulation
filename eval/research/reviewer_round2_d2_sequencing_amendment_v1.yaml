@@ -1,0 +1,74 @@
+schema: mise.D2.sequencing-amendment.v1
+status: PROPOSED_REQUIRES_AUTHOR_APPROVAL
+prepared_date: '2026-10-16'
+prepared_timezone: Asia/Seoul
+baseline_repository_head: c7afc27b8c5651ac149a0a45482b01ff37628179
+base_protocol:
+  path: eval/research/reviewer_round2_experiment_d_protocol_v1.yaml
+  sha256: 71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2
+proposed_exception: D2_SCIENTIFIC_CLOSED_LOOP_ONLY_WHILE_D1_ANNOTATION_PENDING
+execution_authorized: false
+d2_scientific_closed_loop_authorized: false
+d1_annotation_freeze_before_inference: true
+d1_primary_analysis_requires_annotations: true
+d2_effect_analysis_authorized: false
+d3_projection_authorized: false
+queue_sha256: bd3ace3aee197e5fa0ca413bde2f543faab4d3785d25f4fd781f4e707a0663d5
+rationale: >-
+  The frozen observability.labels_and_rubric_sealed_before_inference condition
+  is unqualified. A separately approved prospective exception is required
+  rather than silently treating D2 as exempt. Fresh D2 closed-loop episodes use
+  disjoint environment seeds and already-frozen progress models; they consume
+  no D1 final-test observations, labels, human responses, mapping or outcomes.
+scope:
+  assigned_episodes: 900
+  environment_seed_first: 15001
+  environment_seed_last: 15030
+  fitting_seeds: [42, 123, 2026, 3407, 7777]
+  panels: [original, augmented]
+  contrast_factors: [1.0, 0.5, 0.25]
+  order: environment_ascending_then_fit_seed_list_order_then_original_augmented_then_contrast_list_order
+  independent_unit: environment_seed
+  controller_RGB_unchanged: true
+  contrast_applies_to_gate_RGB_only: true
+  control_step_budget: 7500
+  sequential_workers: 1
+  retry_replacement_resume_or_population_expansion: prohibited
+  new_training_tuning_or_model_selection: prohibited
+  frozen_simulator_controller_evaluator_recovery_DAG_and_gate_semantics: unchanged
+preserved_d1_requirements:
+  independent_genuine_human_annotations: required
+  blinded_adjudication_when_needed: required
+  rubric_responses_and_observability_mapping_frozen_before_D1_predictions: true
+  primary_eligibility_population_missingness_and_uncertainty_rules: unchanged
+  current_human_status: NOT_INDEPENDENTLY_VERIFIED
+forbidden_operations:
+  - D1_FINAL_TEST_MODEL_INFERENCE
+  - D1_CONTRAST_RESPONSE_INFERENCE_INCLUDING_D2_MODELS_ON_D1_IMAGES
+  - D1_PRIMARY_OR_SECONDARY_EFFECT_ANALYSIS
+  - D2_EFFECT_ANALYSIS
+  - D3_PROJECTION
+  - HUMAN_ANNOTATION_OR_AUTOMATIC_ADJUDICATION
+  - EXPERIMENT_C
+  - SECOND_TASK
+  - MANUSCRIPT_RESULT_UPGRADE
+blinding:
+  scientific_output_root: artifacts/research/reviewer_round2_experiment_d_v1/d2
+  new_outputs_owner_only: true
+  annotation_server_or_response_store_changes: prohibited
+  human_response_or_private_annotation_map_reads: prohibited
+  expose_D2_outcomes_predictions_images_logs_or_aggregates_to_annotators: prohibited
+  operational_status_may_include: assignment_and_lifecycle_counts_only
+  shared_unrestricted_OS_account_is_not_isolation: true
+  actual_annotator_access_separation_and_backup_verification: required_before_execution
+activation:
+  this_document_confers_permission: false
+  explicit_author_approval_must_bind_this_exact_file: true
+  future_authority_path: eval/research/reviewer_round2_d2_execution_authority_v1.yaml
+  historical_authority_permission_mutation: prohibited
+  exact_approved_authority_and_sources_committed_pushed_live_verified: required
+  private_remote: research
+  private_repository: arslanabdulghaffar/MISE-Robust-Bimanual-Manipulation
+  remote_ref: refs/heads/main
+  public_hackathon_remote_publication: prohibited
+  unresolved_readiness_or_integrity_failure: STOP_BEFORE_SCIENTIFIC_WORKER

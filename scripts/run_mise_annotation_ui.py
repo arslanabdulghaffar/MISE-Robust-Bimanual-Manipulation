@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import os
 from pathlib import Path
 import shlex
 import sys
@@ -14,6 +15,48 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 PUBLIC = ROOT / "data/reviewer_round2_experiment_d_v1/annotations/public"
 WORKSPACE = ROOT / "data/reviewer_round2_experiment_d_v1/annotations/human_responses_local"
+
+
+def setup_command(workspace):
+    command = "python3 scripts/run_mise_annotation_ui.py --setup"
+    if workspace.absolute() != WORKSPACE:
+        command += " --workspace " + shlex.quote(str(workspace.absolute()))
+    return command
+
+
+def configuration_ready(workspace):
+    """Fail before app construction; never create/reset a response workspace."""
+    config = workspace / "config.json"
+    if config.is_file() or config.is_symlink():
+        # Existing configuration safety/contents still belong to the unchanged
+        # store validator; no preflight bypass or credential repair is attempted.
+        return True
+    print(f"Server not started: rater configuration is missing at {config}.", file=sys.stderr)
+    existing_responses = any((workspace / f"annotator_{role}" / filename).exists()
+        for role in ("A", "B") for filename in
+        ("draft-state.json", "completed-response.json", "completion-receipt.json"))
+    if existing_responses:
+        print("Existing response files were detected. Do NOT reset this workspace or rerun setup. "
+              "Restore its matching private configuration, or use --workspace with the original configured location.", file=sys.stderr)
+    else:
+        print("If you configured raters elsewhere, use --workspace with that existing location. "
+              "Otherwise the project lead must register the two genuine humans in the remote terminal:", file=sys.stderr)
+        print("  " + setup_command(workspace), file=sys.stderr)
+    print("No configuration, directory, or annotation has been created by this check.", file=sys.stderr)
+    return False
+
+
+def remote_terminal():
+    return bool(os.environ.get("SSH_CONNECTION") or os.environ.get("SSH_TTY")
+                or os.environ.get("VSCODE_IPC_HOOK_CLI") and not os.environ.get("DISPLAY"))
+
+
+def connection_help(port):
+    print(f"Server target: http://127.0.0.1:{port} (this Linux machine, not your Windows computer).")
+    print(f"Windows / VS Code Remote-SSH: open the Ports view, Forward a Port, enter {port}, "
+          "then open the displayed Forwarded Address in your Windows browser.")
+    print("The Windows-side local port may differ. Keep this terminal and the SSH/VS Code connection open. "
+          "Do not expose the port publicly or bind 0.0.0.0.")
 
 
 def main(argv=None):
@@ -57,6 +100,8 @@ def main(argv=None):
                 command += " --workspace " + shlex.quote(str(args.workspace.absolute()))
             print("Now run: " + command)
             return 0
+        if not configuration_ready(args.workspace):
+            return 1
         if args.verify_responses:
             store = AnnotationStore(PUBLIC, args.workspace)
             for role in ("A", "B"):
@@ -73,7 +118,9 @@ def main(argv=None):
         url = f"http://127.0.0.1:{args.port}"
         print(f"MISE human annotation UI: {url}")
         print("Localhost only. Press Ctrl+C to stop; saved drafts remain. Sign out between people.")
-        if not args.no_browser:
+        if remote_terminal():
+            connection_help(args.port)
+        if not args.no_browser and not remote_terminal():
             timer = threading.Timer(1.2, lambda: webbrowser.open(url))
             timer.daemon = True
             timer.start()
