@@ -1,0 +1,184 @@
+{
+  "approval": {
+    "bytes": 2311,
+    "path": "eval/research/reviewer_round2_d1_effect_analysis_author_approval_v1.json",
+    "sha256": "382e376cdcaa3a9f7cf301865ae4abb67ddc85ee29cd8cc1d6276fa456dd7dfa"
+  },
+  "execution_authorized": false,
+  "payload": {
+    "backup_evidence": {
+      "D2_policy_changed": false,
+      "access_controls": "NOT_INDEPENDENTLY_VERIFIED",
+      "analysis_output_coverage": "FUTURE_PENDING",
+      "analysis_risk_acceptance_by_this_new_approval": true,
+      "author_confirmation": {
+        "bytes": 1648,
+        "path": "/root/project/mise/artifacts/research/reviewer_round2_d1_final_readiness_v2/institutional_backup_author_confirmation.json",
+        "sha256": "fedc5922b02012fb5ef6df7da8f44c06309e7c66b1b3cb4e9f226a1acdb66bf9"
+      },
+      "coverage": "NOT_INDEPENDENTLY_VERIFIED",
+      "evidence_class": "AUTHOR_CONFIRMED_INSTITUTIONAL_BACKUP",
+      "existing_policy": {
+        "bytes": 2481,
+        "path": "/root/project/.mise-d1-execution-workspace-v1/eval/research/reviewer_round2_d1_institutional_backup_policy_v2.json",
+        "sha256": "d8356d7b593b63e4f5551dc00e24cda644103414128006eed9f45638d612e969"
+      },
+      "freshness": "NOT_INDEPENDENTLY_VERIFIED",
+      "full_restore_PASS": false,
+      "historical_operation": "D1_FINAL_TEST_BOUNDARY_RESPONSE_GRID_ONLY",
+      "restoration": "NOT_INDEPENDENTLY_VERIFIED"
+    },
+    "deadline_utc": "2026-10-18T20:00:00+00:00",
+    "guard": {
+      "bytes": 31567,
+      "path": "scripts/run_reviewer_round2_d1_registered_analysis_v1.py",
+      "sha256": "779e822e75589e3e5caad93cb2e6137ccbde5d363660bba11d8c787e70944b9b"
+    },
+    "input_seal": {
+      "bytes": 124020,
+      "path": "/root/project/mise/artifacts/research/reviewer_round2_d1_analysis_and_d2_readiness_v1/analysis_inputs/MANIFEST.json",
+      "sha256": "c9f8c9dd2411187caa3da16b3b00789225a34b1812817187a7784ab99f3db8ee"
+    },
+    "operation": "D1_EFFECT_ANALYSIS",
+    "output_root": "/root/project/.mise-d1-analysis-workspace-v1/artifacts/research/reviewer_round2_experiment_d_v1/d1_registered_analysis_v1",
+    "permissions": {
+      "D1_effect_analysis": true,
+      "D1_inference": false,
+      "D2_effect_analysis": false,
+      "D2_execution": false,
+      "D3_analysis": false,
+      "execution_authorized": false,
+      "overwrite": false,
+      "resume": false,
+      "retries": false,
+      "scientific_analysis_authorized": false,
+      "training": false
+    },
+    "publication_workspace": "/root/project/.mise-d1-analysis-workspace-v1",
+    "ref": "refs/heads/main",
+    "remote": "research",
+    "repository": "arslanabdulghaffar/MISE-Robust-Bimanual-Manipulation",
+    "runtime": {
+      "PyYAML": "6.0.3",
+      "compute": "CPU_ONLY",
+      "python": "3.12.3"
+    },
+    "schema": "mise.D1.registered-analysis-payload.v1",
+    "scope": {
+      "B5_undetermined": 3,
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 271828,
+      "cells": [
+        "P0",
+        "P1",
+        "V0",
+        "V1"
+      ],
+      "contrasts": [
+        1.0,
+        0.8,
+        0.5,
+        0.375,
+        0.25
+      ],
+      "fit_seeds": [
+        42,
+        123,
+        2026,
+        3407,
+        7777
+      ],
+      "minimum_pairs": 30,
+      "models": 30,
+      "observations": 200,
+      "predictions": 30000,
+      "source_seeds": [
+        14131,
+        14132,
+        14133,
+        14134,
+        14135,
+        14136,
+        14137,
+        14138,
+        14139,
+        14140,
+        14141,
+        14142,
+        14143,
+        14144,
+        14145,
+        14146,
+        14147,
+        14148,
+        14149,
+        14150,
+        14151,
+        14152,
+        14153,
+        14154,
+        14155,
+        14156,
+        14157,
+        14158,
+        14159,
+        14160,
+        14161,
+        14162,
+        14163,
+        14164,
+        14165,
+        14166,
+        14167,
+        14168,
+        14169,
+        14170,
+        14171,
+        14172,
+        14173,
+        14174,
+        14175,
+        14176,
+        14177,
+        14178,
+        14179,
+        14180
+      ]
+    },
+    "source_commit": "1e65b2e10416f4dea7275bb7a64a856ecf9ed8cc",
+    "source_workspace": "/root/project/.mise-d1-execution-workspace-v1",
+    "sources": {
+      "eval/research/reviewer_round2_experiment_d_protocol_v1.yaml": {
+        "bytes": 59149,
+        "sha256": "71bcdceb056d7c3f2d835b1acf9a2d2d8d0582d46e92f8eb7a4fc528840222e2"
+      },
+      "src/mise/__init__.py": {
+        "bytes": 313,
+        "sha256": "87fcfc7e4c5d060e04dc8d9aa19d7869030c5ecca23e9131ce9e5e2367d1031d"
+      },
+      "src/mise/planner.py": {
+        "bytes": 15588,
+        "sha256": "30fe079b63faf76158f65d9771902da169189b915df269fa1912a725c718cc14"
+      },
+      "src/mise/reviewer_round2_d_analysis.py": {
+        "bytes": 39918,
+        "sha256": "82c285f0ff28c6037ddf1e2652cb9798f82cea7896013321bb854f12d9d39340"
+      },
+      "src/mise/reviewer_round2_d_annotations.py": {
+        "bytes": 10099,
+        "sha256": "32777a24eea4d34129bbf142d1c09588b0f919c559f8485634dcf76c4d165763"
+      },
+      "src/mise/scheduler.py": {
+        "bytes": 4085,
+        "sha256": "e91b003a30e5f2a300b0d783a3545a69eca1586587763421c1fb017f946dc038"
+      },
+      "src/mise/types.py": {
+        "bytes": 1906,
+        "sha256": "1f33144eec9154999cf2b1bf39d4d5ec4d420e21f4e4c15d79873dcdb0b5c343"
+      }
+    }
+  },
+  "payload_sha256": "457bdd41bcc93454914d969b132b4910b58f1f29a7fda8529f02012c9ee6cbdc",
+  "schema": "mise.D1.registered-analysis-authority.v1",
+  "status": "D1_ANALYSIS_ONLY_APPROVED"
+}
