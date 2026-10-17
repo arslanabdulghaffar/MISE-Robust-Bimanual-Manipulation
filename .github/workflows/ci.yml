@@ -16,6 +16,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          # Historical fixtures read earlier Git blobs and require the
+          # pre-training model namespace to be absent in this CI checkout.
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/artifacts/models/reviewer_round2_experiment_d_v1/
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -24,12 +31,14 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libgl1 libosmesa6
       - name: Install Python package
         run: python -m pip install -c constraints.txt -e '.[test]'
+      - name: Install CPU tensor dependency for preprocessing tests
+        run: python -m pip install -c constraints.txt --index-url https://download.pytorch.org/whl/cpu torch==2.14.0+cpu
       - name: Build MuJoCo scene
         run: python scripts/build_scene.py
       - name: Run Python regression suite
         env:
           MUJOCO_GL: osmesa
-        run: python -m unittest discover -s tests -v
+        run: python scripts/run_ci_tests.py discover -s tests -v
 
   frontend:
     runs-on: ubuntu-24.04
