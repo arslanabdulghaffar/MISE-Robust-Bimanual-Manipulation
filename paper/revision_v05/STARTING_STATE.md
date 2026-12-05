@@ -24,6 +24,6 @@ The following six untracked files existed at the starting state. They are outsid
 
 ## Authority and immutable boundaries
 
-Authority: the complete 2,240-line author approval attached as `/root/.codex/attachments/b48691fa-fdfe-4798-9ec7-5e183bd7af24/Pasted text.txt`, read in full before work. The experimental phase is closed. Experiment C is not authorized. No training, model/simulator execution, reruns, threshold changes, missing-outcome computation, new statistical estimation, or changes to historical protocols, results, checkpoints, or manuscripts are permitted.
+Authority: the complete 2,240-line author approval attached as `Pasted text.txt` (author-supplied review attachment), read in full before work. The experimental phase is closed. Experiment C is not authorized. No training, model/simulator execution, reruns, threshold changes, missing-outcome computation, new statistical estimation, or changes to historical protocols, results, checkpoints, or manuscripts are permitted.
 
 Only new v0.5 manuscript, supplement, publication assets, deterministic build scripts, and audits will be added. Prior v0.1–v0.4 sources and all historical evidence remain byte-identical to this starting commit. Exact intended new paths will be staged; `git add .` is prohibited. Publication sources are frozen observations, archived analyses, and verified literature; unavailable visual evidence is reported rather than fabricated. The final commit will be pushed only to `research/main`, verified, and work will stop for author review.

@@ -1,6 +1,6 @@
 # Authoritative independent pre-submission review
 
-User-supplied source for the revision plan; received 2026-09-30. Original attachment: `/root/.codex/attachments/4cc4a318-2c54-4c02-9200-0efcde72c387/Pasted text.txt`.
+User-supplied source for the revision plan; received 2026-09-30. Original attachment: `Pasted text.txt` (author-supplied review attachment).
 
 Original attachment SHA-256: `d55b47bd665d762861249d706980d5ed60f77e418b59f76648c5b9070c703dc4`. The complete text below is preserved verbatim with only CRLF-to-LF newline normalization. The reviewer wording is not an assertion that every concern is already resolved. Responses and evidence assessments are separately identified in [the revision plan](independent-review-revision-plan.md).
 
