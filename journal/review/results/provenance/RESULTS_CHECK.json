@@ -1,0 +1,225 @@
+{
+  "status": "passed",
+  "bound_inputs": 22,
+  "D4_original_receipts": 3600,
+  "D5_branch_records": 19600,
+  "completion_table_cells": 44,
+  "D4_transitions": [
+    {
+      "policy": "P2",
+      "condition": "sham",
+      "motions_completed": 0,
+      "validity_restored": 0,
+      "restored_and_authorized": 0,
+      "restored_but_stopped": 0,
+      "task_completed": 92
+    },
+    {
+      "policy": "P3",
+      "condition": "sham",
+      "motions_completed": 16,
+      "validity_restored": 0,
+      "restored_and_authorized": 0,
+      "restored_but_stopped": 0,
+      "task_completed": 459
+    },
+    {
+      "policy": "P2",
+      "condition": "mild",
+      "motions_completed": 100,
+      "validity_restored": 94,
+      "restored_and_authorized": 94,
+      "restored_but_stopped": 0,
+      "task_completed": 94
+    },
+    {
+      "policy": "P3",
+      "condition": "mild",
+      "motions_completed": 479,
+      "validity_restored": 459,
+      "restored_and_authorized": 0,
+      "restored_but_stopped": 459,
+      "task_completed": 15
+    },
+    {
+      "policy": "P2",
+      "condition": "strong",
+      "motions_completed": 100,
+      "validity_restored": 94,
+      "restored_and_authorized": 94,
+      "restored_but_stopped": 0,
+      "task_completed": 93
+    },
+    {
+      "policy": "P3",
+      "condition": "strong",
+      "motions_completed": 498,
+      "validity_restored": 470,
+      "restored_and_authorized": 0,
+      "restored_but_stopped": 470,
+      "task_completed": 2
+    }
+  ],
+  "D4_restored_stopped_unique_sources": 94,
+  "common_state_diagnostics": [
+    {
+      "model": "M0",
+      "valid": 1940,
+      "accepted_valid": 0,
+      "invalid": 60,
+      "authorized_invalid": 0,
+      "balanced_accuracy_percent": 50.0
+    },
+    {
+      "model": "M1",
+      "valid": 1940,
+      "accepted_valid": 1940,
+      "invalid": 60,
+      "authorized_invalid": 35,
+      "balanced_accuracy_percent": 70.83333333333333
+    },
+    {
+      "model": "M2",
+      "valid": 1940,
+      "accepted_valid": 0,
+      "invalid": 60,
+      "authorized_invalid": 0,
+      "balanced_accuracy_percent": 50.0
+    },
+    {
+      "model": "M3",
+      "valid": 1940,
+      "accepted_valid": 1940,
+      "invalid": 60,
+      "authorized_invalid": 35,
+      "balanced_accuracy_percent": 70.83333333333333
+    },
+    {
+      "model": "M3-aux",
+      "valid": 1940,
+      "accepted_valid": 1940,
+      "invalid": 60,
+      "authorized_invalid": 35,
+      "balanced_accuracy_percent": 70.83333333333333
+    },
+    {
+      "model": "M4",
+      "valid": 1940,
+      "accepted_valid": 1940,
+      "invalid": 60,
+      "authorized_invalid": 35,
+      "balanced_accuracy_percent": 70.83333333333333
+    },
+    {
+      "model": "P2",
+      "valid": 388,
+      "accepted_valid": 388,
+      "invalid": 12,
+      "authorized_invalid": 12,
+      "balanced_accuracy_percent": 50.0
+    },
+    {
+      "model": "P3",
+      "valid": 1940,
+      "accepted_valid": 0,
+      "invalid": 60,
+      "authorized_invalid": 0,
+      "balanced_accuracy_percent": 50.0
+    },
+    {
+      "model": "det_history",
+      "valid": 388,
+      "accepted_valid": 388,
+      "invalid": 12,
+      "authorized_invalid": 7,
+      "balanced_accuracy_percent": 70.83333333333333
+    },
+    {
+      "model": "knn",
+      "valid": 388,
+      "accepted_valid": 388,
+      "invalid": 12,
+      "authorized_invalid": 7,
+      "balanced_accuracy_percent": 70.83333333333333
+    }
+  ],
+  "paired_effects": [
+    {
+      "claim_id": "C01",
+      "sources": 100,
+      "effect_pp": 0.0,
+      "lower_pp": -29.604143746015964,
+      "upper_pp": 29.604143746015964,
+      "analysis_status": "post hoc statistical sensitivity; original primary contrast"
+    },
+    {
+      "claim_id": "C02",
+      "sources": 100,
+      "effect_pp": -91.0,
+      "lower_pp": -100,
+      "upper_pp": -61.395856253984036,
+      "analysis_status": "post hoc statistical sensitivity; original primary contrast"
+    },
+    {
+      "claim_id": "C05",
+      "sources": 400,
+      "effect_pp": 0.0,
+      "lower_pp": -14.802071873007982,
+      "upper_pp": 14.802071873007982,
+      "analysis_status": "prespecified primary Hoeffding; fixed panel"
+    },
+    {
+      "claim_id": "C06",
+      "sources": 400,
+      "effect_pp": 96.0,
+      "lower_pp": 81.19792812699201,
+      "upper_pp": 100,
+      "analysis_status": "prespecified primary Hoeffding; fixed panel"
+    },
+    {
+      "claim_id": "C07",
+      "sources": 100,
+      "effect_pp": -89.6,
+      "lower_pp": -100,
+      "upper_pp": -62.437969685187596,
+      "analysis_status": "post hoc D6 analysis of D5 outcomes"
+    },
+    {
+      "claim_id": "C08",
+      "sources": 92,
+      "effect_pp": -94.13043478260869,
+      "lower_pp": -100,
+      "upper_pp": -65.81206060414064,
+      "analysis_status": "post hoc initially-valid subgroup"
+    }
+  ],
+  "initially_valid_wrist_rejection_flows": {
+    "motion incomplete": 365,
+    "motion complete state invalid": 88,
+    "successful completion": 1
+  },
+  "stage_edit_checks": {
+    "M1": {
+      "changed": 574,
+      "decisions": 4000,
+      "sources": 400
+    },
+    "M4": {
+      "changed": 713,
+      "decisions": 4000,
+      "sources": 400
+    }
+  },
+  "development_screen": "Neither candidate met selection rule; no confirmation effect estimated",
+  "D7_intervals_including_zero": 8,
+  "D7_table_identification_bounds_percent": [
+    59,
+    68
+  ],
+  "head_fit_seconds_range": [
+    0.6245490051805973,
+    0.8396324124187231
+  ],
+  "branch_worker_hours": 31.579826196477644,
+  "scope": "Retained-record reconstruction. No simulator execution, model fitting, checkpoint replay, or continuous-dynamics verification."
+}

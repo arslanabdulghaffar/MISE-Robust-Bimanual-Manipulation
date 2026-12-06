@@ -1,0 +1,15 @@
+{
+  "width_points": 504,
+  "figures": [
+    {
+      "file": "Figure_1_Architecture",
+      "height_points": 238,
+      "caption": "Figure 2. D5 observation encoder and matched M3-aux/M4 heads. (a) The current RGB image and five ordered handoff slots use the same frozen V0-fit-42 ResNet-18 backbone. Each 512-dimensional visual embedding is concatenated with the measured receiver-jaw value multiplied by 20 and a three-way stage indicator, giving six 516-dimensional records. The shared affine projection and tanh produce six 24-dimensional representations. Missing input slots are zero-filled before projection; they are not guaranteed to remain zero after the affine bias. (b) C denotes concatenation. Five past representations are concatenated and mapped from 120 to 24 dimensions. The direct head receives the concatenated current and past representations; component heads use the corresponding representation separately. (c) M4 thresholds the minimum component probability; M3-aux thresholds the direct probability. Each score has its own validation threshold. Both use the same architecture and loss form, with binary cross-entropy on logits. The diagram does not depict snapshot or initial-only variants. Tensor tiles and slot cards are schematic, not measured activations; the current RGB inset is an unchanged original capture."
+    },
+    {
+      "file": "Figure_2_Correction_Architecture",
+      "height_points": 300,
+      "caption": "Figure 3. Implemented correction interface and physical evaluation. (a) Public reference and current spoon centroids select stationary jaw reclosure when their displacement is at most 2 pixels; otherwise the calibrated locator must return a target inside the shown XY region. The region is checked both before and after camera clearance. The table routine clears the camera, approaches, descends, grasps, lifts and returns (C, A, D, G, L, R). The miniature path shows prescribed relative height progression, not a measured trajectory. The full command vector contains both arms; the added motion updates robot B while retaining the other targets. The gripper and arm drawings are schematic. At most one added correction is permitted, and reassessment occurs only after completed motion. An unavailable or incomplete correction, or a second rejection, stops this branch. The stock executor retains its existing recovery. (b) P2 uses the shown pixel and jaw conditions for authorization. These are not the learned D5 score rule. (c) Privileged simulator state supplies current and recorded predicates for offline validity labels. The contact graph indicates B-spoon retention without external table support; the full implementation also excludes other external support. Recorded conditions include certified handoff, drawer and placement dwell, and absence of accumulated violations. Their values can change after the stored observation window. Final task completion is evaluated separately. Neither these labels nor simulator object poses enter the deployed monitor or correction selector. The RGB insets are unchanged captures; all other representations are schematic."
+    }
+  ]
+}

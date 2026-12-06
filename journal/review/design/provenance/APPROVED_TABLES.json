@@ -1,0 +1,255 @@
+[
+  {
+    "number": 1,
+    "caption": "Table 1. Runtime information and response policies. \u201cAdded correction\u201d refers to the single B5 action beyond stock recovery.",
+    "rows": [
+      [
+        "Policy",
+        "Authorization inputs",
+        "Response to rejection"
+      ],
+      [
+        "P0 schedule",
+        "Fixed schedule; controller sensing",
+        "Continues; stock recovery retained"
+      ],
+      [
+        "P1 frozen stop",
+        "Current RGB and constant command",
+        "Stops"
+      ],
+      [
+        "P2 deterministic",
+        "RGB, measured jaw, visual reference",
+        "One added correction and reassessment"
+      ],
+      [
+        "P3 frozen recovery",
+        "RGB and constant command for gate; public visual signals for selector",
+        "One added correction and reassessment"
+      ],
+      [
+        "M3 or M3-aux recovery",
+        "Current RGB embedding, jaw, stage, five handoff observations",
+        "One added correction and reassessment"
+      ],
+      [
+        "M4 recovery",
+        "Same observed features as M3-aux; component score",
+        "One added correction and reassessment"
+      ],
+      [
+        "M4 stop",
+        "Same model and threshold as M4 recovery",
+        "Stops"
+      ],
+      [
+        "Deterministic history",
+        "P2 signals and handoff jaw proxy",
+        "One added correction and reassessment"
+      ]
+    ]
+  },
+  {
+    "number": 2,
+    "caption": "Table 2. D5 training variants. Every variant has five fixed fits; M3-aux and M4 share the same training architecture and loss.",
+    "rows": [
+      [
+        "Model",
+        "Training observations",
+        "History input",
+        "Trained outputs",
+        "Authorization score"
+      ],
+      [
+        "M0",
+        "Initial only",
+        "Zeroed",
+        "Direct",
+        "Direct probability"
+      ],
+      [
+        "M1",
+        "Initial or corrected",
+        "Zeroed",
+        "Direct",
+        "Direct probability"
+      ],
+      [
+        "M2",
+        "Initial only",
+        "Five handoff slots",
+        "Direct",
+        "Direct probability"
+      ],
+      [
+        "M3",
+        "Initial or corrected",
+        "Five handoff slots",
+        "Direct",
+        "Direct probability"
+      ],
+      [
+        "M3-aux",
+        "Initial or corrected",
+        "Five handoff slots",
+        "Direct, current, history",
+        "Direct probability"
+      ],
+      [
+        "M4",
+        "Initial or corrected",
+        "Five handoff slots",
+        "Direct, current, history",
+        "Minimum component probability"
+      ]
+    ]
+  },
+  {
+    "number": 3,
+    "caption": "Table 3. Principal source cohorts and their roles.",
+    "rows": [
+      [
+        "Study component",
+        "Sources",
+        "Conditions and observations",
+        "Role"
+      ],
+      [
+        "D4 executed comparison",
+        "100",
+        "Sham, mild, strong; 3,600 branches",
+        "Frozen policy comparison"
+      ],
+      [
+        "D5 training and calibration",
+        "600 and 100",
+        "Three gripper conditions; initial and forced-correction records",
+        "Fitting and threshold selection"
+      ],
+      [
+        "D5 mild comparison",
+        "400",
+        "11,200 executed branches",
+        "Prespecified primary comparisons"
+      ],
+      [
+        "D5 sham and strong",
+        "100 reused mild sources",
+        "5,600 executed branches",
+        "Secondary comparisons"
+      ],
+      [
+        "D5 wrist",
+        "100 separate sources",
+        "2,800 executed branches",
+        "Held-out disturbance; paired diagnosis post hoc"
+      ]
+    ]
+  },
+  {
+    "number": 4,
+    "caption": "Table 4. D4 final completion as successes/assigned branches and percentage. Each condition uses the same 100 sources. P1 and P3 have five fixed fits; P0 and P2 have one execution per source.",
+    "rows": [
+      [
+        "Policy",
+        "Sham",
+        "Mild",
+        "Strong"
+      ],
+      [
+        "P0 schedule",
+        "92/100 (92.0%)",
+        "95/100 (95.0%)",
+        "95/100 (95.0%)"
+      ],
+      [
+        "P1 frozen stop",
+        "459/500 (91.8%)",
+        "15/500 (3.0%)",
+        "2/500 (0.4%)"
+      ],
+      [
+        "P2 deterministic",
+        "92/100 (92.0%)",
+        "94/100 (94.0%)",
+        "93/100 (93.0%)"
+      ],
+      [
+        "P3 frozen recovery",
+        "459/500 (91.8%)",
+        "15/500 (3.0%)",
+        "2/500 (0.4%)"
+      ]
+    ]
+  },
+  {
+    "number": 5,
+    "caption": "Table 5. D5 final completion as successes/assigned branches and percentage. Mild uses 400 sources; sham and strong reuse 100 of those sources; wrist uses 100 separate sources. Each learned policy has five fixed fits.",
+    "rows": [
+      [
+        "Policy",
+        "Mild",
+        "Sham",
+        "Strong",
+        "Wrist"
+      ],
+      [
+        "P0 schedule",
+        "391/400 (97.75%)",
+        "95/100 (95.0%)",
+        "98/100 (98.0%)",
+        "94/100 (94.0%)"
+      ],
+      [
+        "P2 deterministic",
+        "387/400 (96.75%)",
+        "94/100 (94.0%)",
+        "92/100 (92.0%)",
+        "92/100 (92.0%)"
+      ],
+      [
+        "Deterministic history",
+        "384/400 (96.0%)",
+        "93/100 (93.0%)",
+        "93/100 (93.0%)",
+        "91/100 (91.0%)"
+      ],
+      [
+        "P3 frozen recovery",
+        "21/2000 (1.05%)",
+        "468/500 (93.6%)",
+        "0/500 (0.0%)",
+        "0/500 (0.0%)"
+      ],
+      [
+        "M3 recovery",
+        "1920/2000 (96.0%)",
+        "465/500 (93.0%)",
+        "465/500 (93.0%)",
+        "20/500 (4.0%)"
+      ],
+      [
+        "M3-aux recovery",
+        "1920/2000 (96.0%)",
+        "466/500 (93.2%)",
+        "465/500 (93.0%)",
+        "24/500 (4.8%)"
+      ],
+      [
+        "M4 recovery",
+        "1920/2000 (96.0%)",
+        "466/500 (93.2%)",
+        "465/500 (93.0%)",
+        "22/500 (4.4%)"
+      ],
+      [
+        "M4 stop",
+        "0/2000 (0.0%)",
+        "461/500 (92.2%)",
+        "0/500 (0.0%)",
+        "6/500 (1.2%)"
+      ]
+    ]
+  }
+]

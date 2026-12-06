@@ -9,6 +9,17 @@ permissions:
   contents: read
 
 jobs:
+  journal-analysis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check journal records and reported tables
+        run: python journal/code/check_release.py
+
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
