@@ -1,6 +1,6 @@
 # Journal analysis
 
-Analysis materials for **MiSE: Evaluating Visual Monitoring and Recovery in Simulated Bimanual Table Setting**, prepared for submission to *Expert Systems with Applications*. The manuscript has not been represented as accepted or published.
+Analysis materials for **MiSE: A Paired Evaluation of Visual Monitoring and Recovery After a Simulated Bimanual Handoff**, prepared for *Future Generation Computer Systems*. The manuscript cites revision `1140fb6` for its experimental records. The updated instructions and scripts below use those same records.
 
 ## Reconstruct the reported results
 
@@ -14,17 +14,22 @@ Large CSV inputs are stored losslessly as `.csv.gz`. The check first restores th
 
 This checks the retained source bindings, 3,600 D4 receipts, 19,600 D5 branch records, the separate 600-assignment D2 audit, source-paired effects, common-state diagnostics, training split assignments, and the two added descriptive tables. Repeated fitted models are averaged within source; they are not additional independent source environments.
 
-## Rebuild the figures
+## Reconstruct Table 8
 
-Install NumPy, Matplotlib, and Pillow and make the Liberation Serif font available, then run:
+Run `python journal/fgcs/stages.py` from the repository root. It prints the eight rows of Table 8 as CSV, using the archived D5 policy summaries. Immediate authorizations equal assigned branches minus requested corrections. Subtract immediate authorizations from total authorizations to obtain permissions granted after motion. In the wrist condition, 375 of 478 unsuccessful M4 branches ended before motion completion.
+
+## Rebuild the manuscript figures
+
+Install NumPy, Matplotlib, Pillow and the Liberation Sans and Liberation Serif fonts. From the repository root run:
 
 ```bash
-python journal/code/build_visuals.py
+python journal/sequence/build_sequence.py
+python journal/fgcs/arch.py
+python journal/fgcs/correction.py
+python journal/fgcs/plot.py
 ```
 
-The six figures are written under `journal/figures/`. The sequence uses twelve unchanged 256 × 256 captures and ends at the monitoring checkpoint, before final completion. Its D7 source is separate from the principal D4/D5 comparisons. Schematic tensor arrays are illustrative, not measured activations. Figure filenames preserve their earlier identifiers; use the generated `CAPTIONS.md` for final numbering.
-
-The figure-generation versions used for the manuscript were Python 3.12.16, NumPy 2.3.5, Matplotlib 3.10.8, and Pillow 13.0.0. These describe analysis rendering, not the historical simulation environment. Font or library changes may affect rendering.
+Figure 1 is written to `journal/sequence/MISE_Execution_Sequence_Preview.pdf`. The twelve unchanged frames show a D7 example up to the monitoring checkpoint. Figures 2 through 6 are written to `journal/figures/fgcs/`. Tensor arrays in the diagrams are schematic. The plotted counts and intervals come from the tables in `journal/data/`. The older `code/build_visuals.py` produces the previous layouts and numbering.
 
 ## Evidence and limitations
 

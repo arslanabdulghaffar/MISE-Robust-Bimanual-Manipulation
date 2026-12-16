@@ -1,4 +1,4 @@
-# MiSE: Visual Monitoring and Recovery in Simulated Bimanual Table Setting
+# MiSE: A Paired Evaluation of Visual Monitoring and Recovery After a Simulated Bimanual Handoff
 
 MiSE studies when a visual monitor should permit a robot task to continue or request a bounded correction. The system uses two simulated SO-101 arms in MuJoCo, with programmed manipulation skills and existing controller recovery. It does not generate the full motor trajectory with a learned vision-language-action policy.
 
@@ -10,14 +10,14 @@ This repository contains the **journal analysis** and the **earlier demonstratio
 |---|---|
 | D4 frozen monitor | The monitor stopped all 929 branches in which correction restored the evaluated prerequisites. These branches involved 94 distinct sources. |
 | D5 mild disturbance | M4 recovery and its matched direct-head control each completed 96.0% of branches, compared with 97.75% for scheduled execution with existing recovery. Equal observed outcomes do not establish equivalence. |
-| D5 wrist disturbance | M4 recovery completed 22/500 fitted-model branches; scheduled execution completed 94/100 source episodes. The paired analysis treats sources, not repeated fits, as the sampling units. |
+| D5 wrist disturbance | M4 recovery completed 22/500 branches (4.4%). The deterministic history rule completed 91/100 episodes and the scheduled controller completed 94/100. The paired analysis treats sources, not repeated fits, as the sampling units. |
 
 The principal evidence concerns one simulated task, scene, embodiment, and decision boundary. It does not establish real-robot performance, a general safety guarantee, or learned superiority over the capable executor. The D5 heads use images, jaw measurements, and stage information; they have no language input.
 
 ## Reproduce the analysis
 
 ```bash
-git clone --recurse-submodules https://github.com/arslanabdulghaffar/MISE-Robust-Bimanual-Manipulation.git
+git clone https://github.com/arslanabdulghaffar/MISE-Robust-Bimanual-Manipulation.git
 cd MISE-Robust-Bimanual-Manipulation
 python journal/code/check_release.py
 ```
@@ -64,4 +64,4 @@ The earlier language-conditioned progress classifier and OpenVINO experiments ar
 | `docs/research/`, `artifacts/research/` | Dated protocols, internal reviews, and historical records |
 | `paper/` | Superseded manuscript drafts and figure versions |
 
-The journal manuscript is in preparation; no acceptance or publication is claimed. A project-wide reuse licence and archival DOI have not yet been assigned. Upstream robot assets retain their own terms. Access to a private repository requires permission; a submission link must be made accessible to reviewers before it is described as publicly available.
+The target journal is *Future Generation Computer Systems*. The manuscript cites revision `1140fb6` for the underlying records. The current [analysis instructions](journal/README.md) include the revised figure scripts and Table 8. A project-wide reuse licence and archival DOI have not yet been assigned. Upstream robot assets retain their own terms. Access to a private repository requires permission; a submission link must be made accessible to reviewers before it is described as publicly available.

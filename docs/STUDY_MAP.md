@@ -1,6 +1,6 @@
 # Study map
 
-The current manuscript is **MiSE: Evaluating Visual Monitoring and Recovery in Simulated Bimanual Table Setting**. Its analysis is in [`journal/`](../journal/README.md).
+The current manuscript is **MiSE: A Paired Evaluation of Visual Monitoring and Recovery After a Simulated Bimanual Handoff**. Its analysis is in [`journal/`](../journal/README.md).
 
 | Material | Role |
 |---|---|
